@@ -45,13 +45,13 @@
   <!-- ═════════════ INTRO ═════════════ -->
   <div class="intro" id="intro">
     <div class="intro-box">
-      <p class="mono intro-boot" id="boot">booting world<span class="dots"></span></p>
+      <p class="mono intro-boot" id="boot">loading the city<span class="dots"></span></p>
       <h1 class="intro-name">Abdou Aziz<br /><span class="grad">Daback Ba</span></h1>
       <p class="intro-role"><span lang="en">Software Engineer · Backend &amp; Infrastructure</span><span lang="fr">Software Engineer · Backend &amp; Infrastructure</span></p>
       <div class="bar"><i id="boot-bar"></i></div>
-      <p class="intro-line"><span lang="en">Engineer. From Dakar to Rennes. Disciplined, competitive, and building things that last.</span><span lang="fr">Ingénieur. De Dakar à Rennes. Discipliné, compétiteur, et je construis des choses qui durent.</span></p>
+      <p class="intro-line"><span lang="en">If I can't replay it, I don't trust it. Nine scenes, from Dakar to OVHcloud, to show what that means.</span><span lang="fr">Je ne crois que ce que je peux rejouer. Neuf scènes, de Dakar à OVHcloud, pour montrer ce que ça veut dire.</span></p>
       <div class="intro-actions">
-        <button class="start" id="start-story" type="button" disabled><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> <span lang="en">Watch my story</span><span lang="fr">Voir mon histoire</span> <small class="mono">≈ 1 min</small></button>
+        <button class="start" id="start-story" type="button" disabled><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> <span lang="en">Watch my story</span><span lang="fr">Voir mon histoire</span> <small class="mono">≈ 2 min</small></button>
         <button class="start ghost" id="start" type="button" disabled><span lang="en">Explore freely</span><span lang="fr">Explorer librement</span> <kbd>↵</kbd></button>
       </div>
       <a class="link-btn mono" href="story.html"><span lang="en">prefer to scroll? read it as a story →</span><span lang="fr">tu préfères défiler ? lis-le comme un récit →</span></a>
@@ -69,7 +69,10 @@
       <span class="avail mono"><i></i><span lang="en">open to work · 09/2027</span><span lang="fr">dispo en CDI · 09/2027</span></span>
       <button class="hbtn mono story-btn" id="story-open" type="button" title="Story (S)"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span lang="en">my story</span><span lang="fr">mon histoire</span></button>
       <a class="hbtn mono read-link" href="story.html" title="Scroll version"><span lang="en">read</span><span lang="fr">lecture</span> →</a>
+      <a class="hbtn mono read-link" href="match.html" title="Test your job offer">match</a>
+      <button class="hbtn mono" type="button" data-cmdk title="Search (Ctrl K)">⌘K</button>
       <button class="hbtn mono" id="term-open" type="button" title="Terminal (T)">&gt;_</button>
+      <button class="hbtn mono music" id="music-toggle" type="button" aria-pressed="false" aria-expanded="false" aria-controls="radio" title="Radio (M)" aria-label="Radio (M)"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
       <button class="hbtn mono" id="lang-toggle" type="button" aria-label="Switch language"><span lang="en">FR</span><span lang="fr">EN</span></button>
       <button class="hbtn mono" id="view-toggle" type="button"><span class="v-world"><span lang="en">classic view</span><span lang="fr">vue classique</span></span><span class="v-classic"><span lang="en">3D world</span><span lang="fr">monde 3D</span></span></button>
     </div>
@@ -87,7 +90,7 @@
   </nav>
 
   <p class="hint mono" id="hint">
-    <span lang="en">drag to orbit · scroll to zoom · click a place · keys 1–7 · <b>S</b> story</span><span lang="fr">glisse pour tourner · molette pour zoomer · clique un lieu · touches 1–7 · <b>S</b> histoire</span>
+    <span lang="en">drag to look around · scroll to zoom · click a place or the map · keys 1–7 · <b>S</b> story · <b>N</b> time · <b>M</b> music · <b>Ctrl K</b> search</span><span lang="fr">glisse pour regarder · molette pour zoomer · clique un lieu ou la carte · touches 1–7 · <b>S</b> histoire · <b>N</b> heure · <b>M</b> musique · <b>Ctrl K</b> chercher</span>
   </p>
   <p class="clocks mono">Rennes <span id="clock">--:--</span> · Dakar <span id="clock-dkr">--:--</span></p>
 
@@ -119,12 +122,13 @@
           <p class="mono role"><span class="c">▸</span> <span id="typed" data-en="Software Engineer|Backend & Infrastructure|building a CMDB @ OVHcloud|from Dakar to Rennes|gym · running · football" data-fr="Software Engineer|Backend & Infrastructure|je construis une CMDB chez OVHcloud|de Dakar à Rennes|muscu · course · foot">Software Engineer</span><span class="caret">▍</span></p>
         </div>
       </div>
-      <p class="lead"><span lang="en">I started coding in Dakar and I now build infrastructure at <b>OVHcloud</b> in France, while finishing my MSc at <b>Epitech Rennes</b>. I like systems that map the real world precisely, run reliably, and are documented well enough to hand over.</span><span lang="fr">J'ai commencé à coder à Dakar et je construis aujourd'hui de l'infrastructure chez <b>OVHcloud</b>, en France, en finissant mon MSc à <b>Epitech Rennes</b>. J'aime les systèmes qui décrivent le réel avec précision, tournent de façon fiable et sont assez documentés pour être transmis.</span></p>
+      <p class="thesis"><span lang="en">“If I can't replay it, I don't trust it.”</span><span lang="fr">« Je ne crois que ce que je peux rejouer. »</span></p>
+      <p class="lead"><span lang="en">A quantum decoder that gives the same answer, byte for byte, on 5 or 48 threads. Self-driving agents judged by a rule written before the races. A CMDB chosen on a benchmark, not a hunch. I started coding in Dakar; today I build infrastructure at <b>OVHcloud</b> while finishing my MSc at <b>Epitech Rennes</b>.</span><span lang="fr">Un décodeur quantique qui rend la même réponse, octet pour octet, sur 5 ou 48 threads. Des pilotes autonomes jugés par une règle écrite avant les courses. Une CMDB choisie sur un benchmark plutôt que sur une intuition. J'ai commencé à coder à Dakar ; aujourd'hui je construis de l'infrastructure chez <b>OVHcloud</b> en finissant mon MSc à <b>Epitech Rennes</b>.</span></p>
       <div class="stats">
         <div><b><svg class="ic" aria-hidden="true"><use href="#i-medal"/></svg> <span data-count="3">3</span><small><span lang="en">rd</span><span lang="fr">e</span></small>/92</b><span lang="en">quantum decoder hackathon</span><span lang="fr">hackathon de décodage quantique</span></div>
         <div><b><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span data-count="3">3</span><small><span lang="en">rd prize</span><span lang="fr">e prix</span></small></b><span lang="en">national hackathon, Élysée</span><span lang="fr">hackathon national, Élysée</span></div>
         <div><b>≈<span data-count="4000">4000</span> km</b><span lang="en">from Dakar to Rennes</span><span lang="fr">de Dakar à Rennes</span></div>
-        <div><b><span data-count="4">4</span></b><span lang="en">companies so far</span><span lang="fr">entreprises jusqu'ici</span></div>
+        <div><b><span data-count="540">540</span><small>/540</small></b><span lang="en">races finished, rain included (final test)</span><span lang="fr">courses finies, pluie comprise (épreuve finale)</span></div>
       </div>
       <dl class="sheet mono">
         <div><dt><span lang="en">role</span><span lang="fr">rôle</span></dt><dd>Backend &amp; Infra</dd></div>
@@ -151,9 +155,9 @@
     <!-- 2 · OVHCLOUD -->
     <article class="place" id="ovh" data-node="ovh" style="--c:#3f74c9">
       <p class="kicker mono">02 · <span lang="en">now · 2026 — 2027</span><span lang="fr">aujourd'hui · 2026 — 2027</span></p>
-      <h2><span lang="en">A source of truth for OVHcloud's Exchange infrastructure</span><span lang="fr">Une source de vérité pour l'infrastructure Exchange d'OVHcloud</span></h2>
-      <p class="lead" lang="en">OVHcloud is Europe's leading cloud provider, and that means a lot of machines. As a Software Engineer apprentice in the Exchange team, I'm building <b>one place that knows every asset and how it connects</b>: servers, IPs, networks, VMs, load balancers, domains and the services they carry.</p>
-      <p class="lead" lang="fr">OVHcloud est le premier cloud européen : ça fait beaucoup de machines. Software Engineer en alternance dans l'équipe Exchange, je construis <b>un seul endroit qui connaît chaque ressource et ses liens</b> : serveurs, IP, réseaux, VM, load balancers, domaines et les services qu'ils portent.</p>
+      <h2><span lang="en">“What breaks if this vRack goes down?”</span><span lang="fr">« Qu'est-ce qui tombe si ce vRack tombe ? »</span></h2>
+      <p class="lead" lang="en">A CMDB exists so that this question has an answer. OVHcloud is Europe's leading cloud provider, and that means a lot of machines. As a Software Engineer apprentice in the Exchange team, I'm building <b>one place that knows every asset and how it connects</b>: servers, IPs, networks, VMs, load balancers, domains and the services they carry.</p>
+      <p class="lead" lang="fr">Une CMDB existe pour que cette question ait une réponse. OVHcloud est le premier cloud européen : ça fait beaucoup de machines. Software Engineer en alternance dans l'équipe Exchange, je construis <b>un seul endroit qui connaît chaque ressource et ses liens</b> : serveurs, IP, réseaux, VM, load balancers, domaines et les services qu'ils portent.</p>
 
       <figure class="cmdb box" aria-label="CMDB graph">
         <div class="box-head mono"><span class="lights"><i></i><i></i><i></i></span>cmdb · asset graph <span class="live">● sync</span></div>
@@ -213,6 +217,8 @@
         <p class="sub"><span lang="en">AI career assistant</span><span lang="fr">Assistant de carrière IA</span></p>
         <p lang="en">Reads a candidate's CV, finds matching job offers, writes tailored applications and trains the candidate with a real-time voice interview.</p>
         <p lang="fr">Lit le CV d'un candidat, trouve les offres qui lui correspondent, rédige des candidatures sur mesure et l'entraîne avec un entretien vocal en temps réel.</p>
+        <p class="mine" lang="en">At its core is <b>Alice</b>, an agent you hand a mission to rather than ask questions. My part: the live voice interview, the CV studio and GDPR compliance.</p>
+        <p class="mine" lang="fr">Au cœur, <b>Alice</b> : un agent à qui l'on confie une mission plutôt qu'on ne lui pose des questions. Ma part : l'entretien vocal en direct, le studio CV et la conformité RGPD.</p>
         <figure class="box diagram" aria-label="ImpactCV architecture">
           <div class="box-head mono"><span class="lights"><i></i><i></i><i></i></span>architecture <span class="live">● live</span></div>
           <svg viewBox="0 0 420 350" role="img" id="arch">
@@ -247,6 +253,33 @@
         <ul class="chips"><li>FastAPI</li><li>PostgreSQL</li><li>Celery</li><li>Redis</li><li>Next.js</li><li>TypeScript</li><li>WebRTC</li><li>Ollama</li><li>Docker</li></ul>
       </section>
 
+      <section class="proj feature crash" data-tech="PyTorch ONNX Docker">
+        <p class="tag mono"><span lang="en">Epitech · 4 people, one driver each · mine is driver 1</span><span lang="fr">Epitech · 4 personnes, un pilote chacun · le mien, c'est le pilote 1</span></p>
+        <h3>Crash &amp; Learn</h3>
+        <p class="sub"><span lang="en">In the rain, my drivers fell apart</span><span lang="fr">Sous la pluie, mes pilotes s'effondraient</span></p>
+        <p lang="en">In an F1TENTH simulator, I train a self-driving racer with reinforcement learning. In the dry it finished 116 races out of 120. Then I simulated the rain the brief announced: <b>48</b>. An ablation named the culprit: corrupted LiDAR rays that show an opening where there is a wall. A median filter over three neighbouring rays, an ensemble of three models, and the final test: <b>540 races out of 540</b>, in all three weathers.</p>
+        <p lang="fr">Dans un simulateur F1TENTH, j'entraîne un pilote autonome par apprentissage par renforcement. Au sec, il finissait 116 courses sur 120. Puis j'ai simulé la pluie annoncée par le sujet : <b>48</b>. Une ablation a désigné le coupable : des rayons LiDAR corrompus, qui montrent un passage là où se trouve un mur. Un filtre médian sur trois rayons voisins, un ensemble de trois modèles, et l'épreuve finale : <b>540 courses sur 540</b>, dans les trois météos.</p>
+        <figure class="box rain" aria-label="Races finished">
+          <div class="box-head mono"><span class="lights"><i></i><i></i><i></i></span><span lang="en">driver 1 · races finished</span><span lang="fr">pilote 1 · courses finies</span></div>
+          <div class="rain-rows mono">
+            <div><span lang="en">dry</span><span lang="fr">sec</span><i style="--v:.967"></i><b>116/120</b></div>
+            <div><span lang="en">light rain</span><span lang="fr">pluie légère</span><i style="--v:.75"></i><b>90/120</b></div>
+            <div class="bad"><span lang="en">heavy rain</span><span lang="fr">pluie forte</span><i style="--v:.4"></i><b>48/120</b></div>
+            <div class="ok sep"><span lang="en">after the fix · final test</span><span lang="fr">après correction · épreuve finale</span><i style="--v:1"></i><b>540/540</b></div>
+          </div>
+          <figcaption><span lang="en">final test: 6 held-out tracks × 30 new seeds × 3 weathers</span><span lang="fr">épreuve finale : 6 pistes réservées × 30 seeds neuves × 3 météos</span></figcaption>
+        </figure>
+        <ul class="bullets">
+          <li lang="en"><b>The rule before the result</b> · every candidate is judged by a decision rule committed before the races. Since release 6, six candidates tested, six rejected.</li>
+          <li lang="fr"><b>La règle avant le résultat</b> · chaque candidat est jugé par une règle de décision commitée avant les courses. Depuis le rendu 6 : six candidats testés, six rejetés.</li>
+          <li lang="en"><b>A simulator bug, proven</b> · <code>reset(seed)</code> did not reset the LiDAR noise, so a race depended on the one before it. Documented with evidence and reported.</li>
+          <li lang="fr"><b>Un bug du simulateur, prouvé</b> · <code>reset(seed)</code> ne remettait pas à zéro le bruit du LiDAR : une course dépendait de celle d'avant. Documenté preuves à l'appui, et remonté.</li>
+          <li lang="en"><b>Tournament-exact</b> · policies exported to ONNX, checked exactly as the tournament loads them, contracts tested in CI against the real simulator.</li>
+          <li lang="fr"><b>Comme au tournoi</b> · politiques exportées en ONNX, vérifiées exactement comme le tournoi les charge, contrats testés en CI contre le vrai simulateur.</li>
+        </ul>
+        <ul class="chips"><li>PyTorch</li><li>SAC · CrossQ</li><li>ONNX</li><li>Docker</li><li>CI</li></ul>
+      </section>
+
       <div class="grid2">
         <section class="proj" data-tech="Python Ollama">
           <p class="tag mono"><span lang="en">personal</span><span lang="fr">perso</span></p>
@@ -266,14 +299,6 @@
           <div class="flow mono" aria-hidden="true"><span>[[graph]]</span><span>[[topological-sort]]</span><span>[[kahn]]</span></div>
           <ul class="chips"><li>Python</li><li>Markdown</li><li><span lang="en">Spaced repetition</span><span lang="fr">Révision espacée</span></li></ul>
         </section>
-        <section class="proj" data-tech="PyTorch ONNX Docker">
-          <p class="tag mono">Epitech</p>
-          <h3>Crash &amp; Learn</h3>
-          <p class="sub"><span lang="en">Reinforcement learning · autonomous racing</span><span lang="fr">Apprentissage par renforcement · course autonome</span></p>
-          <p lang="en">Teaching agents to drive in an F1TENTH simulator: features and rewards per driver, policies exported to ONNX, agents verified exactly as in the tournament, contracts checked in CI.</p>
-          <p lang="fr">Apprendre à des agents à piloter dans un simulateur F1TENTH : features et récompenses par pilote, politiques exportées en ONNX, agents vérifiés comme au tournoi, contrats vérifiés en CI.</p>
-          <ul class="chips"><li>PyTorch</li><li>ONNX</li><li>Gym</li><li>TensorBoard</li><li>Docker</li></ul>
-        </section>
         <section class="proj" data-tech="Next.js Spring Boot Nginx Docker">
           <p class="tag mono">Epitech</p>
           <h3>Time Manager</h3>
@@ -289,7 +314,16 @@
     <!-- 4 · HACKATHONS -->
     <article class="place" id="arena" data-node="arena" style="--c:#d6a23e">
       <p class="kicker mono">04 · <span lang="en">competition</span><span lang="fr">compétition</span></p>
-      <h2><span lang="en">Hackathons: two challenges, two podiums</span><span lang="fr">Hackathons : deux défis, deux podiums</span></h2>
+      <h2><span lang="en">Two hackathons, two podiums</span><span lang="fr">Deux hackathons, deux podiums</span></h2>
+      <section class="proj fight" data-tech="Python NumPy Numba">
+        <div class="medal"><svg class="ic big" aria-hidden="true"><use href="#i-medal"/></svg><b>3<sup><span lang="en">rd</span><span lang="fr">e</span></sup></b><small>/ 92</small></div>
+        <p class="tag mono">Kaggle · Niels Bohr Institute · <span lang="en">Nov. 2026</span><span lang="fr">nov. 2026</span></p>
+        <h3><span lang="en">QEC decoder for the <code>[[18,4,4]]</code> quantum code</span><span lang="fr">Décodeur QEC pour le code quantique <code>[[18,4,4]]</code></span></h3>
+        <p lang="en"><b>Friday 13 November, evening. Submissions close at midnight.</b> Team FRode's decoder, a beam maximum-likelihood search written from scratch with NumPy and Numba, knows when it is unsure. So it cascades: a fast pass for every shot, a deeper one for the 17% in doubt, the deepest for the last 3.6%. Compute goes only where it can change the answer. Before submitting, one check: the same output, byte for byte, on 5, 16 or 48 threads, three runs in a row. It was. The next day: <b>3rd of 92</b>.</p>
+        <p lang="fr"><b>Vendredi 13 novembre, le soir. Clôture à minuit.</b> Le décodeur de l'équipe FRode, une recherche par faisceau du maximum de vraisemblance écrite de zéro avec NumPy et Numba, sait quand il doute. Alors il travaille en cascade : une passe rapide pour tous les tirages, une plus fine pour les 17 % douteux, la plus fine pour les derniers 3,6 %. Le calcul va là où il peut changer la réponse. Avant de soumettre, un contrôle : la même sortie, octet pour octet, sur 5, 16 ou 48 threads, trois fois de suite. C'était le cas. Le lendemain : <b>3e sur 92</b>.</p>
+        <ul class="chips"><li>Python</li><li>NumPy</li><li>Numba</li><li>Stim</li></ul>
+        <a class="ext mono" href="https://github.com/GeranLeDev/QEC_Decoder_Hakathon_2026" target="_blank" rel="noopener"><span lang="en">source code ↗</span><span lang="fr">code source ↗</span></a>
+      </section>
       <section class="proj fight win" data-tech="Python pandas scikit-learn XGBoost">
         <div class="medal"><svg class="ic big" aria-hidden="true"><use href="#i-trophy"/></svg><b>3<sup><span lang="en">rd</span><span lang="fr">e</span></sup></b><small><span lang="en">prize</span><span lang="fr">prix</span></small></div>
         <p class="tag mono">Élysée · DataLab × Epitech · <span lang="en">Dec. 2025</span><span lang="fr">déc. 2025</span></p>
@@ -298,15 +332,6 @@
         <p lang="fr">Hackathon national « Données publiques au service de l'intérêt général », organisé par le DataLab de la Présidence de la République avec Epitech : mettre les données publiques au service de la stratégie de vaccination contre la grippe. 850 étudiants de 15 campus, finale au Palais de l'Alma. Notre équipe d'Epitech Rennes y a décroché le <b>3e prix</b>, avec un pipeline complet de prétraitement et d'analyse et un modèle hybride XGBoost + Random Forest.</p>
         <ul class="chips"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>XGBoost</li></ul>
         <a class="ext mono" href="https://www.elysee.fr/emmanuel-macron/2025/12/02/hackathon-national-donnees-publiques-au-service-de-linteret-general" target="_blank" rel="noopener"><span lang="en">results on elysee.fr ↗</span><span lang="fr">le palmarès sur elysee.fr ↗</span></a>
-      </section>
-      <section class="proj fight" data-tech="Python NumPy Numba">
-        <div class="medal"><svg class="ic big" aria-hidden="true"><use href="#i-medal"/></svg><b>3<sup><span lang="en">rd</span><span lang="fr">e</span></sup></b><small>/ 92</small></div>
-        <p class="tag mono">Kaggle · Niels Bohr Institute · <span lang="en">Nov. 2026</span><span lang="fr">nov. 2026</span></p>
-        <h3><span lang="en">QEC decoder for the <code>[[18,4,4]]</code> quantum code</span><span lang="fr">Décodeur QEC pour le code quantique <code>[[18,4,4]]</code></span></h3>
-        <p lang="en">Team FRode. A beam maximum-likelihood decoder written from scratch with NumPy and Numba. No randomness: identical predictions on macOS arm64 and Linux x86_64, with 3, 10 or 48 threads.</p>
-        <p lang="fr">Équipe FRode. Un décodeur par faisceau du maximum de vraisemblance, écrit de zéro avec NumPy et Numba. Aucun hasard : mêmes prédictions sur macOS arm64 et Linux x86_64, avec 3, 10 ou 48 threads.</p>
-        <ul class="chips"><li>Python</li><li>NumPy</li><li>Numba</li><li>Stim</li></ul>
-        <a class="ext mono" href="https://github.com/GeranLeDev/QEC_Decoder_Hakathon_2026" target="_blank" rel="noopener"><span lang="en">source code ↗</span><span lang="fr">code source ↗</span></a>
       </section>
     </article>
 
@@ -331,20 +356,20 @@
     <article class="place" id="offduty" data-node="offduty" style="--c:#d65f5a">
       <p class="kicker mono">06 · discipline</p>
       <h2><span lang="en">What keeps me consistent</span><span lang="fr">Ce qui me tient</span></h2>
-      <p class="lead"><span lang="en">Sport is where I learned the habits I bring to engineering: show up every week, measure progress, push a little further, and play for the team.</span><span lang="fr">C'est le sport qui m'a appris les habitudes que j'apporte à l'ingénierie : être là chaque semaine, mesurer ses progrès, pousser un peu plus loin, et jouer pour l'équipe.</span></p>
+      <p class="lead"><span lang="en">Measure, adjust, go again: it's the loop I run on my drivers, and I learned it here before I learned to code.</span><span lang="fr">Mesurer, ajuster, recommencer : c'est la boucle que je fais tourner sur mes pilotes, et je l'ai apprise ici avant le code.</span></p>
       <ul class="hobbies disc">
         <li><span class="h-ico"><svg class="ic" aria-hidden="true"><use href="#i-dumbbell"/></svg></span><b><span lang="en">Gym</span><span lang="fr">Muscu</span></b><span lang="en">progressive overload: small increments, tracked, every week. Same as a good refactor.</span><span lang="fr">la surcharge progressive : de petits paliers, notés, chaque semaine. Comme un bon refactor.</span></li>
         <li><span class="h-ico"><svg class="ic" aria-hidden="true"><use href="#i-run"/></svg></span><b><span lang="en">Running</span><span lang="fr">Course à pied</span></b><span lang="en">endurance and a clear head. It's where the best debugging ideas show up.</span><span lang="fr">l'endurance et la tête claire. C'est là qu'arrivent les meilleures idées de debug.</span></li>
         <li><span class="h-ico"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg></span><b>Football</b><span lang="en">team play: knowing your role, covering for others, winning together.</span><span lang="fr">le jeu collectif : tenir son poste, couvrir les autres, gagner ensemble.</span></li>
       </ul>
-      <p class="unwind mono"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg> <span lang="en">to unwind: anime, manga and video games, for the long story arcs.</span><span lang="fr">pour décompresser : anime, manga et jeux vidéo, pour les longs arcs narratifs.</span></p>
+      <p class="unwind mono"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg> <span lang="en">to unwind: music that tells my story, from Youssou N'Dour to Tiakola, from +221 to +33 (it's the city's radio); anime, manga and video games for the long story arcs.</span><span lang="fr">pour décompresser : la musique qui raconte mon parcours, de Youssou N'Dour à Tiakola, de +221 à +33 (c'est la radio de la ville) ; anime, manga et jeux vidéo pour les longs arcs narratifs.</span></p>
     </article>
 
     <!-- 7 · CONTACT -->
     <article class="place" id="contact" data-node="contact" style="--c:#3f9f78">
       <p class="kicker mono">07 · <span lang="en">next chapter</span><span lang="fr">prochain chapitre</span></p>
       <h2><span lang="en">Looking for a backend or infrastructure engineer from September 2027?</span><span lang="fr">Vous cherchez un ingénieur backend ou infrastructure pour septembre 2027 ?</span></h2>
-      <p class="lead"><span lang="en">I'd be glad to talk.</span><span lang="fr">Parlons-en.</span></p>
+      <p class="lead"><span lang="en">If your team builds systems where “works on my machine” isn't enough, let's talk.</span><span lang="fr">Si votre équipe construit des systèmes où « ça marche sur ma machine » ne suffit pas, parlons-en.</span></p>
       <div class="email-row">
         <a class="email mono" href="mailto:abdou-aziz-daback.ba@epitech.eu">abdou-aziz-daback.ba@epitech.eu</a>
         <button class="hbtn mono" id="copy-email" type="button"><span class="copy-label"><span lang="en">copy</span><span lang="fr">copier</span></span><span class="copied-label">✓</span></button>
@@ -359,6 +384,9 @@
 
     <footer class="foot mono">© 2026 Abdou Aziz Daback Ba · <span lang="en">hand-made with three.js</span><span lang="fr">fait main avec three.js</span></footer>
   </main>
+
+  <!-- ═════════════ RADIO ═════════════ -->
+  <div class="radio" id="radio" hidden role="dialog" aria-label="Radio"></div>
 
   <!-- ═════════════ TERMINAL (fenêtre déplaçable) ═════════════ -->
   <div class="term" id="term" hidden role="dialog" aria-label="Terminal">
@@ -392,6 +420,8 @@
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
   <script src="main.js" defer></script>
+  <script src="cmdk.js" defer></script>
+  <script src="music.js" defer></script>
   <script type="module" src="world.js"></script>
 </body>
 </html>

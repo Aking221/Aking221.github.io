@@ -135,4 +135,17 @@
     var ok = function () { toast(t('Email copied ✓', 'E-mail copié ✓')); cb.classList.add('copied'); setTimeout(function () { cb.classList.remove('copied'); }, 1800); };
     if (navigator.clipboard) navigator.clipboard.writeText(EMAIL).then(ok, function () { toast(EMAIL); }); else toast(EMAIL);
   });
+  // Contact : la disponibilité, lue en direct dans api/me.json (le texte statique sert de repli)
+  var apiOut = $('#api-out');
+  if (apiOut) {
+    var hl = function (json) {
+      return json.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; })
+        .replace(/("[^"]+")(\s*:)/g, '<span class="k">$1</span>$2')
+        .replace(/(:\s*|^\s+|\[\s*|,\s*)("[^"]*")/gm, '$1<span class="s">$2</span>');
+    };
+    fetch('api/me.json').then(function (r) { return r.json(); }).then(function (me) {
+      var a = me.availability, pick = { status: a.status, from: a.from, contract: a.contract, roles: a.roles, based: a.based };
+      apiOut.innerHTML = '<span class="p">$</span> curl -s aking221.github.io/api/me.json | jq .availability\n' + hl(JSON.stringify(pick, null, 2));
+    }).catch(function () {});
+  }
 })();

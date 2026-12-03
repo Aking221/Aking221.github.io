@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Match · Abdou Aziz Daback Ba</title>
+  <meta name="description" content="Paste a job offer and see, with evidence, how Abdou Aziz Daback Ba matches it. Runs in your browser; nothing is sent." />
+  <meta property="og:title" content="Does my profile match your role? · Abdou Aziz Daback Ba" />
+  <meta property="og:description" content="Paste a job offer: every requirement is checked against real evidence. Nothing leaves your browser." />
+  <meta property="og:image" content="https://aking221.github.io/photo.jpg" />
+  <meta name="theme-color" content="#0b0b0d" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0b0d'/><circle cx='50' cy='50' r='16' fill='%23ffa95c'/></svg>" />
+  <link rel="preload" href="fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin />
+  <script>
+    (function () {
+      var d = document.documentElement, l = localStorage.getItem('lang');
+      if (!l) l = (navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en';
+      d.dataset.lang = l; d.lang = l;
+    })();
+  </script>
+  <link rel="stylesheet" href="story.css" />
+  <link rel="stylesheet" href="match.css" />
+</head>
+<body class="page-match">
+  <a class="skip" href="#jd"><span lang="en">Skip to the form</span><span lang="fr">Aller au formulaire</span></a>
+  <header class="top">
+    <a class="brand" href="story.html"><b>Abdou Aziz Daback Ba</b><small class="mono">backend &amp; infrastructure</small></a>
+    <div class="top-r">
+      <span class="avail mono"><i></i><span lang="en">open to work · 09/2027</span><span lang="fr">dispo en CDI · 09/2027</span></span>
+      <nav class="modes mono" aria-label="Views">
+        <a href="index.html"><span lang="en">3D world</span><span lang="fr">monde 3D</span></a>
+        <a href="story.html"><span lang="en">read</span><span lang="fr">lecture</span></a>
+        <span class="mode-on">match</span>
+      </nav>
+      <button class="tbtn mono" type="button" data-cmdk aria-label="Command palette">⌘K</button>
+      <button class="tbtn mono" id="lang-toggle" type="button" aria-label="Switch language"><span lang="en">FR</span><span lang="fr">EN</span></button>
+    </div>
+  </header>
+
+  <main class="m-wrap">
+    <section class="m-hero">
+      <p class="eyebrow mono"><span lang="en">for recruiters and hiring managers</span><span lang="fr">pour les recruteurs et les managers</span></p>
+      <h1><span lang="en">Does my profile <span class="acc">match your role?</span></span><span lang="fr">Mon profil <span class="acc">correspond-il à votre poste ?</span></span></h1>
+      <p class="hero-line"><span lang="en">Paste your job offer. Every requirement is checked against real evidence from my work, including what I don't have yet.</span><span lang="fr">Collez votre offre. Chaque exigence est confrontée à des preuves tirées de mon travail, y compris ce que je n'ai pas encore.</span></p>
+
+      <div class="jd box">
+        <div class="box-head mono"><span class="lights"><i></i><i></i><i></i></span><span lang="en">job offer</span><span lang="fr">offre d'emploi</span><span class="live"><span lang="en">● stays in your browser</span><span lang="fr">● reste dans votre navigateur</span></span></div>
+        <label class="sr" for="jd"><span lang="en">Job offer text</span><span lang="fr">Texte de l'offre</span></label>
+        <textarea id="jd" rows="9" spellcheck="false" data-en="Paste the job title and description here: stack, requirements, contract, location…" data-fr="Collez ici l'intitulé et la description du poste : stack, exigences, contrat, lieu…"></textarea>
+        <div class="jd-foot">
+          <div class="samples mono"><span lang="en">or try:</span><span lang="fr">ou essayez :</span>
+            <button type="button" data-sample="backend">Backend Python</button>
+            <button type="button" data-sample="sre">SRE / Platform</button>
+            <button type="button" data-sample="data">Data engineer</button>
+          </div>
+          <button class="btn primary" id="go" type="button" disabled><span lang="en">Check the match</span><span lang="fr">Vérifier la correspondance</span> <kbd class="mono">Ctrl ↵</kbd></button>
+        </div>
+      </div>
+      <p class="privacy mono"><span lang="en">No AI, no server, no tracking: a lexicon of <b class="lex-n">49</b> skills I can prove and <b class="mkt-n">39</b> common technologies I can't yet, read from</span><span lang="fr">Ni IA, ni serveur, ni pistage : un lexique de <b class="lex-n">49</b> compétences que je peux prouver et de <b class="mkt-n">39</b> technologies courantes que je n'ai pas encore, lu depuis</span> <a href="api/me.json">api/me.json</a>.</p>
+    </section>
+
+    <section id="result" class="m-result" hidden aria-live="polite">
+      <div class="verdict">
+        <p class="mono v-title" id="v-title"></p>
+        <h2 id="v-head"></h2>
+        <p id="v-sub" class="v-sub"></p>
+        <div class="v-bar" id="v-bar" aria-hidden="true"></div>
+        <ul class="legend mono" aria-hidden="true"><li class="proved"><span lang="en">proven</span><span lang="fr">prouvé</span></li><li class="explored"><span lang="en">explored</span><span lang="fr">exploré</span></li><li class="near"><span lang="en">not yet</span><span lang="fr">pas encore</span></li></ul>
+      </div>
+      <ul class="ctx" id="ctx"></ul>
+
+      <figure class="box wire-box">
+        <div class="box-head mono"><span class="lights"><i></i><i></i><i></i></span><span lang="en">requirements → evidence</span><span lang="fr">exigences → preuves</span><span class="live" id="wire-more"></span></div>
+        <svg id="wire" role="img" aria-label="Requirements linked to evidence"></svg>
+        <figcaption class="mono"><span lang="en">hover a requirement or a piece of evidence</span><span lang="fr">survolez une exigence ou une preuve</span></figcaption>
+      </figure>
+
+      <div id="cards"></div>
+
+      <div class="m-actions">
+        <a class="btn primary" href="cv.html?for=match"><span lang="en">Get a CV tailored to this offer</span><span lang="fr">Obtenir un CV ciblé sur cette offre</span> →</a>
+        <a class="btn" id="mail" href="#"><span lang="en">Email me about this role</span><span lang="fr">M'écrire à propos de ce poste</span></a>
+        <button class="btn" id="copy" type="button"><span lang="en">Copy a summary for your notes</span><span lang="fr">Copier un résumé pour vos notes</span></button>
+      </div>
+    </section>
+
+    <section class="how">
+      <h2 class="sub-h mono"><span lang="en">how it works</span><span lang="fr">comment ça marche</span></h2>
+      <ol class="steps">
+        <li><span class="mono n">01</span><div><h3><span lang="en">One source of truth</span><span lang="fr">Une source de vérité</span></h3><p><span lang="en">Every skill, job, project and award lives in one file, with links between them. The same idea as the CMDB I build at OVHcloud.</span><span lang="fr">Chaque compétence, poste, projet et prix vit dans un seul fichier, avec leurs liens. La même idée que la CMDB que je construis chez OVHcloud.</span></p></div></li>
+        <li><span class="mono n">02</span><div><h3><span lang="en">Read the offer</span><span lang="fr">Lire l'offre</span></h3><p><span lang="en">The text is normalised, then matched against aliases (k8s → Kubernetes, Postgres → PostgreSQL), with word boundaries so "Go" or "C" don't fire on every sentence.</span><span lang="fr">Le texte est normalisé, puis comparé à des alias (k8s → Kubernetes, Postgres → PostgreSQL), avec des frontières de mots pour que « Go » ou « C » ne se déclenchent pas partout.</span></p></div></li>
+        <li><span class="mono n">03</span><div><h3><span lang="en">Show the evidence, and the gaps</span><span lang="fr">Montrer les preuves, et les manques</span></h3><p><span lang="en">Each requirement points to where I used it. What I haven't used yet is said plainly, with the closest thing I have.</span><span lang="fr">Chaque exigence renvoie à l'endroit où je l'ai utilisée. Ce que je n'ai pas encore utilisé est dit clairement, avec ce qui s'en rapproche le plus.</span></p></div></li>
+      </ol>
+      <p class="more mono"><a href="https://github.com/Aking221/Aking221.github.io/blob/main/match.js" target="_blank" rel="noopener"><span lang="en">read the code ↗</span><span lang="fr">lire le code ↗</span></a> · <a href="api/me.json">me.json</a> · <a href="api/resume.json">resume.json</a> · <a href="abdou.vcf">vCard</a></p>
+    </section>
+    <footer class="foot mono">© 2026 Abdou Aziz Daback Ba · <a href="story.html"><span lang="en">back to the story</span><span lang="fr">retour au récit</span></a></footer>
+  </main>
+
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+  <script src="match.js" defer></script>
+  <script src="cmdk.js" defer></script>
+</body>
+</html>

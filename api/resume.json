@@ -1,0 +1,294 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Abdou Aziz Daback Ba",
+    "label": "Software Engineer · Backend & Infrastructure",
+    "image": "https://aking221.github.io/photo.jpg",
+    "email": "abdou-aziz-daback.ba@epitech.eu",
+    "url": "https://aking221.github.io/",
+    "summary": "If I can't replay it, I don't trust it: a quantum decoder that gives the same answer byte for byte on 5 or 48 threads, self-driving agents judged by a rule written before the races, a CMDB chosen on a benchmark. I started coding in Dakar; today I build infrastructure at OVHcloud while finishing my MSc at Epitech Rennes. Graduating from Epitech's MSc in September 2027. Looking for a full-time (CDI) backend or infrastructure role.",
+    "location": {
+      "city": "Rennes",
+      "countryCode": "FR"
+    },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "abdou-aziz-dabackba",
+        "url": "https://linkedin.com/in/abdou-aziz-dabackba"
+      },
+      {
+        "network": "GitHub",
+        "username": "Aking221",
+        "url": "https://github.com/Aking221"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "OVHcloud · Exchange",
+      "position": "Software Engineer · apprenticeship",
+      "startDate": "2026",
+      "endDate": "2027",
+      "summary": "Building a CMDB for the Exchange infrastructure: one place that knows every asset and how it connects (servers, IPs, networks, VMs, load balancers, domains, services).",
+      "highlights": [
+        "Modelled asset types and relations so that “what breaks if this vRack goes down?” has an answer",
+        "Benchmarked open-source CMDB tools against a PostgreSQL + Temporal design, then built a proof of concept and a demo on real data",
+        "Temporal workflows sync the OVHcloud API, then vSphere, into Python services backed by PostgreSQL, deployed on Kubernetes through CI/CD on CDS",
+        "Architecture documented in ADRs so the SRE team can own and run it"
+      ]
+    },
+    {
+      "name": "Etayage",
+      "position": "Full-stack Developer",
+      "startDate": "2025",
+      "endDate": "2025",
+      "summary": "Nest.js and Flutter apps, API integration, Bash automation, Docker.",
+      "url": "https://github.com/Aking221/Etayage-project"
+    },
+    {
+      "name": "CSE",
+      "position": "Intern",
+      "startDate": "2024",
+      "endDate": "2024",
+      "summary": "A full-stack web app to manage topography equipment.",
+      "url": "https://github.com/Aking221/topography_management"
+    },
+    {
+      "name": "KTY Consulting",
+      "position": "Intern",
+      "startDate": "2023",
+      "endDate": "2023",
+      "summary": "A billing database to maintain and improve, data work to automate."
+    }
+  ],
+  "education": [
+    {
+      "institution": "Epitech Rennes",
+      "studyType": "MSc · work-study",
+      "area": "Computer Science",
+      "startDate": "2024",
+      "endDate": "2027"
+    },
+    {
+      "institution": "École Supérieure Polytechnique · Dakar",
+      "studyType": "DST in Computer Science",
+      "area": "Computer Science",
+      "startDate": "2022",
+      "endDate": "2024"
+    }
+  ],
+  "awards": [
+    {
+      "title": "3rd prize · national hackathon, Élysée",
+      "date": "2025-12-01",
+      "awarder": "Présidence de la République (DataLab) × Epitech",
+      "summary": "Public data for the flu vaccination strategy. 850 students from 15 Epitech campuses, final at the Palais de l'Alma. Our Epitech Rennes team took 3rd prize with a preprocessing and analysis pipeline and a hybrid XGBoost + Random Forest model to predict hospitalisations."
+    },
+    {
+      "title": "3rd of 92 · quantum decoding hackathon",
+      "date": "2026-11",
+      "awarder": "Kaggle · Niels Bohr Institute",
+      "summary": "Team FRode. A beam maximum-likelihood decoder for the [[18,4,4]] qLDPC code, written from scratch with NumPy and Numba, that cascades by confidence: a fast pass for every shot, deeper passes for the 17% then 3.6% in doubt. Deterministic: the same output byte for byte on 5, 16 or 48 threads."
+    }
+  ],
+  "projects": [
+    {
+      "name": "ImpactCV",
+      "description": "AI career assistant: reads a CV, finds matching offers, writes tailored applications and trains the candidate with a real-time voice interview.",
+      "startDate": "2026",
+      "highlights": [
+        "Real-time voice interview over WebRTC, resumable, with a debrief",
+        "Multi-provider LLMs with fallbacks and a fine-tuned local model",
+        "GDPR by design: data export, account deletion, automatic purge"
+      ],
+      "keywords": [
+        "Python",
+        "PostgreSQL",
+        "Docker",
+        "FastAPI",
+        "Celery",
+        "Redis",
+        "Next.js",
+        "TypeScript",
+        "React",
+        "WebRTC",
+        "Ollama",
+        "LoRA",
+        "Typst",
+        "REST APIs",
+        "LLM engineering",
+        "GDPR"
+      ],
+      "url": "https://aking221.github.io/story.html#quests"
+    },
+    {
+      "name": "Gateway",
+      "description": "Privacy-first LLM gateway: scans the whole context for sensitive data before anything leaves the machine, classifies each request with a local model, applies a policy and routes it. Logs metadata, never content.",
+      "startDate": "2026",
+      "keywords": [
+        "Python",
+        "Ollama",
+        "LLM engineering",
+        "Security"
+      ],
+      "url": "https://aking221.github.io/story.html#quests"
+    },
+    {
+      "name": "Carnet",
+      "description": "Turns explanations from LLM conversations into short, linked Markdown notes with spaced-repetition review; relevant notes are added to new prompts instead of resending the whole history.",
+      "startDate": "2026",
+      "keywords": [
+        "Python",
+        "LLM engineering"
+      ],
+      "url": "https://aking221.github.io/story.html#quests"
+    },
+    {
+      "name": "Crash & Learn",
+      "description": "Reinforcement learning for autonomous racing in an F1TENTH simulator. My driver finished 116 races out of 120 in the dry and 48 in heavy rain; a median filter on the LiDAR and an ensemble of three models brought it to 540 out of 540 in the final test, in all three weathers.",
+      "startDate": "2026",
+      "highlights": [
+        "Heavy rain: 48/120 races finished → median LiDAR filter + 3-model ensemble → 540/540 in the final test",
+        "Decision rules committed before every evaluation; since release 6, six candidates tested, six rejected",
+        "Found and proved a simulator bug: reset(seed) did not reset the LiDAR noise, so a race depended on the previous one",
+        "ONNX policies verified exactly as the tournament loads them, contracts tested in CI"
+      ],
+      "keywords": [
+        "Python",
+        "Docker",
+        "PyTorch",
+        "ONNX",
+        "CI/CD",
+        "Machine learning"
+      ],
+      "url": "https://aking221.github.io/story.html#quests"
+    },
+    {
+      "name": "Time Manager",
+      "description": "Work-time tracking for teams: dashboards, team and role management, JWT authentication, behind an Nginx reverse proxy.",
+      "startDate": "2025",
+      "keywords": [
+        "Docker",
+        "Next.js",
+        "React",
+        "Nginx",
+        "Java",
+        "Spring Boot",
+        "REST APIs"
+      ],
+      "url": "https://aking221.github.io/story.html#quests"
+    },
+    {
+      "name": "Job Board",
+      "description": "A job board web app.",
+      "startDate": "2024",
+      "keywords": [
+        "JavaScript"
+      ],
+      "url": "https://github.com/Aking221/Job_Board_Project"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Daily",
+      "level": "daily",
+      "keywords": [
+        "Python",
+        "PostgreSQL",
+        "Temporal",
+        "Docker",
+        "Kubernetes",
+        "FastAPI",
+        "Git",
+        "Linux",
+        "REST APIs",
+        "Data modelling",
+        "Architecture docs (ADR)",
+        "Cloud"
+      ]
+    },
+    {
+      "name": "Solid",
+      "level": "solid",
+      "keywords": [
+        "Celery",
+        "Redis",
+        "CDS",
+        "GitHub Actions",
+        "vSphere",
+        "Nest.js",
+        "Node.js",
+        "Next.js",
+        "TypeScript",
+        "JavaScript",
+        "React",
+        "Flutter",
+        "MySQL",
+        "MongoDB",
+        "Nginx",
+        "WebRTC",
+        "Bash",
+        "CI/CD",
+        "Data pipelines",
+        "LLM engineering",
+        "GDPR"
+      ]
+    },
+    {
+      "name": "Explored",
+      "level": "explored",
+      "keywords": [
+        "Ollama",
+        "LoRA",
+        "PyTorch",
+        "ONNX",
+        "scikit-learn",
+        "XGBoost",
+        "pandas",
+        "NumPy",
+        "Numba",
+        "Java",
+        "Spring Boot",
+        "PHP",
+        "C",
+        "Typst",
+        "Machine learning",
+        "Security"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "language": "French",
+      "fluency": "Native"
+    },
+    {
+      "language": "English",
+      "fluency": "Fluent"
+    }
+  ],
+  "interests": [
+    {
+      "name": "Sport",
+      "keywords": [
+        "Gym",
+        "Running",
+        "Football"
+      ]
+    },
+    {
+      "name": "Stories",
+      "keywords": [
+        "Anime",
+        "Manga",
+        "Video games"
+      ]
+    }
+  ],
+  "meta": {
+    "canonical": "https://aking221.github.io/api/resume.json",
+    "version": "1.0.0",
+    "lastModified": "2026-12-03"
+  }
+}

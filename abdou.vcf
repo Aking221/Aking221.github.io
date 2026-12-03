@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Ba;Abdou Aziz Daback;;;
+FN:Abdou Aziz Daback Ba
+TITLE:Software Engineer · Backend & Infrastructure
+EMAIL;TYPE=INTERNET:abdou-aziz-daback.ba@epitech.eu
+URL:https://aking221.github.io/
+X-SOCIALPROFILE;TYPE=linkedin:https://linkedin.com/in/abdou-aziz-dabackba
+X-SOCIALPROFILE;TYPE=github:https://github.com/Aking221
+ADR;TYPE=HOME:;;;Rennes;;;France
+NOTE:Graduating from Epitech's MSc in September 2027. Looking for a full-time (CDI) backend or infrastructure role.
+PHOTO;VALUE=URI:https://aking221.github.io/photo.jpg
+END:VCARD

@@ -1,0 +1,2171 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "updated": "2026-12-03",
+    "canonical": "https://aking221.github.io/api/me.json",
+    "about": {
+      "en": "Single source of truth for this site. The CV, the match tool, the command palette, resume.json and the vCard all read this file.",
+      "fr": "Source de vérité unique du site. Le CV, l'outil Match, la palette de commandes, resume.json et la vCard lisent tous ce fichier."
+    }
+  },
+  "person": {
+    "name": "Abdou Aziz Daback Ba",
+    "given": "Abdou Aziz Daback",
+    "family": "Ba",
+    "title": {
+      "en": "Software Engineer · Backend & Infrastructure",
+      "fr": "Software Engineer · Backend & Infrastructure"
+    },
+    "location": {
+      "city": "Rennes",
+      "country": "France",
+      "code": "FR"
+    },
+    "origin": {
+      "city": "Dakar",
+      "country": "Senegal",
+      "code": "SN"
+    },
+    "photo": "https://aking221.github.io/photo.jpg",
+    "summary": {
+      "en": "If I can't replay it, I don't trust it: a quantum decoder that gives the same answer byte for byte on 5 or 48 threads, self-driving agents judged by a rule written before the races, a CMDB chosen on a benchmark. I started coding in Dakar; today I build infrastructure at OVHcloud while finishing my MSc at Epitech Rennes.",
+      "fr": "Je ne crois que ce que je peux rejouer : un décodeur quantique qui rend la même réponse octet pour octet sur 5 ou 48 threads, des pilotes autonomes jugés par une règle écrite avant les courses, une CMDB choisie sur un benchmark. J'ai commencé à coder à Dakar ; aujourd'hui je construis de l'infrastructure chez OVHcloud en finissant mon MSc à Epitech Rennes."
+    },
+    "languages": [
+      {
+        "name": {
+          "en": "French",
+          "fr": "Français"
+        },
+        "level": {
+          "en": "native",
+          "fr": "natif"
+        }
+      },
+      {
+        "name": {
+          "en": "English",
+          "fr": "Anglais"
+        },
+        "level": {
+          "en": "fluent",
+          "fr": "courant"
+        }
+      }
+    ],
+    "traits": [
+      {
+        "en": "Autonomy: searches before asking",
+        "fr": "Autonomie : cherche avant de demander"
+      },
+      {
+        "en": "Docs: writes it down, every time",
+        "fr": "Docs : documente, à chaque fois"
+      },
+      {
+        "en": "Fast learner: curious by default",
+        "fr": "Apprend vite : curieux par défaut"
+      },
+      {
+        "en": "Bilingual: at ease presenting in French and English",
+        "fr": "Bilingue : à l'aise à l'oral en français et en anglais"
+      }
+    ],
+    "contact": {
+      "email": "abdou-aziz-daback.ba@epitech.eu",
+      "linkedin": "https://linkedin.com/in/abdou-aziz-dabackba",
+      "github": "https://github.com/Aking221",
+      "site": "https://aking221.github.io/"
+    },
+    "thesis": {
+      "en": "If I can't replay it, I don't trust it.",
+      "fr": "Je ne crois que ce que je peux rejouer."
+    }
+  },
+  "availability": {
+    "status": "open",
+    "from": "2027-09",
+    "contract": "CDI",
+    "roles": [
+      "backend",
+      "infrastructure"
+    ],
+    "based": "Rennes, France",
+    "note": {
+      "en": "Graduating from Epitech's MSc in September 2027. Looking for a full-time (CDI) backend or infrastructure role.",
+      "fr": "Diplômé du MSc d'Epitech en septembre 2027. Je cherche un CDI en backend ou en infrastructure."
+    }
+  },
+  "experience": [
+    {
+      "id": "ovh",
+      "org": "OVHcloud",
+      "team": "Exchange",
+      "role": {
+        "en": "Software Engineer · apprenticeship",
+        "fr": "Software Engineer · alternance"
+      },
+      "start": "2026",
+      "end": "2027",
+      "place": "France",
+      "summary": {
+        "en": "Building a CMDB for the Exchange infrastructure: one place that knows every asset and how it connects (servers, IPs, networks, VMs, load balancers, domains, services).",
+        "fr": "Je construis une CMDB pour l'infrastructure Exchange : un seul endroit qui connaît chaque ressource et ses liens (serveurs, IP, réseaux, VM, load balancers, domaines, services)."
+      },
+      "highlights": [
+        {
+          "en": "Modelled asset types and relations so that “what breaks if this vRack goes down?” has an answer",
+          "fr": "Modélisé les types de ressources et leurs relations pour que « qu'est-ce qui tombe si ce vRack tombe ? » ait une réponse"
+        },
+        {
+          "en": "Benchmarked open-source CMDB tools against a PostgreSQL + Temporal design, then built a proof of concept and a demo on real data",
+          "fr": "Benchmark d'outils CMDB open source face à une conception PostgreSQL + Temporal, puis POC et démo sur données réelles"
+        },
+        {
+          "en": "Temporal workflows sync the OVHcloud API, then vSphere, into Python services backed by PostgreSQL, deployed on Kubernetes through CI/CD on CDS",
+          "fr": "Des workflows Temporal synchronisent l'API OVHcloud, puis vSphere, vers des services Python adossés à PostgreSQL, déployés sur Kubernetes via la CI/CD CDS"
+        },
+        {
+          "en": "Architecture documented in ADRs so the SRE team can own and run it",
+          "fr": "Architecture documentée en ADR pour que l'équipe SRE puisse la reprendre et l'exploiter"
+        }
+      ],
+      "skills": [
+        "python",
+        "postgresql",
+        "temporal",
+        "kubernetes",
+        "docker",
+        "cds",
+        "vsphere",
+        "ci",
+        "datamodel",
+        "adr",
+        "rest",
+        "linux",
+        "git",
+        "cloud",
+        "pipelines"
+      ],
+      "link": "story.html#ovh"
+    },
+    {
+      "id": "etayage",
+      "org": "Etayage",
+      "role": {
+        "en": "Full-stack Developer",
+        "fr": "Développeur fullstack"
+      },
+      "start": "2025",
+      "end": "2025",
+      "summary": {
+        "en": "Nest.js and Flutter apps, API integration, Bash automation, Docker.",
+        "fr": "Applis Nest.js et Flutter, intégration d'API, automatisation Bash, Docker."
+      },
+      "skills": [
+        "nestjs",
+        "flutter",
+        "rest",
+        "bash",
+        "docker",
+        "typescript",
+        "nodejs"
+      ],
+      "link": "https://github.com/Aking221/Etayage-project"
+    },
+    {
+      "id": "cse",
+      "org": "CSE",
+      "role": {
+        "en": "Intern",
+        "fr": "Stagiaire"
+      },
+      "start": "2024",
+      "end": "2024",
+      "summary": {
+        "en": "A full-stack web app to manage topography equipment.",
+        "fr": "Une application web fullstack de gestion du matériel topographique."
+      },
+      "skills": [
+        "php"
+      ],
+      "link": "https://github.com/Aking221/topography_management"
+    },
+    {
+      "id": "kty",
+      "org": "KTY Consulting",
+      "role": {
+        "en": "Intern",
+        "fr": "Stagiaire"
+      },
+      "start": "2023",
+      "end": "2023",
+      "summary": {
+        "en": "A billing database to maintain and improve, data work to automate.",
+        "fr": "Une base de facturation à maintenir et améliorer, des traitements de données à automatiser."
+      },
+      "skills": []
+    }
+  ],
+  "education": [
+    {
+      "id": "epitech",
+      "org": "Epitech Rennes",
+      "degree": {
+        "en": "MSc · work-study",
+        "fr": "MSc · en alternance"
+      },
+      "start": "2024",
+      "end": "2027",
+      "summary": {
+        "en": "Work-study rhythm: 9 weeks in company, 1 week at school.",
+        "fr": "Rythme d'alternance : 9 semaines en entreprise, 1 semaine à l'école."
+      }
+    },
+    {
+      "id": "esp",
+      "org": "École Supérieure Polytechnique · Dakar",
+      "degree": {
+        "en": "DST in Computer Science",
+        "fr": "DST Informatique"
+      },
+      "start": "2022",
+      "end": "2024",
+      "summary": {
+        "en": "First real code, first real projects.",
+        "fr": "Premier vrai code, premiers vrais projets."
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "impactcv",
+      "name": "ImpactCV",
+      "when": "2026",
+      "kind": {
+        "en": "team project",
+        "fr": "projet d'équipe"
+      },
+      "summary": {
+        "en": "AI career assistant: reads a CV, finds matching offers, writes tailored applications and trains the candidate with a real-time voice interview.",
+        "fr": "Assistant de carrière IA : lit un CV, trouve les offres qui correspondent, rédige des candidatures sur mesure et entraîne le candidat avec un entretien vocal en temps réel."
+      },
+      "highlights": [
+        {
+          "en": "Real-time voice interview over WebRTC, resumable, with a debrief",
+          "fr": "Entretien vocal temps réel en WebRTC, reprise possible, avec un bilan"
+        },
+        {
+          "en": "Multi-provider LLMs with fallbacks and a fine-tuned local model",
+          "fr": "Plusieurs fournisseurs LLM avec replis, et un modèle local affiné"
+        },
+        {
+          "en": "GDPR by design: data export, account deletion, automatic purge",
+          "fr": "RGPD dès la conception : export, suppression du compte, purge automatique"
+        }
+      ],
+      "skills": [
+        "python",
+        "fastapi",
+        "postgresql",
+        "celery",
+        "redis",
+        "nextjs",
+        "react",
+        "typescript",
+        "webrtc",
+        "ollama",
+        "lora",
+        "docker",
+        "llm",
+        "gdpr",
+        "rest",
+        "typst"
+      ],
+      "link": "story.html#quests",
+      "cv": {
+        "en": "AI career assistant: CV studio, job matching, real-time voice interview (WebRTC), multi-provider LLMs with a fine-tuned local fallback, GDPR by design.",
+        "fr": "Assistant de carrière IA : studio CV, matching d'offres, entretien vocal temps réel (WebRTC), LLM multi-fournisseurs avec repli local affiné, RGPD dès la conception."
+      },
+      "role": {
+        "en": "My part: the live voice interview, the CV studio and GDPR compliance.",
+        "fr": "Ma part : l'entretien vocal en direct, le studio CV et la conformité RGPD."
+      }
+    },
+    {
+      "id": "gateway",
+      "name": "Gateway",
+      "when": "2026",
+      "kind": {
+        "en": "personal",
+        "fr": "perso"
+      },
+      "summary": {
+        "en": "Privacy-first LLM gateway: scans the whole context for sensitive data before anything leaves the machine, classifies each request with a local model, applies a policy and routes it. Logs metadata, never content.",
+        "fr": "Passerelle LLM qui protège les données : cherche les données sensibles dans tout le contexte avant que rien ne quitte la machine, classe chaque requête avec un modèle local, applique une politique et l'oriente. Journalise des métadonnées, jamais le contenu."
+      },
+      "skills": [
+        "python",
+        "ollama",
+        "llm",
+        "security"
+      ],
+      "link": "story.html#quests",
+      "cv": {
+        "en": "Local LLM proxy: finds sensitive data before anything leaves the machine, classifies requests with a local model, routes them by policy.",
+        "fr": "Proxy LLM local : repère les données sensibles avant que rien ne sorte, classe les requêtes avec un modèle local, les route selon une politique."
+      }
+    },
+    {
+      "id": "carnet",
+      "name": "Carnet",
+      "when": "2026",
+      "kind": {
+        "en": "personal",
+        "fr": "perso"
+      },
+      "summary": {
+        "en": "Turns explanations from LLM conversations into short, linked Markdown notes with spaced-repetition review; relevant notes are added to new prompts instead of resending the whole history.",
+        "fr": "Transforme les explications des conversations LLM en notes Markdown courtes et liées, avec révision espacée ; les notes utiles sont ajoutées aux nouveaux prompts au lieu de renvoyer tout l'historique."
+      },
+      "skills": [
+        "python",
+        "llm"
+      ],
+      "link": "story.html#quests",
+      "cv": {
+        "en": "LLM conversations turned into linked Markdown notes with spaced repetition, reused as prompt context.",
+        "fr": "Conversations LLM transformées en notes Markdown liées, avec révision espacée, réutilisées comme contexte."
+      }
+    },
+    {
+      "id": "crash",
+      "name": "Crash & Learn",
+      "when": "2026",
+      "kind": {
+        "en": "Epitech",
+        "fr": "Epitech"
+      },
+      "summary": {
+        "en": "Reinforcement learning for autonomous racing in an F1TENTH simulator. My driver finished 116 races out of 120 in the dry and 48 in heavy rain; a median filter on the LiDAR and an ensemble of three models brought it to 540 out of 540 in the final test, in all three weathers.",
+        "fr": "Apprentissage par renforcement pour la course autonome dans un simulateur F1TENTH. Mon pilote finissait 116 courses sur 120 au sec et 48 sous pluie forte ; un filtre médian sur le LiDAR et un ensemble de trois modèles l'ont amené à 540 sur 540 à l'épreuve finale, dans les trois météos."
+      },
+      "skills": [
+        "python",
+        "pytorch",
+        "onnx",
+        "docker",
+        "ci",
+        "ml"
+      ],
+      "link": "story.html#quests",
+      "cv": {
+        "en": "Reinforcement learning for autonomous racing (F1TENTH): from 48/120 races in heavy rain to 540/540 in the final test; decision rules committed before each evaluation.",
+        "fr": "Apprentissage par renforcement pour la course autonome (F1TENTH) : de 48/120 courses sous pluie forte à 540/540 à l'épreuve finale ; règles de décision commitées avant chaque évaluation."
+      },
+      "highlights": [
+        {
+          "en": "Heavy rain: 48/120 races finished → median LiDAR filter + 3-model ensemble → 540/540 in the final test",
+          "fr": "Pluie forte : 48 courses finies sur 120 → filtre médian LiDAR + ensemble de 3 modèles → 540/540 à l'épreuve finale"
+        },
+        {
+          "en": "Decision rules committed before every evaluation; since release 6, six candidates tested, six rejected",
+          "fr": "Règles de décision commitées avant chaque évaluation ; depuis le rendu 6, six candidats testés, six rejetés"
+        },
+        {
+          "en": "Found and proved a simulator bug: reset(seed) did not reset the LiDAR noise, so a race depended on the previous one",
+          "fr": "Trouvé et prouvé un bug du simulateur : reset(seed) ne remettait pas à zéro le bruit LiDAR, une course dépendait de la précédente"
+        },
+        {
+          "en": "ONNX policies verified exactly as the tournament loads them, contracts tested in CI",
+          "fr": "Politiques ONNX vérifiées exactement comme au tournoi, contrats testés en CI"
+        }
+      ]
+    },
+    {
+      "id": "timemanager",
+      "name": "Time Manager",
+      "when": "2025",
+      "kind": {
+        "en": "Epitech",
+        "fr": "Epitech"
+      },
+      "summary": {
+        "en": "Work-time tracking for teams: dashboards, team and role management, JWT authentication, behind an Nginx reverse proxy.",
+        "fr": "Suivi du temps de travail en équipe : tableaux de bord, gestion des équipes et des rôles, authentification JWT, derrière un reverse proxy Nginx."
+      },
+      "skills": [
+        "nextjs",
+        "react",
+        "springboot",
+        "java",
+        "nginx",
+        "docker",
+        "rest"
+      ],
+      "link": "story.html#quests",
+      "cv": {
+        "en": "Team time tracking: Next.js and Spring Boot, JWT authentication, behind Nginx.",
+        "fr": "Suivi du temps en équipe : Next.js et Spring Boot, authentification JWT, derrière Nginx."
+      }
+    },
+    {
+      "id": "jobboard",
+      "name": "Job Board",
+      "when": "2024",
+      "kind": {
+        "en": "Epitech",
+        "fr": "Epitech"
+      },
+      "summary": {
+        "en": "A job board web app.",
+        "fr": "Une application web d'offres d'emploi."
+      },
+      "skills": [
+        "javascript"
+      ],
+      "link": "https://github.com/Aking221/Job_Board_Project",
+      "cv": {
+        "en": "A job board web app.",
+        "fr": "Une application web d'offres d'emploi."
+      }
+    }
+  ],
+  "competitions": [
+    {
+      "id": "elysee",
+      "name": {
+        "en": "National hackathon « Données publiques au service de l'intérêt général »",
+        "fr": "Hackathon national « Données publiques au service de l'intérêt général »"
+      },
+      "short": {
+        "en": "3rd prize · national hackathon, Élysée",
+        "fr": "3e prix · hackathon national, Élysée"
+      },
+      "label": {
+        "en": "Élysée hackathon",
+        "fr": "Hackathon Élysée"
+      },
+      "by": "Présidence de la République (DataLab) × Epitech",
+      "date": "2025-12-01",
+      "rank": "3rd prize",
+      "summary": {
+        "en": "Public data for the flu vaccination strategy. 850 students from 15 Epitech campuses, final at the Palais de l'Alma. Our Epitech Rennes team took 3rd prize with a preprocessing and analysis pipeline and a hybrid XGBoost + Random Forest model to predict hospitalisations.",
+        "fr": "Les données publiques au service de la stratégie de vaccination contre la grippe. 850 étudiants de 15 campus Epitech, finale au Palais de l'Alma. Notre équipe d'Epitech Rennes a obtenu le 3e prix avec un pipeline de prétraitement et d'analyse et un modèle hybride XGBoost + Random Forest pour prédire les hospitalisations."
+      },
+      "skills": [
+        "python",
+        "pandas",
+        "sklearn",
+        "xgboost",
+        "ml",
+        "pipelines"
+      ],
+      "link": "https://www.elysee.fr/emmanuel-macron/2025/12/02/hackathon-national-donnees-publiques-au-service-de-linteret-general",
+      "cv": {
+        "en": "Public data and the flu vaccination strategy: a hybrid XGBoost + Random Forest model to predict hospitalisations. 850 students, 15 campuses.",
+        "fr": "Données publiques et vaccination contre la grippe : un modèle hybride XGBoost + Random Forest pour prédire les hospitalisations. 850 étudiants, 15 campus."
+      }
+    },
+    {
+      "id": "qec",
+      "name": {
+        "en": "QEC decoder hackathon",
+        "fr": "Hackathon de décodage QEC"
+      },
+      "short": {
+        "en": "3rd of 92 · quantum decoding hackathon",
+        "fr": "3e sur 92 · hackathon de décodage quantique"
+      },
+      "label": {
+        "en": "QEC hackathon",
+        "fr": "Hackathon QEC"
+      },
+      "by": "Kaggle · Niels Bohr Institute",
+      "date": "2026-11",
+      "rank": "3rd of 92",
+      "summary": {
+        "en": "Team FRode. A beam maximum-likelihood decoder for the [[18,4,4]] qLDPC code, written from scratch with NumPy and Numba, that cascades by confidence: a fast pass for every shot, deeper passes for the 17% then 3.6% in doubt. Deterministic: the same output byte for byte on 5, 16 or 48 threads.",
+        "fr": "Équipe FRode. Un décodeur par faisceau du maximum de vraisemblance pour le code qLDPC [[18,4,4]], écrit de zéro avec NumPy et Numba, en cascade par confiance : une passe rapide pour tous les tirages, des passes plus fines pour les 17 % puis 3,6 % douteux. Déterministe : la même sortie octet pour octet sur 5, 16 ou 48 threads."
+      },
+      "skills": [
+        "python",
+        "numpy",
+        "numba",
+        "linux"
+      ],
+      "link": "https://github.com/GeranLeDev/QEC_Decoder_Hakathon_2026",
+      "cv": {
+        "en": "Team FRode: beam maximum-likelihood decoder for the [[18,4,4]] qLDPC code in NumPy + Numba, bit-identical across platforms.",
+        "fr": "Équipe FRode : décodeur par faisceau du maximum de vraisemblance pour le code qLDPC [[18,4,4]] en NumPy + Numba, identique au bit près d'une plateforme à l'autre."
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "python",
+      "name": "Python",
+      "level": "daily",
+      "cat": "lang",
+      "aliases": [
+        "python",
+        "python3"
+      ],
+      "proof": {
+        "en": "My main language: CMDB services at OVHcloud, the ImpactCV API, the QEC decoder (3rd of 92).",
+        "fr": "Mon langage principal : services de la CMDB chez OVHcloud, API d'ImpactCV, décodeur QEC (3e sur 92)."
+      }
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "level": "daily",
+      "cat": "data",
+      "aliases": [
+        "postgresql",
+        "postgres",
+        "postgre",
+        "psql",
+        "pgsql"
+      ],
+      "proof": {
+        "en": "The store behind the OVHcloud CMDB and ImpactCV.",
+        "fr": "La base derrière la CMDB d'OVHcloud et ImpactCV."
+      }
+    },
+    {
+      "id": "temporal",
+      "name": "Temporal",
+      "level": "daily",
+      "cat": "infra",
+      "aliases": [
+        "temporal",
+        "temporal.io"
+      ],
+      "proof": {
+        "en": "Workflows that sync the OVHcloud API, then vSphere, into the CMDB.",
+        "fr": "Les workflows qui synchronisent l'API OVHcloud, puis vSphere, vers la CMDB."
+      }
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "level": "daily",
+      "cat": "infra",
+      "aliases": [
+        "docker",
+        "docker compose",
+        "docker-compose",
+        "conteneur",
+        "conteneurs",
+        "conteneurisation",
+        "container",
+        "containers",
+        "containerization",
+        "containerisation"
+      ],
+      "proof": {
+        "en": "Containers for ImpactCV, Time Manager, Crash & Learn and at Etayage.",
+        "fr": "Des conteneurs pour ImpactCV, Time Manager, Crash & Learn et chez Etayage."
+      }
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "level": "daily",
+      "cat": "infra",
+      "aliases": [
+        "kubernetes",
+        "k8s",
+        "kube"
+      ],
+      "proof": {
+        "en": "CMDB services deployed on Kubernetes through CI/CD on CDS.",
+        "fr": "Les services de la CMDB sont déployés sur Kubernetes via la CI/CD CDS."
+      }
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "level": "daily",
+      "cat": "backend",
+      "aliases": [
+        "fastapi"
+      ],
+      "proof": {
+        "en": "The ImpactCV API.",
+        "fr": "L'API d'ImpactCV."
+      }
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "level": "daily",
+      "cat": "practice",
+      "aliases": [
+        "git",
+        "github",
+        "gitlab"
+      ],
+      "proof": {
+        "en": "Every project, every day.",
+        "fr": "Tous les projets, tous les jours."
+      }
+    },
+    {
+      "id": "linux",
+      "name": "Linux",
+      "level": "daily",
+      "cat": "infra",
+      "aliases": [
+        "linux",
+        "unix",
+        "debian",
+        "ubuntu",
+        "gnu/linux"
+      ],
+      "proof": {
+        "en": "Servers at OVHcloud; the QEC decoder was verified bit-for-bit on Linux x86_64 and macOS arm64.",
+        "fr": "Les serveurs chez OVHcloud ; le décodeur QEC vérifié au bit près sur Linux x86_64 et macOS arm64."
+      }
+    },
+    {
+      "id": "celery",
+      "name": "Celery",
+      "level": "solid",
+      "cat": "backend",
+      "aliases": [
+        "celery"
+      ],
+      "proof": {
+        "en": "Background jobs in ImpactCV.",
+        "fr": "Les tâches de fond d'ImpactCV."
+      }
+    },
+    {
+      "id": "redis",
+      "name": "Redis",
+      "level": "solid",
+      "cat": "data",
+      "aliases": [
+        "redis"
+      ],
+      "proof": {
+        "en": "Queue and cache for ImpactCV.",
+        "fr": "File et cache d'ImpactCV."
+      }
+    },
+    {
+      "id": "cds",
+      "name": "CDS",
+      "level": "solid",
+      "cat": "infra",
+      "aliases": [
+        "cds"
+      ],
+      "proof": {
+        "en": "OVHcloud's CI/CD, used to ship the CMDB.",
+        "fr": "La CI/CD d'OVHcloud, utilisée pour livrer la CMDB."
+      }
+    },
+    {
+      "id": "ghactions",
+      "name": "GitHub Actions",
+      "level": "solid",
+      "cat": "infra",
+      "aliases": [
+        "github actions",
+        "gh actions"
+      ]
+    },
+    {
+      "id": "vsphere",
+      "name": "vSphere",
+      "level": "solid",
+      "cat": "infra",
+      "aliases": [
+        "vsphere",
+        "vmware",
+        "vcenter",
+        "esxi",
+        "virtualisation",
+        "virtualization"
+      ],
+      "proof": {
+        "en": "Synced into the CMDB as a second source of truth.",
+        "fr": "Synchronisé dans la CMDB comme seconde source."
+      }
+    },
+    {
+      "id": "nestjs",
+      "name": "Nest.js",
+      "level": "solid",
+      "cat": "backend",
+      "aliases": [
+        "nest.js",
+        "nestjs"
+      ],
+      "proof": {
+        "en": "Apps at Etayage.",
+        "fr": "Des applis chez Etayage."
+      }
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "level": "solid",
+      "cat": "backend",
+      "aliases": [
+        "node.js",
+        "nodejs",
+        "node js"
+      ],
+      "proof": {
+        "en": "Nest.js at Etayage, Next.js in ImpactCV and Time Manager.",
+        "fr": "Nest.js chez Etayage, Next.js dans ImpactCV et Time Manager."
+      }
+    },
+    {
+      "id": "nextjs",
+      "name": "Next.js",
+      "level": "solid",
+      "cat": "front",
+      "aliases": [
+        "next.js",
+        "nextjs"
+      ],
+      "proof": {
+        "en": "Front ends of ImpactCV and Time Manager.",
+        "fr": "Les front-ends d'ImpactCV et de Time Manager."
+      }
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "level": "solid",
+      "cat": "lang",
+      "aliases": [
+        "typescript"
+      ],
+      "proof": {
+        "en": "ImpactCV and Nest.js work at Etayage.",
+        "fr": "ImpactCV et le Nest.js chez Etayage."
+      }
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "level": "solid",
+      "cat": "lang",
+      "aliases": [
+        "javascript",
+        "ecmascript",
+        "es6"
+      ],
+      "proof": {
+        "en": "Web projects since 2024, including this site.",
+        "fr": "Des projets web depuis 2024, dont ce site."
+      }
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "level": "solid",
+      "cat": "front",
+      "aliases": [
+        "react",
+        "react.js",
+        "reactjs"
+      ],
+      "proof": {
+        "en": "Through Next.js in ImpactCV and Time Manager.",
+        "fr": "Via Next.js dans ImpactCV et Time Manager."
+      }
+    },
+    {
+      "id": "flutter",
+      "name": "Flutter",
+      "level": "solid",
+      "cat": "front",
+      "aliases": [
+        "flutter",
+        "dart"
+      ],
+      "proof": {
+        "en": "Mobile apps at Etayage.",
+        "fr": "Des applis mobiles chez Etayage."
+      }
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL",
+      "level": "solid",
+      "cat": "data",
+      "aliases": [
+        "mysql",
+        "mariadb"
+      ]
+    },
+    {
+      "id": "mongodb",
+      "name": "MongoDB",
+      "level": "solid",
+      "cat": "data",
+      "aliases": [
+        "mongodb",
+        "mongo"
+      ]
+    },
+    {
+      "id": "nginx",
+      "name": "Nginx",
+      "level": "solid",
+      "cat": "infra",
+      "aliases": [
+        "nginx",
+        "reverse proxy"
+      ],
+      "proof": {
+        "en": "Reverse proxy in front of Time Manager.",
+        "fr": "Reverse proxy devant Time Manager."
+      }
+    },
+    {
+      "id": "webrtc",
+      "name": "WebRTC",
+      "level": "solid",
+      "cat": "backend",
+      "aliases": [
+        "webrtc"
+      ],
+      "proof": {
+        "en": "Real-time voice interview in ImpactCV.",
+        "fr": "L'entretien vocal temps réel d'ImpactCV."
+      }
+    },
+    {
+      "id": "bash",
+      "name": "Bash",
+      "level": "solid",
+      "cat": "infra",
+      "aliases": [
+        "bash",
+        "shell",
+        "scripting",
+        "zsh"
+      ],
+      "proof": {
+        "en": "Automation at Etayage.",
+        "fr": "De l'automatisation chez Etayage."
+      }
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "level": "explored",
+      "cat": "ml",
+      "aliases": [
+        "ollama"
+      ],
+      "proof": {
+        "en": "Local models in ImpactCV and Gateway.",
+        "fr": "Des modèles locaux dans ImpactCV et Gateway."
+      }
+    },
+    {
+      "id": "lora",
+      "name": "LoRA",
+      "level": "explored",
+      "cat": "ml",
+      "aliases": [
+        "lora",
+        "fine-tuning",
+        "fine tuning",
+        "finetuning"
+      ],
+      "proof": {
+        "en": "A fine-tuned local model as ImpactCV's fallback.",
+        "fr": "Un modèle local affiné comme repli d'ImpactCV."
+      }
+    },
+    {
+      "id": "pytorch",
+      "name": "PyTorch",
+      "level": "explored",
+      "cat": "ml",
+      "aliases": [
+        "pytorch",
+        "torch"
+      ],
+      "proof": {
+        "en": "Reinforcement learning in Crash & Learn, a chest X-ray classifier.",
+        "fr": "L'apprentissage par renforcement de Crash & Learn, un classifieur de radiographies."
+      }
+    },
+    {
+      "id": "onnx",
+      "name": "ONNX",
+      "level": "explored",
+      "cat": "ml",
+      "aliases": [
+        "onnx"
+      ],
+      "proof": {
+        "en": "Policies exported to ONNX in Crash & Learn.",
+        "fr": "Politiques exportées en ONNX dans Crash & Learn."
+      }
+    },
+    {
+      "id": "sklearn",
+      "name": "scikit-learn",
+      "level": "explored",
+      "cat": "ml",
+      "aliases": [
+        "scikit-learn",
+        "sklearn",
+        "scikit learn"
+      ],
+      "proof": {
+        "en": "The 3rd-prize model at the Élysée hackathon.",
+        "fr": "Le modèle du 3e prix au hackathon de l'Élysée."
+      }
+    },
+    {
+      "id": "xgboost",
+      "name": "XGBoost",
+      "level": "explored",
+      "cat": "ml",
+      "aliases": [
+        "xgboost",
+        "gradient boosting"
+      ],
+      "proof": {
+        "en": "Hybrid XGBoost + Random Forest, 3rd prize at the Élysée hackathon.",
+        "fr": "Modèle hybride XGBoost + Random Forest, 3e prix au hackathon de l'Élysée."
+      }
+    },
+    {
+      "id": "pandas",
+      "name": "pandas",
+      "level": "explored",
+      "cat": "data",
+      "aliases": [
+        "pandas"
+      ],
+      "proof": {
+        "en": "Preprocessing pipeline at the Élysée hackathon.",
+        "fr": "Le pipeline de prétraitement du hackathon de l'Élysée."
+      }
+    },
+    {
+      "id": "numpy",
+      "name": "NumPy",
+      "level": "explored",
+      "cat": "data",
+      "aliases": [
+        "numpy"
+      ],
+      "proof": {
+        "en": "The QEC decoder, 3rd of 92.",
+        "fr": "Le décodeur QEC, 3e sur 92."
+      }
+    },
+    {
+      "id": "numba",
+      "name": "Numba",
+      "level": "explored",
+      "cat": "data",
+      "aliases": [
+        "numba"
+      ],
+      "proof": {
+        "en": "JIT-compiled decoder kernels for the QEC hackathon.",
+        "fr": "Les noyaux compilés du décodeur QEC."
+      }
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "level": "explored",
+      "cat": "lang",
+      "aliases": [
+        "java",
+        "jvm"
+      ],
+      "proof": {
+        "en": "Time Manager's back end, a contact manager.",
+        "fr": "Le back-end de Time Manager, un gestionnaire de contacts."
+      }
+    },
+    {
+      "id": "springboot",
+      "name": "Spring Boot",
+      "level": "explored",
+      "cat": "backend",
+      "aliases": [
+        "spring boot",
+        "springboot",
+        "spring"
+      ],
+      "proof": {
+        "en": "Time Manager's back end.",
+        "fr": "Le back-end de Time Manager."
+      }
+    },
+    {
+      "id": "php",
+      "name": "PHP",
+      "level": "explored",
+      "cat": "lang",
+      "aliases": [
+        "php"
+      ],
+      "proof": {
+        "en": "The topography equipment app (CSE internship).",
+        "fr": "L'application de gestion du matériel topographique (stage CSE)."
+      }
+    },
+    {
+      "id": "c",
+      "name": "C",
+      "level": "explored",
+      "cat": "lang",
+      "aliases": [],
+      "proof": {
+        "en": "Epitech projects: an IRC server and client, a contact manager.",
+        "fr": "Des projets Epitech : un serveur et client IRC, un gestionnaire de contacts."
+      }
+    },
+    {
+      "id": "typst",
+      "name": "Typst",
+      "level": "explored",
+      "cat": "backend",
+      "aliases": [
+        "typst"
+      ],
+      "proof": {
+        "en": "PDF rendering in ImpactCV's CV studio.",
+        "fr": "Le rendu PDF du studio CV d'ImpactCV."
+      }
+    },
+    {
+      "id": "rest",
+      "name": "REST APIs",
+      "level": "daily",
+      "cat": "practice",
+      "aliases": [
+        "rest",
+        "restful",
+        "api rest",
+        "api",
+        "apis",
+        "web services",
+        "webservices"
+      ],
+      "proof": {
+        "en": "The ImpactCV API, the OVHcloud API as a CMDB source, API integration at Etayage.",
+        "fr": "L'API d'ImpactCV, l'API OVHcloud comme source de la CMDB, l'intégration d'API chez Etayage."
+      }
+    },
+    {
+      "id": "ci",
+      "name": "CI/CD",
+      "level": "solid",
+      "cat": "practice",
+      "aliases": [
+        "ci/cd",
+        "ci cd",
+        "cicd",
+        "continuous integration",
+        "continuous delivery",
+        "continuous deployment",
+        "integration continue",
+        "deploiement continu",
+        "livraison continue"
+      ],
+      "proof": {
+        "en": "CDS at OVHcloud; contracts checked in CI on Crash & Learn.",
+        "fr": "CDS chez OVHcloud ; contrats vérifiés en CI sur Crash & Learn."
+      }
+    },
+    {
+      "id": "datamodel",
+      "name": {
+        "en": "Data modelling",
+        "fr": "Modélisation de données"
+      },
+      "level": "daily",
+      "cat": "practice",
+      "aliases": [
+        "data modeling",
+        "data modelling",
+        "modelisation de donnees",
+        "modelisation des donnees",
+        "schema design",
+        "cmdb"
+      ],
+      "proof": {
+        "en": "The CMDB's asset model: types, relations, impact analysis.",
+        "fr": "Le modèle de la CMDB : types, relations, analyse d'impact."
+      }
+    },
+    {
+      "id": "pipelines",
+      "name": {
+        "en": "Data pipelines",
+        "fr": "Pipelines de données"
+      },
+      "level": "solid",
+      "cat": "practice",
+      "aliases": [
+        "etl",
+        "elt",
+        "data pipeline",
+        "data pipelines",
+        "pipeline de donnees",
+        "pipelines de donnees",
+        "synchronisation",
+        "ingestion"
+      ],
+      "proof": {
+        "en": "CMDB sync workflows; the preprocessing pipeline of the Élysée hackathon.",
+        "fr": "Les workflows de synchro de la CMDB ; le pipeline de prétraitement du hackathon de l'Élysée."
+      }
+    },
+    {
+      "id": "adr",
+      "name": {
+        "en": "Architecture docs (ADR)",
+        "fr": "Documentation d'architecture (ADR)"
+      },
+      "level": "daily",
+      "cat": "practice",
+      "aliases": [
+        "adr",
+        "documentation",
+        "documenter",
+        "architecture decision"
+      ],
+      "proof": {
+        "en": "The CMDB is documented in ADRs for the SRE team.",
+        "fr": "La CMDB est documentée en ADR pour l'équipe SRE."
+      }
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud",
+      "level": "daily",
+      "cat": "infra",
+      "aliases": [
+        "cloud",
+        "ovhcloud",
+        "ovh",
+        "iaas"
+      ],
+      "proof": {
+        "en": "Infrastructure work inside OVHcloud, Europe's leading cloud provider.",
+        "fr": "De l'infrastructure au cœur d'OVHcloud, premier cloud européen."
+      }
+    },
+    {
+      "id": "llm",
+      "name": {
+        "en": "LLM engineering",
+        "fr": "Ingénierie LLM"
+      },
+      "level": "solid",
+      "cat": "ml",
+      "aliases": [
+        "llm",
+        "llms",
+        "genai",
+        "gen ai",
+        "ia generative",
+        "generative ai",
+        "large language model",
+        "openai",
+        "anthropic",
+        "ai agents",
+        "agents ia",
+        "agentic",
+        "prompt engineering"
+      ],
+      "proof": {
+        "en": "ImpactCV (multi-provider with fallbacks), Gateway (privacy policy routing), Carnet (notes as context).",
+        "fr": "ImpactCV (multi-fournisseurs avec replis), Gateway (routage selon une politique de confidentialité), Carnet (notes comme contexte)."
+      }
+    },
+    {
+      "id": "ml",
+      "name": "Machine learning",
+      "level": "explored",
+      "cat": "ml",
+      "aliases": [
+        "machine learning",
+        "apprentissage automatique",
+        "ml",
+        "deep learning",
+        "data science",
+        "reinforcement learning",
+        "apprentissage par renforcement"
+      ],
+      "proof": {
+        "en": "3rd prize at the Élysée hackathon, reinforcement learning in Crash & Learn.",
+        "fr": "3e prix au hackathon de l'Élysée, apprentissage par renforcement dans Crash & Learn."
+      }
+    },
+    {
+      "id": "gdpr",
+      "name": {
+        "en": "GDPR",
+        "fr": "RGPD"
+      },
+      "level": "solid",
+      "cat": "practice",
+      "aliases": [
+        "gdpr",
+        "rgpd",
+        "privacy",
+        "donnees personnelles",
+        "personal data",
+        "privacy by design"
+      ],
+      "proof": {
+        "en": "ImpactCV: export, account deletion, automatic purge. Gateway: nothing sensitive leaves the machine.",
+        "fr": "ImpactCV : export, suppression du compte, purge automatique. Gateway : rien de sensible ne quitte la machine."
+      }
+    },
+    {
+      "id": "security",
+      "name": {
+        "en": "Security",
+        "fr": "Sécurité"
+      },
+      "level": "explored",
+      "cat": "practice",
+      "aliases": [
+        "securite",
+        "security",
+        "secops"
+      ],
+      "proof": {
+        "en": "Gateway: sensitive-data scanning and policy routing before any LLM call.",
+        "fr": "Gateway : détection des données sensibles et routage par politique avant tout appel LLM."
+      }
+    }
+  ],
+  "market": [
+    {
+      "name": "Go",
+      "aliases": [
+        "golang"
+      ],
+      "near": [
+        "python",
+        "java"
+      ],
+      "cat": "lang"
+    },
+    {
+      "name": "Rust",
+      "aliases": [
+        "rust"
+      ],
+      "near": [
+        "c",
+        "python"
+      ],
+      "cat": "lang"
+    },
+    {
+      "name": "Kotlin",
+      "aliases": [
+        "kotlin"
+      ],
+      "near": [
+        "java"
+      ],
+      "cat": "lang"
+    },
+    {
+      "name": "Scala",
+      "aliases": [
+        "scala"
+      ],
+      "near": [
+        "java"
+      ],
+      "cat": "lang"
+    },
+    {
+      "name": "C#",
+      "aliases": [
+        "c#",
+        "csharp",
+        ".net",
+        "dotnet",
+        "asp.net"
+      ],
+      "near": [
+        "java"
+      ],
+      "cat": "lang"
+    },
+    {
+      "name": "C++",
+      "aliases": [
+        "c++",
+        "cpp"
+      ],
+      "near": [
+        "c"
+      ],
+      "cat": "lang"
+    },
+    {
+      "name": "Ruby",
+      "aliases": [
+        "ruby",
+        "rails",
+        "ruby on rails"
+      ],
+      "near": [
+        "python"
+      ],
+      "cat": "lang"
+    },
+    {
+      "name": "Django",
+      "aliases": [
+        "django"
+      ],
+      "near": [
+        "fastapi",
+        "python"
+      ],
+      "cat": "backend"
+    },
+    {
+      "name": "Flask",
+      "aliases": [
+        "flask"
+      ],
+      "near": [
+        "fastapi",
+        "python"
+      ],
+      "cat": "backend"
+    },
+    {
+      "name": "Express",
+      "aliases": [
+        "express.js",
+        "expressjs"
+      ],
+      "near": [
+        "nestjs",
+        "nodejs"
+      ],
+      "cat": "backend"
+    },
+    {
+      "name": "Laravel / Symfony",
+      "aliases": [
+        "laravel",
+        "symfony"
+      ],
+      "near": [
+        "php"
+      ],
+      "cat": "backend"
+    },
+    {
+      "name": "GraphQL",
+      "aliases": [
+        "graphql"
+      ],
+      "near": [
+        "rest"
+      ],
+      "cat": "backend"
+    },
+    {
+      "name": "gRPC",
+      "aliases": [
+        "grpc",
+        "protobuf"
+      ],
+      "near": [
+        "rest"
+      ],
+      "cat": "backend"
+    },
+    {
+      "name": "Kafka",
+      "aliases": [
+        "kafka"
+      ],
+      "near": [
+        "temporal",
+        "celery"
+      ],
+      "cat": "data"
+    },
+    {
+      "name": "RabbitMQ",
+      "aliases": [
+        "rabbitmq",
+        "amqp"
+      ],
+      "near": [
+        "celery",
+        "redis"
+      ],
+      "cat": "data"
+    },
+    {
+      "name": "Airflow",
+      "aliases": [
+        "airflow"
+      ],
+      "near": [
+        "temporal",
+        "pipelines"
+      ],
+      "cat": "data"
+    },
+    {
+      "name": "Spark",
+      "aliases": [
+        "spark",
+        "pyspark"
+      ],
+      "near": [
+        "pandas",
+        "python"
+      ],
+      "cat": "data"
+    },
+    {
+      "name": "dbt",
+      "aliases": [
+        "dbt"
+      ],
+      "near": [
+        "postgresql",
+        "pipelines"
+      ],
+      "cat": "data"
+    },
+    {
+      "name": "Snowflake / BigQuery",
+      "aliases": [
+        "snowflake",
+        "bigquery",
+        "redshift",
+        "databricks"
+      ],
+      "near": [
+        "postgresql"
+      ],
+      "cat": "data"
+    },
+    {
+      "name": "Elasticsearch",
+      "aliases": [
+        "elasticsearch",
+        "opensearch",
+        "elk"
+      ],
+      "near": [
+        "postgresql"
+      ],
+      "cat": "data"
+    },
+    {
+      "name": "Cassandra",
+      "aliases": [
+        "cassandra",
+        "scylla"
+      ],
+      "near": [
+        "mongodb"
+      ],
+      "cat": "data"
+    },
+    {
+      "name": "Terraform",
+      "aliases": [
+        "terraform",
+        "opentofu"
+      ],
+      "near": [
+        "kubernetes",
+        "ci"
+      ],
+      "cat": "infra"
+    },
+    {
+      "name": "Ansible",
+      "aliases": [
+        "ansible",
+        "puppet",
+        "saltstack"
+      ],
+      "near": [
+        "bash",
+        "linux"
+      ],
+      "cat": "infra"
+    },
+    {
+      "name": {
+        "en": "Infrastructure as Code",
+        "fr": "Infrastructure as Code"
+      },
+      "aliases": [
+        "infrastructure as code",
+        "iac"
+      ],
+      "near": [
+        "kubernetes",
+        "ci"
+      ],
+      "cat": "infra"
+    },
+    {
+      "name": "Helm",
+      "aliases": [
+        "helm"
+      ],
+      "near": [
+        "kubernetes"
+      ],
+      "cat": "infra"
+    },
+    {
+      "name": "ArgoCD / Flux",
+      "aliases": [
+        "argocd",
+        "argo cd",
+        "gitops",
+        "fluxcd"
+      ],
+      "near": [
+        "kubernetes",
+        "ci"
+      ],
+      "cat": "infra"
+    },
+    {
+      "name": "GitLab CI / Jenkins",
+      "aliases": [
+        "gitlab ci",
+        "gitlab-ci",
+        "jenkins"
+      ],
+      "near": [
+        "ci",
+        "cds"
+      ],
+      "cat": "infra"
+    },
+    {
+      "name": "OpenShift",
+      "aliases": [
+        "openshift"
+      ],
+      "near": [
+        "kubernetes"
+      ],
+      "cat": "infra"
+    },
+    {
+      "name": "OpenStack",
+      "aliases": [
+        "openstack"
+      ],
+      "near": [
+        "cloud",
+        "vsphere"
+      ],
+      "cat": "infra"
+    },
+    {
+      "name": "AWS",
+      "aliases": [
+        "aws",
+        "amazon web services",
+        "ec2",
+        "s3"
+      ],
+      "near": [
+        "cloud"
+      ],
+      "cat": "infra"
+    },
+    {
+      "name": "GCP",
+      "aliases": [
+        "gcp",
+        "google cloud"
+      ],
+      "near": [
+        "cloud"
+      ],
+      "cat": "infra"
+    },
+    {
+      "name": "Azure",
+      "aliases": [
+        "azure"
+      ],
+      "near": [
+        "cloud"
+      ],
+      "cat": "infra"
+    },
+    {
+      "name": "Prometheus / Grafana",
+      "aliases": [
+        "prometheus",
+        "grafana",
+        "loki",
+        "alertmanager"
+      ],
+      "near": [
+        "kubernetes"
+      ],
+      "cat": "infra"
+    },
+    {
+      "name": {
+        "en": "Observability",
+        "fr": "Observabilité"
+      },
+      "aliases": [
+        "observability",
+        "observabilite",
+        "monitoring",
+        "opentelemetry",
+        "datadog",
+        "tracing"
+      ],
+      "near": [
+        "kubernetes",
+        "linux"
+      ],
+      "cat": "infra"
+    },
+    {
+      "name": "Vault",
+      "aliases": [
+        "vault",
+        "hashicorp vault"
+      ],
+      "near": [
+        "security"
+      ],
+      "cat": "infra"
+    },
+    {
+      "name": "Vue / Angular",
+      "aliases": [
+        "vue.js",
+        "vuejs",
+        "nuxt",
+        "angular",
+        "svelte"
+      ],
+      "near": [
+        "react",
+        "nextjs"
+      ],
+      "cat": "front"
+    },
+    {
+      "name": "TensorFlow",
+      "aliases": [
+        "tensorflow",
+        "keras"
+      ],
+      "near": [
+        "pytorch"
+      ],
+      "cat": "ml"
+    },
+    {
+      "name": "Hugging Face",
+      "aliases": [
+        "hugging face",
+        "huggingface",
+        "transformers"
+      ],
+      "near": [
+        "pytorch",
+        "llm"
+      ],
+      "cat": "ml"
+    },
+    {
+      "name": "RAG",
+      "aliases": [
+        "rag",
+        "retrieval augmented",
+        "retrieval-augmented",
+        "vector database",
+        "base vectorielle",
+        "embeddings"
+      ],
+      "near": [
+        "llm"
+      ],
+      "cat": "ml"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "ADR-001",
+      "year": "2024",
+      "status": "accepted",
+      "title": {
+        "en": "Leave Dakar for Rennes, in work-study",
+        "fr": "Quitter Dakar pour Rennes, en alternance"
+      },
+      "context": {
+        "en": "Two years of DST in Computer Science at ESP Dakar, two internships (KTY Consulting, CSE).",
+        "fr": "Deux ans de DST Informatique à l'ESP de Dakar, deux stages (KTY Consulting, CSE)."
+      },
+      "decision": {
+        "en": "Join Epitech Rennes' MSc, in work-study: 9 weeks in company, 1 week at school.",
+        "fr": "Rejoindre le MSc d'Epitech Rennes, en alternance : 9 semaines en entreprise, 1 semaine à l'école."
+      },
+      "consequences": {
+        "en": "About 4,000 km from home. Learning in companies as much as at school: Etayage, then OVHcloud.",
+        "fr": "Environ 4 000 km de la maison. Apprendre en entreprise autant qu'à l'école : Etayage, puis OVHcloud."
+      }
+    },
+    {
+      "id": "ADR-002",
+      "year": "2026",
+      "status": "accepted",
+      "title": {
+        "en": "Specialise in backend and infrastructure",
+        "fr": "Me spécialiser dans le backend et l'infrastructure"
+      },
+      "context": {
+        "en": "Full-stack work at Etayage (Nest.js, Flutter) and web apps at Epitech (Next.js, Spring Boot).",
+        "fr": "Du fullstack chez Etayage (Nest.js, Flutter) et des applis web à Epitech (Next.js, Spring Boot)."
+      },
+      "decision": {
+        "en": "Go deep on the layers underneath: data, services, infrastructure.",
+        "fr": "Aller en profondeur dans les couches du dessous : données, services, infrastructure."
+      },
+      "consequences": {
+        "en": "The OVHcloud CMDB: systems that map the real world precisely, run reliably and can be handed over.",
+        "fr": "La CMDB d'OVHcloud : des systèmes qui décrivent le réel avec précision, tournent de façon fiable et se transmettent."
+      }
+    },
+    {
+      "id": "ADR-003",
+      "year": "2026",
+      "status": "accepted",
+      "title": {
+        "en": "Choose the CMDB design on evidence",
+        "fr": "Choisir la conception de la CMDB sur des faits"
+      },
+      "context": {
+        "en": "The Exchange team needed one source of truth for its infrastructure: adopt an open-source CMDB, or build one?",
+        "fr": "L'équipe Exchange avait besoin d'une source de vérité pour son infrastructure : adopter une CMDB open source, ou la construire ?"
+      },
+      "decision": {
+        "en": "Benchmark open-source CMDB tools against a PostgreSQL + Temporal design, then prove it with a POC and a demo on real data.",
+        "fr": "Comparer des CMDB open source à une conception PostgreSQL + Temporal, puis la prouver avec un POC et une démo sur données réelles."
+      },
+      "consequences": {
+        "en": "An architecture documented in ADRs that the SRE team can own and run.",
+        "fr": "Une architecture documentée en ADR, que l'équipe SRE peut reprendre et exploiter."
+      }
+    }
+  ],
+  "discipline": [
+    {
+      "id": "gym",
+      "name": {
+        "en": "Gym",
+        "fr": "Muscu"
+      },
+      "note": {
+        "en": "progressive overload: small increments, tracked, every week",
+        "fr": "la surcharge progressive : de petits paliers, notés, chaque semaine"
+      }
+    },
+    {
+      "id": "running",
+      "name": {
+        "en": "Running",
+        "fr": "Course à pied"
+      },
+      "note": {
+        "en": "endurance and a clear head",
+        "fr": "l'endurance et la tête claire"
+      }
+    },
+    {
+      "id": "football",
+      "name": {
+        "en": "Football",
+        "fr": "Football"
+      },
+      "note": {
+        "en": "team play: knowing your role, covering for others",
+        "fr": "le jeu collectif : tenir son poste, couvrir les autres"
+      }
+    }
+  ],
+  "unwind": {
+    "en": "music that tells my story, from Youssou N'Dour to Tiakola; anime, manga and video games for the long story arcs",
+    "fr": "la musique qui raconte mon parcours, de Youssou N'Dour à Tiakola ; anime, manga et jeux vidéo pour les longs arcs narratifs"
+  },
+  "story": [
+    {
+      "place": "arena",
+      "color": "#d6a23e",
+      "extra": "qec",
+      "when": {
+        "en": "Friday 13 Nov 2026 · evening",
+        "fr": "vendredi 13 nov. 2026 · le soir"
+      },
+      "title": {
+        "en": "Byte for byte",
+        "fr": "Octet pour octet"
+      },
+      "text": {
+        "en": "The quantum decoding hackathon closes at midnight. Our decoder knows when it is unsure, and spends compute only where it can change the answer. Before we submit, one test matters to me: the same output, byte for byte, on 5, 16 or 48 threads. It is. The next day, we're 3rd of 92.",
+        "fr": "Le hackathon de décodage quantique ferme à minuit. Notre décodeur sait quand il doute, et ne dépense du calcul que là où ça peut changer la réponse. Avant de soumettre, un seul test compte pour moi : la même sortie, octet pour octet, sur 5, 16 ou 48 threads. C'est le cas. Le lendemain, on est 3e sur 92."
+      },
+      "sound": "plus33"
+    },
+    {
+      "place": "me",
+      "color": "#4f8fd8",
+      "when": {
+        "en": "the common thread",
+        "fr": "le fil rouge"
+      },
+      "title": {
+        "en": "If I can't replay it, I don't trust it",
+        "fr": "Je ne crois que ce que je peux rejouer"
+      },
+      "text": {
+        "en": "That's how I work, and it's what this city is about. I'm Abdou Aziz Daback Ba, backend and infrastructure engineer, apprentice at OVHcloud. Let's rewind.",
+        "fr": "C'est ma façon de travailler, et c'est ce que raconte cette ville. Je suis Abdou Aziz Daback Ba, ingénieur backend et infrastructure, alternant chez OVHcloud. Rembobinons."
+      },
+      "sound": "afro"
+    },
+    {
+      "place": "journey",
+      "color": "#d9734e",
+      "camera": {
+        "turn": -0.5,
+        "zoom": 0.8
+      },
+      "when": {
+        "en": "2022 · Dakar",
+        "fr": "2022 · Dakar"
+      },
+      "title": {
+        "en": "First real code",
+        "fr": "Le premier vrai code"
+      },
+      "text": {
+        "en": "A DST in Computer Science at the École Supérieure Polytechnique. Two internships: a billing database to make reliable at KTY Consulting, an app to manage topography equipment at CSE. Already, real data to put straight.",
+        "fr": "Un DST Informatique à l'École Supérieure Polytechnique. Deux stages : une base de facturation à fiabiliser chez KTY Consulting, une appli de gestion du matériel topographique chez CSE. Déjà, des données réelles à remettre d'aplomb."
+      },
+      "sound": "mbalax"
+    },
+    {
+      "place": "journey",
+      "color": "#d9734e",
+      "camera": {
+        "turn": 0.55,
+        "zoom": 1.15,
+        "phi": 1.02
+      },
+      "when": {
+        "en": "2024 · Rennes",
+        "fr": "2024 · Rennes"
+      },
+      "title": {
+        "en": "4,000 km north",
+        "fr": "4 000 km au nord"
+      },
+      "text": {
+        "en": "The bet: Epitech Rennes' MSc in work-study, nine weeks in a company for one at school. New country, new codes. I wrote it down like an architecture decision: context, decision, consequences.",
+        "fr": "Le pari : le MSc d'Epitech Rennes en alternance, neuf semaines en entreprise pour une à l'école. Nouveau pays, nouveaux codes. Je l'ai écrit comme une décision d'architecture : contexte, décision, conséquences."
+      },
+      "sound": "afro"
+    },
+    {
+      "place": "quests",
+      "color": "#8a6cc0",
+      "extra": "rain",
+      "when": {
+        "en": "2026 · Crash & Learn",
+        "fr": "2026 · Crash & Learn"
+      },
+      "title": {
+        "en": "In the rain, my drivers fall apart",
+        "fr": "Sous la pluie, mes pilotes s'effondrent"
+      },
+      "text": {
+        "en": "I train a self-driving racer with reinforcement learning. In the dry: 116 races finished out of 120. In the rain the brief announced: 48. The culprit: corrupted LiDAR rays that see an opening where there is a wall. A median filter, an ensemble of three models, and the final test: 540 out of 540.",
+        "fr": "J'entraîne un pilote autonome par apprentissage par renforcement. Au sec : 116 courses finies sur 120. Sous la pluie annoncée par le sujet : 48. Coupable : des rayons LiDAR corrompus, qui voient un passage là où se trouve un mur. Un filtre médian, un ensemble de trois modèles, et l'épreuve finale : 540 sur 540."
+      },
+      "sound": "plus33"
+    },
+    {
+      "place": "quests",
+      "color": "#8a6cc0",
+      "camera": {
+        "turn": 0.6,
+        "zoom": 0.85
+      },
+      "when": {
+        "en": "2026 · method",
+        "fr": "2026 · méthode"
+      },
+      "title": {
+        "en": "The rule before the result",
+        "fr": "La règle avant le résultat"
+      },
+      "text": {
+        "en": "Every candidate is judged by a rule written and committed before the races. Since release 6: six candidates tested, six rejected. Along the way I proved a bug in the school's simulator: a race depended on the one played just before.",
+        "fr": "Chaque candidat est jugé par une règle écrite et commitée avant les courses. Depuis le rendu 6 : six candidats testés, six rejetés. En chemin, j'ai prouvé un bug du simulateur de l'école : une course dépendait de celle jouée juste avant."
+      },
+      "sound": "plus33"
+    },
+    {
+      "place": "ovh",
+      "color": "#3f74c9",
+      "when": {
+        "en": "2026 — 2027 · OVHcloud",
+        "fr": "2026 — 2027 · OVHcloud"
+      },
+      "title": {
+        "en": "“What breaks if this vRack goes down?”",
+        "fr": "« Qu'est-ce qui tombe si ce vRack tombe ? »"
+      },
+      "text": {
+        "en": "In the Exchange team, I build the CMDB that has to answer it: servers, IPs, vRacks, VMs, load balancers, domains and how they connect. Open-source tool or our own design? I decided on a benchmark, then a POC on real data. Temporal workflows keep it in sync; ADRs make it something the SRE team can own.",
+        "fr": "Dans l'équipe Exchange, je construis la CMDB qui doit y répondre : serveurs, IP, vRack, VM, load balancers, domaines et leurs liens. Outil open source ou conception maison ? J'ai tranché sur un benchmark, puis un POC sur données réelles. Des workflows Temporal la tiennent à jour ; des ADR la rendent transmissible à l'équipe SRE."
+      },
+      "sound": "focus"
+    },
+    {
+      "place": "offduty",
+      "color": "#d65f5a",
+      "camera": {
+        "zoom": 0.9
+      },
+      "extra": "discipline",
+      "when": {
+        "en": "every week",
+        "fr": "chaque semaine"
+      },
+      "title": {
+        "en": "Same loop, different field",
+        "fr": "Même boucle, autre terrain"
+      },
+      "text": {
+        "en": "Gym: small increments, tracked every week. Running: a clear head. Football: hold your position, cover for others. Measure, adjust, go again: it's my drivers' loop, and I learned it here before I learned to code.",
+        "fr": "Muscu : de petits paliers, notés chaque semaine. Course : la tête claire. Foot : tenir son poste, couvrir les autres. Mesurer, ajuster, recommencer : c'est la boucle de mes pilotes, et je l'ai apprise ici avant le code."
+      },
+      "sound": "plus1"
+    },
+    {
+      "place": "contact",
+      "color": "#3f9f78",
+      "camera": {
+        "zoom": 0.95
+      },
+      "extra": "contact",
+      "when": {
+        "en": "09 · 2027",
+        "fr": "09 · 2027"
+      },
+      "title": {
+        "en": "What's next, with you",
+        "fr": "La suite, avec vous"
+      },
+      "text": {
+        "en": "MSc in hand in September 2027, I'm looking for a full-time backend or infrastructure role. If your team builds systems where “works on my machine” isn't enough, let's talk.",
+        "fr": "MSc en poche en septembre 2027, je cherche un CDI en backend ou en infrastructure. Si votre équipe construit des systèmes où « ça marche sur ma machine » ne suffit pas, parlons-en."
+      },
+      "sound": "swing"
+    }
+  ],
+  "soundtrack": {
+    "title": {
+      "en": "From +221 to +33",
+      "fr": "De +221 à +33"
+    },
+    "intro": {
+      "en": "My playlists tell the same story as this city: Dakar (+221), West Africa, France (+33), the US trap I train to (+1), and a few timeless songs for the long nights. Each station is one of those styles, generated live in your browser. In auto mode the music follows where you are.",
+      "fr": "Mes playlists racontent la même histoire que cette ville : Dakar (+221), l'Afrique de l'Ouest, la France (+33), la trap américaine sur laquelle je m'entraîne (+1), et quelques classiques pour les longues nuits. Chaque station reprend l'un de ces styles, généré en direct dans ton navigateur. En mode auto, la musique suit l'endroit où tu es."
+    },
+    "stations": [
+      {
+        "id": "mbalax",
+        "name": "221 FM",
+        "places": [
+          "journey"
+        ],
+        "where": {
+          "en": "Dakar",
+          "fr": "Dakar"
+        },
+        "style": {
+          "en": "mbalax · sabar and talking drum",
+          "fr": "mbalax · sabar et tama"
+        },
+        "tracks": [
+          "Youssou N'Dour – Létt Ma",
+          "Youssou N'Dour – Wiri-Wiri",
+          "Jahman X-press feat. Souleymane Faye – Arva",
+          "VJ – Kaay Waay"
+        ]
+      },
+      {
+        "id": "afro",
+        "name": "Afro Wave",
+        "places": [
+          "me",
+          "home"
+        ],
+        "where": {
+          "en": "Lagos · Abidjan · Accra",
+          "fr": "Lagos · Abidjan · Accra"
+        },
+        "style": {
+          "en": "afrobeats and coupé-décalé",
+          "fr": "afrobeats et coupé-décalé"
+        },
+        "tracks": [
+          "Rema – Oh No",
+          "Asake, Tiakola – BADMAN GANGSTA",
+          "Ayra Starr – Sability",
+          "Serge Beynaud – Kabableke",
+          "R2Bees – Over"
+        ]
+      },
+      {
+        "id": "plus33",
+        "name": "+33",
+        "places": [
+          "quests",
+          "arena"
+        ],
+        "where": {
+          "en": "Paris · Rennes",
+          "fr": "Paris · Rennes"
+        },
+        "style": {
+          "en": "afro-trap and French rap",
+          "fr": "afro-trap et rap français"
+        },
+        "tracks": [
+          "Tiakola – Allo +33",
+          "Gazo, Tiakola – CARTIER",
+          "Niska – Adriano",
+          "Genezio – VISIONNAIRE",
+          "L2B – Dedans",
+          "PNL – Au DD"
+        ]
+      },
+      {
+        "id": "plus1",
+        "name": "+1",
+        "places": [
+          "offduty"
+        ],
+        "where": {
+          "en": "Atlanta · Miami · Toronto",
+          "fr": "Atlanta · Miami · Toronto"
+        },
+        "style": {
+          "en": "trap, for the gym",
+          "fr": "trap, pour la salle"
+        },
+        "tracks": [
+          "Gucci Mane, Bruno Mars, Kodak Black – Wake Up in the Sky",
+          "Kodak Black – Roll in Peace",
+          "Drake – Fair Trade",
+          "Rae Sremmurd – Black Beatles",
+          "Migos – T-Shirt",
+          "The Weeknd – Blinding Lights"
+        ]
+      },
+      {
+        "id": "focus",
+        "name": "Nuvole",
+        "places": [
+          "ovh"
+        ],
+        "where": {
+          "en": "at the desk",
+          "fr": "au bureau"
+        },
+        "style": {
+          "en": "solo piano, for deep work",
+          "fr": "piano seul, pour se concentrer"
+        },
+        "tracks": [
+          "Ludovico Einaudi – Nuvole Bianche"
+        ]
+      },
+      {
+        "id": "swing",
+        "name": "My Way",
+        "places": [
+          "contact"
+        ],
+        "where": {
+          "en": "timeless",
+          "fr": "intemporel"
+        },
+        "style": {
+          "en": "swing and the classics",
+          "fr": "swing et classiques"
+        },
+        "tracks": [
+          "Frank Sinatra – My Way",
+          "Frank Sinatra – Fly Me to the Moon",
+          "Ray Charles – Hit the Road Jack",
+          "Charles Aznavour – La bohème"
+        ]
+      }
+    ],
+    "playlists": [
+      {
+        "id": "spotify",
+        "name": {
+          "en": "My top songs of 2026",
+          "fr": "Mes titres de 2026"
+        },
+        "service": "Spotify",
+        "url": "https://open.spotify.com/playlist/37i9dQZEVXgJtsXzGOgATe"
+      },
+      {
+        "id": "apple",
+        "name": {
+          "en": "My favourite songs · 151 tracks",
+          "fr": "Mes morceaux préférés · 151 titres"
+        },
+        "service": "Apple Music",
+        "url": "https://music.apple.com/fr/playlist/morceaux-pr%C3%A9f%C3%A9r%C3%A9s/pl.u-WMUeA6kpxM"
+      }
+    ]
+  }
+}

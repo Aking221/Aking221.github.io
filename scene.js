@@ -225,6 +225,52 @@ function graph() {
   return rotate(s, 0.15, -0.35);
 }
 
+// 3b. Bifurcations : le chemin pris (ambre) et ceux laissés (pointillés qui s'éteignent)
+function fork() {
+  const s = shape();
+  const P = [[-2.5, -1.9, 0], [-1.45, -0.85, 0], [-0.2, -0.05, 0], [1.05, 0.75, 0], [2.3, 1.75, 0]];
+  const bez = (a, b, t, bend) => {
+    const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
+    const cx = mx - dy / L * bend, cy = my + dx / L * bend, u = 1 - t;
+    return [u * u * a[0] + 2 * u * t * cx + t * t * b[0], u * u * a[1] + 2 * u * t * cy + t * t * b[1]];
+  };
+  // Deux voies écartées à chaque nœud
+  const BR = [];
+  [1, 2, 3].forEach((n, j) => {
+    const a = P[n], d = [P[n + 1][0] - a[0], P[n + 1][1] - a[1]], ang = Math.atan2(d[1], d[0]);
+    [0.75, -0.8].forEach((da, m) => {
+      const g = ang + da + (j - 1) * 0.08, len = 1.05 + 0.25 * ((j + m) % 2);
+      BR.push({ a, b: [a[0] + Math.cos(g) * len, a[1] + Math.sin(g) * len, (m ? -1 : 1) * 0.45], bend: m ? -0.18 : 0.18 });
+    });
+  });
+  for (let i = 0; i < N; i++) {
+    const r = rnd();
+    if (r < 0.44) {
+      const seg = Math.floor(rnd() * 4), t = rnd(), q = bez(P[seg], P[seg + 1], t, seg % 2 ? -0.16 : 0.16);
+      const w = 0.025 + 0.02 * Math.abs(gauss());
+      put(s, i, q[0] + gauss() * w, q[1] + gauss() * w, gauss() * w, AMBER, 0.75 + 0.35 * rnd());
+    } else if (r < 0.7) {
+      const b = BR[Math.floor(rnd() * BR.length)];
+      let t = Math.pow(rnd(), 1.5);
+      if ((t * 9) % 1 > 0.55) t = Math.floor(t * 9) / 9 + rnd() * 0.06;
+      const q = bez(b.a, b.b, t, b.bend), w = 0.018;
+      put(s, i, q[0] + gauss() * w, q[1] + gauss() * w, b.b[2] * t + gauss() * w, mixc(WHITE, DIM, t), 0.75 * (1 - t) + 0.12);
+    } else if (r < 0.84) {
+      const n = 1 + Math.floor(rnd() * 3), c = P[n], z = rnd() * 2 - 1, th = rnd() * Math.PI * 2, q = Math.sqrt(1 - z * z);
+      const halo = rnd() < 0.4, rr = halo ? 0.24 + gauss() * 0.008 : 0.13 * Math.cbrt(rnd());
+      if (halo) put(s, i, c[0] + Math.cos(th) * rr, c[1] + Math.sin(th) * rr, gauss() * 0.01, WHITE, 0.7);
+      else put(s, i, c[0] + q * Math.cos(th) * rr, c[1] + z * rr, q * Math.sin(th) * rr, AMBER, 1.2);
+    } else if (r < 0.9) {
+      const c = P[4], z = rnd() * 2 - 1, th = rnd() * Math.PI * 2, q = Math.sqrt(1 - z * z), rr = 0.2 * Math.cbrt(rnd());
+      put(s, i, c[0] + q * Math.cos(th) * rr, c[1] + z * rr, q * Math.sin(th) * rr, AMBER, 1.3);
+    } else {
+      const a = rnd() * Math.PI * 2, rr = 2.2 + rnd() * 1.4;
+      put(s, i, Math.cos(a) * rr * 1.1, Math.sin(a) * rr * 0.8, gauss() * 0.4, DIM, 0.28);
+    }
+  }
+  return rotate(s, 0.1, -0.32);
+}
+
 // 4. Couches d'architecture, vues en perspective
 function layers() {
   const s = shape(), Y = [1.65, 0.55, -0.55, -1.65], W = 2.3, D = 1.5;
@@ -354,7 +400,7 @@ function start() {
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
   camera.position.set(0, 0, CAMZ);
 
-  const SH = { cloud: cloud(), globe: globe(), graph: graph(), layers: layers(), podium: podium(), bars: bars(), ring: ring() };
+  const SH = { cloud: cloud(), globe: globe(), graph: graph(), layers: layers(), fork: fork(), podium: podium(), bars: bars(), ring: ring() };
   SH.portrait = SH.cloud;
   const EXT = {}; Object.keys(SH).forEach(k => { EXT[k] = extent(SH[k]); });
   EXT.portrait = { hw: PW / 2, hh: PW / 2 };
