@@ -2012,8 +2012,8 @@
       "fr": "De +221 à +33"
     },
     "intro": {
-      "en": "My playlists tell the same story as this city: Dakar (+221), West Africa, France (+33), the US trap I train to (+1), and a few timeless songs for the long nights. Each station is one of those styles, generated live in your browser. In auto mode the music follows where you are.",
-      "fr": "Mes playlists racontent la même histoire que cette ville : Dakar (+221), l'Afrique de l'Ouest, la France (+33), la trap américaine sur laquelle je m'entraîne (+1), et quelques classiques pour les longues nuits. Chaque station reprend l'un de ces styles, généré en direct dans ton navigateur. En mode auto, la musique suit l'endroit où tu es."
+      "en": "My playlists tell the same story as this city: Dakar (+221), West Africa, France (+33), the US rap I train to (+1), and a few timeless songs for the long nights. Each station plays 30-second previews of my real songs. In auto mode, the music changes with the place you are in.",
+      "fr": "Mes playlists racontent la même histoire que cette ville : Dakar (+221), l'Afrique de l'Ouest, la France (+33), le rap US sur lequel je m'entraîne (+1), et quelques classiques pour les longues nuits. Chaque station joue des extraits de 30 s de mes vrais morceaux. En mode auto, la musique change avec l'endroit où tu es."
     },
     "stations": [
       {
@@ -2027,14 +2027,66 @@
           "fr": "Dakar"
         },
         "style": {
-          "en": "mbalax · sabar and talking drum",
-          "fr": "mbalax · sabar et tama"
+          "en": "mbalax and Senegalese music",
+          "fr": "mbalax et musique sénégalaise"
         },
         "tracks": [
-          "Youssou N'Dour – Létt Ma",
-          "Youssou N'Dour – Wiri-Wiri",
-          "Jahman X-press feat. Souleymane Faye – Arva",
-          "VJ – Kaay Waay"
+          {
+            "artist": "Youssou N'Dour",
+            "title": "Létt Ma",
+            "id": 266711510,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/86/80/10/8680107d-1548-6482-8031-74d564c88bf0/mzaf_17907269806404077998.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/l%C3%A9tt-ma/266711182?i=266711510",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/8a/4f/ec/8a4fec19-1826-2e45-3992-d5d6b38db992/mzi.nwsmymun.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Jahman X-press",
+            "title": "Arva (feat. Souleymane Faye, Soda Mama Fall & Kine Lam)",
+            "id": 1836266183,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/98/48/a3/9848a351-189d-b00f-b7bd-28b54cdadd7e/mzaf_1177431082809078514.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/arva-feat-souleymane-faye-soda-mama-fall-kine-lam/1836266173?i=1836266183",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/37/da/f9/37daf9fa-947d-5d5d-b954-4ec700105c9d/cover.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "VJ",
+            "title": "Kaay Waay",
+            "id": 1785404196,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a1/80/16/a1801659-8d86-e66f-8503-0fb1c355680e/mzaf_16540958670164614989.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/kaay-waay/1785404194?i=1785404196",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/40/c4/3f/40c43fb7-a74a-62db-7af4-7f0dbba892ea/cover.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Youssou N'Dour",
+            "title": "Wiri - Wiri",
+            "id": 337279577,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/66/5f/bc/665fbcd5-935b-eb02-12aa-748725b18384/mzaf_359339915598705163.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/wiri-wiri/337279431?i=337279577",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/56/95/2b/56952baf-9087-008d-cecf-0903fff5e10b/mzi.qvbyzclh.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "VJ",
+            "title": "Dina Weet",
+            "id": 1785404421,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1b/ec/5a/1bec5a73-3629-41d0-e41e-74be571c7157/mzaf_18432818525870786861.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/dina-weet/1785404194?i=1785404421",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/40/c4/3f/40c43fb7-a74a-62db-7af4-7f0dbba892ea/cover.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "VJ, Seydou Chée",
+            "title": "Fatou Sangaré",
+            "id": 1785404198,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/20/18/c0/2018c03e-00d4-83fe-ecdc-5f67797dd584/mzaf_4669329180245039983.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/fatou-sangar%C3%A9/1785404194?i=1785404198",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/40/c4/3f/40c43fb7-a74a-62db-7af4-7f0dbba892ea/cover.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "VJ",
+            "title": "Sai Sai",
+            "id": 1864225857,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1d/4f/0a/1d4f0a4c-5276-30ff-7dc2-0c5be5963e56/mzaf_2423881863841845323.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/sai-sai/1864225850?i=1864225857",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3d/9d/b1/3d9db147-3cfb-67a8-0ae3-3abd30f0eff7/cover.jpg/200x200bb.jpg"
+          }
         ]
       },
       {
@@ -2053,11 +2105,78 @@
           "fr": "afrobeats et coupé-décalé"
         },
         "tracks": [
-          "Rema – Oh No",
-          "Asake, Tiakola – BADMAN GANGSTA",
-          "Ayra Starr – Sability",
-          "Serge Beynaud – Kabableke",
-          "R2Bees – Over"
+          {
+            "artist": "Rema",
+            "title": "Oh No",
+            "id": 6805176803,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/12/87/72/12877291-d5e0-4f1b-94ce-081197cd5d79/mzaf_1425010020632461659.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/oh-no/6805176799?i=6805176803",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7a/70/db/7a70dba9-1df6-e379-e6fa-19feda48d7a1/26UM1IM04727.rgb.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Asake, Tiakola",
+            "title": "BADMAN GANGSTA",
+            "id": 1891869462,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/34/ba/c2/34bac256-18be-235b-56cc-e9c98f046947/mzaf_4188601888302314700.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/badman-gangsta/1891869190?i=1891869462",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/31/e4/eb/31e4ebf4-97bd-c193-59c7-1b72ed7ab53a/ticket.wlorjbae.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Ayra Starr",
+            "title": "Sability",
+            "id": 1667892665,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7a/87/90/7a8790b5-3884-4e10-f9db-77b82a2a8448/mzaf_11169957369740628410.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/sability/1667892664?i=1667892665",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/24/38/e2/2438e2e2-19b2-488c-e64d-ef5b63d1defe/5059449109398.png/200x200bb.jpg"
+          },
+          {
+            "artist": "Serge Beynaud",
+            "title": "Kabableke (Radio Edit)",
+            "id": 1677416494,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/77/59/b0/7759b099-076a-49bf-c2ac-e4ea07b6a07c/mzaf_17974328825755886571.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/kabableke-radio-edit/1677416490?i=1677416494",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/39/60/95/3960957d-8973-5179-682c-ad37528441c3/23UMGIM27240.rgb.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "R2Bees",
+            "title": "Over",
+            "id": 1288338860,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/07/b8/a4/07b8a424-1b15-3d05-1072-a62462127239/mzaf_4346032895186881167.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/over/1288338633?i=1288338860",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/37/15/75/37157504-820b-bab9-aeb0-82e2b89a23e8/859723304939_cover.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Victony, Rema, Tempoe",
+            "title": "Soweto (feat. Don Toliver)",
+            "id": 1802283801,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e0/44/05/e0440557-09bd-f253-a03c-37e5f9178fcb/mzaf_13569178975641163025.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/soweto-feat-don-toliver/1802283557?i=1802283801",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3c/87/26/3c8726c7-c4ce-8481-6afa-72b291924356/8720923398641.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Bilouki",
+            "title": "Tchébé 2x",
+            "id": 1858283551,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b9/95/da/b995dab5-ced4-88d3-6498-39b6ea76861c/mzaf_6562945128832598679.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/tch%C3%A9b%C3%A9-2x/1858283546?i=1858283551",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c6/ff/1e/c6ff1e04-9a91-f2c4-223f-8bab3bb5c250/196873910116.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Rema",
+            "title": "Bounce",
+            "id": 1553487592,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/43/2f/35/432f3522-385c-6e48-6bf8-06310bdf8b4f/mzaf_256532728526205148.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/bounce/1553487589?i=1553487592",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/eb/77/3a/eb773ae7-922f-e8d9-b2db-bc933a3dfc72/21UMGIM12367.rgb.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Dave, Tems",
+            "title": "Raindance",
+            "id": 1847992612,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d6/f4/71/d6f47137-43b6-8dce-4b2c-0827045c68ae/mzaf_15227156188895023873.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/raindance/1847992481?i=1847992612",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/99/49/24/9949241c-e52c-3018-eae8-c686013a7474/25UM1IM68216.rgb.jpg/200x200bb.jpg"
+          }
         ]
       },
       {
@@ -2076,12 +2195,102 @@
           "fr": "afro-trap et rap français"
         },
         "tracks": [
-          "Tiakola – Allo +33",
-          "Gazo, Tiakola – CARTIER",
-          "Niska – Adriano",
-          "Genezio – VISIONNAIRE",
-          "L2B – Dedans",
-          "PNL – Au DD"
+          {
+            "artist": "Tiakola",
+            "title": "Allo +33",
+            "id": 6813151956,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bf/e0/c0/bfe0c02b-2bcf-1ddd-566e-bdb3ad219de3/mzaf_609375136483820064.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/allo-33/6813151942?i=6813151956",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/44/89/9a/44899a9b-878e-2078-474a-95857ec0422f/1200220075881.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Gazo, Tiakola",
+            "title": "CARTIER",
+            "id": 1718256861,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/98/71/2f/98712f0a-b769-bb1e-9adf-36b893c9d6f9/mzaf_2412043282761545154.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/cartier/1718256192?i=1718256861",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/1c/10/59/1c105953-8e25-a202-81b1-a745806beb59/196871589017.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Niska",
+            "title": "Adriano",
+            "id": 6798672012,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/79/c2/34/79c23419-ca28-164d-984c-45f2f28af5c6/mzaf_10844105894815885351.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/adriano/6798672011?i=6798672012",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/96/65/9a/96659a48-aedb-5b80-c65b-8b664187a2f7/199538123173.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Genezio",
+            "title": "VISIONNAIRE",
+            "id": 1852027616,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f0/ad/0c/f0ad0cf8-a5e0-b7b2-1b56-e2d261fa2aba/mzaf_6107184861931270948.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/visionnaire/1852027614?i=1852027616",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8b/9f/c5/8b9fc57c-0ffb-4128-4e26-d9f363e006b7/cover.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "L2B",
+            "title": "Dedans",
+            "id": 6829004300,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/91/31/9b/91319b32-d7ab-2602-0a40-84791d4b47e0/mzaf_11837634428678573950.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/dedans/6829004154?i=6829004300",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b8/f2/00/b8f2009f-6bb9-cf31-769e-655689770532/26UM1IM40473.rgb.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "PNL",
+            "title": "Au DD",
+            "id": 1663913997,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b4/57/da/b457da06-7f66-9369-ec64-273a05fb2ed9/mzaf_932065597061640015.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/au-dd/1663913990?i=1663913997",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/45/65/a9/4565a97f-670e-b093-7e84-85eb99b4f969/cover.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Tiakola",
+            "title": "Mélo Décalé",
+            "id": 6775967738,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e4/0a/86/e40a8689-7568-6093-45fc-5b1b8f82ae40/mzaf_4632166765084098156.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/m%C3%A9lo-d%C3%A9cal%C3%A9/6775967737?i=6775967738",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0c/7b/bf/0c7bbfe2-0a42-02ce-e4b4-3e065023cf05/ticket.kplujxum.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Ninho, Tiakola",
+            "title": "LES DIAMANTS DE BOKASSA",
+            "id": 1855892028,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/af/78/cc/af78cc77-53f5-184b-e87b-3be9549bd4b7/mzaf_18110989779283682820.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/les-diamants-de-bokassa/1855891555?i=1855892028",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/af/12/a1/af12a18a-4baf-23a5-c627-3f14edfbd808/5026854277677.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Guy2Bezbar",
+            "title": "Big mama",
+            "id": 1839850237,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a8/26/1c/a8261c55-e0e0-3b96-022a-dbcbe4036f44/mzaf_17218885462228957034.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/big-mama/1839849958?i=1839850237",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/99/90/cd/9990cdb6-5ad8-8326-b04b-6380dd1ff118/196873564012.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Naza",
+            "title": "C'est toi",
+            "id": 1825901428,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/90/9a/3a/909a3ad5-a89d-8cb9-75a3-5cb99ae338db/mzaf_18259352410200113887.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/cest-toi/1825900870?i=1825901428",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/dc/ab/46/dcab46d8-26ee-f71e-efe3-b024285b0825/cover.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "La Mano 1.9",
+            "title": "JET SET",
+            "id": 6782924488,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/15/3e/59/153e593f-224b-7921-6db3-830409d873c5/mzaf_3512743052818084128.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/jet-set/6782924486?i=6782924488",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e7/9e/d4/e79ed406-ce28-80db-aa0a-897de40b0493/26UMGIM80144.rgb.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Koba LaD, Naps",
+            "title": "Doudou",
+            "id": 1593382264,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/39/ed/a5/39eda563-7e0d-b2f6-232d-ab4ba344a130/mzaf_6523992070245593753.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/doudou/1593382249?i=1593382264",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/5f/e7/bf/5fe7bffe-2f4b-15b5-2993-e3be7729dd46/21UM1IM31447.rgb.jpg/200x200bb.jpg"
+          }
         ]
       },
       {
@@ -2095,16 +2304,74 @@
           "fr": "Atlanta · Miami · Toronto"
         },
         "style": {
-          "en": "trap, for the gym",
-          "fr": "trap, pour la salle"
+          "en": "US rap and trap, for the gym",
+          "fr": "rap et trap US, pour la salle"
         },
         "tracks": [
-          "Gucci Mane, Bruno Mars, Kodak Black – Wake Up in the Sky",
-          "Kodak Black – Roll in Peace",
-          "Drake – Fair Trade",
-          "Rae Sremmurd – Black Beatles",
-          "Migos – T-Shirt",
-          "The Weeknd – Blinding Lights"
+          {
+            "artist": "Gucci Mane, Bruno Mars, Kodak Black",
+            "title": "Wake Up in the Sky",
+            "id": 1436076396,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7d/a4/86/7da486e9-d1b2-1511-fd29-0784cb47b934/mzaf_5477497962139713635.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/wake-up-in-the-sky/1436076387?i=1436076396",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1a/86/af/1a86af68-8225-7d17-fe10-5b3840bba2af/075679862617.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Kodak Black",
+            "title": "Roll in Peace (feat. XXXTENTACION)",
+            "id": 1315146892,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2b/cb/9f/2bcb9f2a-36ee-82c8-88fd-3219e44f497a/mzaf_5248483219264045059.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/roll-in-peace-feat-xxxtentacion/1315146539?i=1315146892",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/d1/2e/7d/d12e7da3-faee-4260-4ee7-9b2b067c3e07/075679882035.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Drake",
+            "title": "Fair Trade (feat. Travis Scott)",
+            "id": 1584281493,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b7/73/99/b773993b-6558-845c-d07d-ca512d9ba2b9/mzaf_1260365158707282945.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/fair-trade-feat-travis-scott/1584281467?i=1584281493",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/11/36/38/1136384a-eebc-697a-c005-d890e41c0854/21UM1IM07518.rgb.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Rae Sremmurd",
+            "title": "Black Beatles (feat. Gucci Mane)",
+            "id": 1440833630,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5c/e4/52/5ce45232-fd1c-d07a-cf55-25be3c617d6b/mzaf_8511817690863679033.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/black-beatles-feat-gucci-mane/1440833376?i=1440833630",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/ab/db/3e/abdb3e5f-48a8-e73b-cb6d-cf94c7e8da05/16UMGIM21220.rgb.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Migos",
+            "title": "T-Shirt",
+            "id": 1615496274,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ad/b6/0c/adb60c0a-35d2-5d76-b710-9165f125ddc3/mzaf_77579718081244822.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/t-shirt/1615495955?i=1615496274",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/14/e6/80/14e68054-4449-a61e-bda3-e0ebc4fbacf6/22UMGIM27530.rgb.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "The Weeknd",
+            "title": "Blinding Lights",
+            "id": 1488408568,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/17/b4/8f/17b48f9a-0b93-6bb8-fe1d-3a16623c2cfb/mzaf_9560252727299052414.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/blinding-lights/1488408555?i=1488408568",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a6/6e/bf/a66ebf79-5008-8948-b352-a790fc87446b/19UM1IM04638.rgb.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "A$AP Rocky",
+            "title": "Praise The Lord (Da Shine) [feat. Skepta]",
+            "id": 1387635035,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f6/7d/45/f67d451f-b97c-04fc-2369-4e9d3a05f2fa/mzaf_18186381653051371113.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/praise-the-lord-da-shine-feat-skepta/1387635013?i=1387635035",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/5f/fb/df/5ffbdfb9-34ba-7ff7-0a62-bf87ab47df5d/886447076446.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Drake",
+            "title": "Over My Dead Body",
+            "id": 1440642618,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f9/1c/c2/f91cc283-aade-f1dc-3c09-a20a2d478e9e/mzaf_9631078409636962094.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/over-my-dead-body/1440642493?i=1440642618",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/74/fb/d3/74fbd365-bd52-23b4-604b-7f164407b0a9/00602527899107.rgb.jpg/200x200bb.jpg"
+          }
         ]
       },
       {
@@ -2118,11 +2385,42 @@
           "fr": "au bureau"
         },
         "style": {
-          "en": "solo piano, for deep work",
-          "fr": "piano seul, pour se concentrer"
+          "en": "piano and slow songs, to focus",
+          "fr": "piano et titres calmes, pour se concentrer"
         },
         "tracks": [
-          "Ludovico Einaudi – Nuvole Bianche"
+          {
+            "artist": "Ludovico Einaudi",
+            "title": "Nuvole Bianche",
+            "id": 1750814487,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5a/cf/4a/5acf4aa4-2fc5-1560-5626-47c8734d50fb/mzaf_14788570198054032356.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/nuvole-bianche/1750814305?i=1750814487",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/08/ce/82/08ce82e8-266e-f49e-563e-345af7fd72d5/06UMGIM59381.rgb.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Dave",
+            "title": "Starlight",
+            "id": 1839902050,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e5/48/32/e548320a-cba5-dfc4-8a91-e405b9ad7df4/mzaf_2548953163542763298.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/starlight/1839902047?i=1839902050",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/50/1e/0f/501e0fec-4057-b62c-f9ad-45dc45b10d0c/00602445641659_Cover.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Lana Del Rey",
+            "title": "Summertime Sadness",
+            "id": 1442452725,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/25/07/9d/25079dc2-d255-7a85-fb3d-821d75453b44/mzaf_9778637464091498458.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/summertime-sadness/1442452465?i=1442452725",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/c5/df/dd/c5dfdd9c-24f2-de01-246c-fcc5e028f705/12UMGIM53864.rgb.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "disiz, Theodora",
+            "title": "melodrama",
+            "id": 1840188177,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a6/dd/15/a6dd15b6-3c31-0439-2c5d-fa32aa6020fa/mzaf_3777898275616040400.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/melodrama/1840188173?i=1840188177",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bc/d7/46/bcd7465a-b33a-53e2-f7a6-f4880ffbb185/196873615851.jpg/200x200bb.jpg"
+          }
         ]
       },
       {
@@ -2140,10 +2438,38 @@
           "fr": "swing et classiques"
         },
         "tracks": [
-          "Frank Sinatra – My Way",
-          "Frank Sinatra – Fly Me to the Moon",
-          "Ray Charles – Hit the Road Jack",
-          "Charles Aznavour – La bohème"
+          {
+            "artist": "Frank Sinatra",
+            "title": "My Way",
+            "id": 1440858717,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cb/d9/f6/cbd9f62d-6703-54f8-d95f-fdc1d7efe0b5/mzaf_9714336434027105951.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/my-way/1440858119?i=1440858717",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3a/37/1a/3a371a7e-33fe-85db-0616-0c57ef26fb42/13UAEIM06265.rgb.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Frank Sinatra",
+            "title": "Fly Me to the Moon (feat. Count Basie and His Orchestra)",
+            "id": 1440858129,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/88/30/08/8830086e-a020-d902-6c9f-90dfeec6e1d4/mzaf_14335189078733210073.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/fly-me-to-the-moon-feat-count-basie-and-his-orchestra/1440858119?i=1440858129",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3a/37/1a/3a371a7e-33fe-85db-0616-0c57ef26fb42/13UAEIM06265.rgb.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Ray Charles",
+            "title": "Hit the Road Jack",
+            "id": 6796761362,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d6/eb/11/d6eb11ea-064d-31e5-5e48-4280a8aa3fcc/mzaf_16129771401851352984.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/hit-the-road-jack/6796760741?i=6796761362",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/93/3e/88/933e8829-3fee-36eb-0b0c-e9e2de0eed7c/128150.jpg/200x200bb.jpg"
+          },
+          {
+            "artist": "Charles Aznavour",
+            "title": "La bohème",
+            "id": 1743413442,
+            "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/23/57/ca/2357cad1-c818-4ccc-2eb4-e09aab948083/mzaf_13264193577484048104.plus.aac.p.m4a",
+            "url": "https://music.apple.com/fr/album/la-boh%C3%A8me/1743413418?i=1743413442",
+            "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a4/14/ab/a414ab4b-5f90-6ded-2f53-36ffb610ad6c/24UMGIM35045.rgb.jpg/200x200bb.jpg"
+          }
         ]
       }
     ],

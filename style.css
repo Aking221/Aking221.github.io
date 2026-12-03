@@ -496,8 +496,6 @@ code, kbd { font-family: var(--mono); font-size: .82em; padding: 1px 6px; border
 .music.on .eq i:nth-child(4) { animation-delay: -.15s; animation-duration: .8s; }
 @keyframes eq { from { height: 3px; } to { height: 13px; } }
 @media (prefers-reduced-motion: reduce) { .music.on .eq i { animation: none; height: 9px; } }
-.music.stream .eq i { opacity: 1; background: var(--sage); }
-.music.stream .eq i:nth-child(1) { height: 7px; } .music.stream .eq i:nth-child(2) { height: 12px; } .music.stream .eq i:nth-child(3) { height: 9px; } .music.stream .eq i:nth-child(4) { height: 5px; }
 /* ── Radio : 221 FM et mes playlists ── */
 .radio { position: fixed; z-index: 45; top: 74px; right: 22px; width: min(360px, calc(100vw - 20px)); max-height: calc(100vh - 96px); overflow: auto; padding: 12px; border-radius: 20px; background: var(--paper); color: var(--ink); box-shadow: 0 30px 70px -24px rgb(20 10 20 / .6); animation: radio-in .35s var(--ease) both; }
 @keyframes radio-in { from { opacity: 0; transform: translateY(-8px) scale(.98); } }
@@ -510,13 +508,10 @@ code, kbd { font-family: var(--mono); font-size: .82em; padding: 1px 6px; border
 .st-t { display: flex; flex-direction: column; gap: 2px; }
 .st-t b { font-size: 15px; letter-spacing: -.02em; }
 .st-t small { font-size: 11.5px; opacity: .7; }
-.radio-embed { margin: 10px 0 2px; border-radius: 12px; overflow: hidden; background: var(--paper-2); }
-.radio-embed:empty { display: none; }
-.radio-embed iframe { display: block; width: 100%; border: 0; }
 .radio-note { margin: 10px 10px 4px; font-size: 10.5px; line-height: 1.5; color: var(--ink-3); }
 .radio-off { margin: 2px 10px 4px; padding: 0; border: 0; background: none; color: var(--ink-2); font-size: 11px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .classic .radio { top: 70px; }
-@media (max-width: 560px) { .radio { top: 62px; right: 10px; left: 10px; width: auto; } .radio-embed iframe { height: 232px; } }
+@media (max-width: 560px) { .radio { top: 62px; right: 10px; left: 10px; width: auto; } }
 .radio-intro { margin: 0 10px 10px; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
 .st b em { margin-left: 6px; font-style: normal; font-weight: 500; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
 .st-tr { display: block; margin-top: 3px; font-size: 10.5px; line-height: 1.45; opacity: .62; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 270px; }
@@ -525,10 +520,10 @@ code, kbd { font-family: var(--mono); font-size: .82em; padding: 1px 6px; border
 .st.live .st-dot { background: var(--sage); border-color: var(--sage); opacity: 1; animation: live 1.6s ease-in-out infinite; }
 @keyframes live { 50% { box-shadow: 0 0 0 5px rgb(63 159 120 / .2); } }
 .st.auto b { font-size: 16px; }
-.st.plist { padding-top: 8px; padding-bottom: 8px; }
 /* Nom de la station, comme à l'autoradio quand on change de fréquence */
 .radio-toast { position: fixed; z-index: 30; top: 80px; right: 26px; text-align: right; pointer-events: none; color: #fff8ef; opacity: 0; text-shadow: 0 2px 18px rgb(40 16 10 / .6), 0 1px 2px rgb(0 0 0 / .35); }
 .radio-toast b { display: block; font-size: clamp(26px, 2.6vw, 38px); font-weight: 800; font-style: italic; letter-spacing: -.04em; line-height: 1; }
+.radio-toast em { display: block; margin-top: 8px; font-size: 14px; font-weight: 600; font-style: normal; letter-spacing: -.01em; max-width: 46vw; margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .radio-toast span { display: block; margin-top: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
 .radio-toast.on { animation: rtoast 3.4s var(--ease) both; }
 @keyframes rtoast { 0% { opacity: 0; transform: translateY(-6px); } 12% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; } }
@@ -541,3 +536,21 @@ code, kbd { font-family: var(--mono); font-size: .82em; padding: 1px 6px; border
   #view-toggle .v-world::after { content: "2D"; }
 }
 .radio:not([hidden]) ~ .radio-toast { display: none; }
+/* Le titre en cours : pochette, titre, artiste, lien Apple Music, titre suivant */
+.radio-now { position: relative; display: flex; align-items: center; gap: 12px; margin: 0 0 10px; padding: 10px; border-radius: 16px; background: var(--ink); color: var(--paper); overflow: hidden; }
+.radio-now[hidden] { display: none; }
+.rn-art { flex: none; width: 56px; height: 56px; border-radius: 10px; object-fit: cover; background: rgb(246 240 231 / .12); }
+.rn-x { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.rn-k { font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; opacity: .6; }
+.rn-t { font-size: 15px; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rn-a { font-size: 12px; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rn-l { margin-top: 3px; font-size: 10.5px; color: var(--sand); text-decoration: none; }
+.rn-l:hover { text-decoration: underline; text-underline-offset: 3px; }
+.rn-next { flex: none; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgb(246 240 231 / .14); color: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+.rn-next:hover { background: rgb(246 240 231 / .26); }
+.rn-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgb(246 240 231 / .12); }
+.rn-bar i { display: block; height: 100%; background: var(--sage); transform: scaleX(0); transform-origin: left; transition: transform .25s linear; }
+.radio-pl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 2px 4px; }
+.radio-pl a { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 14px; background: var(--paper-2); color: inherit; text-decoration: none; font-size: 12px; }
+.radio-pl a:hover { background: var(--ink); color: var(--paper); }
+.radio-pl b { font-size: 13px; }

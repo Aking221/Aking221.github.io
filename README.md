@@ -37,6 +37,7 @@ python -m http.server 8000
 # after editing api/me.json or the chapters of index.html:
 python tools/build.py
 python tools/story.py
+python tools/tracks.py   # after adding a song to a radio station
 ```
 
 ## The city
@@ -46,7 +47,7 @@ python tools/story.py
 - Rendering: HDR target with MSAA, planar water reflection, PMREM environment from the sky, then height fog, god rays and SSAO in one pass, bloom, ACES tone mapping and a film grade.
 - Three times of day (golden hour, blue hour, night) on <kbd>N</kbd>.
 - Quality adapts to the device, or you can force it with `?q=high`, `?q=mid` or `?q=low`.
-- A radio (`music.js`) that tells the same story as my playlists, from +221 to +33. Six stations are generated live with the Web Audio API (no audio file, no licence): **221 FM** (Dakar, mbalax), **Afro Wave** (afrobeats and coupé-décalé), **+33** (afro-trap and French rap), **+1** (US trap), **Nuvole** (solo piano) and **My Way** (swing). In auto mode the station follows the place you open or the story scene, and the mood follows the time of day. My Spotify and Apple Music playlists play in their official players, loaded only when a visitor picks them. <kbd>M</kbd> turns the sound off, and the choice is remembered.
+- A radio (`music.js`) that tells the same story as my playlists, from +221 to +33. Six stations, one per style: **221 FM** (Dakar, mbalax), **Afro Wave** (afrobeats and coupé-décalé), **+33** (afro-trap and French rap), **+1** (US rap), **Nuvole** (piano and slow songs) and **My Way** (classics). Each one plays the official 30-second previews of my real songs, streamed straight from Apple Music with a link to each track; nothing is hosted here. `tools/tracks.py` resolves the previews through the iTunes Search API. In auto mode the station changes with the place you open or the story scene. <kbd>M</kbd> turns the sound off, and the choice is remembered.
 - Keys: <kbd>1</kbd>–<kbd>7</kbd> places, <kbd>S</kbd> story, <kbd>N</kbd> time of day, <kbd>M</kbd> music, <kbd>T</kbd> terminal, <kbd>Ctrl</kbd> <kbd>K</kbd> search.
 - Without WebGL, the classic view shows the same content; with reduced motion, the story waits for you instead of playing on its own.
 

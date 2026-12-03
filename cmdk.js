@@ -78,7 +78,7 @@
     if (lt) P(G.act, 'Aa', t('Passer en français', 'Switch to English'), lang() === 'fr' ? 'EN' : 'FR', function () { lt.click(); }, 'language langue english francais');
     var term = document.getElementById('term-open');
     if (term) P(G.act, '>_', t('Open the terminal', 'Ouvrir le terminal'), 'T', function () { term.click(); }, 'shell console');
-    if (window.Music) P(G.act, '♪', t('Radio: 221 FM, my Spotify and Apple Music playlists', 'Radio : 221 FM, mes playlists Spotify et Apple Music'), 'M', function () { setTimeout(function () { window.Music.open(); }, 50); }, 'music musique son sound audio radio spotify apple playlist');
+    if (window.Music) P(G.act, '♪', t('Radio: my playlists from +221 to +33, 30-second previews', 'Radio : mes playlists de +221 à +33, en extraits de 30 s'), 'M', function () { setTimeout(function () { window.Music.open(); }, 50); }, 'music musique son sound audio radio spotify apple playlist');
 
     if (page !== 'index') P(G.pages, '3D', t('3D world', 'Monde 3D'), t('explore the city', 'explorer la ville'), function () { go('index.html'); }, 'world monde city ville');
     if (page !== 'story') P(G.pages, '¶', t('Story, scroll version', 'Récit, version lecture'), 'story.html', function () { go('story.html'); }, 'read lecture scroll');
