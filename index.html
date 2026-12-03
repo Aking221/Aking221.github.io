@@ -1,483 +1,356 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en" data-theme="dark">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Abdou Aziz Daback Ba · Software Engineer</title>
-  <meta name="description" content="Software Engineer, Backend & Infrastructure. Apprentice at OVHcloud, MSc student at Epitech Rennes. Open to a full-time role from September 2027." />
-  <meta property="og:title" content="Abdou Aziz Daback Ba · Software Engineer" />
-  <meta property="og:description" content="Backend & Infrastructure · OVHcloud · Epitech Rennes · open to a full-time role from Sept. 2027" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Abdou Aziz Daback Ba · Backend & Infrastructure</title>
+  <meta name="description" content="From Dakar to Rennes. Software Engineer, Backend & Infrastructure. Apprentice at OVHcloud, MSc student at Epitech Rennes. Open to a full-time role from September 2027." />
+  <meta property="og:title" content="Abdou Aziz Daback Ba · Backend & Infrastructure" />
+  <meta property="og:description" content="An explorable 3D portfolio · OVHcloud · Epitech Rennes · from Dakar to Rennes" />
   <meta property="og:image" content="https://aking221.github.io/photo.jpg" />
-  <meta name="theme-color" content="#07090c" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2307090c'/><text x='50' y='64' font-size='42' font-family='monospace' font-weight='700' text-anchor='middle' fill='%2334d399'>ab</text></svg>" />
+  <meta name="theme-color" content="#05060b" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2305060b'/><path d='M50 14 84 34v32L50 86 16 66V34z' fill='none' stroke='%2322e1ff' stroke-width='7'/><circle cx='50' cy='50' r='9' fill='%23b6ff3b'/></svg>" />
+  <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin />
   <script>
     (function () {
-      var d = document.documentElement, t = localStorage.getItem('theme'), l = localStorage.getItem('lang');
-      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      var d = document.documentElement, l = localStorage.getItem('lang'), v = localStorage.getItem('view');
       if (!l) l = (navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en';
-      d.dataset.theme = t; d.dataset.lang = l; d.lang = l; d.classList.add('js');
+      d.dataset.lang = l; d.lang = l; d.classList.add('js');
+      if (v === 'classic' || location.hash === '#classic') d.classList.add('classic');
     })();
   </script>
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
-  <div class="progress" id="progress" aria-hidden="true"></div>
-  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
+  <a class="skip" href="#content"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
 
-  <!-- ═════════════ NAV ═════════════ -->
-  <header class="nav" id="nav">
-    <div class="wrap nav-inner">
-      <a href="#top" class="brand" aria-label="Home"><span class="brand-mark">ab</span><span class="brand-name">abdou<span class="muted">@rennes</span></span></a>
-      <nav aria-label="Sections">
-        <a href="#now">OVHcloud</a>
-        <a href="#work"><span lang="en">Work</span><span lang="fr">Projets</span></a>
-        <a href="#experience"><span lang="en">Journey</span><span lang="fr">Parcours</span></a>
-        <a href="#terminal">Terminal</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="toggles">
-        <button class="pill kbd-pill" id="palette-open" type="button" aria-label="Open command palette"><span class="mono">⌘K</span></button>
-        <button class="pill" id="lang-toggle" type="button" aria-label="Switch language"><span lang="en">FR</span><span lang="fr">EN</span></button>
-        <button class="pill icon" id="theme-toggle" type="button" aria-label="Toggle theme">
-          <svg class="i-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-          <svg class="i-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        </button>
-      </div>
+  <canvas id="world" aria-hidden="true"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+
+  <!-- ═════════════ INTRO ═════════════ -->
+  <div class="intro" id="intro">
+    <div class="intro-box">
+      <p class="mono intro-boot" id="boot">booting world<span class="dots"></span></p>
+      <h1 class="intro-name">Abdou Aziz<br /><span class="grad">Daback Ba</span></h1>
+      <p class="intro-role"><span lang="en">Software Engineer · Backend &amp; Infrastructure</span><span lang="fr">Software Engineer · Backend &amp; Infrastructure</span></p>
+      <div class="bar"><i id="boot-bar"></i></div>
+      <button class="start" id="start" type="button" disabled><span lang="en">Explore my world</span><span lang="fr">Explorer mon monde</span> <kbd>↵</kbd></button>
+      <button class="link-btn mono" id="intro-classic" type="button"><span lang="en">in a hurry? open the classic view →</span><span lang="fr">pressé ? ouvrir la vue classique →</span></button>
+    </div>
+  </div>
+
+  <!-- ═════════════ HUD ═════════════ -->
+  <header class="hud-top">
+    <button class="brand" id="home" type="button" aria-label="Back to overview">
+      <svg viewBox="0 0 100 100" width="30" height="30" aria-hidden="true"><path d="M50 10 87 31v38L50 90 13 69V31z" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="50" cy="50" r="10" fill="#b6ff3b"/></svg>
+      <span><b>Abdou Aziz Daback Ba</b><small class="mono"><span lang="en">backend &amp; infra · OVHcloud · Epitech</span><span lang="fr">backend &amp; infra · OVHcloud · Epitech</span></small></span>
+    </button>
+    <div class="hud-actions">
+      <span class="avail mono"><i></i><span lang="en">open to work · 09/2027</span><span lang="fr">dispo en CDI · 09/2027</span></span>
+      <button class="hbtn mono" id="term-open" type="button" title="Terminal (T)">&gt;_</button>
+      <button class="hbtn mono" id="lang-toggle" type="button" aria-label="Switch language"><span lang="en">FR</span><span lang="fr">EN</span></button>
+      <button class="hbtn mono" id="view-toggle" type="button"><span class="v-world"><span lang="en">classic view</span><span lang="fr">vue classique</span></span><span class="v-classic"><span lang="en">3D world</span><span lang="fr">monde 3D</span></span></button>
     </div>
   </header>
 
-  <main id="main">
-    <!-- ═════════════ HERO ═════════════ -->
-    <section class="hero" id="top">
-      <canvas id="globe" aria-hidden="true"></canvas>
-      <canvas id="graph" aria-hidden="true"></canvas>
-      <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <nav class="minimap" id="minimap" aria-label="Places">
+    <p class="mono mm-title"><span lang="en">places</span><span lang="fr">lieux</span></p>
+    <button type="button" data-go="me"><kbd>1</kbd><span lang="en">Player one</span><span lang="fr">Le joueur</span></button>
+    <button type="button" data-go="ovh"><kbd>2</kbd>OVHcloud</button>
+    <button type="button" data-go="quests"><kbd>3</kbd><span lang="en">Projects</span><span lang="fr">Projets</span></button>
+    <button type="button" data-go="arena"><kbd>4</kbd><span lang="en">Hackathons</span><span lang="fr">Hackathons</span></button>
+    <button type="button" data-go="journey"><kbd>5</kbd>Dakar → Rennes</button>
+    <button type="button" data-go="offduty"><kbd>6</kbd><span lang="en">Off-duty</span><span lang="fr">Hors service</span></button>
+    <button type="button" data-go="contact"><kbd>7</kbd>Contact</button>
+  </nav>
 
-      <div class="wrap hero-grid">
-        <div class="hero-text">
-          <p class="badge mono"><span class="dot" aria-hidden="true"></span>
-            <span lang="en">available · full-time from 09/2027</span>
-            <span lang="fr">disponible · CDI dès 09/2027</span>
-          </p>
-          <h1 aria-label="Abdou Aziz Daback Ba">
-            <span class="scramble" data-text="Abdou Aziz">Abdou Aziz</span><br />
-            <span class="scramble grad" data-text="Daback Ba">Daback Ba</span>
-          </h1>
-          <p class="role mono">
-            <span class="prompt">~</span>
-            <span class="typed" id="typed" data-en="Software Engineer|Backend & Infrastructure|CMDB @ OVHcloud|LLM systems tinkerer" data-fr="Software Engineer|Backend & Infrastructure|CMDB chez OVHcloud|Bricoleur de systèmes LLM">Software Engineer</span><span class="caret">▍</span>
-          </p>
-          <p class="lead">
-            <span lang="en">I design backend systems that map the real world precisely, run reliably, and are documented well enough to hand over. Right now: the CMDB of the Exchange team at <strong>OVHcloud</strong>, while finishing my MSc at <strong>Epitech Rennes</strong>.</span>
-            <span lang="fr">Je conçois des systèmes backend qui décrivent le réel avec précision, tournent de façon fiable et sont assez documentés pour être transmis. En ce moment : la CMDB de l'équipe Exchange chez <strong>OVHcloud</strong>, en parallèle de mon MSc à <strong>Epitech Rennes</strong>.</span>
-          </p>
-          <div class="actions">
-            <a class="btn primary magnetic" href="#now"><span lang="en">What I build at OVHcloud</span><span lang="fr">Ce que je construis chez OVHcloud</span><span aria-hidden="true">→</span></a>
-            <a class="btn magnetic" href="#terminal"><span class="mono">&gt;_</span> <span lang="en">Open the terminal</span><span lang="fr">Ouvrir le terminal</span></a>
-          </div>
-          <p class="hint mono"><span lang="en">tip: press</span><span lang="fr">astuce : tape</span> <kbd>Ctrl</kbd> <kbd>K</kbd></p>
-        </div>
+  <p class="hint mono" id="hint"><span lang="en">drag to orbit · scroll to zoom · click a place · keys 1–7 · esc</span><span lang="fr">glisse pour tourner · molette pour zoomer · clique un lieu · touches 1–7 · échap</span></p>
+  <p class="clocks mono">Rennes <span id="clock">--:--</span> · Dakar <span id="clock-dkr">--:--</span></p>
 
-        <aside class="id-card tilt" aria-label="Profile">
-          <div class="id-head mono"><span class="lights"><i></i><i></i><i></i></span><span>profile.yaml</span></div>
-          <img src="photo.jpg" width="720" height="720" alt="Portrait of Abdou Aziz Daback Ba" />
-          <pre class="yaml mono"><span class="k">name</span>: Abdou Aziz Daback Ba
-<span class="k">role</span>: backend · infrastructure
-<span class="k">now</span>:  OVHcloud <span class="c"># exchange team</span>
-<span class="k">school</span>: Epitech Rennes <span class="c"># MSc '27</span>
-<span class="k">status</span>: <span class="ok">available_09_2027</span></pre>
-        </aside>
+  <!-- ═════════════ CONTENU (panneau en 3D, page en vue classique) ═════════════ -->
+  <main id="content" tabindex="-1">
+    <div class="panel-bar">
+      <button class="pbtn" id="prev" type="button" aria-label="Previous place">‹</button>
+      <span class="mono" id="panel-pos">1 / 7</span>
+      <button class="pbtn" id="next" type="button" aria-label="Next place">›</button>
+      <button class="pbtn close" id="close" type="button" aria-label="Close">✕</button>
+    </div>
+
+    <header class="classic-hero">
+      <img src="photo.jpg" width="720" height="720" alt="Portrait of Abdou Aziz Daback Ba" />
+      <div>
+        <p class="kicker mono"><span lang="en">from Dakar to Rennes</span><span lang="fr">de Dakar à Rennes</span></p>
+        <h1>Abdou Aziz <span class="grad">Daback Ba</span></h1>
+        <p class="lead"><span lang="en">Software Engineer · Backend &amp; Infrastructure. Apprentice at OVHcloud, MSc at Epitech Rennes. Open to a full-time role from September 2027.</span><span lang="fr">Software Engineer · Backend &amp; Infrastructure. Alternant chez OVHcloud, MSc à Epitech Rennes. Disponible en CDI dès septembre 2027.</span></p>
       </div>
+    </header>
 
-      <div class="wrap stats reveal">
-        <div class="stat"><span class="num"><span data-count="3">0</span><small><span lang="en">rd</span><span lang="fr">e</span></small></span><span class="lbl"><span lang="en">of 92 teams · quantum decoder hackathon</span><span lang="fr">sur 92 équipes · hackathon de décodage quantique</span></span></div>
-        <div class="stat"><span class="num">#<span data-count="1">0</span></span><span class="lbl"><span lang="en">of 100+ teams · DataLab hackathon (Élysée)</span><span lang="fr">sur 100+ équipes · hackathon DataLab (Élysée)</span></span></div>
-        <div class="stat"><span class="num"><span data-count="4">0</span></span><span class="lbl"><span lang="en">companies · internships to apprenticeship</span><span lang="fr">entreprises · du stage à l'alternance</span></span></div>
-        <div class="stat"><span class="num"><span data-count="400">0</span>+</span><span class="lbl"><span lang="en">commits in team repositories this year</span><span lang="fr">commits dans des dépôts d'équipe cette année</span></span></div>
-      </div>
-
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee-track mono">
-          <span>Python</span><span>PostgreSQL</span><span>Temporal</span><span>Kubernetes</span><span>FastAPI</span><span>Docker</span><span>Next.js</span><span>TypeScript</span><span>Celery</span><span>Redis</span><span>WebRTC</span><span>Ollama</span><span>Numba</span><span>XGBoost</span><span>Nest.js</span><span>Flutter</span><span>vSphere</span><span>CDS</span>
-          <span>Python</span><span>PostgreSQL</span><span>Temporal</span><span>Kubernetes</span><span>FastAPI</span><span>Docker</span><span>Next.js</span><span>TypeScript</span><span>Celery</span><span>Redis</span><span>WebRTC</span><span>Ollama</span><span>Numba</span><span>XGBoost</span><span>Nest.js</span><span>Flutter</span><span>vSphere</span><span>CDS</span>
+    <!-- 1 · ME -->
+    <article class="place" id="me" data-node="me" style="--c:#22e1ff">
+      <p class="kicker mono">01 · <span lang="en">player one</span><span lang="fr">le joueur</span></p>
+      <div class="me-top">
+        <img src="photo.jpg" width="720" height="720" alt="" />
+        <div>
+          <h2>Abdou Aziz Daback Ba</h2>
+          <p class="mono role"><span class="c">▸</span> <span id="typed" data-en="Software Engineer|Backend & Infrastructure|building a CMDB @ OVHcloud|anime fan · gamer · runner" data-fr="Software Engineer|Backend & Infrastructure|je construis une CMDB chez OVHcloud|fan d'anime · gamer · coureur">Software Engineer</span><span class="caret">▍</span></p>
         </div>
       </div>
-    </section>
-
-
-    <!-- ═════════════ NOW: OVHCLOUD ═════════════ -->
-    <section class="section now" id="now">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <p class="kicker mono"><span class="accent">00</span> / <span lang="en">right now</span><span lang="fr">en ce moment</span></p>
-          <h2><span lang="en">Building the <em>source of truth</em> for OVHcloud's Exchange infrastructure.</span><span lang="fr">Je construis la <em>source de vérité</em> de l'infrastructure Exchange d'OVHcloud.</span></h2>
-        </header>
-
-        <div class="now-grid">
-          <div class="now-text reveal">
-            <div class="tags"><span class="tag live"><i></i>OVHcloud</span><span class="tag"><span lang="en">Exchange team</span><span lang="fr">Équipe Exchange</span></span><span class="tag">2026 — 2027</span></div>
-            <p class="big" lang="en">OVHcloud is Europe's leading cloud provider, and that means a lot of machines. My job: give the Exchange team <b>one place that knows every asset and how it connects</b> — servers, IPs, networks, VMs, load balancers, domains and the services they carry.</p>
-            <p class="big" lang="fr">OVHcloud est le premier cloud européen : ça fait beaucoup de machines. Ma mission : donner à l'équipe Exchange <b>un seul endroit qui connaît chaque ressource et ses liens</b> — serveurs, IP, réseaux, VM, load balancers, domaines et les services qu'ils portent.</p>
-            <ol class="steps">
-              <li><span class="mono step-n">01</span><div><h3 lang="en">Model the infrastructure</h3><h3 lang="fr">Modéliser l'infrastructure</h3><p lang="en">Asset types and their relations, designed so that a question like <i>“what breaks if this vRack goes down?”</i> has an answer.</p><p lang="fr">Les types de ressources et leurs relations, pensés pour qu'une question comme <i>« qu'est-ce qui tombe si ce vRack tombe ? »</i> ait une réponse.</p></div></li>
-              <li><span class="mono step-n">02</span><div><h3 lang="en">Choose with evidence</h3><h3 lang="fr">Choisir sur des faits</h3><p lang="en">Benchmarked open-source CMDB tools against a PostgreSQL + Temporal design, then built a proof of concept and a demo on real data.</p><p lang="fr">Benchmark d'outils CMDB open source face à une conception PostgreSQL + Temporal, puis un POC et une démo sur données réelles.</p></div></li>
-              <li><span class="mono step-n">03</span><div><h3 lang="en">Sync it continuously</h3><h3 lang="fr">La tenir à jour en continu</h3><p lang="en">Temporal workflows pull from the OVHcloud API, then vSphere, into Python services backed by PostgreSQL; deployed on Kubernetes through CI/CD on CDS.</p><p lang="fr">Des workflows Temporal lisent l'API OVHcloud, puis vSphere, et alimentent des services Python adossés à PostgreSQL ; déployés sur Kubernetes via la CI/CD CDS.</p></div></li>
-              <li><span class="mono step-n">04</span><div><h3 lang="en">Hand it over</h3><h3 lang="fr">La transmettre</h3><p lang="en">Architecture documented in ADRs so the SRE team can own and run it.</p><p lang="fr">Architecture documentée en ADR pour que l'équipe SRE puisse la reprendre et l'exploiter.</p></div></li>
-            </ol>
-            <ul class="stack"><li>Python</li><li>PostgreSQL</li><li>Temporal</li><li>Kubernetes</li><li>CDS</li><li>vSphere</li><li>OVHcloud API</li><li>Docker</li></ul>
-          </div>
-
-          <figure class="cmdb reveal" aria-label="CMDB graph">
-            <div class="diagram-head mono"><span class="lights"><i></i><i></i><i></i></span>cmdb · asset graph <span class="live-dot">● sync</span></div>
-            <svg viewBox="0 0 460 420" id="cmdb" role="img">
-              <g class="c-edges">
-                <line data-a="svc" data-b="vm" x1="230" y1="70" x2="110" y2="170"/>
-                <line data-a="svc" data-b="lb" x1="230" y1="70" x2="350" y2="170"/>
-                <line data-a="svc" data-b="dom" x1="230" y1="70" x2="230" y2="160"/>
-                <line data-a="lb" data-b="ip" x1="350" y1="170" x2="360" y2="290"/>
-                <line data-a="dom" data-b="ip" x1="230" y1="160" x2="360" y2="290"/>
-                <line data-a="vm" data-b="srv" x1="110" y1="170" x2="100" y2="300"/>
-                <line data-a="lb" data-b="srv" x1="350" y1="170" x2="100" y2="300"/>
-                <line data-a="srv" data-b="vrack" x1="100" y1="300" x2="230" y2="360"/>
-                <line data-a="ip" data-b="vrack" x1="360" y1="290" x2="230" y2="360"/>
-                <line data-a="srv" data-b="ip" x1="100" y1="300" x2="360" y2="290"/>
-              </g>
-              <g class="c-packets" id="cmdb-packets"></g>
-              <g class="c-nodes mono">
-                <g data-id="svc" class="core"><circle cx="230" cy="70" r="38"/><text x="230" y="68">Exchange</text><text x="230" y="82" class="s">service</text></g>
-                <g data-id="vm"><circle cx="110" cy="170" r="26"/><text x="110" y="174">VM</text></g>
-                <g data-id="lb"><circle cx="350" cy="170" r="26"/><text x="350" y="174">LB</text></g>
-                <g data-id="dom"><circle cx="230" cy="160" r="26"/><text x="230" y="164">DNS</text></g>
-                <g data-id="srv"><circle cx="100" cy="300" r="38"/><text x="100" y="298">dedicated</text><text x="100" y="312" class="s">server</text></g>
-                <g data-id="ip"><circle cx="360" cy="290" r="26"/><text x="360" y="294">IP</text></g>
-                <g data-id="vrack"><circle cx="230" cy="360" r="30"/><text x="230" y="364">vRack</text></g>
-              </g>
-            </svg>
-            <figcaption class="mono"><span lang="en">hover an asset to see what depends on it</span><span lang="fr">survole une ressource pour voir ce qui en dépend</span></figcaption>
-          </figure>
-        </div>
-
-        <div class="pipeline reveal mono" aria-label="Data pipeline">
-          <div class="pl-node"><span class="pl-k">source</span>OVHcloud API</div>
-          <div class="pl-arrow"><i></i></div>
-          <div class="pl-node"><span class="pl-k">source</span>vSphere</div>
-          <div class="pl-arrow"><i></i></div>
-          <div class="pl-node hl"><span class="pl-k">orchestrate</span>Temporal</div>
-          <div class="pl-arrow"><i></i></div>
-          <div class="pl-node"><span class="pl-k">services</span>Python</div>
-          <div class="pl-arrow"><i></i></div>
-          <div class="pl-node db"><span class="pl-k">store</span>PostgreSQL</div>
-          <div class="pl-arrow"><i></i></div>
-          <div class="pl-node"><span class="pl-k">run</span>Kubernetes · CDS</div>
-          <div class="pl-arrow"><i></i></div>
-          <div class="pl-node ok"><span class="pl-k">owner</span>SRE team</div>
-        </div>
+      <p class="lead"><span lang="en">I started coding in Dakar and I now build infrastructure at <b>OVHcloud</b> in France, while finishing my MSc at <b>Epitech Rennes</b>. I like systems that map the real world precisely, run reliably, and are documented well enough to hand over.</span><span lang="fr">J'ai commencé à coder à Dakar et je construis aujourd'hui de l'infrastructure chez <b>OVHcloud</b>, en France, en finissant mon MSc à <b>Epitech Rennes</b>. J'aime les systèmes qui décrivent le réel avec précision, tournent de façon fiable et sont assez documentés pour être transmis.</span></p>
+      <div class="stats">
+        <div><b>🥉 <span data-count="3">3</span><small><span lang="en">rd</span><span lang="fr">e</span></small>/92</b><span lang="en">quantum decoder hackathon</span><span lang="fr">hackathon de décodage quantique</span></div>
+        <div><b>🏆 #<span data-count="1">1</span>/100+</b><span lang="en">DataLab hackathon, Élysée</span><span lang="fr">hackathon DataLab, Élysée</span></div>
+        <div><b>≈<span data-count="4000">4000</span> km</b><span lang="en">from Dakar to Rennes</span><span lang="fr">de Dakar à Rennes</span></div>
+        <div><b><span data-count="4">4</span></b><span lang="en">companies so far</span><span lang="fr">entreprises jusqu'ici</span></div>
       </div>
-    </section>
-
-    <!-- ═════════════ WORK ═════════════ -->
-    <section class="section" id="work">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <p class="kicker mono"><span class="accent">01</span> / <span lang="en">selected work</span><span lang="fr">projets choisis</span></p>
-          <h2><span lang="en">Things I've <em>built</em>.</span><span lang="fr">Ce que j'ai <em>construit</em>.</span></h2>
-        </header>
-
-        <article class="feature reveal" data-tech="FastAPI PostgreSQL Celery Redis Next.js TypeScript WebRTC Ollama Docker">
-          <div class="feature-text">
-            <div class="tags"><span class="tag"><span lang="en">Team project</span><span lang="fr">Projet d'équipe</span></span><span class="tag">2026</span><span class="tag live"><i></i>shipping</span></div>
-            <h3>ImpactCV</h3>
-            <p class="sub"><span lang="en">AI career assistant</span><span lang="fr">Assistant de carrière IA</span></p>
-            <p lang="en">An assistant that reads a candidate's CV, finds matching job offers, writes tailored applications and trains the candidate with a real-time voice interview.</p>
-            <p lang="fr">Un assistant qui lit le CV d'un candidat, trouve les offres qui lui correspondent, rédige des candidatures sur mesure et l'entraîne avec un entretien vocal en temps réel.</p>
-            <ul class="bullets">
-              <li lang="en"><b>CV studio</b> · import PDF or Word, edit right on a live preview, rendered with Typst</li>
-              <li lang="fr"><b>Studio CV</b> · import PDF ou Word, édition directement sur l'aperçu, rendu avec Typst</li>
-              <li lang="en"><b>Voice interview</b> · real-time conversation over WebRTC, resumable, with a debrief</li>
-              <li lang="fr"><b>Entretien vocal</b> · conversation temps réel en WebRTC, reprise possible, avec un bilan</li>
-              <li lang="en"><b>Resilient AI</b> · multi-provider LLMs with fallbacks and a fine-tuned local model</li>
-              <li lang="fr"><b>IA résiliente</b> · plusieurs fournisseurs LLM avec replis, et un modèle local affiné</li>
-              <li lang="en"><b>Privacy by design</b> · data export, account deletion, automatic purge (GDPR)</li>
-              <li lang="fr"><b>RGPD dès la conception</b> · export, suppression du compte, purge automatique</li>
-            </ul>
-            <div class="metrics mono">
-              <div><b data-count="55">0</b><span lang="en">PRs merged</span><span lang="fr">PR fusionnées</span></div>
-              <div><b data-count="163">0</b><span>commits</span></div>
-              <div><b data-count="765">0</b><span lang="en">automated tests</span><span lang="fr">tests automatisés</span></div>
-              <div><b>40k</b><span lang="en">lines added</span><span lang="fr">lignes ajoutées</span></div>
-            </div>
-            <ul class="stack"><li>FastAPI</li><li>PostgreSQL</li><li>Celery</li><li>Redis</li><li>Next.js</li><li>TypeScript</li><li>WebRTC</li><li>Ollama</li><li>Docker</li></ul>
-          </div>
-
-          <figure class="diagram" aria-label="ImpactCV architecture">
-            <div class="diagram-head mono"><span class="lights"><i></i><i></i><i></i></span>architecture.svg <span class="live-dot">● live</span></div>
-            <svg viewBox="0 0 420 350" role="img" id="arch">
-              <g class="edges">
-                <path id="e1" d="M110 60 H160"/>
-                <path id="e2" d="M260 60 H310"/>
-                <path id="e3" d="M210 82 V128"/>
-                <path id="e4" d="M190 172 L110 218"/>
-                <path id="e5" d="M210 172 V218"/>
-                <path id="e6" d="M230 172 L310 218"/>
-                <path id="e7" d="M210 262 V296"/>
-                <path id="e8" d="M75 262 C75 300 120 318 150 318"/>
-              </g>
-              <g class="packets" id="packets"></g>
-              <g class="nodes mono">
-                <g data-node="web"><rect x="10" y="38" width="100" height="44" rx="10"/><text x="60" y="65">Next.js</text></g>
-                <g data-node="api" class="hl"><rect x="160" y="38" width="100" height="44" rx="10"/><text x="210" y="65">FastAPI</text></g>
-                <g data-node="voice"><rect x="310" y="38" width="100" height="44" rx="10"/><text x="360" y="65">Voice · RTC</text></g>
-                <g data-node="agents"><rect x="150" y="128" width="120" height="44" rx="10"/><text x="210" y="155">Agents</text></g>
-                <g data-node="llm"><rect x="20" y="218" width="110" height="44" rx="10"/><text x="75" y="245">LLM router</text></g>
-                <g data-node="jobs"><rect x="155" y="218" width="110" height="44" rx="10"/><text x="210" y="245">Celery</text></g>
-                <g data-node="pdf"><rect x="290" y="218" width="110" height="44" rx="10"/><text x="345" y="245">Typst · PDF</text></g>
-                <g data-node="db" class="db"><rect x="150" y="296" width="120" height="44" rx="10"/><text x="210" y="323">PostgreSQL</text></g>
-              </g>
-            </svg>
-          </figure>
-        </article>
-
-        <div class="bento">
-          <article class="card tilt reveal" data-tech="Python Ollama">
-            <div class="card-top"><span class="glyph mono">{ }</span><span class="tag"><span lang="en">Personal</span><span lang="fr">Perso</span></span></div>
-            <h3>Gateway</h3>
-            <p class="sub"><span lang="en">Privacy-first LLM gateway</span><span lang="fr">Passerelle LLM qui protège les données</span></p>
-            <p lang="en">A local proxy between my tools and LLM providers. It scans the whole context for sensitive data before anything leaves the machine, classifies each request with a local model, applies a policy and routes it to the right model. It logs metadata only, never content.</p>
-            <p lang="fr">Un proxy local entre mes outils et les fournisseurs de LLM. Il cherche les données sensibles dans tout le contexte avant que rien ne quitte la machine, classe chaque requête avec un modèle local, applique une politique et l'envoie au bon modèle. Il ne journalise que des métadonnées, jamais le contenu.</p>
-            <div class="flow mono" aria-hidden="true"><span>request</span><i>→</i><span>scan</span><i>→</i><span>classify</span><i>→</i><span>policy</span><i>→</i><span class="ok">route</span></div>
-            <ul class="stack"><li>Python</li><li>Ollama</li><li>OpenAI API</li><li>Anthropic API</li><li>mypy strict</li></ul>
-          </article>
-
-          <article class="card tilt reveal" data-tech="Python">
-            <div class="card-top"><span class="glyph mono">#</span><span class="tag"><span lang="en">Personal</span><span lang="fr">Perso</span></span></div>
-            <h3>Carnet</h3>
-            <p class="sub"><span lang="en">Notes from LLM conversations</span><span lang="fr">Des notes tirées des conversations LLM</span></p>
-            <p lang="en">Turns explanations from LLM conversations into short, linked Markdown notes, one concept per note, with spaced-repetition review. Relevant notes are added to a new prompt instead of resending the whole history.</p>
-            <p lang="fr">Transforme les explications reçues dans les conversations avec des LLM en notes Markdown courtes et liées, une notion par note, avec révision espacée. Les notes utiles sont ajoutées à un nouveau prompt au lieu de renvoyer tout l'historique.</p>
-            <div class="notes mono" aria-hidden="true"><span>[[graph]]</span><span>[[topological-sort]]</span><span>[[kahn]]</span></div>
-            <ul class="stack"><li>Python</li><li>Markdown</li><li>Spaced repetition</li></ul>
-          </article>
-
-          <article class="card tilt reveal award-card" data-tech="Python Numba">
-            <div class="card-top"><span class="glyph mono">|ψ⟩</span><span class="tag award">🥉 <span lang="en">3rd</span><span lang="fr">3e</span> / 92</span></div>
-            <h3>QEC decoder</h3>
-            <p class="sub"><span lang="en">Quantum error correction · Nov. 2026</span><span lang="fr">Correction d'erreurs quantiques · nov. 2026</span></p>
-            <p lang="en">Team FRode, Kaggle competition run with the Niels Bohr Institute. A beam maximum-likelihood decoder for the <code>[[18,4,4]]</code> qLDPC code under circuit-level noise, written from scratch with NumPy and Numba. No randomness: identical predictions on macOS arm64 and Linux x86_64, with 3, 10 or 48 threads.</p>
-            <p lang="fr">Équipe FRode, compétition Kaggle organisée avec le Niels Bohr Institute. Un décodeur par recherche en faisceau du maximum de vraisemblance pour le code qLDPC <code>[[18,4,4]]</code> sous bruit au niveau du circuit, écrit de zéro avec NumPy et Numba. Aucun hasard : mêmes prédictions sur macOS arm64 et Linux x86_64, avec 3, 10 ou 48 threads.</p>
-            <div class="flow mono" aria-hidden="true"><span>logical error rate</span><span class="ok">0.0345</span></div>
-            <ul class="stack"><li>Python</li><li>NumPy</li><li>Numba</li><li>Stim</li></ul>
-            <a class="link mono" href="https://github.com/GeranLeDev/QEC_Decoder_Hakathon_2026" target="_blank" rel="noopener">source ↗</a>
-          </article>
-
-          <article class="card tilt reveal award-card" data-tech="Python XGBoost">
-            <div class="card-top"><span class="glyph mono">ƒ(x)</span><span class="tag award">🏆 <span lang="en">Winner</span><span lang="fr">Lauréat</span></span></div>
-            <h3><span lang="en">Hospitalisation prediction</span><span lang="fr">Prédiction des hospitalisations</span></h3>
-            <p class="sub"><span lang="en">DataLab hackathon, Élysée · Nov. 2025</span><span lang="fr">Hackathon DataLab, Élysée · nov. 2025</span></p>
-            <p lang="en">A complete preprocessing and analysis pipeline with a hybrid XGBoost + Random Forest model: the best predictions among more than 100 teams.</p>
-            <p lang="fr">Un pipeline complet de prétraitement et d'analyse, avec un modèle hybride XGBoost + Random Forest : les meilleures prédictions parmi plus de 100 équipes.</p>
-            <ul class="stack"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>XGBoost</li></ul>
-          </article>
-        </div>
-
-        <div class="bento bento-3">
-          <article class="card tilt reveal" data-tech="Python Docker">
-            <div class="card-top"><span class="glyph mono">🏎</span><span class="tag">Epitech</span></div>
-            <h3>Crash &amp; Learn</h3>
-            <p class="sub"><span lang="en">Reinforcement learning · autonomous racing</span><span lang="fr">Apprentissage par renforcement · course autonome</span></p>
-            <p lang="en">Training agents to drive a car in an F1TENTH simulator: features and rewards per driver, policies exported to ONNX, agents built and verified exactly as in the tournament, contracts checked in CI against the real simulator.</p>
-            <p lang="fr">Entraîner des agents à piloter une voiture dans un simulateur F1TENTH : features et récompenses par pilote, politiques exportées en ONNX, agents construits et vérifiés comme au tournoi, contrats vérifiés en CI contre le vrai simulateur.</p>
-            <ul class="stack"><li>PyTorch</li><li>ONNX</li><li>Gym</li><li>TensorBoard</li><li>Docker</li></ul>
-          </article>
-          <article class="card tilt reveal" data-tech="Next.js Docker">
-            <div class="card-top"><span class="glyph mono">⏱</span><span class="tag">Epitech</span></div>
-            <h3>Time Manager</h3>
-            <p class="sub"><span lang="en">Work-time tracking for teams</span><span lang="fr">Suivi du temps de travail en équipe</span></p>
-            <p lang="en">Clock-in and clock-out, employee and manager dashboards with charts, team and role management, JWT authentication, all behind an Nginx reverse proxy.</p>
-            <p lang="fr">Pointage des arrivées et départs, tableaux de bord employé et manager avec graphiques, gestion des équipes et des rôles, authentification JWT, le tout derrière un reverse proxy Nginx.</p>
-            <ul class="stack"><li>Next.js</li><li>Spring Boot</li><li>Nginx</li><li>JWT</li><li>Docker</li></ul>
-          </article>
-          <article class="card tilt reveal" data-tech="Python">
-            <div class="card-top"><span class="glyph mono">🩻</span><span class="tag">Epitech</span></div>
-            <h3><span lang="en">Chest X-ray classifier</span><span lang="fr">Classifieur de radiographies</span></h3>
-            <p class="sub"><span lang="en">Computer vision · NORMAL vs PNEUMONIA</span><span lang="fr">Vision par ordinateur · NORMAL ou PNEUMONIE</span></p>
-            <p lang="en">Comparing model families on chest X-rays: logistic regression with PCA, a CNN from scratch and a fine-tuned ResNet18, a ViT from scratch and a fine-tuned MobileViT with 5-fold cross-validation.</p>
-            <p lang="fr">Comparaison de familles de modèles sur des radiographies : régression logistique avec ACP, CNN de zéro et ResNet18 affiné, ViT de zéro et MobileViT affiné avec validation croisée à 5 plis.</p>
-            <ul class="stack"><li>PyTorch</li><li>ResNet</li><li>ViT</li><li>scikit-learn</li></ul>
-          </article>
-        </div>
-
-        <p class="more reveal mono"><span class="accent">+</span>
-          <span lang="en">IRC server &amp; client · contact manager in Java and C · Trello-like app in Flutter · medical records web app ·</span>
-          <span lang="fr">serveur et client IRC · gestionnaire de contacts en Java et en C · appli type Trello en Flutter · gestion de dossiers médicaux ·</span>
-          <a href="https://github.com/Aking221/Job_Board_Project" target="_blank" rel="noopener">job-board ↗</a>
-        </p>
+      <dl class="sheet mono">
+        <div><dt><span lang="en">class</span><span lang="fr">classe</span></dt><dd>Backend &amp; Infra</dd></div>
+        <div><dt><span lang="en">guild</span><span lang="fr">guilde</span></dt><dd>OVHcloud · Exchange</dd></div>
+        <div><dt><span lang="en">training</span><span lang="fr">formation</span></dt><dd>Epitech Rennes · MSc '27</dd></div>
+        <div><dt><span lang="en">languages</span><span lang="fr">langues</span></dt><dd><span lang="en">French native · English fluent</span><span lang="fr">français natif · anglais courant</span></dd></div>
+        <div><dt>status</dt><dd class="ok"><span lang="en">looking for a team · 09/2027</span><span lang="fr">cherche une équipe · 09/2027</span></dd></div>
+      </dl>
+      <h3 class="sub-h mono"><span lang="en">skill tree</span><span lang="fr">arbre de compétences</span></h3>
+      <div class="tiers" id="stack">
+        <div class="tier"><span class="t-badge">S</span><ul class="chips"><li>Python</li><li>PostgreSQL</li><li>Temporal</li><li>Docker</li><li>Kubernetes</li><li>FastAPI</li><li>Git</li><li>Linux</li></ul></div>
+        <div class="tier"><span class="t-badge">A</span><ul class="chips"><li>Celery</li><li>Redis</li><li>CDS</li><li>GitHub Actions</li><li>vSphere</li><li>Nest.js</li><li>Next.js</li><li>TypeScript</li><li>React</li><li>Flutter</li><li>MySQL</li><li>MongoDB</li><li>Nginx</li><li>WebRTC</li></ul></div>
+        <div class="tier"><span class="t-badge">B</span><ul class="chips"><li>Ollama</li><li>LoRA</li><li>PyTorch</li><li>ONNX</li><li>scikit-learn</li><li>XGBoost</li><li>pandas</li><li>NumPy</li><li>Numba</li><li>Java</li><li>Spring Boot</li><li>PHP</li></ul></div>
       </div>
-    </section>
+      <h3 class="sub-h mono"><span lang="en">passive traits</span><span lang="fr">traits passifs</span></h3>
+      <ul class="traits">
+        <li><b><span lang="en">Autonomy</span><span lang="fr">Autonomie</span></b><span lang="en">searches before asking</span><span lang="fr">cherche avant de demander</span></li>
+        <li><b>Docs</b><span lang="en">writes it down, every time</span><span lang="fr">documente, à chaque fois</span></li>
+        <li><b><span lang="en">Fast learner</span><span lang="fr">Apprend vite</span></b><span lang="en">curious by default</span><span lang="fr">curieux par défaut</span></li>
+        <li><b><span lang="en">Bilingual</span><span lang="fr">Bilingue</span></b><span lang="en">at ease presenting in French and English</span><span lang="fr">à l'aise à l'oral en français et en anglais</span></li>
+      </ul>
+    </article>
 
-    <!-- ═════════════ JOURNEY ═════════════ -->
-    <section class="section" id="experience">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <p class="kicker mono"><span class="accent">02</span> / <span lang="en">journey</span><span lang="fr">parcours</span></p>
-          <h2><span lang="en"><span class="mono small-code">git log --graph</span> of my career.</span><span lang="fr"><span class="mono small-code">git log --graph</span> de mon parcours.</span></h2>
-        </header>
+    <!-- 2 · OVHCLOUD -->
+    <article class="place" id="ovh" data-node="ovh" style="--c:#22e1ff">
+      <p class="kicker mono">02 · <span lang="en">main quest · 2026 — 2027</span><span lang="fr">quête principale · 2026 — 2027</span></p>
+      <h2><span lang="en">A source of truth for OVHcloud's Exchange infrastructure</span><span lang="fr">Une source de vérité pour l'infrastructure Exchange d'OVHcloud</span></h2>
+      <p class="lead" lang="en">OVHcloud is Europe's leading cloud provider, and that means a lot of machines. As a Software Engineer apprentice in the Exchange team, I'm building <b>one place that knows every asset and how it connects</b>: servers, IPs, networks, VMs, load balancers, domains and the services they carry.</p>
+      <p class="lead" lang="fr">OVHcloud est le premier cloud européen : ça fait beaucoup de machines. Software Engineer en alternance dans l'équipe Exchange, je construis <b>un seul endroit qui connaît chaque ressource et ses liens</b> : serveurs, IP, réseaux, VM, load balancers, domaines et les services qu'ils portent.</p>
 
-        <ol class="gitlog">
-          <li class="reveal head">
-            <div class="rail" aria-hidden="true"><i></i></div>
-            <div class="commit">
-              <p class="meta mono"><span class="hash">a7f3c21</span> <span class="ref">(HEAD -&gt; main, tag: ovhcloud)</span> <span class="date"><span lang="en">Sept. 2026 — Sept. 2027</span><span lang="fr">sept. 2026 — sept. 2027</span></span></p>
-              <h3>Software Engineer <span class="at">@ OVHcloud</span></h3>
-              <p class="sub"><span lang="en">Apprenticeship · Exchange team</span><span lang="fr">Alternance · équipe Exchange</span></p>
-              <p lang="en">Designing the team's CMDB: the source of truth linking servers, IPs, networks and services, fed from the OVHcloud API and vSphere. Python services on PostgreSQL, workflows orchestrated with Temporal, deployed on Kubernetes through CI/CD on CDS, architecture documented in ADRs for the SRE team.</p>
-              <p lang="fr">Conception de la CMDB de l'équipe : la source de vérité qui relie serveurs, IP, réseaux et services, alimentée par l'API OVHcloud puis vSphere. Services Python sur PostgreSQL, workflows orchestrés avec Temporal, déployés sur Kubernetes via la CI/CD CDS, architecture documentée en ADR pour l'équipe SRE.</p>
-              <ul class="stack small"><li>Python</li><li>PostgreSQL</li><li>Temporal</li><li>Kubernetes</li><li>CDS</li><li>vSphere</li></ul>
-            </div>
-          </li>
-          <li class="reveal">
-            <div class="rail" aria-hidden="true"><i></i></div>
-            <div class="commit">
-              <p class="meta mono"><span class="hash">5e19b0d</span> <span class="ref">(tag: hackathon-datalab)</span> <span class="date"><span lang="en">Nov. 2025</span><span lang="fr">nov. 2025</span></span></p>
-              <h3><span lang="en">🏆 Winner</span><span lang="fr">🏆 Lauréat</span> <span class="at">@ DataLab hackathon, Élysée</span></h3>
-              <p lang="en">Hospitalisation prediction: the best predictions among 100+ teams.</p>
-              <p lang="fr">Prédiction des hospitalisations : les meilleures prédictions parmi plus de 100 équipes.</p>
-            </div>
-          </li>
-          <li class="reveal">
-            <div class="rail" aria-hidden="true"><i></i></div>
-            <div class="commit">
-              <p class="meta mono"><span class="hash">c42e8fa</span> <span class="ref">(tag: etayage)</span> <span class="date"><span lang="en">Jan. — Aug. 2025</span><span lang="fr">janv. — août 2025</span></span></p>
-              <h3><span lang="en">Full-stack Developer</span><span lang="fr">Développeur fullstack</span> <span class="at">@ Etayage</span></h3>
-              <p class="sub"><span lang="en">Apprenticeship</span><span lang="fr">Alternance</span></p>
-              <p lang="en">Web applications in Nest.js and Flutter, API integration, Bash automation of internal processes, containerised deployments with Docker.</p>
-              <p lang="fr">Applications web en Nest.js et Flutter, intégration d'API, automatisation des processus internes en Bash, conteneurisation et déploiement avec Docker.</p>
-            </div>
-          </li>
-          <li class="reveal branch">
-            <div class="rail" aria-hidden="true"><i></i></div>
-            <div class="commit">
-              <p class="meta mono"><span class="hash">9b0a113</span> <span class="ref">(tag: epitech)</span> <span class="date">2024 — 2027</span></p>
-              <h3>MSc <span lang="en">in Computer Science</span><span lang="fr">Informatique</span> <span class="at">@ Epitech Rennes</span></h3>
-              <p class="sub"><span lang="en">Work-study: 9 weeks in company, 1 week at school</span><span lang="fr">Alternance : 9 semaines en entreprise, 1 semaine à l'école</span></p>
-            </div>
-          </li>
-          <li class="reveal">
-            <div class="rail" aria-hidden="true"><i></i></div>
-            <div class="commit">
-              <p class="meta mono"><span class="hash">71d2ce4</span> <span class="ref">(tag: cse)</span> <span class="date"><span lang="en">June — July 2024</span><span lang="fr">juin — juil. 2024</span></span></p>
-              <h3><span lang="en">Full-stack Developer</span><span lang="fr">Développeur fullstack</span> <span class="at">@ CSE</span></h3>
-              <p class="sub"><span lang="en">Internship</span><span lang="fr">Stage</span></p>
-              <p lang="en">A web application to manage topography equipment, front-end and back-end.</p>
-              <p lang="fr">Application web de gestion du matériel topographique, front-end et back-end.</p>
-            </div>
-          </li>
-          <li class="reveal">
-            <div class="rail" aria-hidden="true"><i></i></div>
-            <div class="commit">
-              <p class="meta mono"><span class="hash">3fa90e7</span> <span class="ref">(tag: kty)</span> <span class="date"><span lang="en">July — Sept. 2023</span><span lang="fr">juil. — sept. 2023</span></span></p>
-              <h3><span lang="en">Intern</span><span lang="fr">Stagiaire</span> <span class="at">@ KTY Consulting</span></h3>
-              <p lang="en">Maintenance and improvement of a billing database, data-management automation.</p>
-              <p lang="fr">Maintenance et amélioration d'une base de données de facturation, automatisation de la gestion des données.</p>
-            </div>
-          </li>
-          <li class="reveal root">
-            <div class="rail" aria-hidden="true"><i></i></div>
-            <div class="commit">
-              <p class="meta mono"><span class="hash">0000001</span> <span class="ref">(root)</span> <span class="date">2022 — 2024</span></p>
-              <h3>DST <span lang="en">in Computer Science</span><span lang="fr">Informatique</span> <span class="at">@ École Supérieure Polytechnique</span></h3>
-              <p class="sub mono">Initial commit.</p>
-            </div>
-          </li>
-        </ol>
+      <figure class="cmdb box" aria-label="CMDB graph">
+        <div class="box-head mono"><span class="lights"><i></i><i></i><i></i></span>cmdb · asset graph <span class="live">● sync</span></div>
+        <svg viewBox="0 0 460 420" id="cmdb" role="img">
+          <g class="c-edges">
+            <line data-a="svc" data-b="vm" x1="230" y1="70" x2="110" y2="170"/>
+            <line data-a="svc" data-b="lb" x1="230" y1="70" x2="350" y2="170"/>
+            <line data-a="svc" data-b="dom" x1="230" y1="70" x2="230" y2="160"/>
+            <line data-a="lb" data-b="ip" x1="350" y1="170" x2="360" y2="290"/>
+            <line data-a="dom" data-b="ip" x1="230" y1="160" x2="360" y2="290"/>
+            <line data-a="vm" data-b="srv" x1="110" y1="170" x2="100" y2="300"/>
+            <line data-a="lb" data-b="srv" x1="350" y1="170" x2="100" y2="300"/>
+            <line data-a="srv" data-b="vrack" x1="100" y1="300" x2="230" y2="360"/>
+            <line data-a="ip" data-b="vrack" x1="360" y1="290" x2="230" y2="360"/>
+            <line data-a="srv" data-b="ip" x1="100" y1="300" x2="360" y2="290"/>
+          </g>
+          <g class="c-packets" id="cmdb-packets"></g>
+          <g class="c-nodes mono">
+            <g data-id="svc" class="core"><circle cx="230" cy="70" r="38"/><text x="230" y="68">Exchange</text><text x="230" y="82" class="s">service</text></g>
+            <g data-id="vm"><circle cx="110" cy="170" r="26"/><text x="110" y="174">VM</text></g>
+            <g data-id="lb"><circle cx="350" cy="170" r="26"/><text x="350" y="174">LB</text></g>
+            <g data-id="dom"><circle cx="230" cy="160" r="26"/><text x="230" y="164">DNS</text></g>
+            <g data-id="srv"><circle cx="100" cy="300" r="38"/><text x="100" y="298">dedicated</text><text x="100" y="312" class="s">server</text></g>
+            <g data-id="ip"><circle cx="360" cy="290" r="26"/><text x="360" y="294">IP</text></g>
+            <g data-id="vrack"><circle cx="230" cy="360" r="30"/><text x="230" y="364">vRack</text></g>
+          </g>
+        </svg>
+        <figcaption class="mono"><span lang="en">hover an asset: everything that depends on it lights up</span><span lang="fr">survole une ressource : tout ce qui en dépend s'allume</span></figcaption>
+      </figure>
+
+      <ol class="steps">
+        <li><span class="mono n">01</span><div><h3 lang="en">Model the infrastructure</h3><h3 lang="fr">Modéliser l'infrastructure</h3><p lang="en">Asset types and their relations, designed so that <i>“what breaks if this vRack goes down?”</i> has an answer.</p><p lang="fr">Les types de ressources et leurs relations, pensés pour que <i>« qu'est-ce qui tombe si ce vRack tombe ? »</i> ait une réponse.</p></div></li>
+        <li><span class="mono n">02</span><div><h3 lang="en">Choose with evidence</h3><h3 lang="fr">Choisir sur des faits</h3><p lang="en">Benchmarked open-source CMDB tools against a PostgreSQL + Temporal design, then built a proof of concept and a demo on real data.</p><p lang="fr">Benchmark d'outils CMDB open source face à une conception PostgreSQL + Temporal, puis un POC et une démo sur données réelles.</p></div></li>
+        <li><span class="mono n">03</span><div><h3 lang="en">Keep it in sync</h3><h3 lang="fr">La tenir à jour</h3><p lang="en">Temporal workflows pull from the OVHcloud API, then vSphere, into Python services backed by PostgreSQL, deployed on Kubernetes through CI/CD on CDS.</p><p lang="fr">Des workflows Temporal lisent l'API OVHcloud, puis vSphere, et alimentent des services Python adossés à PostgreSQL, déployés sur Kubernetes via la CI/CD CDS.</p></div></li>
+        <li><span class="mono n">04</span><div><h3 lang="en">Hand it over</h3><h3 lang="fr">La transmettre</h3><p lang="en">Architecture documented in ADRs so the SRE team can own and run it.</p><p lang="fr">Architecture documentée en ADR pour que l'équipe SRE puisse la reprendre et l'exploiter.</p></div></li>
+      </ol>
+
+      <div class="pipeline mono" aria-label="Data pipeline">
+        <div class="pl"><span>source</span>OVHcloud API</div><i class="arrow"></i>
+        <div class="pl"><span>source</span>vSphere</div><i class="arrow"></i>
+        <div class="pl hl"><span>orchestrate</span>Temporal</div><i class="arrow"></i>
+        <div class="pl"><span>services</span>Python</div><i class="arrow"></i>
+        <div class="pl hl2"><span>store</span>PostgreSQL</div><i class="arrow"></i>
+        <div class="pl"><span>run</span>Kubernetes · CDS</div><i class="arrow"></i>
+        <div class="pl ok"><span>owner</span>SRE team</div>
       </div>
-    </section>
+    </article>
 
-    <!-- ═════════════ STACK ═════════════ -->
-    <section class="section" id="stack">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <p class="kicker mono"><span class="accent">03</span> / stack</p>
-          <h2><span lang="en">The <em>toolbox</em>.</span><span lang="fr">La <em>boîte à outils</em>.</span></h2>
-          <p class="section-note"><span lang="en">Hover a project above and its tools light up here.</span><span lang="fr">Survole un projet plus haut : ses outils s'allument ici.</span></p>
-        </header>
-        <div class="stack-grid">
-          <div class="reveal"><h3>backend/</h3><ul class="stack"><li>Python</li><li>FastAPI</li><li>Quart</li><li>Poetry</li><li>Nest.js</li><li>Express.js</li><li>REST / OpenAPI</li><li>Java</li><li>PHP</li></ul></div>
-          <div class="reveal"><h3>infra/</h3><ul class="stack"><li>Docker</li><li>Kubernetes</li><li>Temporal</li><li>Celery</li><li>GitHub Actions</li><li>CDS</li><li>Linux</li><li>vSphere</li><li>WebRTC</li><li>Nginx</li></ul></div>
-          <div class="reveal"><h3>data/</h3><ul class="stack"><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Redis</li><li>CMDB</li></ul></div>
-          <div class="reveal"><h3>ai-ml/</h3><ul class="stack"><li>Ollama</li><li>LoRA</li><li>scikit-learn</li><li>XGBoost</li><li>NumPy</li><li>Numba</li><li>pandas</li><li>PyTorch</li><li>ONNX</li></ul></div>
-          <div class="reveal"><h3>frontend/</h3><ul class="stack"><li>React</li><li>Next.js</li><li>TypeScript</li><li>Flutter</li><li>Spring Boot</li></ul></div>
-          <div class="reveal"><h3>practices/</h3><ul class="stack"><li>Agile</li><li><span lang="en">Code review</span><span lang="fr">Revue de code</span></li><li>ADR</li><li><span lang="en">Tests first</span><span lang="fr">Tests d'abord</span></li><li>🇫🇷 <span lang="en">native</span><span lang="fr">natif</span></li><li>🇬🇧 <span lang="en">fluent</span><span lang="fr">courant</span></li></ul></div>
-        </div>
-      </div>
-    </section>
+    <!-- 3 · PROJECTS -->
+    <article class="place" id="quests" data-node="quests" style="--c:#9b5cff">
+      <p class="kicker mono">03 · <span lang="en">side quests</span><span lang="fr">quêtes annexes</span></p>
+      <h2><span lang="en">Things I've built</span><span lang="fr">Ce que j'ai construit</span></h2>
 
-    <!-- ═════════════ TERMINAL ═════════════ -->
-    <section class="section" id="terminal">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <p class="kicker mono"><span class="accent">04</span> / terminal</p>
-          <h2><span lang="en">Ask the <em>shell</em>.</span><span lang="fr">Demande au <em>shell</em>.</span></h2>
-          <p class="section-note"><span lang="en">A real little shell. Try <code>help</code>, <code>projects</code>, <code>cat gateway</code>… or <code>sudo hire-me</code>.</span><span lang="fr">Un vrai petit shell. Essaie <code>help</code>, <code>projects</code>, <code>cat gateway</code>… ou <code>sudo hire-me</code>.</span></p>
-        </header>
-        <div class="term reveal" id="term">
-          <div class="term-head mono"><span class="lights"><i></i><i></i><i></i></span><span>abdou@rennes: ~</span><span class="term-size">zsh · 80×24</span></div>
-          <div class="term-body mono" id="term-body" aria-live="polite"></div>
-          <form class="term-input mono" id="term-form" autocomplete="off">
-            <label for="term-in"><span class="ps1">abdou@rennes</span>:<span class="accent-2">~</span>$</label>
-            <input id="term-in" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command" />
-          </form>
-          <div class="term-chips mono" id="term-chips">
-            <button type="button">help</button><button type="button">whoami</button><button type="button">projects</button><button type="button">cat impactcv</button><button type="button">experience</button><button type="button">sudo hire-me</button>
-          </div>
-        </div>
-      </div>
-    </section>
+      <section class="proj feature" data-tech="FastAPI PostgreSQL Celery Redis Next.js TypeScript WebRTC Ollama Docker">
+        <p class="tag mono"><span lang="en">team project · 2026</span><span lang="fr">projet d'équipe · 2026</span></p>
+        <h3>ImpactCV</h3>
+        <p class="sub"><span lang="en">AI career assistant</span><span lang="fr">Assistant de carrière IA</span></p>
+        <p lang="en">Reads a candidate's CV, finds matching job offers, writes tailored applications and trains the candidate with a real-time voice interview.</p>
+        <p lang="fr">Lit le CV d'un candidat, trouve les offres qui lui correspondent, rédige des candidatures sur mesure et l'entraîne avec un entretien vocal en temps réel.</p>
+        <figure class="box diagram" aria-label="ImpactCV architecture">
+          <div class="box-head mono"><span class="lights"><i></i><i></i><i></i></span>architecture <span class="live">● live</span></div>
+          <svg viewBox="0 0 420 350" role="img" id="arch">
+            <g class="edges">
+              <path id="e1" d="M110 60 H160"/><path id="e2" d="M260 60 H310"/><path id="e3" d="M210 82 V128"/>
+              <path id="e4" d="M190 172 L110 218"/><path id="e5" d="M210 172 V218"/><path id="e6" d="M230 172 L310 218"/>
+              <path id="e7" d="M210 262 V296"/><path id="e8" d="M75 262 C75 300 120 318 150 318"/>
+            </g>
+            <g class="packets" id="packets"></g>
+            <g class="nodes mono">
+              <g data-node="web"><rect x="10" y="38" width="100" height="44" rx="10"/><text x="60" y="65">Next.js</text></g>
+              <g data-node="api" class="hl"><rect x="160" y="38" width="100" height="44" rx="10"/><text x="210" y="65">FastAPI</text></g>
+              <g data-node="voice"><rect x="310" y="38" width="100" height="44" rx="10"/><text x="360" y="65">Voice · RTC</text></g>
+              <g data-node="agents"><rect x="150" y="128" width="120" height="44" rx="10"/><text x="210" y="155">Agents</text></g>
+              <g data-node="llm"><rect x="20" y="218" width="110" height="44" rx="10"/><text x="75" y="245">LLM router</text></g>
+              <g data-node="jobs"><rect x="155" y="218" width="110" height="44" rx="10"/><text x="210" y="245">Celery</text></g>
+              <g data-node="pdf"><rect x="290" y="218" width="110" height="44" rx="10"/><text x="345" y="245">Typst · PDF</text></g>
+              <g data-node="db" class="db"><rect x="150" y="296" width="120" height="44" rx="10"/><text x="210" y="323">PostgreSQL</text></g>
+            </g>
+          </svg>
+        </figure>
+        <ul class="bullets">
+          <li lang="en"><b>CV studio</b> · import PDF or Word, edit right on a live preview, rendered with Typst</li>
+          <li lang="fr"><b>Studio CV</b> · import PDF ou Word, édition directement sur l'aperçu, rendu avec Typst</li>
+          <li lang="en"><b>Voice interview</b> · real-time conversation over WebRTC, resumable, with a debrief</li>
+          <li lang="fr"><b>Entretien vocal</b> · conversation temps réel en WebRTC, reprise possible, avec un bilan</li>
+          <li lang="en"><b>Resilient AI</b> · multi-provider LLMs with fallbacks and a fine-tuned local model</li>
+          <li lang="fr"><b>IA résiliente</b> · plusieurs fournisseurs LLM avec replis, et un modèle local affiné</li>
+          <li lang="en"><b>Privacy by design</b> · data export, account deletion, automatic purge (GDPR)</li>
+          <li lang="fr"><b>RGPD dès la conception</b> · export, suppression du compte, purge automatique</li>
+        </ul>
+        <ul class="chips"><li>FastAPI</li><li>PostgreSQL</li><li>Celery</li><li>Redis</li><li>Next.js</li><li>TypeScript</li><li>WebRTC</li><li>Ollama</li><li>Docker</li></ul>
+      </section>
 
-    <!-- ═════════════ CONTACT ═════════════ -->
-    <section class="section contact" id="contact">
-      <div class="contact-glow" aria-hidden="true"></div>
-      <div class="wrap reveal">
-        <p class="kicker mono"><span class="accent">05</span> / contact</p>
-        <h2 class="huge"><span lang="en">Let's build something <em>reliable</em>.</span><span lang="fr">Construisons quelque chose de <em>fiable</em>.</span></h2>
-        <p class="lead"><span lang="en">Looking for a backend or infrastructure engineer from September 2027? I'd be glad to talk.</span><span lang="fr">Vous cherchez un ingénieur backend ou infrastructure pour septembre 2027 ? Parlons-en.</span></p>
-        <div class="email-row">
-          <a class="email mono" href="mailto:abdou-aziz-daback.ba@epitech.eu">abdou-aziz-daback.ba@epitech.eu</a>
-          <button class="pill" id="copy-email" type="button" data-email="abdou-aziz-daback.ba@epitech.eu"><span class="copy-label"><span lang="en">Copy</span><span lang="fr">Copier</span></span><span class="copied-label"><span lang="en">Copied ✓</span><span lang="fr">Copié ✓</span></span></button>
-        </div>
-        <div class="actions center">
-          <a class="btn primary magnetic" href="mailto:abdou-aziz-daback.ba@epitech.eu"><span lang="en">Send an email</span><span lang="fr">Envoyer un e-mail</span><span aria-hidden="true">→</span></a>
-          <a class="btn magnetic" href="https://linkedin.com/in/abdou-aziz-dabackba" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a class="btn magnetic" href="https://github.com/Aking221" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
+      <div class="grid2">
+        <section class="proj" data-tech="Python Ollama">
+          <p class="tag mono"><span lang="en">personal</span><span lang="fr">perso</span></p>
+          <h3>Gateway</h3>
+          <p class="sub"><span lang="en">Privacy-first LLM gateway</span><span lang="fr">Passerelle LLM qui protège les données</span></p>
+          <p lang="en">A local proxy between my tools and LLM providers. It scans the whole context for sensitive data before anything leaves the machine, classifies each request with a local model, applies a policy and routes it. It logs metadata, never content.</p>
+          <p lang="fr">Un proxy local entre mes outils et les fournisseurs de LLM. Il cherche les données sensibles dans tout le contexte avant que rien ne quitte la machine, classe chaque requête avec un modèle local, applique une politique et l'oriente. Il journalise des métadonnées, jamais le contenu.</p>
+          <div class="flow mono" aria-hidden="true"><span>request</span>→<span>scan</span>→<span>classify</span>→<span>policy</span>→<span class="ok">route</span></div>
+          <ul class="chips"><li>Python</li><li>Ollama</li><li>OpenAI API</li><li>Anthropic API</li></ul>
+        </section>
+        <section class="proj" data-tech="Python">
+          <p class="tag mono"><span lang="en">personal</span><span lang="fr">perso</span></p>
+          <h3>Carnet</h3>
+          <p class="sub"><span lang="en">Notes from LLM conversations</span><span lang="fr">Des notes tirées des conversations LLM</span></p>
+          <p lang="en">Turns explanations from LLM conversations into short, linked Markdown notes, one concept per note, with spaced-repetition review. Relevant notes are added to new prompts instead of resending the whole history.</p>
+          <p lang="fr">Transforme les explications reçues dans les conversations avec des LLM en notes Markdown courtes et liées, une notion par note, avec révision espacée. Les notes utiles sont ajoutées aux nouveaux prompts au lieu de renvoyer tout l'historique.</p>
+          <div class="flow mono" aria-hidden="true"><span>[[graph]]</span><span>[[topological-sort]]</span><span>[[kahn]]</span></div>
+          <ul class="chips"><li>Python</li><li>Markdown</li><li><span lang="en">Spaced repetition</span><span lang="fr">Révision espacée</span></li></ul>
+        </section>
+        <section class="proj" data-tech="PyTorch ONNX Docker">
+          <p class="tag mono">Epitech</p>
+          <h3>Crash &amp; Learn</h3>
+          <p class="sub"><span lang="en">Reinforcement learning · autonomous racing</span><span lang="fr">Apprentissage par renforcement · course autonome</span></p>
+          <p lang="en">Teaching agents to drive in an F1TENTH simulator: features and rewards per driver, policies exported to ONNX, agents verified exactly as in the tournament, contracts checked in CI.</p>
+          <p lang="fr">Apprendre à des agents à piloter dans un simulateur F1TENTH : features et récompenses par pilote, politiques exportées en ONNX, agents vérifiés comme au tournoi, contrats vérifiés en CI.</p>
+          <ul class="chips"><li>PyTorch</li><li>ONNX</li><li>Gym</li><li>TensorBoard</li><li>Docker</li></ul>
+        </section>
+        <section class="proj" data-tech="Next.js Spring Boot Nginx Docker">
+          <p class="tag mono">Epitech</p>
+          <h3>Time Manager</h3>
+          <p class="sub"><span lang="en">Work-time tracking for teams</span><span lang="fr">Suivi du temps de travail en équipe</span></p>
+          <p lang="en">Clock-in and clock-out, employee and manager dashboards, team and role management, JWT authentication, behind an Nginx reverse proxy.</p>
+          <p lang="fr">Pointage, tableaux de bord employé et manager, gestion des équipes et des rôles, authentification JWT, derrière un reverse proxy Nginx.</p>
+          <ul class="chips"><li>Next.js</li><li>Spring Boot</li><li>Nginx</li><li>JWT</li><li>Docker</li></ul>
+        </section>
       </div>
-    </section>
+      <p class="more mono">+ <span lang="en">chest X-ray classifier (CNN, ResNet, ViT) · IRC server &amp; client · contact manager in Java and C · Trello-like app in Flutter ·</span><span lang="fr">classifieur de radiographies (CNN, ResNet, ViT) · serveur et client IRC · gestionnaire de contacts en Java et en C · appli type Trello en Flutter ·</span> <a href="https://github.com/Aking221/Job_Board_Project" target="_blank" rel="noopener">job-board ↗</a></p>
+    </article>
+
+    <!-- 4 · HACKATHONS -->
+    <article class="place" id="arena" data-node="arena" style="--c:#b6ff3b">
+      <p class="kicker mono">04 · <span lang="en">the arena</span><span lang="fr">l'arène</span></p>
+      <h2><span lang="en">Hackathons: two boss fights, two podiums</span><span lang="fr">Hackathons : deux boss, deux podiums</span></h2>
+      <section class="proj fight win" data-tech="Python pandas scikit-learn XGBoost">
+        <div class="medal">🏆<b>1<sup><span lang="en">st</span><span lang="fr">er</span></sup></b><small>/ 100+</small></div>
+        <p class="tag mono">DataLab · Élysée · <span lang="en">Nov. 2025</span><span lang="fr">nov. 2025</span></p>
+        <h3><span lang="en">Hospitalisation prediction</span><span lang="fr">Prédiction des hospitalisations</span></h3>
+        <p lang="en">A complete preprocessing and analysis pipeline with a hybrid XGBoost + Random Forest model. Best of more than 100 teams.</p>
+        <p lang="fr">Un pipeline complet de prétraitement et d'analyse, avec un modèle hybride XGBoost + Random Forest. Meilleur projet sur plus de 100 équipes.</p>
+        <ul class="chips"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>XGBoost</li></ul>
+      </section>
+      <section class="proj fight" data-tech="Python NumPy Numba">
+        <div class="medal">🥉<b>3<sup><span lang="en">rd</span><span lang="fr">e</span></sup></b><small>/ 92</small></div>
+        <p class="tag mono">Kaggle · Niels Bohr Institute · <span lang="en">Nov. 2026</span><span lang="fr">nov. 2026</span></p>
+        <h3><span lang="en">QEC decoder for the <code>[[18,4,4]]</code> quantum code</span><span lang="fr">Décodeur QEC pour le code quantique <code>[[18,4,4]]</code></span></h3>
+        <p lang="en">Team FRode. A beam maximum-likelihood decoder written from scratch with NumPy and Numba. No randomness: identical predictions on macOS arm64 and Linux x86_64, with 3, 10 or 48 threads.</p>
+        <p lang="fr">Équipe FRode. Un décodeur par faisceau du maximum de vraisemblance, écrit de zéro avec NumPy et Numba. Aucun hasard : mêmes prédictions sur macOS arm64 et Linux x86_64, avec 3, 10 ou 48 threads.</p>
+        <ul class="chips"><li>Python</li><li>NumPy</li><li>Numba</li><li>Stim</li></ul>
+        <a class="ext mono" href="https://github.com/GeranLeDev/QEC_Decoder_Hakathon_2026" target="_blank" rel="noopener"><span lang="en">source code ↗</span><span lang="fr">code source ↗</span></a>
+      </section>
+    </article>
+
+    <!-- 5 · JOURNEY -->
+    <article class="place" id="journey" data-node="journey" style="--c:#ffb547">
+      <p class="kicker mono">05 · <span lang="en">the journey · ≈ 4,000 km north</span><span lang="fr">le voyage · ≈ 4 000 km au nord</span></p>
+      <h2><span lang="en">From Dakar to Rennes</span><span lang="fr">De Dakar à Rennes</span></h2>
+      <ol class="timeline">
+        <li class="now"><span class="mono when">09 · 2027</span><div><h3><span lang="en">Next level: ?</span><span lang="fr">Niveau suivant : ?</span></h3><p lang="en">MSc in hand, looking for a full-time backend or infrastructure role.</p><p lang="fr">MSc en poche, je cherche un CDI en backend ou en infrastructure.</p></div></li>
+        <li><span class="mono when">Nov. 2026</span><div><h3><span lang="en">🥉 3rd of 92 · QEC hackathon</span><span lang="fr">🥉 3e sur 92 · hackathon QEC</span></h3></div></li>
+        <li><span class="mono when">2026 — 27</span><div><h3>OVHcloud · Software Engineer</h3><p lang="en">Apprenticeship in the Exchange team: the CMDB.</p><p lang="fr">Alternance dans l'équipe Exchange : la CMDB.</p></div></li>
+        <li><span class="mono when">Nov. 2025</span><div><h3><span lang="en">🏆 DataLab hackathon winner</span><span lang="fr">🏆 Lauréat du hackathon DataLab</span></h3></div></li>
+        <li><span class="mono when">2025</span><div><h3>Etayage · <span lang="en">Full-stack Developer</span><span lang="fr">Développeur fullstack</span></h3><p lang="en">Nest.js and Flutter apps, API integration, Bash automation, Docker.</p><p lang="fr">Applis Nest.js et Flutter, intégration d'API, automatisation Bash, Docker.</p></div></li>
+        <li class="big"><span class="mono when">2024 · Rennes</span><div><h3><span lang="en">New city, new level</span><span lang="fr">Nouvelle ville, nouveau niveau</span></h3><p lang="en">Moved to France for the MSc at Epitech Rennes, in work-study: 9 weeks in company, 1 week at school.</p><p lang="fr">Arrivée en France pour le MSc d'Epitech Rennes, en alternance : 9 semaines en entreprise, 1 semaine à l'école.</p></div></li>
+        <li><span class="mono when">2024</span><div><h3>CSE · <span lang="en">internship</span><span lang="fr">stage</span></h3><p lang="en">A full-stack web app to manage topography equipment.</p><p lang="fr">Une application web fullstack de gestion du matériel topographique.</p></div></li>
+        <li><span class="mono when">2023</span><div><h3>KTY Consulting · <span lang="en">internship</span><span lang="fr">stage</span></h3><p lang="en">A billing database to maintain and improve, data work to automate.</p><p lang="fr">Une base de facturation à maintenir et améliorer, des traitements de données à automatiser.</p></div></li>
+        <li class="big"><span class="mono when">2022 — 24 · Dakar</span><div><h3><span lang="en">Where it started</span><span lang="fr">Là où tout commence</span></h3><p lang="en">DST in Computer Science at the École Supérieure Polytechnique. First real code, first real projects.</p><p lang="fr">DST Informatique à l'École Supérieure Polytechnique. Premier vrai code, premiers vrais projets.</p></div></li>
+      </ol>
+    </article>
+
+    <!-- 6 · OFF-DUTY -->
+    <article class="place" id="offduty" data-node="offduty" style="--c:#ff3dbb">
+      <p class="kicker mono">06 · <span lang="en">off-duty</span><span lang="fr">hors service</span></p>
+      <h2><span lang="en">How I recharge</span><span lang="fr">Comment je recharge</span></h2>
+      <ul class="hobbies">
+        <li><span class="h-ico" aria-hidden="true">📖</span><b>Anime &amp; manga</b><span lang="en">long story arcs, and characters who level up the hard way</span><span lang="fr">les longs arcs, et les personnages qui progressent à la dure</span></li>
+        <li><span class="h-ico" aria-hidden="true">🎮</span><b><span lang="en">Video games</span><span lang="fr">Jeux vidéo</span></b><span lang="en">problem-solving with better music — this site is a small tribute</span><span lang="fr">de la résolution de problèmes, avec une meilleure musique — ce site leur rend un petit hommage</span></li>
+        <li><span class="h-ico" aria-hidden="true">⚽</span><b>Football</b><span lang="en">team play, on and off the pitch</span><span lang="fr">le jeu collectif, sur le terrain et en dehors</span></li>
+        <li><span class="h-ico" aria-hidden="true">🏋️</span><b><span lang="en">Gym</span><span lang="fr">Muscu</span></b><span lang="en">progressive overload, like a good refactor</span><span lang="fr">la surcharge progressive, comme un bon refactor</span></li>
+        <li><span class="h-ico" aria-hidden="true">🏃</span><b><span lang="en">Running</span><span lang="fr">Course à pied</span></b><span lang="en">where the best debugging ideas show up</span><span lang="fr">là où arrivent les meilleures idées de debug</span></li>
+      </ul>
+    </article>
+
+    <!-- 7 · CONTACT -->
+    <article class="place" id="contact" data-node="contact" style="--c:#22ffa8">
+      <p class="kicker mono">07 · <span lang="en">join the party</span><span lang="fr">rejoindre l'équipe</span></p>
+      <h2><span lang="en">Looking for a backend or infrastructure engineer from September 2027?</span><span lang="fr">Vous cherchez un ingénieur backend ou infrastructure pour septembre 2027 ?</span></h2>
+      <p class="lead"><span lang="en">I'd be glad to talk.</span><span lang="fr">Parlons-en.</span></p>
+      <div class="email-row">
+        <a class="email mono" href="mailto:abdou-aziz-daback.ba@epitech.eu">abdou-aziz-daback.ba@epitech.eu</a>
+        <button class="hbtn mono" id="copy-email" type="button"><span class="copy-label"><span lang="en">copy</span><span lang="fr">copier</span></span><span class="copied-label">✓</span></button>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="mailto:abdou-aziz-daback.ba@epitech.eu"><span lang="en">Send an email</span><span lang="fr">Envoyer un e-mail</span> →</a>
+        <a class="btn" href="https://linkedin.com/in/abdou-aziz-dabackba" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/Aking221" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <p class="mono tip"><span lang="en">tip: open the terminal (<kbd>T</kbd>) and run</span><span lang="fr">astuce : ouvre le terminal (<kbd>T</kbd>) et lance</span> <code>sudo hire-me</code></p>
+    </article>
+
+    <footer class="foot mono">© 2026 Abdou Aziz Daback Ba · <span lang="en">hand-made with three.js</span><span lang="fr">fait main avec three.js</span></footer>
   </main>
 
-  <!-- ═════════════ STATUS BAR ═════════════ -->
-  <footer class="statusbar mono">
-    <div class="wrap statusbar-inner">
-      <span class="sb-ok"><i></i><span lang="en">all systems operational</span><span lang="fr">tous les systèmes opérationnels</span></span>
-      <span class="sb-item">Rennes <span id="clock">--:--</span></span>
-      <span class="sb-item"><span lang="en">uptime since</span><span lang="fr">en service depuis</span> 2022</span>
-      <span class="sb-item">p50 <span id="latency">12</span>ms</span>
-      <span class="sb-right">© 2026 Abdou Aziz Daback Ba · <span lang="en">hand-written · three.js</span><span lang="fr">écrit à la main · three.js</span></span>
-    </div>
-  </footer>
-
-  <!-- ═════════════ COMMAND PALETTE ═════════════ -->
-  <div class="palette" id="palette" hidden>
-    <div class="palette-backdrop" data-close></div>
-    <div class="palette-box" role="dialog" aria-modal="true" aria-label="Command palette">
-      <div class="palette-search"><span class="mono accent">›</span><input id="palette-in" type="text" autocomplete="off" spellcheck="false" placeholder="Type a command…" /><kbd>esc</kbd></div>
-      <ul class="palette-list" id="palette-list" role="listbox"></ul>
-    </div>
+  <!-- ═════════════ TERMINAL (fenêtre déplaçable) ═════════════ -->
+  <div class="term" id="term" hidden role="dialog" aria-label="Terminal">
+    <div class="term-head mono" id="term-drag"><span class="lights"><i></i><i></i><i></i></span><span>abdou@rennes: ~</span><button class="pbtn" id="term-close" type="button" aria-label="Close terminal">✕</button></div>
+    <div class="term-body mono" id="term-body" aria-live="polite"></div>
+    <form class="term-input mono" id="term-form" autocomplete="off">
+      <label for="term-in"><span class="ps1">abdou@rennes</span>:<span class="cy">~</span>$</label>
+      <input id="term-in" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command" />
+    </form>
+    <div class="term-chips mono" id="term-chips"><button type="button">help</button><button type="button">whoami</button><button type="button">goto ovh</button><button type="button">projects</button><button type="button">hobbies</button><button type="button">sudo hire-me</button></div>
   </div>
 
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
   <script src="main.js" defer></script>
-  <script type="module" src="globe.js"></script>
+  <script type="module" src="world.js"></script>
 </body>
 </html>
