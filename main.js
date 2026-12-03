@@ -196,7 +196,13 @@
     if (!story.paused && !document.hidden) {
       story.el += dt;
       segs.children[story.i].firstChild.style.width = Math.min(100, story.el / dur() * 100) + '%';
-      if (story.el >= dur()) { if (story.i < STORY.length - 1) storyGo(story.i + 1); else setPaused(true); }
+      if (story.el >= dur() && !story.wait) {
+        if (story.i < STORY.length - 1) {
+          // Coupe sur le temps : on attend le prochain temps fort de la musique (au plus 0,9 s)
+          var from = story.i, next = function () { story.wait = false; if (story.on && story.i === from && !story.paused) storyGo(from + 1); };
+          if (window.Music && Music.on && Music.onBeat) { story.wait = true; Music.onBeat(next, 900); } else next();
+        } else setPaused(true);
+      }
     }
     requestAnimationFrame(storyTick);
   }

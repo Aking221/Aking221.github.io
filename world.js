@@ -1686,6 +1686,7 @@ function start() {
   applyLook(); updateEnv();
   function frame() {
     const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+    const beat = window.Music && Music.level ? Music.level() : 0;   // les colonnes de lumière battent sur les basses
     const k = reduce ? 1 : 1 - Math.pow(0.004, dt);
     if (Math.abs(todGoal - tod) > 1e-3) {
       tod += Math.sign(todGoal - tod) * Math.min(Math.abs(todGoal - tod), (reduce ? 10 : 0.6) * dt);
@@ -1718,7 +1719,7 @@ function start() {
       const o = byId[n.id];
       o.hover += (o.hoverGoal - o.hover) * Math.min(1, dt * 10);
       const lit = o.hover + (focused === n.id ? 0.8 : 0);
-      o.beacon.material.uniforms.uA.value = ((focused && focused !== n.id ? 0.08 : 0.2) + lit * 0.3) * (1 + S.night * 0.6);
+      o.beacon.material.uniforms.uA.value = ((focused && focused !== n.id ? 0.08 : 0.2) + lit * 0.3) * (1 + S.night * 0.6) * (1 + beat * (focused === n.id || !focused ? 0.9 : 0.3));
       o.beacon.material.uniforms.uT.value = reduce ? 0 : t;
       proj.copy(o.world).setY(n.lh).project(camera);
       const vis = proj.z < 1 && Math.abs(proj.x) < 1.15 && Math.abs(proj.y) < 1.15;
