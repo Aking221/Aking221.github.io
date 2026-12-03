@@ -76,6 +76,7 @@
     if (window.World) World.focus(id);
     panelOffset();
     history.replaceState(null, '', '#' + id);
+    document.dispatchEvent(new CustomEvent('ui:open', { detail: { id: id } }));
   }
   function close() {
     if (!active) return;
@@ -84,6 +85,7 @@
     $$('.minimap button').forEach(function (b) { b.classList.remove('active'); });
     if (window.World) { World.home(); World.setOffset(0, 0); }
     history.replaceState(null, '', location.pathname);
+    document.dispatchEvent(new CustomEvent('ui:close', { detail: {} }));
   }
   function step(d) { var i = ORDER.indexOf(active); open(ORDER[(i + d + ORDER.length) % ORDER.length]); }
   document.addEventListener('world:pick', function (e) { if (e.detail.id) open(e.detail.id); else close(); });
@@ -223,7 +225,7 @@
   // ── E-mail et horloges ────────────────────────
   var EMAIL = 'abdou-aziz-daback.ba@epitech.eu';
   function copyEmail() {
-    var ok = function () { toast(t('Email copied ✓', 'E-mail copié ✓')); var b = $('#copy-email'); b.classList.add('copied'); setTimeout(function () { b.classList.remove('copied'); }, 1800); };
+    var ok = function () { document.dispatchEvent(new CustomEvent('ui:hire', { detail: {} })); toast(t('Email copied ✓', 'E-mail copié ✓')); var b = $('#copy-email'); b.classList.add('copied'); setTimeout(function () { b.classList.remove('copied'); }, 1800); };
     if (navigator.clipboard) navigator.clipboard.writeText(EMAIL).then(ok, function () { toast(EMAIL); }); else toast(EMAIL);
   }
   $('#copy-email').addEventListener('click', copyEmail);
@@ -280,11 +282,11 @@
       '<span class="o-acc">Carnet</span> — LLM conversations → linked Markdown notes (personal)\n  one concept per note · spaced repetition · notes injected into new prompts',
       '<span class="o-acc">Carnet</span> — conversations LLM → notes Markdown liées (perso)\n  une notion par note · révision espacée · notes réinjectées dans les prompts'); },
     qec: function () { return t(
-      '<span class="o-acc">QEC decoder</span> — 🥉 3rd out of 92 teams (team FRode, Nov. 2026)\n  beam maximum-likelihood decoder for the [[18,4,4]] qLDPC code, NumPy + Numba\n  source: <a href="https://github.com/GeranLeDev/QEC_Decoder_Hakathon_2026" target="_blank" rel="noopener">github.com/GeranLeDev/QEC_Decoder_Hakathon_2026</a>',
-      '<span class="o-acc">QEC decoder</span> — 🥉 3e sur 92 équipes (équipe FRode, nov. 2026)\n  décodeur par faisceau du maximum de vraisemblance pour le code qLDPC [[18,4,4]], NumPy + Numba\n  source : <a href="https://github.com/GeranLeDev/QEC_Decoder_Hakathon_2026" target="_blank" rel="noopener">github.com/GeranLeDev/QEC_Decoder_Hakathon_2026</a>'); },
+      '<span class="o-acc">QEC decoder</span> — 3rd out of 92 teams (team FRode, Nov. 2026)\n  beam maximum-likelihood decoder for the [[18,4,4]] qLDPC code, NumPy + Numba\n  source: <a href="https://github.com/GeranLeDev/QEC_Decoder_Hakathon_2026" target="_blank" rel="noopener">github.com/GeranLeDev/QEC_Decoder_Hakathon_2026</a>',
+      '<span class="o-acc">QEC decoder</span> — 3e sur 92 équipes (équipe FRode, nov. 2026)\n  décodeur par faisceau du maximum de vraisemblance pour le code qLDPC [[18,4,4]], NumPy + Numba\n  source : <a href="https://github.com/GeranLeDev/QEC_Decoder_Hakathon_2026" target="_blank" rel="noopener">github.com/GeranLeDev/QEC_Decoder_Hakathon_2026</a>'); },
     datalab: function () { return t(
-      '<span class="o-acc">Hospitalisation prediction</span> — 🏆 winner, DataLab hackathon (Élysée, Nov. 2025)\n  preprocessing pipeline + hybrid XGBoost / Random Forest · 100+ teams',
-      '<span class="o-acc">Prédiction des hospitalisations</span> — 🏆 lauréat, hackathon DataLab (Élysée, nov. 2025)\n  pipeline de prétraitement + modèle hybride XGBoost / Random Forest · 100+ équipes'); }
+      '<span class="o-acc">Hospitalisation prediction</span> — winner, DataLab hackathon (Élysée, Nov. 2025)\n  preprocessing pipeline + hybrid XGBoost / Random Forest · 100+ teams',
+      '<span class="o-acc">Prédiction des hospitalisations</span> — lauréat, hackathon DataLab (Élysée, nov. 2025)\n  pipeline de prétraitement + modèle hybride XGBoost / Random Forest · 100+ équipes'); }
   };
   var COMMANDS = {
     help: function () { return t(
@@ -304,16 +306,17 @@
     origin: function () { return t(
       '<span class="o-acc">Dakar</span> (SN) ─────── ≈ 4,000 km north ───────▶ <span class="o-acc">Rennes</span> (FR)\n  2022  first real code at the École Supérieure Polytechnique\n  2024  moved to France for the MSc at Epitech Rennes\n  now   building infrastructure at OVHcloud\n<span class="o-muted">Dakar ' + hhmm('Africa/Dakar') + ' · Rennes ' + hhmm('Europe/Paris') + '</span>',
       '<span class="o-acc">Dakar</span> (SN) ─────── ≈ 4 000 km au nord ───────▶ <span class="o-acc">Rennes</span> (FR)\n  2022  premier vrai code à l\'École Supérieure Polytechnique\n  2024  arrivée en France pour le MSc d\'Epitech Rennes\n  now   je construis de l\'infrastructure chez OVHcloud\n<span class="o-muted">Dakar ' + hhmm('Africa/Dakar') + ' · Rennes ' + hhmm('Europe/Paris') + '</span>'); },
-    hobbies: function () { return t('📖 anime &amp; manga\n🎮 video games\n⚽ football\n🏋️ gym\n🏃 running', '📖 anime &amp; manga\n🎮 jeux vidéo\n⚽ football\n🏋️ muscu\n🏃 course à pied'); },
+    hobbies: function () { return t('&gt; anime &amp; manga\n&gt; video games\n&gt; football\n&gt; gym\n&gt; running', '&gt; anime &amp; manga\n&gt; jeux vidéo\n&gt; football\n&gt; muscu\n&gt; course à pied'); },
     contact: function () { return 'email     <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>\nlinkedin  <a href="https://linkedin.com/in/abdou-aziz-dabackba" target="_blank" rel="noopener">linkedin.com/in/abdou-aziz-dabackba</a>\ngithub    <a href="https://github.com/Aking221" target="_blank" rel="noopener">github.com/Aking221</a>'; },
     lang: function () { toggleLang(); return t('language → English', 'langue → français'); },
     classic: function () { setClassic(!isClassic()); return t('view switched', 'vue changée'); },
     pwd: function () { return '/home/abdou'; },
     date: function () { return new Date().toString(); },
     echo: function (a) { return esc(a.join(' ')); },
-    neofetch: function () { return '<span class="o-acc">   ⬡⬡⬡   </span>  <span class="o-acc">abdou</span>@<span class="o-acc">rennes</span>\n<span class="o-acc">  ⬡ ◉ ⬡  </span>  class   Backend &amp; Infra\n<span class="o-acc">   ⬡⬡⬡   </span>  guild   OVHcloud · Exchange\n            origin  Dakar → Rennes\n            loot    🏆 DataLab · 🥉 QEC 3/92'; },
+    neofetch: function () { return '<span class="o-acc">   ⬡⬡⬡   </span>  <span class="o-acc">abdou</span>@<span class="o-acc">rennes</span>\n<span class="o-acc">  ⬡ ◉ ⬡  </span>  class   Backend &amp; Infra\n<span class="o-acc">   ⬡⬡⬡   </span>  guild   OVHcloud · Exchange\n            origin  Dakar → Rennes\n            loot    DataLab #1 · QEC 3/92'; },
     sudo: function (a) {
       if (a[0] === 'hire-me' || a[0] === 'hire') {
+        document.dispatchEvent(new CustomEvent('ui:hire', { detail: {} }));
         setTimeout(function () { closeTerm(); open('contact'); }, 1500);
         return t('[sudo] password for recruiter: ********\n<span class="o-acc">✓ permission granted.</span> Flying to contact…', '[sudo] mot de passe de recruteur : ********\n<span class="o-acc">✓ accès accordé.</span> Direction contact…');
       }
@@ -333,6 +336,7 @@
   function run(raw) {
     var line = raw.trim(); ps1(line); if (!line) return;
     hist.push(line); hIdx = hist.length;
+    document.dispatchEvent(new CustomEvent('ui:cmd', { detail: { line: line } }));
     var parts = line.split(/\s+/), fn = COMMANDS[parts[0].toLowerCase()];
     if (fn) { var out = fn(parts.slice(1)); if (out) print(out); }
     else print('<span class="o-err">' + esc(parts[0]) + ': ' + t('command not found', 'commande introuvable') + '</span> <span class="o-muted">(help)</span>');
