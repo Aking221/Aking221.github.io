@@ -21,7 +21,7 @@ const NODES = [
   { id: 'me', color: '#4f8fd8', pos: [0, 0, 0], r: 2.3, en: 'Abdou', fr: 'Abdou', ken: 'who I am', kfr: 'qui je suis', lh: 3.9 },
   { id: 'ovh', color: '#3f74c9', pos: [-5.5, 0.5, -9.5], r: 3.1, en: 'OVHcloud', fr: 'OVHcloud', ken: 'now · 2026 — 27', kfr: "aujourd'hui · 2026 — 27", lh: 4.6 },
   { id: 'quests', color: '#8a6cc0', pos: [6.5, 0.2, -8.5], r: 2.4, en: 'Projects', fr: 'Projets', ken: 'what I build', kfr: 'ce que je construis', lh: 3.6 },
-  { id: 'arena', color: '#d6a23e', pos: [11, -0.2, 0.5], r: 2.1, en: 'Hackathons', fr: 'Hackathons', ken: '1st · 3rd of 92', kfr: '1er · 3e sur 92', lh: 3.4 },
+  { id: 'arena', color: '#d6a23e', pos: [11, -0.2, 0.5], r: 2.1, en: 'Hackathons', fr: 'Hackathons', ken: 'two podiums', kfr: 'deux podiums', lh: 3.4 },
   { id: 'journey', color: '#d9734e', pos: [-11, 0.1, 0.5], r: 2.3, en: 'Dakar → Rennes', fr: 'Dakar → Rennes', ken: 'the path', kfr: 'le parcours', lh: 4.0 },
   { id: 'offduty', color: '#d65f5a', pos: [-5.5, -0.3, 9.5], r: 2.1, en: 'Discipline', fr: 'Discipline', ken: 'gym · running · football', kfr: 'muscu · course · foot', lh: 3.4 },
   { id: 'contact', color: '#3f9f78', pos: [6.5, 0, 9.5], r: 2.1, en: 'Contact', fr: 'Contact', ken: 'next chapter', kfr: 'prochain chapitre', lh: 3.2 }
@@ -586,7 +586,7 @@ const BUILD = {
     cup.add(wire);
     const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.28, 0), new THREE.MeshBasicMaterial({ color: c }));
     gem.position.y = 2.55; n.inner.add(gem);
-    const m1 = new THREE.Mesh(new THREE.CircleGeometry(0.62, 48), new THREE.MeshBasicMaterial({ map: medalTexture('#1', '100+ teams', '#d9734e'), side: THREE.DoubleSide, transparent: true }));
+    const m1 = new THREE.Mesh(new THREE.CircleGeometry(0.62, 48), new THREE.MeshBasicMaterial({ map: medalTexture('3rd', 'national', '#d9734e'), side: THREE.DoubleSide, transparent: true }));
     const m2 = new THREE.Mesh(new THREE.CircleGeometry(0.62, 48), new THREE.MeshBasicMaterial({ map: medalTexture('3rd', 'of 92', '#e8c39e'), side: THREE.DoubleSide, transparent: true }));
     n.inner.add(m1, m2);
     n.update = (t) => {

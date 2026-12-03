@@ -434,3 +434,7 @@ code, kbd { font-family: var(--mono); font-size: .82em; padding: 1px 6px; border
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Lien vers la version lecture */
+.read-link { text-decoration: none; }
+.intro a.link-btn { display: block; text-decoration: none; margin-bottom: 4px; }

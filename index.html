@@ -54,6 +54,7 @@
         <button class="start" id="start-story" type="button" disabled><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> <span lang="en">Watch my story</span><span lang="fr">Voir mon histoire</span> <small class="mono">≈ 1 min</small></button>
         <button class="start ghost" id="start" type="button" disabled><span lang="en">Explore freely</span><span lang="fr">Explorer librement</span> <kbd>↵</kbd></button>
       </div>
+      <a class="link-btn mono" href="story.html"><span lang="en">prefer to scroll? read it as a story →</span><span lang="fr">tu préfères défiler ? lis-le comme un récit →</span></a>
       <button class="link-btn mono" id="intro-classic" type="button"><span lang="en">in a hurry? open the classic view →</span><span lang="fr">pressé ? ouvrir la vue classique →</span></button>
     </div>
   </div>
@@ -67,6 +68,7 @@
     <div class="hud-actions">
       <span class="avail mono"><i></i><span lang="en">open to work · 09/2027</span><span lang="fr">dispo en CDI · 09/2027</span></span>
       <button class="hbtn mono story-btn" id="story-open" type="button" title="Story (S)"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span lang="en">my story</span><span lang="fr">mon histoire</span></button>
+      <a class="hbtn mono read-link" href="story.html" title="Scroll version"><span lang="en">read</span><span lang="fr">lecture</span> →</a>
       <button class="hbtn mono" id="term-open" type="button" title="Terminal (T)">&gt;_</button>
       <button class="hbtn mono" id="lang-toggle" type="button" aria-label="Switch language"><span lang="en">FR</span><span lang="fr">EN</span></button>
       <button class="hbtn mono" id="view-toggle" type="button"><span class="v-world"><span lang="en">classic view</span><span lang="fr">vue classique</span></span><span class="v-classic"><span lang="en">3D world</span><span lang="fr">monde 3D</span></span></button>
@@ -120,7 +122,7 @@
       <p class="lead"><span lang="en">I started coding in Dakar and I now build infrastructure at <b>OVHcloud</b> in France, while finishing my MSc at <b>Epitech Rennes</b>. I like systems that map the real world precisely, run reliably, and are documented well enough to hand over.</span><span lang="fr">J'ai commencé à coder à Dakar et je construis aujourd'hui de l'infrastructure chez <b>OVHcloud</b>, en France, en finissant mon MSc à <b>Epitech Rennes</b>. J'aime les systèmes qui décrivent le réel avec précision, tournent de façon fiable et sont assez documentés pour être transmis.</span></p>
       <div class="stats">
         <div><b><svg class="ic" aria-hidden="true"><use href="#i-medal"/></svg> <span data-count="3">3</span><small><span lang="en">rd</span><span lang="fr">e</span></small>/92</b><span lang="en">quantum decoder hackathon</span><span lang="fr">hackathon de décodage quantique</span></div>
-        <div><b><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> #<span data-count="1">1</span>/100+</b><span lang="en">DataLab hackathon, Élysée</span><span lang="fr">hackathon DataLab, Élysée</span></div>
+        <div><b><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span data-count="3">3</span><small><span lang="en">rd prize</span><span lang="fr">e prix</span></small></b><span lang="en">national hackathon, Élysée</span><span lang="fr">hackathon national, Élysée</span></div>
         <div><b>≈<span data-count="4000">4000</span> km</b><span lang="en">from Dakar to Rennes</span><span lang="fr">de Dakar à Rennes</span></div>
         <div><b><span data-count="4">4</span></b><span lang="en">companies so far</span><span lang="fr">entreprises jusqu'ici</span></div>
       </div>
@@ -289,12 +291,13 @@
       <p class="kicker mono">04 · <span lang="en">competition</span><span lang="fr">compétition</span></p>
       <h2><span lang="en">Hackathons: two challenges, two podiums</span><span lang="fr">Hackathons : deux défis, deux podiums</span></h2>
       <section class="proj fight win" data-tech="Python pandas scikit-learn XGBoost">
-        <div class="medal"><svg class="ic big" aria-hidden="true"><use href="#i-trophy"/></svg><b>1<sup><span lang="en">st</span><span lang="fr">er</span></sup></b><small>/ 100+</small></div>
-        <p class="tag mono">DataLab · Élysée · <span lang="en">Nov. 2025</span><span lang="fr">nov. 2025</span></p>
+        <div class="medal"><svg class="ic big" aria-hidden="true"><use href="#i-trophy"/></svg><b>3<sup><span lang="en">rd</span><span lang="fr">e</span></sup></b><small><span lang="en">prize</span><span lang="fr">prix</span></small></div>
+        <p class="tag mono">Élysée · DataLab × Epitech · <span lang="en">Dec. 2025</span><span lang="fr">déc. 2025</span></p>
         <h3><span lang="en">Hospitalisation prediction</span><span lang="fr">Prédiction des hospitalisations</span></h3>
-        <p lang="en">A complete preprocessing and analysis pipeline with a hybrid XGBoost + Random Forest model. Best of more than 100 teams.</p>
-        <p lang="fr">Un pipeline complet de prétraitement et d'analyse, avec un modèle hybride XGBoost + Random Forest. Meilleur projet sur plus de 100 équipes.</p>
+        <p lang="en">National hackathon « Données publiques au service de l'intérêt général », run by the Présidence de la République's DataLab with Epitech: put public data to work for the flu vaccination strategy. 850 students from 15 campuses, final at the Palais de l'Alma. Our Epitech Rennes team took <b>3rd prize</b> with a complete preprocessing and analysis pipeline and a hybrid XGBoost + Random Forest model.</p>
+        <p lang="fr">Hackathon national « Données publiques au service de l'intérêt général », organisé par le DataLab de la Présidence de la République avec Epitech : mettre les données publiques au service de la stratégie de vaccination contre la grippe. 850 étudiants de 15 campus, finale au Palais de l'Alma. Notre équipe d'Epitech Rennes y a décroché le <b>3e prix</b>, avec un pipeline complet de prétraitement et d'analyse et un modèle hybride XGBoost + Random Forest.</p>
         <ul class="chips"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>XGBoost</li></ul>
+        <a class="ext mono" href="https://www.elysee.fr/emmanuel-macron/2025/12/02/hackathon-national-donnees-publiques-au-service-de-linteret-general" target="_blank" rel="noopener"><span lang="en">results on elysee.fr ↗</span><span lang="fr">le palmarès sur elysee.fr ↗</span></a>
       </section>
       <section class="proj fight" data-tech="Python NumPy Numba">
         <div class="medal"><svg class="ic big" aria-hidden="true"><use href="#i-medal"/></svg><b>3<sup><span lang="en">rd</span><span lang="fr">e</span></sup></b><small>/ 92</small></div>
@@ -315,7 +318,7 @@
         <li class="now"><span class="mono when">09 · 2027</span><div><h3><span lang="en">Next chapter</span><span lang="fr">Prochain chapitre</span></h3><p lang="en">MSc in hand, looking for a full-time backend or infrastructure role.</p><p lang="fr">MSc en poche, je cherche un CDI en backend ou en infrastructure.</p></div></li>
         <li><span class="mono when">Nov. 2026</span><div><h3><span lang="en">3rd of 92 · QEC hackathon</span><span lang="fr">3e sur 92 · hackathon QEC</span></h3></div></li>
         <li><span class="mono when">2026 — 27</span><div><h3>OVHcloud · Software Engineer</h3><p lang="en">Apprenticeship in the Exchange team: the CMDB.</p><p lang="fr">Alternance dans l'équipe Exchange : la CMDB.</p></div></li>
-        <li><span class="mono when">Nov. 2025</span><div><h3><span lang="en">DataLab hackathon winner</span><span lang="fr">Lauréat du hackathon DataLab</span></h3></div></li>
+        <li><span class="mono when"><span lang="en">Dec. 2025</span><span lang="fr">Déc. 2025</span></span><div><h3><span lang="en">3rd prize · national hackathon, Élysée</span><span lang="fr">3e prix · hackathon national, Élysée</span></h3></div></li>
         <li><span class="mono when">2025</span><div><h3>Etayage · <span lang="en">Full-stack Developer</span><span lang="fr">Développeur fullstack</span></h3><p lang="en">Nest.js and Flutter apps, API integration, Bash automation, Docker.</p><p lang="fr">Applis Nest.js et Flutter, intégration d'API, automatisation Bash, Docker.</p></div></li>
         <li class="big"><span class="mono when">2024 · Rennes</span><div><h3><span lang="en">New city, new start</span><span lang="fr">Nouvelle ville, nouveau départ</span></h3><p lang="en">Moved to France for the MSc at Epitech Rennes, in work-study: 9 weeks in company, 1 week at school.</p><p lang="fr">Arrivée en France pour le MSc d'Epitech Rennes, en alternance : 9 semaines en entreprise, 1 semaine à l'école.</p></div></li>
         <li><span class="mono when">2024</span><div><h3>CSE · <span lang="en">internship</span><span lang="fr">stage</span></h3><p lang="en">A full-stack web app to manage topography equipment.</p><p lang="fr">Une application web fullstack de gestion du matériel topographique.</p></div></li>

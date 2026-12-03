@@ -157,7 +157,7 @@
       when: ['2025 — 2026', '2025 — 2026'],
       title: ['Competing under pressure', 'Performer sous pression'],
       text: ['Hackathons are where I test myself against strong teams. Two events, two podiums.', 'Les hackathons, c\'est là que je me mesure à des équipes solides. Deux compétitions, deux podiums.'],
-      extra: function () { return '<span class="sx big">' + ic('trophy') + '<b>1<sup>' + t('st', 'er') + '</sup></b>/ 100+ · DataLab, Élysée</span><span class="sx big">' + ic('medal') + '<b>3<sup>' + t('rd', 'e') + '</sup></b>/ 92 · ' + t('quantum decoding', 'décodage quantique') + '</span>'; } },
+      extra: function () { return '<span class="sx big">' + ic('trophy') + '<b>3<sup>' + t('rd', 'e') + '</sup></b>' + t('prize · national hackathon, Élysée', 'prix · hackathon national, Élysée') + '</span><span class="sx big">' + ic('medal') + '<b>3<sup>' + t('rd', 'e') + '</sup></b>/ 92 · ' + t('quantum decoding', 'décodage quantique') + '</span>'; } },
     { id: 'quests', o: {}, c: '#8a6cc0',
       when: ['side projects', 'projets perso'],
       title: ['Building for real', 'Construire pour de vrai'],
@@ -398,8 +398,8 @@
       '<span class="o-acc">QEC decoder</span> — 3rd out of 92 teams (team FRode, Nov. 2026)\n  beam maximum-likelihood decoder for the [[18,4,4]] qLDPC code, NumPy + Numba\n  source: <a href="https://github.com/GeranLeDev/QEC_Decoder_Hakathon_2026" target="_blank" rel="noopener">github.com/GeranLeDev/QEC_Decoder_Hakathon_2026</a>',
       '<span class="o-acc">QEC decoder</span> — 3e sur 92 équipes (équipe FRode, nov. 2026)\n  décodeur par faisceau du maximum de vraisemblance pour le code qLDPC [[18,4,4]], NumPy + Numba\n  source : <a href="https://github.com/GeranLeDev/QEC_Decoder_Hakathon_2026" target="_blank" rel="noopener">github.com/GeranLeDev/QEC_Decoder_Hakathon_2026</a>'); },
     datalab: function () { return t(
-      '<span class="o-acc">Hospitalisation prediction</span> — winner, DataLab hackathon (Élysée, Nov. 2025)\n  preprocessing pipeline + hybrid XGBoost / Random Forest · 100+ teams',
-      '<span class="o-acc">Prédiction des hospitalisations</span> — lauréat, hackathon DataLab (Élysée, nov. 2025)\n  pipeline de prétraitement + modèle hybride XGBoost / Random Forest · 100+ équipes'); }
+      '<span class="o-acc">Hospitalisation prediction</span> — 3rd prize, national hackathon (Élysée DataLab × Epitech, Dec. 2025)\n  public data for the flu vaccination strategy · 850 students, 15 campuses\n  preprocessing pipeline + hybrid XGBoost / Random Forest\n  results: <a href="https://www.elysee.fr/emmanuel-macron/2025/12/02/hackathon-national-donnees-publiques-au-service-de-linteret-general" target="_blank" rel="noopener">elysee.fr</a>',
+      '<span class="o-acc">Prédiction des hospitalisations</span> — 3e prix, hackathon national (DataLab de l\'Élysée × Epitech, déc. 2025)\n  données publiques et stratégie de vaccination contre la grippe · 850 étudiants, 15 campus\n  pipeline de prétraitement + modèle hybride XGBoost / Random Forest\n  palmarès : <a href="https://www.elysee.fr/emmanuel-macron/2025/12/02/hackathon-national-donnees-publiques-au-service-de-linteret-general" target="_blank" rel="noopener">elysee.fr</a>'); }
   };
   var COMMANDS = {
     help: function () { return t(
@@ -426,7 +426,7 @@
     pwd: function () { return '/home/abdou'; },
     date: function () { return new Date().toString(); },
     echo: function (a) { return esc(a.join(' ')); },
-    neofetch: function () { return '<span class="o-acc">   ⬡⬡⬡   </span>  <span class="o-acc">abdou</span>@<span class="o-acc">rennes</span>\n<span class="o-acc">  ⬡ ◉ ⬡  </span>  role    Backend &amp; Infra\n<span class="o-acc">   ⬡⬡⬡   </span>  team    OVHcloud · Exchange\n            origin  Dakar → Rennes\n            podiums DataLab #1 · QEC 3/92'; },
+    neofetch: function () { return '<span class="o-acc">   ⬡⬡⬡   </span>  <span class="o-acc">abdou</span>@<span class="o-acc">rennes</span>\n<span class="o-acc">  ⬡ ◉ ⬡  </span>  role    Backend &amp; Infra\n<span class="o-acc">   ⬡⬡⬡   </span>  team    OVHcloud · Exchange\n            origin  Dakar → Rennes\n            podiums Élysée 3rd · QEC 3rd/92'; },
     sudo: function (a) {
       if (a[0] === 'hire-me' || a[0] === 'hire') {
         document.dispatchEvent(new CustomEvent('ui:hire', { detail: {} }));
