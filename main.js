@@ -109,7 +109,7 @@
   var intro = $('#intro'), startBtn = $('#start'), barEl = $('#boot-bar'), worldReady = false, barDone = false;
   function maybeReady() {
     if (!(worldReady && barDone)) return;
-    startBtn.disabled = false;
+    startBtn.disabled = false; $('#start-story').disabled = false;
     $('#boot').textContent = t('world ready', 'monde prêt');
   }
   (function fill() {
@@ -129,21 +129,134 @@
     var id = location.hash.slice(1);
     if (ALIAS[id]) setTimeout(function () { open(id); }, reduce ? 0 : 1600);
   });
+  $('#start-story').addEventListener('click', function () { startWorld(); setTimeout(storyStart, reduce ? 0 : 1300); });
   $('#intro-classic').addEventListener('click', function () { setClassic(true); });
   document.addEventListener('world:ready', function () { worldReady = true; maybeReady(); });
   function noWorld() { if (!worldReady) { setClassic(true, false); $('#view-toggle').hidden = true; } }
   document.addEventListener('world:unavailable', noWorld);
   setTimeout(function () { if (!worldReady && !isClassic()) noWorld(); }, 12000);
 
+  // ═════════════ MON HISTOIRE ═════════════
+  // Une visite guidée : la caméra va d'îlot en îlot, un chapitre par étape.
+  var ic = function (n) { return '<svg class="ic" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; };
+  var STORY = [
+    { id: 'journey', o: { turn: -0.5, zoom: 0.8 }, c: '#ffb547',
+      when: ['2022 · Dakar', '2022 · Dakar'],
+      title: ['It starts in Dakar', 'Tout commence à Dakar'],
+      text: ['A DST in Computer Science at the École Supérieure Polytechnique. My first real code, my first real projects, and the idea that I could build things people rely on.', 'Un DST Informatique à l\'École Supérieure Polytechnique. Mon premier vrai code, mes premiers vrais projets, et l\'idée que je pouvais construire des choses sur lesquelles on compte.'] },
+    { id: 'journey', o: { turn: 0.55, zoom: 1.15, phi: 1.02 }, c: '#ffb547',
+      when: ['2024 · Rennes', '2024 · Rennes'],
+      title: ['4,000 km north', '4 000 km au nord'],
+      text: ['I moved to France for the MSc at Epitech Rennes, in work-study: nine weeks in a company, one week at school. New city, new start, same ambition.', 'Je pars en France pour le MSc d\'Epitech Rennes, en alternance : neuf semaines en entreprise, une semaine à l\'école. Nouvelle ville, nouveau départ, même ambition.'] },
+    { id: 'offduty', o: { zoom: 0.9 }, c: '#ff3dbb',
+      when: ['every week', 'chaque semaine'],
+      title: ['Discipline first', 'La discipline d\'abord'],
+      text: ['Gym, running, football. Show up, measure, push a little further, play for the team. The same habits keep me consistent in engineering.', 'Muscu, course, foot. Être là, mesurer, pousser un peu plus loin, jouer pour l\'équipe. Les mêmes habitudes me tiennent dans l\'ingénierie.'],
+      extra: function () { return '<span class="sx">' + ic('dumbbell') + t('gym', 'muscu') + '</span><span class="sx">' + ic('run') + t('running', 'course') + '</span><span class="sx">' + ic('ball') + 'football</span>'; } },
+    { id: 'arena', o: {}, c: '#b6ff3b',
+      when: ['2025 — 2026', '2025 — 2026'],
+      title: ['Competing under pressure', 'Performer sous pression'],
+      text: ['Hackathons are where I test myself against strong teams. Two events, two podiums.', 'Les hackathons, c\'est là que je me mesure à des équipes solides. Deux compétitions, deux podiums.'],
+      extra: function () { return '<span class="sx big">' + ic('trophy') + '<b>1<sup>' + t('st', 'er') + '</sup></b>/ 100+ · DataLab, Élysée</span><span class="sx big">' + ic('medal') + '<b>3<sup>' + t('rd', 'e') + '</sup></b>/ 92 · ' + t('quantum decoding', 'décodage quantique') + '</span>'; } },
+    { id: 'quests', o: {}, c: '#9b5cff',
+      when: ['side projects', 'projets perso'],
+      title: ['Building for real', 'Construire pour de vrai'],
+      text: ['ImpactCV, an AI career assistant built as a team. Gateway, a proxy that keeps sensitive data from leaving the machine. Carnet, notes distilled from LLM conversations.', 'ImpactCV, un assistant de carrière IA construit en équipe. Gateway, un proxy qui empêche les données sensibles de quitter la machine. Carnet, des notes tirées des conversations avec des LLM.'] },
+    { id: 'ovh', o: {}, c: '#22e1ff',
+      when: ['2026 — 2027 · OVHcloud', '2026 — 2027 · OVHcloud'],
+      title: ['A source of truth', 'Une source de vérité'],
+      text: ['In the Exchange team, I build the CMDB that maps servers, IPs, vRacks, VMs, load balancers and domains, kept in sync by Temporal workflows and documented so the SRE team can own it.', 'Dans l\'équipe Exchange, je construis la CMDB qui décrit serveurs, IP, vRack, VM, load balancers et domaines, synchronisée par des workflows Temporal et documentée pour que l\'équipe SRE la reprenne.'] },
+    { id: 'contact', o: { zoom: 0.95 }, c: '#22ffa8',
+      when: ['09 · 2027', '09 · 2027'],
+      title: ['The next chapter', 'Le prochain chapitre'],
+      text: ['MSc in hand, I\'m looking for a full-time backend or infrastructure role. If your team builds systems that have to be right, let\'s talk.', 'MSc en poche, je cherche un CDI en backend ou en infrastructure. Si votre équipe construit des systèmes qui doivent être justes, parlons-en.'],
+      extra: function () { return '<a class="btn primary" href="mailto:' + EMAIL + '">' + t('Send an email', 'Envoyer un e-mail') + ' →</a><a class="btn" href="https://linkedin.com/in/abdou-aziz-dabackba" target="_blank" rel="noopener">LinkedIn ↗</a>'; } }
+  ];
+  var DUR = 9000;
+  var storyEl = $('#story'), segs = $('#story-segs'), card = $('#story-card');
+  var story = { on: false, i: 0, el: 0, paused: false, last: 0 };
+  segs.innerHTML = STORY.map(function () { return '<i><b></b></i>'; }).join('');
+  function storyOffset() {
+    if (!window.World || !story.on) return;
+    if (innerWidth <= 980) World.setOffset(0, card.offsetHeight * 0.45);
+    else World.setOffset(-(card.offsetWidth + 48) / 2, 0);
+  }
+  function paintStory() {
+    var c = STORY[story.i], L = lang() === 'fr' ? 1 : 0;
+    storyEl.style.setProperty('--c', c.c);
+    $('#story-n').textContent = ('0' + (story.i + 1)).slice(-2) + ' / 0' + STORY.length;
+    $('#story-when').textContent = c.when[L];
+    $('#story-title').textContent = c.title[L];
+    $('#story-text').textContent = c.text[L];
+    $('#story-extra').innerHTML = c.extra ? c.extra() : '';
+    $('#story-more').hidden = story.i === STORY.length - 1;
+  }
+  function storyGo(i) {
+    story.i = Math.max(0, Math.min(STORY.length - 1, i)); story.el = 0;
+    var c = STORY[story.i];
+    card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
+    paintStory();
+    $$('i', segs).forEach(function (s, k) { s.firstChild.style.width = k < story.i ? '100%' : '0'; });
+    var o = {}; for (var k in c.o) o[k] = c.o[k];
+    if (innerWidth <= 980) o.zoom = (o.zoom || 1) * 1.75;
+    if (window.World) World.focus(c.id, o);
+    storyOffset();
+  }
+  function setPaused(p) {
+    story.paused = p;
+    $('#story-play').innerHTML = ic(p ? 'play' : 'pause');
+    $('#story-play').setAttribute('aria-label', p ? 'Play' : 'Pause');
+  }
+  function storyTick(now) {
+    if (!story.on) return;
+    var dt = Math.min(now - story.last, 100); story.last = now;
+    if (!story.paused && !document.hidden) {
+      story.el += dt;
+      segs.children[story.i].firstChild.style.width = Math.min(100, story.el / DUR * 100) + '%';
+      if (story.el >= DUR) { if (story.i < STORY.length - 1) storyGo(story.i + 1); else setPaused(true); }
+    }
+    requestAnimationFrame(storyTick);
+  }
+  function storyStart() {
+    if (isClassic()) setClassic(false);
+    if (!started) startWorld();
+    close(); closeTerm();
+    story.on = true; root.classList.add('story-on'); storyEl.hidden = false;
+    setPaused(!!reduce);
+    storyGo(0);
+    story.last = performance.now(); requestAnimationFrame(storyTick);
+  }
+  function storyStop() {
+    if (!story.on) return;
+    story.on = false; root.classList.remove('story-on'); storyEl.hidden = true;
+    if (window.World) { World.home(); World.setOffset(0, 0); }
+  }
+  $('#story-open').addEventListener('click', function () { if (story.on) storyStop(); else storyStart(); });
+  $('#story-prev').addEventListener('click', function () { storyGo(story.i - 1); });
+  $('#story-next').addEventListener('click', function () { if (story.i < STORY.length - 1) storyGo(story.i + 1); });
+  $('#story-play').addEventListener('click', function () { setPaused(!story.paused); });
+  $('#story-exit').addEventListener('click', storyStop);
+  $('#story-more').addEventListener('click', function () { var id = STORY[story.i].id; storyStop(); open(id); });
+  document.addEventListener('world:pick', function (e) { if (story.on && e.detail.id) storyStop(); }, true);
+  new MutationObserver(function () { if (story.on) paintStory(); }).observe(root, { attributes: true, attributeFilter: ['data-lang'] });
+  addEventListener('resize', storyOffset);
+
   // ═════════════ CLAVIER ═════════════
   addEventListener('keydown', function (e) {
     if (typing() || e.ctrlKey || e.metaKey || e.altKey) return;
     var k = e.key;
     if (!started && !isClassic() && k === 'Enter' && !startBtn.disabled) { e.preventDefault(); startBtn.click(); return; }
+    if (story.on) {
+      if (k === 'Escape') { storyStop(); return; }
+      if (k === 'ArrowRight') { $('#story-next').click(); return; }
+      if (k === 'ArrowLeft') { storyGo(story.i - 1); return; }
+      if (k === ' ') { e.preventDefault(); setPaused(!story.paused); return; }
+    }
     if (k === 'Escape') { if (!term.hidden) closeTerm(); else close(); return; }
     if (k === 't' || k === 'T') { e.preventDefault(); openTerm(); return; }
     if (isClassic() || !started) return;
-    if (/^[1-7]$/.test(k)) { open(ORDER[+k - 1]); return; }
+    if (k === 's' || k === 'S') { if (story.on) storyStop(); else storyStart(); return; }
+    if (/^[1-7]$/.test(k)) { storyStop(); open(ORDER[+k - 1]); return; }
     if (active && k === 'ArrowRight') step(1);
     if (active && k === 'ArrowLeft') step(-1);
   });
@@ -270,8 +383,8 @@
 
   var PROJECTS = {
     ovhcloud: function () { return t(
-      '<span class="o-acc">OVHcloud · Exchange team</span> — main quest (2026–2027)\n  a CMDB: one source of truth for servers, IPs, vRacks, VMs, load balancers, domains, services\n  Temporal workflows sync the OVHcloud API, then vSphere, into Python services + PostgreSQL\n  deployed on Kubernetes via CDS · documented in ADRs for the SRE team',
-      '<span class="o-acc">OVHcloud · équipe Exchange</span> — quête principale (2026–2027)\n  une CMDB : une source de vérité pour serveurs, IP, vRack, VM, load balancers, domaines, services\n  des workflows Temporal synchronisent l\'API OVHcloud, puis vSphere, vers des services Python + PostgreSQL\n  déployée sur Kubernetes via CDS · documentée en ADR pour l\'équipe SRE'); },
+      '<span class="o-acc">OVHcloud · Exchange team</span> — current role (2026–2027)\n  a CMDB: one source of truth for servers, IPs, vRacks, VMs, load balancers, domains, services\n  Temporal workflows sync the OVHcloud API, then vSphere, into Python services + PostgreSQL\n  deployed on Kubernetes via CDS · documented in ADRs for the SRE team',
+      '<span class="o-acc">OVHcloud · équipe Exchange</span> — poste actuel (2026–2027)\n  une CMDB : une source de vérité pour serveurs, IP, vRack, VM, load balancers, domaines, services\n  des workflows Temporal synchronisent l\'API OVHcloud, puis vSphere, vers des services Python + PostgreSQL\n  déployée sur Kubernetes via CDS · documentée en ADR pour l\'équipe SRE'); },
     impactcv: function () { return t(
       '<span class="o-acc">ImpactCV</span> — AI career assistant (team project, 2026)\n  CV studio · job matching · real-time voice interview · resilient LLMs · GDPR',
       '<span class="o-acc">ImpactCV</span> — assistant de carrière IA (projet d\'équipe, 2026)\n  studio CV · matching d\'offres · entretien vocal temps réel · LLM résilients · RGPD'); },
@@ -306,14 +419,14 @@
     origin: function () { return t(
       '<span class="o-acc">Dakar</span> (SN) ─────── ≈ 4,000 km north ───────▶ <span class="o-acc">Rennes</span> (FR)\n  2022  first real code at the École Supérieure Polytechnique\n  2024  moved to France for the MSc at Epitech Rennes\n  now   building infrastructure at OVHcloud\n<span class="o-muted">Dakar ' + hhmm('Africa/Dakar') + ' · Rennes ' + hhmm('Europe/Paris') + '</span>',
       '<span class="o-acc">Dakar</span> (SN) ─────── ≈ 4 000 km au nord ───────▶ <span class="o-acc">Rennes</span> (FR)\n  2022  premier vrai code à l\'École Supérieure Polytechnique\n  2024  arrivée en France pour le MSc d\'Epitech Rennes\n  now   je construis de l\'infrastructure chez OVHcloud\n<span class="o-muted">Dakar ' + hhmm('Africa/Dakar') + ' · Rennes ' + hhmm('Europe/Paris') + '</span>'); },
-    hobbies: function () { return t('&gt; anime &amp; manga\n&gt; video games\n&gt; football\n&gt; gym\n&gt; running', '&gt; anime &amp; manga\n&gt; jeux vidéo\n&gt; football\n&gt; muscu\n&gt; course à pied'); },
+    hobbies: function () { return t('discipline  gym · running · football\nunwind      anime · manga · video games', 'discipline   muscu · course · foot\ndécompresser anime · manga · jeux vidéo'); },
     contact: function () { return 'email     <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>\nlinkedin  <a href="https://linkedin.com/in/abdou-aziz-dabackba" target="_blank" rel="noopener">linkedin.com/in/abdou-aziz-dabackba</a>\ngithub    <a href="https://github.com/Aking221" target="_blank" rel="noopener">github.com/Aking221</a>'; },
     lang: function () { toggleLang(); return t('language → English', 'langue → français'); },
     classic: function () { setClassic(!isClassic()); return t('view switched', 'vue changée'); },
     pwd: function () { return '/home/abdou'; },
     date: function () { return new Date().toString(); },
     echo: function (a) { return esc(a.join(' ')); },
-    neofetch: function () { return '<span class="o-acc">   ⬡⬡⬡   </span>  <span class="o-acc">abdou</span>@<span class="o-acc">rennes</span>\n<span class="o-acc">  ⬡ ◉ ⬡  </span>  class   Backend &amp; Infra\n<span class="o-acc">   ⬡⬡⬡   </span>  guild   OVHcloud · Exchange\n            origin  Dakar → Rennes\n            loot    DataLab #1 · QEC 3/92'; },
+    neofetch: function () { return '<span class="o-acc">   ⬡⬡⬡   </span>  <span class="o-acc">abdou</span>@<span class="o-acc">rennes</span>\n<span class="o-acc">  ⬡ ◉ ⬡  </span>  role    Backend &amp; Infra\n<span class="o-acc">   ⬡⬡⬡   </span>  team    OVHcloud · Exchange\n            origin  Dakar → Rennes\n            podiums DataLab #1 · QEC 3/92'; },
     sudo: function (a) {
       if (a[0] === 'hire-me' || a[0] === 'hire') {
         document.dispatchEvent(new CustomEvent('ui:hire', { detail: {} }));

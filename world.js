@@ -18,13 +18,13 @@ function hasWebGL() {
 }
 
 const NODES = [
-  { id: 'me', color: '#22e1ff', pos: [0, 0, 0], r: 2.3, en: 'Abdou', fr: 'Abdou', ken: 'player one', kfr: 'le joueur', lh: 3.9 },
-  { id: 'ovh', color: '#22e1ff', pos: [-5.5, 0.5, -9.5], r: 3.1, en: 'OVHcloud', fr: 'OVHcloud', ken: 'main quest', kfr: 'quête principale', lh: 4.6 },
-  { id: 'quests', color: '#9b5cff', pos: [6.5, 0.2, -8.5], r: 2.4, en: 'Projects', fr: 'Projets', ken: 'side quests', kfr: 'quêtes annexes', lh: 3.6 },
+  { id: 'me', color: '#22e1ff', pos: [0, 0, 0], r: 2.3, en: 'Abdou', fr: 'Abdou', ken: 'who I am', kfr: 'qui je suis', lh: 3.9 },
+  { id: 'ovh', color: '#22e1ff', pos: [-5.5, 0.5, -9.5], r: 3.1, en: 'OVHcloud', fr: 'OVHcloud', ken: 'now · 2026 — 27', kfr: "aujourd'hui · 2026 — 27", lh: 4.6 },
+  { id: 'quests', color: '#9b5cff', pos: [6.5, 0.2, -8.5], r: 2.4, en: 'Projects', fr: 'Projets', ken: 'what I build', kfr: 'ce que je construis', lh: 3.6 },
   { id: 'arena', color: '#b6ff3b', pos: [11, -0.2, 0.5], r: 2.1, en: 'Hackathons', fr: 'Hackathons', ken: '1st · 3rd of 92', kfr: '1er · 3e sur 92', lh: 3.4 },
-  { id: 'journey', color: '#ffb547', pos: [-11, 0.1, 0.5], r: 2.3, en: 'Dakar → Rennes', fr: 'Dakar → Rennes', ken: 'the journey', kfr: 'le voyage', lh: 4.0 },
-  { id: 'offduty', color: '#ff3dbb', pos: [-5.5, -0.3, 9.5], r: 2.1, en: 'Off-duty', fr: 'Hors service', ken: 'anime · games · sport', kfr: 'anime · jeux · sport', lh: 3.4 },
-  { id: 'contact', color: '#22ffa8', pos: [6.5, 0, 9.5], r: 2.1, en: 'Contact', fr: 'Contact', ken: 'join the party', kfr: "rejoindre l'équipe", lh: 3.2 }
+  { id: 'journey', color: '#ffb547', pos: [-11, 0.1, 0.5], r: 2.3, en: 'Dakar → Rennes', fr: 'Dakar → Rennes', ken: 'the path', kfr: 'le parcours', lh: 4.0 },
+  { id: 'offduty', color: '#ff3dbb', pos: [-5.5, -0.3, 9.5], r: 2.1, en: 'Discipline', fr: 'Discipline', ken: 'gym · running · football', kfr: 'muscu · course · foot', lh: 3.4 },
+  { id: 'contact', color: '#22ffa8', pos: [6.5, 0, 9.5], r: 2.1, en: 'Contact', fr: 'Contact', ken: 'next chapter', kfr: 'prochain chapitre', lh: 3.2 }
 ];
 
 if (!hasWebGL()) emit('world:unavailable');
@@ -168,7 +168,7 @@ function start() {
   scene.add(dust);
 
   /* Îlots */
-  const hits = [], pokes = [];
+  const hits = [], updaters = [];
   const byId = {};
 
   NODES.forEach(n => {
@@ -192,82 +192,9 @@ function start() {
     const hit = new THREE.Mesh(new THREE.SphereGeometry(n.r * 1.25, 12, 8), new THREE.MeshBasicMaterial({ visible: false }));
     hit.position.y = 1.4; hit.userData.id = n.id; inner.add(hit); hits.push(hit);
 
-    const node = byId[n.id] = { ...n, grp, inner, edgeMat, ring, light, color, hover: 0, hoverGoal: 0, label: null, camera, world: new THREE.Vector3(...n.pos), pokes: [] };
+    const node = byId[n.id] = { ...n, grp, inner, edgeMat, ring, light, color, hover: 0, hoverGoal: 0, label: null, camera, world: new THREE.Vector3(...n.pos) };
     BUILD[n.id](node);
-    node.pokes.forEach(pk => pokes.push({ ...pk, id: n.id }));
   });
-
-  /* Fragments de données cachés dans le monde */
-  const SHARDS = [[0, 6.8, 0], [-18, 2.6, -16], [18, 3.2, -15], [19, 2.2, 12], [-19, 3, 13], [0, 2.4, 19]];
-  const shardHits = [];
-  const shards = SHARDS.map((p, i) => {
-    const g = new THREE.Group(); g.position.set(...p); scene.add(g);
-    const geo = new THREE.OctahedronGeometry(0.42, 0); geo.scale(0.7, 1.25, 0.7);
-    const gem = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: '#e9fbff' }));
-    gem.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: '#22e1ff' })));
-    g.add(gem); g.add(glowSprite('#22e1ff', 2.4, 0.55));
-    const h = p[1] + 2.6;
-    const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, h, 6), basic('#22e1ff', 0.28)); beam.position.y = -h / 2; g.add(beam);
-    const hit = new THREE.Mesh(new THREE.SphereGeometry(0.9, 8, 6), new THREE.MeshBasicMaterial({ visible: false })); hit.userData.shard = i; g.add(hit); shardHits.push(hit);
-    return { g, gem, taken: false, out: 0 };
-  });
-  function collect(i) {
-    const sh = shards[i]; if (!sh || sh.taken) return;
-    sh.taken = true; sh.out = 0.001; emit('world:shard', { i });
-  }
-
-  /* Le drone : garé près de l'îlot central, pilotable en mode pilote */
-  const drone = new THREE.Group(); drone.rotation.order = 'YXZ'; scene.add(drone);
-  {
-    const bodyGeo = new THREE.OctahedronGeometry(0.36, 0); bodyGeo.scale(1, 0.45, 1.3);
-    const body = new THREE.Mesh(bodyGeo, new THREE.MeshStandardMaterial({ color: '#10162e', metalness: .7, roughness: .3 }));
-    body.add(new THREE.LineSegments(new THREE.EdgesGeometry(bodyGeo), new THREE.LineBasicMaterial({ color: '#22e1ff' })));
-    drone.add(body);
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), new THREE.MeshBasicMaterial({ color: '#b6ff3b' })); eye.position.set(0, 0.02, -0.44); drone.add(eye);
-    drone.userData.rotors = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, z]) => {
-      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.03, 0.5), basic('#2a3566')); arm.position.set(x * 0.22, 0.02, z * 0.22); arm.rotation.y = Math.atan2(x, z); drone.add(arm);
-      const r = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.018, 6, 28), basic(x * z > 0 ? '#22e1ff' : '#ff3dbb')); r.rotation.x = Math.PI / 2; r.position.set(x * 0.4, 0.06, z * 0.4); drone.add(r);
-      const blade = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.01, 0.035), basic('#c9d6ff', 0.7)); blade.position.copy(r.position); drone.add(blade);
-      return blade;
-    });
-    const glow = glowSprite('#22e1ff', 1.3, 0.5); glow.position.y = -0.3; drone.add(glow);
-    const hit = new THREE.Mesh(new THREE.SphereGeometry(0.9, 8, 6), new THREE.MeshBasicMaterial({ visible: false })); hit.userData.drone = true; drone.add(hit);
-    drone.userData.hit = hit;
-  }
-  const PARK = V(3.4, 2.6, 3.6);
-  drone.position.copy(PARK);
-  const vel = V(0, 0, 0), keys = {}, joy = { x: 0, y: 0 };
-  let pilot = false, nearId = null;
-  const TRAIL = 46, trailPos = new Float32Array(TRAIL * 3);
-  for (let i = 0; i < TRAIL; i++) trailPos.set([PARK.x, PARK.y, PARK.z], i * 3);
-  const trailGeo = new THREE.BufferGeometry(); trailGeo.setAttribute('position', new THREE.BufferAttribute(trailPos, 3));
-  const trail = new THREE.Line(trailGeo, new THREE.LineBasicMaterial({ color: '#22e1ff', transparent: true, opacity: .5 })); trail.frustumCulled = false; scene.add(trail);
-
-  const MOVE = { KeyW: 1, KeyA: 1, KeyS: 1, KeyD: 1, ArrowUp: 1, ArrowDown: 1, ArrowLeft: 1, ArrowRight: 1, ShiftLeft: 1, ShiftRight: 1 };
-  const panelOpen = () => root.classList.contains('panel-open');
-  const typing = () => /input|textarea/i.test((document.activeElement || {}).tagName || '');
-  addEventListener('keydown', e => {
-    if (!pilot || typing() || panelOpen() || e.ctrlKey || e.metaKey) return;
-    if (MOVE[e.code]) { keys[e.code] = true; e.preventDefault(); lastInput = performance.now(); }
-  });
-  addEventListener('keyup', e => { keys[e.code] = false; });
-  addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
-
-  // Joystick tactile
-  const joyEl = document.getElementById('joy');
-  if (joyEl) {
-    const knob = joyEl.querySelector('i'); let jid = null, jc = null;
-    joyEl.addEventListener('pointerdown', e => { jid = e.pointerId; joyEl.setPointerCapture(jid); const r = joyEl.getBoundingClientRect(); jc = { x: r.left + r.width / 2, y: r.top + r.height / 2 }; move(e); });
-    const move = e => {
-      if (e.pointerId !== jid) return;
-      let dx = e.clientX - jc.x, dy = e.clientY - jc.y; const d = Math.hypot(dx, dy), m = 46;
-      if (d > m) { dx *= m / d; dy *= m / d; }
-      knob.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'; joy.x = dx / m; joy.y = dy / m; lastInput = performance.now();
-    };
-    joyEl.addEventListener('pointermove', move);
-    const up = e => { if (e.pointerId !== jid) return; jid = null; joy.x = joy.y = 0; knob.style.transform = ''; };
-    joyEl.addEventListener('pointerup', up); joyEl.addEventListener('pointercancel', up);
-  }
 
   /* Liens entre les îlots, avec des paquets qui circulent */
   const links = [];
@@ -338,21 +265,11 @@ function start() {
   /* Entrées : glisser, molette, pincer, survol, clic */
   const pointers = new Map(); let down = null, pinch = 0;
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
-  function aim(e) { ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera); }
   function pick(e) {
-    aim(e);
+    ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
     const h = ray.intersectObjects(hits, false)[0];
     return h ? h.object.userData.id : null;
-  }
-  // Ce qu'on peut toucher avant d'ouvrir un îlot : le drone, un fragment, un objet de l'îlot ouvert.
-  function special(e) {
-    aim(e);
-    if (ray.intersectObject(drone.userData.hit, false).length) return { drone: true };
-    const sh = ray.intersectObjects(shardHits.filter((h, i) => !shards[i].taken), false)[0];
-    if (sh) return { shard: sh.object.userData.shard };
-    const live = pokes.filter(pk => pk.id === focused || pilot);
-    for (const pk of live) if (ray.intersectObject(pk.obj, true).length) return { poke: pk };
-    return null;
   }
   canvas.addEventListener('pointerdown', e => {
     canvas.setPointerCapture(e.pointerId);
@@ -376,22 +293,16 @@ function start() {
       return;
     }
     if (e.pointerType === 'mouse') {
-      const sp = special(e), id = sp ? null : pick(e);
+      const id = pick(e);
       NODES.forEach(n => { byId[n.id].hoverGoal = n.id === id ? 1 : 0; });
-      canvas.classList.toggle('hot', !!(id || sp));
+      canvas.classList.toggle('hot', !!id);
     }
   });
   const end = e => {
     pointers.delete(e.pointerId); canvas.classList.remove('drag');
     if (down && down.moved < 6 && pointers.size === 0) {
-      const sp = special(e);
-      if (sp && sp.drone) emit('world:drone');
-      else if (sp && sp.shard !== undefined) collect(sp.shard);
-      else if (sp && sp.poke) { sp.poke.fn(); emit('world:poke', { what: sp.poke.what }); }
-      else {
-        const id = pick(e);
-        if (id) emit('world:pick', { id }); else if (focused) emit('world:pick', { id: null });
-      }
+      const id = pick(e);
+      if (id) emit('world:pick', { id }); else if (focused) emit('world:pick', { id: null });
     }
     if (pointers.size === 0) down = null;
     pinch = 0;
@@ -411,31 +322,23 @@ function start() {
       goal.radius = homeRadius(); goal.phi = 1.12; goal.theta = 0.32;
       if (reduce) Object.assign(cur, { radius: goal.radius, phi: goal.phi, theta: goal.theta });
     },
-    focus(id) {
+    focus(id, o) {
+      o = o || {};
       const n = byId[id]; if (!n) return;
       focused = id;
       goal.target.copy(n.world).add(V(0, id === 'ovh' ? 1.8 : 1.4, 0));
-      goal.radius = id === 'ovh' ? 15 : id === 'me' ? 11 : 12.5;
-      if (id !== 'me') goal.theta = Math.atan2(n.world.x, n.world.z) + 0.55;
-      goal.phi = 1.12;
-      NODES.forEach(o => byId[o.id].label.classList.toggle('dim', o.id !== id));
+      goal.radius = (id === 'ovh' ? 15 : id === 'me' ? 11 : 12.5) * (o.zoom || 1);
+      if (id !== 'me') goal.theta = Math.atan2(n.world.x, n.world.z) + 0.55 + (o.turn || 0);
+      else if (o.turn) goal.theta = 0.32 + o.turn;
+      goal.phi = o.phi || 1.12;
+      NODES.forEach(m => byId[m.id].label.classList.toggle('dim', m.id !== id));
       if (reduce) { cur.target.copy(goal.target); Object.assign(cur, { radius: goal.radius, phi: goal.phi, theta: goal.theta }); }
     },
     home() {
-      focused = null;
-      if (pilot) { goal.radius = 11; goal.phi = 1.08; NODES.forEach(o => byId[o.id].label.classList.remove('dim')); return; }
-      goal.target.set(0, 0.5, 0); goal.radius = homeRadius(); goal.phi = 1.12;
+      focused = null; goal.target.set(0, 0.5, 0); goal.radius = homeRadius(); goal.phi = 1.12;
       NODES.forEach(o => byId[o.id].label.classList.remove('dim'));
       if (reduce) { cur.target.copy(goal.target); Object.assign(cur, { radius: goal.radius, phi: goal.phi }); }
     },
-    setPilot(on) {
-      pilot = !!on; for (const k in keys) keys[k] = false; joy.x = joy.y = 0;
-      if (pilot) { focused = null; goal.radius = 11; goal.phi = 1.08; goal.theta = Math.atan2(drone.position.x, drone.position.z); NODES.forEach(o => byId[o.id].label.classList.remove('dim')); }
-      else { nearId = null; emit('world:near', { id: null }); this.home(); }
-      return pilot;
-    },
-    setCollected(list) { (list || []).forEach(i => { if (shards[i]) { shards[i].taken = true; shards[i].g.visible = false; } }); },
-    kick(what) { const pk = pokes.find(p => p.what === what); if (pk) pk.fn(); },
     // Décale le rendu pour laisser la place au panneau (px, en coordonnées écran).
     setOffset(x, y) { offset.gx = x; offset.gy = y; if (reduce) { offset.x = x; offset.y = y; } }
   };
@@ -446,9 +349,7 @@ function start() {
   function frame() {
     const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
     const k = reduce ? 1 : 1 - Math.pow(0.0025, dt);
-    if (started && !focused && !pilot && !reduce && performance.now() - lastInput > 5000) goal.theta += dt * 0.05;
-    updateDrone(dt, t);
-    if (pilot && !focused) goal.target.copy(drone.position);
+    if (started && !focused && !reduce && performance.now() - lastInput > 5000) goal.theta += dt * 0.05;
     cur.target.lerp(goal.target, k);
     // Chemin angulaire le plus court
     let dTheta = goal.theta - cur.theta; dTheta = Math.atan2(Math.sin(dTheta), Math.cos(dTheta));
@@ -464,16 +365,11 @@ function start() {
 
     floor.material.uniforms.uTime.value = t;
     sky.material.uniforms.uTime.value = t;
-    NODES.stars.rotation.y = t * 0.004;
     if (!reduce) {
       for (let i = 0; i < DUST; i++) { let y = dPos[i * 3 + 1] + dSpd[i] * dt; if (y > 12) y = -2; dPos[i * 3 + 1] = y; }
       dustGeo.attributes.position.needsUpdate = true;
     }
-    shards.forEach((sh, i) => {
-      if (!sh.g.visible) return;
-      sh.gem.rotation.y = t * 1.4 + i; sh.g.position.y = SHARDS[i][1] + (reduce ? 0 : Math.sin(t * 1.6 + i) * 0.2);
-      if (sh.out) { sh.out += dt * 2; sh.g.scale.setScalar(1 + sh.out * 2.5); sh.g.traverse(o => { if (o.material) { o.material.transparent = true; o.material.opacity = Math.max(0, 1 - sh.out); } }); if (sh.out >= 1) sh.g.visible = false; }
-    });
+    NODES.stars.rotation.y = t * 0.004;
 
     NODES.forEach(n => {
       const o = byId[n.id];
@@ -498,52 +394,6 @@ function start() {
       p.l.curve.getPoint(p.t, p.s.position);
     });
     composer.render(dt);
-  }
-  const tmpV = V(0, 0, 0);
-  function groundAt(x, z) {
-    let h = 2.4;
-    NODES.forEach(n => {
-      const d = Math.hypot(x - n.pos[0], z - n.pos[2]);
-      if (d < n.r + 0.8) h = Math.max(h, n.pos[1] + (n.id === 'ovh' ? 5.6 : n.id === 'me' ? 4.9 : 3.9));
-    });
-    return h;
-  }
-  function updateDrone(dt, t) {
-    const active = pilot && !panelOpen();
-    let ix = 0, iz = 0;
-    if (active) {
-      ix = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + joy.x;
-      iz = (keys.KeyS || keys.ArrowDown ? 1 : 0) - (keys.KeyW || keys.ArrowUp ? 1 : 0) + joy.y;
-    }
-    const boost = keys.ShiftLeft || keys.ShiftRight ? 1.8 : 1;
-    const s = Math.sin(cur.theta), c = Math.cos(cur.theta);
-    // Avant = vers où regarde la caméra, à plat.
-    const ax = (c * ix - s * iz) * 30 * boost, az = (-s * ix - c * iz) * 30 * boost;
-    if (pilot) {
-      vel.x += ax * dt; vel.z += az * dt;
-      const damp = Math.pow(0.12, dt); vel.x *= damp; vel.z *= damp;
-      const sp = Math.hypot(vel.x, vel.z), max = 11 * boost; if (sp > max) { vel.x *= max / sp; vel.z *= max / sp; }
-      drone.position.x += vel.x * dt; drone.position.z += vel.z * dt;
-      const R = Math.hypot(drone.position.x, drone.position.z); if (R > 34) { drone.position.x *= 34 / R; drone.position.z *= 34 / R; vel.multiplyScalar(0.5); }
-      const gy = groundAt(drone.position.x, drone.position.z) + Math.sin(t * 2.2) * 0.08;
-      drone.position.y += (gy - drone.position.y) * Math.min(1, dt * 4);
-      if (sp > 0.4) { let dy = Math.atan2(-vel.x, -vel.z) - drone.rotation.y; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); drone.rotation.y += dy * Math.min(1, dt * 6); }
-      tmpV.set(vel.x, 0, vel.z).applyAxisAngle(V(0, 1, 0), -drone.rotation.y);
-      drone.rotation.x += (tmpV.z * 0.045 - drone.rotation.x) * Math.min(1, dt * 6);
-      drone.rotation.z += (-tmpV.x * 0.045 - drone.rotation.z) * Math.min(1, dt * 6);
-      // Îlot à portée ?
-      let near = null;
-      NODES.forEach(n => { if (Math.hypot(drone.position.x - n.pos[0], drone.position.z - n.pos[2]) < n.r + 1.4) near = n.id; });
-      if (near !== nearId) { nearId = near; emit('world:near', { id: near }); }
-      shards.forEach((sh, i) => { if (!sh.taken && Math.hypot(drone.position.x - SHARDS[i][0], drone.position.z - SHARDS[i][2]) < 1.5) collect(i); });
-    } else {
-      drone.position.lerp(PARK, Math.min(1, dt * 1.5)); drone.position.y = PARK.y + (reduce ? 0 : Math.sin(t * 1.8) * 0.15);
-      drone.rotation.y += dt * 0.4; drone.rotation.x *= 0.9; drone.rotation.z *= 0.9; vel.set(0, 0, 0);
-    }
-    drone.userData.rotors.forEach((b, i) => { b.rotation.y = t * 40 * (i % 2 ? 1 : -1); });
-    trailPos.copyWithin(3, 0, (TRAIL - 1) * 3); trailPos[0] = drone.position.x; trailPos[1] = drone.position.y - 0.05; trailPos[2] = drone.position.z;
-    trailGeo.attributes.position.needsUpdate = true;
-    trail.visible = pilot;
   }
   function loop() {
     if (running) return; running = true;
@@ -599,7 +449,7 @@ const BUILD = {
       rack.add(new THREE.LineSegments(new THREE.EdgesGeometry(box.geometry), new THREE.LineBasicMaterial({ color: c, transparent: true, opacity: .5 })));
       for (let j = 0; j < 6; j++) {
         const led = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.045), new THREE.MeshBasicMaterial({ color: j % 3 === 0 ? '#b6ff3b' : c, transparent: true }));
-        led.position.set(0, -0.62 + j * 0.25, 0.315); rack.add(led); racks.push({ led, base: j % 3 === 0 ? '#b6ff3b' : c, ph: Math.random() * 10, sp: 1 + Math.random() * 4 });
+        led.position.set(0, -0.62 + j * 0.25, 0.315); rack.add(led); racks.push({ led, ph: Math.random() * 10, sp: 1 + Math.random() * 4 });
       }
       n.inner.add(rack);
     }
@@ -618,17 +468,9 @@ const BUILD = {
     // Faisceau de synchronisation qui monte du centre
     const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.6, 8), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: .45 }));
     beam.position.y = 1.4; n.inner.add(beam);
-    // Cliquer les baies lance une synchronisation : une onde, toutes les LED s'allument.
-    const wave = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.0, 64), new THREE.MeshBasicMaterial({ color: '#b6ff3b', transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
-    wave.rotation.x = -Math.PI / 2; wave.position.y = 0.32; n.inner.add(wave);
-    let syncAt = -10;
-    const rackGroup = new THREE.Group(); n.inner.children.filter(o => o.isGroup && o !== g).forEach(o => rackGroup.add(o)); n.inner.add(rackGroup);
-    n.pokes.push({ obj: rackGroup, what: 'sync', fn: () => { syncAt = performance.now() / 1000; } });
     n.update = (t, dt, lit) => {
-      const k = performance.now() / 1000 - syncAt;
-      wave.scale.setScalar(1 + Math.min(k, 1.4) * 3.2); wave.material.opacity = k < 1.4 ? (1 - k / 1.4) : 0;
-      g.rotation.y = t * 0.35 + (k < 2 ? (1 - k / 2) * k * 6 : 0);
-      racks.forEach(r => { r.led.material.opacity = k < 1.2 ? 1 : 0.35 + 0.65 * (Math.sin(t * r.sp + r.ph) > 0.2 ? 1 : 0.2); r.led.material.color.set(k < 1.2 ? '#b6ff3b' : r.base); });
+      g.rotation.y = t * 0.35;
+      racks.forEach(r => { r.led.material.opacity = 0.35 + 0.65 * (Math.sin(t * r.sp + r.ph) > 0.2 ? 1 : 0.2); });
       pk.forEach(p => { p.t = (p.t + dt * 0.6) % 1; p.m.position.lerpVectors(p.a, p.b, p.t); });
       beam.material.opacity = 0.3 + 0.2 * Math.sin(t * 3) + lit * 0.3;
     };
@@ -672,13 +514,8 @@ const BUILD = {
     const m1 = new THREE.Mesh(new THREE.CircleGeometry(0.62, 48), new THREE.MeshBasicMaterial({ map: medalTexture('#1', '100+ teams', '#ffb547'), side: THREE.DoubleSide, transparent: true }));
     const m2 = new THREE.Mesh(new THREE.CircleGeometry(0.62, 48), new THREE.MeshBasicMaterial({ map: medalTexture('3rd', 'of 92', '#b6ff3b'), side: THREE.DoubleSide, transparent: true }));
     n.inner.add(m1, m2);
-    let spinAt = -10, spin = 0;
-    n.pokes.push({ obj: cup, what: 'trophy', fn: () => { spinAt = performance.now() / 1000; } });
-    n.update = (t, dt) => {
-      const k = performance.now() / 1000 - spinAt;
-      spin += dt * (0.5 + (k < 2.5 ? (1 - k / 2.5) * 14 : 0));
-      cup.rotation.y = spin; cup.position.y = 0.25 + (k < 1 ? Math.sin(k * Math.PI) * 0.5 : 0);
-      gem.rotation.set(t, t * 1.6, 0); gem.position.y = 2.55 + Math.sin(t * 2) * 0.1;
+    n.update = (t) => {
+      cup.rotation.y = t * 0.5; gem.rotation.set(t, t * 1.6, 0); gem.position.y = 2.55 + Math.sin(t * 2) * 0.1;
       m1.position.set(Math.sin(t * 0.6) * 1.55, 1.7 + Math.sin(t * 1.2) * 0.15, Math.cos(t * 0.6) * 1.55); m1.quaternion.copy(n.camera.quaternion);
       m2.position.set(Math.sin(t * 0.6 + Math.PI) * 1.55, 1.3 + Math.cos(t * 1.2) * 0.15, Math.cos(t * 0.6 + Math.PI) * 1.55); m2.quaternion.copy(n.camera.quaternion);
     };
@@ -725,24 +562,23 @@ const BUILD = {
     const plate = new THREE.CylinderGeometry(0.28, 0.28, 0.14, 20);
     [-0.55, 0.55].forEach(x => { const p = new THREE.Mesh(plate, new THREE.MeshStandardMaterial({ color: '#1a1f3a', metalness: .8, roughness: .3 })); p.rotation.z = Math.PI / 2; p.position.x = x; db.add(p); const e = new THREE.LineSegments(new THREE.EdgesGeometry(plate), new THREE.LineBasicMaterial({ color: c })); e.rotation.z = Math.PI / 2; e.position.x = x; db.add(e); });
     const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.4, 8), new THREE.MeshBasicMaterial({ color: '#c9d2ff' })); bar.rotation.z = Math.PI / 2; db.add(bar);
-    // Manette, en volumes simples
+    // Chronomètre : la régularité
     const pad = new THREE.Group(); n.inner.add(pad);
-    const shell = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.55, 6, 16), new THREE.MeshStandardMaterial({ color: '#141933', metalness: .5, roughness: .4 })); shell.rotation.z = Math.PI / 2; pad.add(shell);
-    [[-0.22, '#22e1ff'], [0.22, c]].forEach(([x, col]) => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), new THREE.MeshBasicMaterial({ color: col })); b.position.set(x, 0.08, 0.17); pad.add(b); });
+    pad.add(new THREE.Mesh(new THREE.CircleGeometry(0.34, 40), new THREE.MeshBasicMaterial({ color: '#0b0f22', side: THREE.DoubleSide })));
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.035, 8, 48), new THREE.MeshBasicMaterial({ color: c })); pad.add(rim);
+    const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.12, 10), new THREE.MeshBasicMaterial({ color: c })); knob.position.y = 0.44; pad.add(knob);
+    for (let k = 0; k < 12; k++) { const tick = new THREE.Mesh(new THREE.BoxGeometry(0.015, k % 3 ? 0.04 : 0.08, 0.01), new THREE.MeshBasicMaterial({ color: '#c9d2ff' })); const a = k / 12 * Math.PI * 2; tick.position.set(Math.sin(a) * 0.28, Math.cos(a) * 0.28, 0.01); tick.rotation.z = -a; pad.add(tick); }
+    const hand = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.26, 0.01), new THREE.MeshBasicMaterial({ color: '#ffffff' })); hand.geometry.translate(0, 0.12, 0.02); pad.add(hand);
     // Piste de course autour de l'îlot, avec un coureur
     const track = new THREE.Mesh(new THREE.TorusGeometry(n.r * 0.98, 0.025, 6, 96), new THREE.MeshBasicMaterial({ color: c })); track.rotation.x = Math.PI / 2; track.position.y = 0.3; n.inner.add(track);
     const runner = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 8), new THREE.MeshBasicMaterial({ color: '#ffffff' })); n.inner.add(runner);
     // Un petit livre ouvert (manga) qui flotte
     const book = new THREE.Group(); n.inner.add(book);
     [-1, 1].forEach(s => { const pg = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.56), new THREE.MeshBasicMaterial({ color: '#f1f3ff', side: THREE.DoubleSide })); pg.position.x = s * 0.2; pg.rotation.y = s * 0.35; book.add(pg); });
-    let kickAt = -10;
-    n.pokes.push({ obj: ball, what: 'ball', fn: () => { kickAt = performance.now() / 1000; } });
     n.update = (t) => {
-      const k = performance.now() / 1000 - kickAt, kicked = k < 1.8;
-      ball.position.set(0.15, 0.75 + (kicked ? Math.sin(k / 1.8 * Math.PI) * 5.5 : Math.abs(Math.sin(t * 2.2)) * 1.3), 0.2);
-      ball.rotation.set(t * 2 + (kicked ? k * 14 : 0), t * 1.4, 0);
+      ball.position.set(0.15, 0.75 + Math.abs(Math.sin(t * 2.2)) * 1.3, 0.2); ball.rotation.set(t * 2, t * 1.4, 0);
       db.position.set(-0.95, 2.2 + Math.sin(t * 1.1) * 0.12, -0.6); db.rotation.set(0.3, t * 0.7, Math.sin(t) * 0.2);
-      pad.position.set(1.0, 2.0 + Math.cos(t * 1.3) * 0.12, -0.5); pad.rotation.set(0.5 + Math.sin(t) * 0.2, -t * 0.6, 0);
+      pad.position.set(1.0, 2.0 + Math.cos(t * 1.3) * 0.12, -0.5); pad.lookAt(n.camera.position); hand.rotation.z = -t * 1.6;
       book.position.set(0.1, 2.75 + Math.sin(t * 0.9) * 0.1, -1.0); book.rotation.set(-0.3, Math.sin(t * 0.5) * 0.6, 0);
       const a = t * 1.1; runner.position.set(Math.sin(a) * n.r * 0.98, 0.38, Math.cos(a) * n.r * 0.98);
     };
