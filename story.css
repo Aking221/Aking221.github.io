@@ -323,3 +323,9 @@ main { position: relative; z-index: 5; }
 .rain-rows .sep { border-top: 1px dashed var(--line-2); padding-top: 10px; margin-top: 2px; }
 @keyframes rain-bar { from { transform: scaleX(0); } }
 @media (max-width: 560px) { .rain-rows > div { grid-template-columns: 112px 1fr 58px; gap: 8px; font-size: 11px; } }
+/* Rejouer le décodeur QEC : le bouton à côté du code source */
+.replay-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 14px 0 0; }
+.replay-cta .btn { padding: 10px 16px; font-size: 13.5px; }
+.replay-cta .ext { margin-top: 0; }
+/* Barre du haut sur téléphone : quatre vues sur une ligne (« 3D » au lieu de « monde 3D ») */
+@media (max-width: 560px) { .m-hide { display: none; } .modes a, .modes .mode-on { white-space: nowrap; } }

@@ -498,6 +498,11 @@
       "cv": {
         "en": "Team FRode: beam maximum-likelihood decoder for the [[18,4,4]] qLDPC code in NumPy + Numba, bit-identical across platforms.",
         "fr": "Équipe FRode : décodeur par faisceau du maximum de vraisemblance pour le code qLDPC [[18,4,4]] en NumPy + Numba, identique au bit près d'une plateforme à l'autre."
+      },
+      "demo": "replay.html",
+      "demo_label": {
+        "en": "replay it in your browser, byte for byte",
+        "fr": "à rejouer dans le navigateur, octet pour octet"
       }
     }
   ],

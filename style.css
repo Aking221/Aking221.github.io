@@ -575,3 +575,10 @@ code, kbd { font-family: var(--mono); font-size: .82em; padding: 1px 6px; border
 .panel-open .np, .classic .np { opacity: 0; pointer-events: none; }
 @media (max-width: 560px) { .np { display: none; } }
 @media (prefers-reduced-motion: reduce) { .np img { animation: none; } }
+/* Rejouer le décodeur QEC : le bouton à côté du code source */
+.replay-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 14px 0 0; }
+.replay-cta .btn { padding: 10px 16px; font-size: 13.5px; }
+.replay-cta .ext { margin-top: 0; }
+/* Fiche ouverte : le bandeau de station se range à gauche de la fiche (et disparaît sur petit écran) */
+.panel-open .radio-toast { right: calc(min(600px, 100vw - 36px) + 40px); }
+@media (max-width: 860px) { .panel-open .radio-toast { display: none; } }

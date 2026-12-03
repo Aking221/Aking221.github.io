@@ -83,6 +83,7 @@
     if (page !== 'index') P(G.pages, '3D', t('3D world', 'Monde 3D'), t('explore the city', 'explorer la ville'), function () { go('index.html'); }, 'world monde city ville');
     if (page !== 'story') P(G.pages, '¶', t('Story, scroll version', 'Récit, version lecture'), 'story.html', function () { go('story.html'); }, 'read lecture scroll');
     if (page !== 'match') P(G.pages, '≈', 'Match', t('does my profile fit your role?', 'mon profil correspond-il à votre poste ?'), function () { go('match.html'); });
+    if (page !== 'replay') P(G.pages, '↻', t('Replay my quantum decoder', 'Rejouer mon décodeur quantique'), t('it runs in your browser, byte for byte', 'il tourne dans votre navigateur, octet pour octet'), function () { go('replay.html'); }, 'qec quantum quantique decoder décodeur hackathon replay rejouer reproductible deterministic sha');
 
     var SEC = [['me', t('Who I am', 'Qui je suis')], ['journey', 'Dakar → Rennes'], ['decisions', t('Decisions', 'Décisions')], ['ovh', 'OVHcloud · CMDB'], ['quests', t('Projects', 'Projets')], ['arena', 'Hackathons'], ['offduty', 'Discipline'], ['contact', 'Contact']];
     SEC.forEach(function (s, i) {

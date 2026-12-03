@@ -118,9 +118,10 @@ page = head + """  <script>
     <div class="top-r">
       <span class="avail mono"><i></i><span lang="en">open to work · 09/2027</span><span lang="fr">dispo en CDI · 09/2027</span></span>
       <div class="modes mono" role="group" aria-label="View">
-        <a href="index.html" class="mode-link" data-mode="world"><span lang="en">3D world</span><span lang="fr">monde 3D</span></a>
+        <a href="index.html" class="mode-link" data-mode="world"><span lang="en">3D<span class="m-hide"> world</span></span><span lang="fr"><span class="m-hide">monde </span>3D</span></a>
         <span class="mode-on"><span lang="en">read</span><span lang="fr">lecture</span></span>
         <a href="match.html" class="mode-link">match</a>
+        <a href="replay.html" class="mode-link"><span lang="en">replay</span><span lang="fr">rejouer</span></a>
       </div>
       <button class="tbtn mono" type="button" data-cmdk aria-label="Search (Ctrl K)">⌘K</button>
       <button class="tbtn mono" id="lang-toggle" type="button" aria-label="Switch language"><span lang="en">FR</span><span lang="fr">EN</span></button>

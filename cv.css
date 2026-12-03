@@ -73,3 +73,5 @@ section { margin-bottom: 3.2mm; }
   .sheet { box-shadow: none; transform: none !important; width: 210mm; min-height: 0; height: 296mm; overflow: hidden; }
   a { color: inherit; }
 }
+.demo { font-size: 7.5pt; color: var(--ink-3); margin: .6mm 0 0; }
+.demo a { color: var(--acc, #c2602a); text-decoration: none; font-weight: 700; }

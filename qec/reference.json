@@ -1,0 +1,65 @@
+{
+ "decoder": "FRode v6 (submission_template/decoder.py), Python + Numba",
+ "runs": [
+  {
+   "seed": 13,
+   "shots": 2000,
+   "bits": 16000,
+   "wrong_bits": 541,
+   "X": {
+    "sha256": "b9844c4c647929bc47ce5af4c04108e34559968b2ae4d18db265ac88233f6e56",
+    "wrong_bits": 237
+   },
+   "Z": {
+    "sha256": "af64afddee2528d12b5ebf3182d51a805acabf9aeb39b4e2329a5ff29e63dbf8",
+    "wrong_bits": 304
+   },
+   "sha256": "4dcbd1904e9442f62734210749560dbc7713cc7ecaf1adee5796c78734df908e"
+  },
+  {
+   "seed": 13,
+   "shots": 10000,
+   "bits": 80000,
+   "wrong_bits": 2649,
+   "X": {
+    "sha256": "3dfafeddc2c37ffcc6be30c8d5b909eafa16ada19c55154ba0b162b7cf38adda",
+    "wrong_bits": 1321
+   },
+   "Z": {
+    "sha256": "b099cd4a77033e0e15a52fce29b71bbed94f2dba923b888052bef710759df552",
+    "wrong_bits": 1328
+   },
+   "sha256": "1ca463664755d7e580e2402abdc39f5664291d1c7a1e8ead5f3234d3e78bf1e7"
+  },
+  {
+   "seed": 92,
+   "shots": 2000,
+   "bits": 16000,
+   "wrong_bits": 554,
+   "X": {
+    "sha256": "cb2482cb89248ca4db0e3a2067e0fcd7a772fb8124c9d4cb4b24e207eaccb0da",
+    "wrong_bits": 262
+   },
+   "Z": {
+    "sha256": "07d4fac4c4d6be588253bb23d723fcde7d7ee02b2b11d03b480f4d1dd7195ecf",
+    "wrong_bits": 292
+   },
+   "sha256": "9d5b46073dea0908995f0f20ddf9dd60def436a61f4281a8edc5fc90ee88ad35"
+  },
+  {
+   "seed": 2026,
+   "shots": 2000,
+   "bits": 16000,
+   "wrong_bits": 562,
+   "X": {
+    "sha256": "e33a5c379b267741777a26486860922d81e5ca78d0273af2d0826ce15244d3d7",
+    "wrong_bits": 308
+   },
+   "Z": {
+    "sha256": "7a650f52e5465729cd9c6e7c9da3f1fd79a15b1ac86d6840840795121c4aaba2",
+    "wrong_bits": 254
+   },
+   "sha256": "a294c42c027d98421c85d992edc2e7f57b785bced413ff653817f2c0890f3b7e"
+  }
+ ]
+}

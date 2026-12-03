@@ -60,7 +60,8 @@
       return '<div class="item"><div class="ih"><b>' + esc(x.name) + '</b><span class="mono">' + esc(L(x.kind)) + ' · ' + x.when + '</span></div><p>' + esc(L(x.cv || x.summary)) + '</p></div>';
     }).join('') + '</section>';
     main += '<section><h2>' + t('Competitions', 'Compétitions') + '</h2>' + me.competitions.map(function (x) {
-      return '<div class="item"><div class="ih"><b>' + esc(L(x.short)) + '</b><span class="mono">' + x.date.slice(0, 7).split('-').reverse().join('/') + '</span></div><p class="sub">' + esc(x.by) + '</p><p>' + esc(L(x.cv || x.summary)) + '</p></div>';
+      return '<div class="item"><div class="ih"><b>' + esc(L(x.short)) + '</b><span class="mono">' + x.date.slice(0, 7).split('-').reverse().join('/') + '</span></div><p class="sub">' + esc(x.by) + '</p><p>' + esc(L(x.cv || x.summary)) + '</p>' +
+        (x.demo ? '<p class="demo mono"><a href="' + esc(c.site.replace(/\/$/, '') + '/' + x.demo) + '">' + esc(host(c.site).replace(/\/$/, '') + '/' + x.demo) + '</a> · ' + esc(L(x.demo_label)) + '</p>' : '') + '</div>';
     }).join('') + '</section>';
 
     // Colonne latérale

@@ -5,13 +5,14 @@ Portfolio of **Abdou Aziz Daback Ba**, backend and infrastructure engineer
 
 > If I can't replay it, I don't trust it.
 
-## Four ways in
+## Five ways in
 
 | Page | What it is |
 |---|---|
 | [`index.html`](https://aking221.github.io/) | A coastal city at golden hour, built in three.js. Each district is a chapter; **Watch my story** flies the camera through nine scenes. |
 | [`story.html`](https://aking221.github.io/story.html) | The same story as a scrolling read, with a particle scene. |
 | [`match.html`](https://aking221.github.io/match.html) | Paste a job offer: every requirement is matched against evidence from my experience. |
+| [`replay.html`](https://aking221.github.io/replay.html) | My team's quantum decoder (3rd of 92), ported to JavaScript: it runs in your browser and gives the same SHA-256 fingerprint as the Python + Numba original. |
 | [`cv.html`](https://aking221.github.io/cv.html) | A printable one-page CV, in French or English, that can be tailored to an offer. |
 
 ## One source of truth
@@ -50,6 +51,21 @@ python tools/tracks.py   # after adding a song to a radio station
 - A radio (`music.js`) that tells the same story as my playlists, from +221 to +33: all 147 songs of my Apple Music favourites, in eight stations (**221 FM** mbalax, **Afro Wave**, **+596** shatta and bouyon, **+33** afro-trap, **Kickage** hard French rap and drill, **+1** US rap, **Nuvole** slow songs, **My Way** classics). Each plays the official 30-second previews, streamed straight from Apple Music with a link to each track; nothing is hosted here. Two decks run through Web Audio: songs crossfade, and when you move to another place the old station fades out muffled while the new one opens as the camera lands. The overview follows the time of day, the place beacons pulse on the bass, and in story mode each cut waits for the next beat. `tools/tracks.py` reads the song ids from the public playlist and resolves the previews with the iTunes Lookup API. <kbd>M</kbd> turns the sound off.
 - Keys: <kbd>1</kbd>–<kbd>7</kbd> places, <kbd>S</kbd> story, <kbd>N</kbd> time of day, <kbd>M</kbd> music, <kbd>T</kbd> terminal, <kbd>Ctrl</kbd> <kbd>K</kbd> search.
 - Without WebGL, the classic view shows the same content; with reduced motion, the story waits for you instead of playing on its own.
+
+## Replay
+
+`replay.html` is the proof behind the line "I only trust what I can replay".
+
+- `qec/decoder.js` is a line-by-line port of team FRode's decoder (beam maximum likelihood with a confidence cascade, [GeranLeDev/QEC_Decoder_Hakathon_2026](https://github.com/GeranLeDev/QEC_Decoder_Hakathon_2026)). The result depends only on the order in which states are created and on IEEE 754 arithmetic done in the same order, so the hash table and the number of workers change nothing.
+- `qec/model.json` holds the error model of the two official circuits (`tools/qec_export.py`, needs `stim`). The circuits come from the hackathon tools, MIT licence (`qec/LICENSE-circuits`).
+- Shots are sampled with xoshiro128** seeded by splitmix32; basis X uses the seed, basis Z the seed + 1.
+- `tools/qec_reference.py` samples the same shots, decodes them with the original Python + Numba decoder, and writes the SHA-256 of the answers to `qec/reference.json`. The page computes the same fingerprint on 1 to 8 Web Workers and compares: seeds 13, 92 and 2026 match bit for bit, 20,000 shots included.
+
+```sh
+pip install numpy==2.2.6 stim==1.16.0 numba==0.68.1
+python tools/qec_export.py
+python tools/qec_reference.py path/to/frode/submission_template/decoder.py
+```
 
 ## Contact
 

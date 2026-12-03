@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Replay it · Abdou Aziz Daback Ba</title>
+  <meta name="description" content="My team's quantum error-correction decoder (3rd of 92), ported to JavaScript, runs in your browser and gives the same answers, byte for byte, as the Python + Numba original." />
+  <meta property="og:title" content="I only trust what I can replay. Replay it. · Abdou Aziz Daback Ba" />
+  <meta property="og:description" content="A quantum decoder that runs in your browser and proves, with a SHA-256 fingerprint, that it gives the same answers on any machine." />
+  <meta property="og:image" content="https://aking221.github.io/photo.jpg" />
+  <meta name="theme-color" content="#0b0b0d" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0b0d'/><circle cx='50' cy='50' r='16' fill='%23ffa95c'/></svg>" />
+  <link rel="preload" href="fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="modulepreload" href="qec/decoder.js" />
+  <link rel="preload" href="qec/model.json" as="fetch" crossorigin />
+  <script>
+    (function () {
+      var d = document.documentElement, l = localStorage.getItem('lang');
+      if (!l) l = (navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en';
+      d.dataset.lang = l; d.lang = l;
+    })();
+  </script>
+  <link rel="stylesheet" href="story.css" />
+  <link rel="stylesheet" href="match.css" />
+  <link rel="stylesheet" href="replay.css" />
+</head>
+<body class="page-match page-replay">
+  <a class="skip" href="#lab"><span lang="en">Skip to the decoder</span><span lang="fr">Aller au décodeur</span></a>
+  <header class="top">
+    <a class="brand" href="story.html"><b>Abdou Aziz Daback Ba</b><small class="mono">backend &amp; infrastructure</small></a>
+    <div class="top-r">
+      <span class="avail mono"><i></i><span lang="en">open to work · 09/2027</span><span lang="fr">dispo en CDI · 09/2027</span></span>
+      <nav class="modes mono" aria-label="Views">
+        <a href="index.html"><span lang="en">3D<span class="m-hide"> world</span></span><span lang="fr"><span class="m-hide">monde </span>3D</span></a>
+        <a href="story.html"><span lang="en">read</span><span lang="fr">lecture</span></a>
+        <a href="match.html">match</a>
+        <span class="mode-on"><span lang="en">replay</span><span lang="fr">rejouer</span></span>
+      </nav>
+      <button class="tbtn mono" type="button" data-cmdk aria-label="Command palette">⌘K</button>
+      <button class="tbtn mono" id="lang-toggle" type="button" aria-label="Switch language"><span lang="en">FR</span><span lang="fr">EN</span></button>
+    </div>
+  </header>
+
+  <main class="m-wrap">
+    <section class="m-hero">
+      <p class="eyebrow mono"><span lang="en">QEC hackathon · Niels Bohr Institute · 3rd of 92</span><span lang="fr">hackathon QEC · Niels Bohr Institute · 3e sur 92</span></p>
+      <h1><span lang="en">I only trust what I can replay. <span class="acc">Replay it.</span></span><span lang="fr">Je ne crois que ce que je peux rejouer. <span class="acc">Rejouez-le.</span></span></h1>
+      <p class="hero-line"><span lang="en">My team's quantum decoder, ported to JavaScript, runs right here in your browser. It simulates thousands of error-correction experiments, decodes them and fingerprints its answers. Same seed, same fingerprint: on 1 or 8 workers, on your machine or mine, and the same as the Python + Numba version that placed 3rd.</span><span lang="fr">Le décodeur quantique de mon équipe, porté en JavaScript, tourne ici, dans votre navigateur. Il simule des milliers d'expériences de correction d'erreurs, les décode, puis calcule une empreinte de ses réponses. Même graine, même empreinte : sur 1 ou 8 workers, sur votre machine ou la mienne, et la même que la version Python + Numba classée 3e.</span></p>
+
+      <div class="lab box" id="lab">
+        <div class="box-head mono"><span class="lights"><i></i><i></i><i></i></span><span lang="en">FRode decoder · JavaScript</span><span lang="fr">décodeur FRode · JavaScript</span><span class="live" id="lab-state"><span lang="en">● runs in your browser</span><span lang="fr">● tourne dans votre navigateur</span></span></div>
+        <div class="lab-ctl">
+          <label class="fld"><span class="mono k"><span lang="en">seed</span><span lang="fr">graine</span></span>
+            <span class="seed-row"><input id="seed" class="mono" type="number" min="0" max="4294967295" step="1" value="13" inputmode="numeric" />
+              <span class="chips mono" id="seed-chips"><button type="button" data-seed="13">13</button><button type="button" data-seed="92">92</button><button type="button" data-seed="2026">2026</button></span></span>
+          </label>
+          <div class="fld"><span class="mono k"><span lang="en">shots per basis (X, then Z)</span><span lang="fr">tirages par base (X, puis Z)</span></span>
+            <span class="seg mono" id="shots" role="radiogroup"><button type="button" data-v="1000">1 000</button><button type="button" data-v="2000" class="on">2 000</button><button type="button" data-v="10000">10 000</button></span>
+          </div>
+          <div class="fld"><span class="mono k">workers</span>
+            <span class="seg mono" id="workers" role="radiogroup"></span>
+          </div>
+          <button class="btn primary" id="run" type="button" disabled><span lang="en">Run</span><span lang="fr">Lancer</span> →</button>
+        </div>
+
+        <div class="lab-live" id="live">
+          <div class="stats">
+            <div><span class="mono k"><span lang="en">shots decoded</span><span lang="fr">tirages décodés</span></span><b class="mono" id="st-n">0</b><small class="mono" id="st-of">/ 4 000</small></div>
+            <div><span class="mono k"><span lang="en">wrong bits</span><span lang="fr">bits faux</span></span><b class="mono" id="st-w">–</b><small class="mono" id="st-wb"></small></div>
+            <div><span class="mono k"><span lang="en">logical error rate</span><span lang="fr">taux d'erreur logique</span></span><b class="mono" id="st-ler">–</b><small class="mono"><span lang="en">≈ 0.034 at the hackathon</span><span lang="fr">≈ 0,034 au hackathon</span></small></div>
+            <div><span class="mono k"><span lang="en">time</span><span lang="fr">durée</span></span><b class="mono" id="st-t">–</b><small class="mono" id="st-rate"></small></div>
+          </div>
+          <div class="pool" id="pool" aria-hidden="true"></div>
+          <div class="casc" id="casc" aria-label="Cascade"></div>
+          <div class="fp">
+            <span class="mono k"><span lang="en">SHA-256 of the answers</span><span lang="fr">empreinte SHA-256 des réponses</span></span>
+            <code class="mono" id="fp">················································································</code>
+            <p class="verdict mono" id="verdict"><span lang="en">Press Run. Seeds 13, 92 and 2026 have a fingerprint computed with the original Python decoder.</span><span lang="fr">Appuyez sur Lancer. Les graines 13, 92 et 2026 ont une empreinte calculée avec le décodeur Python d'origine.</span></p>
+          </div>
+        </div>
+        <div class="log" id="log" hidden>
+          <table class="mono"><thead><tr><th>#</th><th><span lang="en">seed</span><span lang="fr">graine</span></th><th><span lang="en">shots</span><span lang="fr">tirages</span></th><th>workers</th><th><span lang="en">time</span><span lang="fr">durée</span></th><th><span lang="en">fingerprint</span><span lang="fr">empreinte</span></th><th></th></tr></thead><tbody id="log-rows"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="slow" id="slow">
+      <h2 class="sub-h mono"><span lang="en">one shot, in slow motion</span><span lang="fr">un tirage au ralenti</span></h2>
+      <div class="slow-intro">
+        <h3><span lang="en">What the decoder sees, and what it makes of it</span><span lang="fr">Ce que le décodeur voit, et ce qu'il en déduit</span></h3>
+        <p><span lang="en">The [[18,4,4]] code protects 4 logical qubits with 18 data qubits and 14 measurement qubits. Each round, the 14 measurements are compared with the previous round: a detector lights up when something changed. The decoder only sees those detectors. It sweeps them in time order, keeps the K most likely explanations, and adds up all those that lead to the same logical effect.</span><span lang="fr">Le code [[18,4,4]] protège 4 qubits logiques avec 18 qubits de données et 14 qubits de mesure. À chaque tour, les 14 mesures sont comparées au tour précédent : un détecteur s'allume quand quelque chose a changé. Le décodeur ne voit que ces détecteurs. Il les balaie dans l'ordre du temps, garde les K explications les plus probables, et additionne toutes celles qui mènent au même effet logique.</span></p>
+      </div>
+      <figure class="box slow-box">
+        <div class="box-head mono"><span class="lights"><i></i><i></i><i></i></span><span id="sl-title"></span><span class="live" id="sl-tier"></span></div>
+        <div class="sl-body">
+          <div class="sl-grid"><svg id="sl-grid" role="img" aria-label="Detectors"></svg><p class="cap mono"><span lang="en">the 14 measurement qubits at t = 0 … 5 · <i class="dot on"></i> lit detector · <i class="dot done"></i> explained</span><span lang="fr">les 14 qubits de mesure à t = 0 … 5 · <i class="dot on"></i> détecteur allumé · <i class="dot done"></i> expliqué</span></p></div>
+          <div class="sl-beam"><svg id="sl-beam" role="img" aria-label="Beam"></svg><p class="cap mono"><span lang="en">explanations kept in the beam, detector after detector</span><span lang="fr">explications gardées dans le faisceau, détecteur après détecteur</span></p></div>
+          <div class="sl-out">
+            <div class="classes" id="sl-classes" aria-hidden="true"></div>
+            <p class="cap mono"><span lang="en">probability of each logical effect (16 classes)</span><span lang="fr">probabilité de chaque effet logique (16 classes)</span></p>
+            <ul class="qubits mono" id="sl-qubits"></ul>
+          </div>
+        </div>
+        <div class="sl-foot">
+          <button class="btn" id="sl-play" type="button">▶ <span lang="en">Replay</span><span lang="fr">Rejouer</span></button>
+          <button class="btn" id="sl-next" type="button"><span lang="en">Next shot</span><span lang="fr">Tirage suivant</span> →</button>
+          <span class="seg mono" id="sl-basis"><button type="button" data-v="X" class="on">X</button><button type="button" data-v="Z">Z</button></span>
+        </div>
+      </figure>
+    </section>
+
+    <section class="how">
+      <h2 class="sub-h mono"><span lang="en">how it works</span><span lang="fr">comment ça marche</span></h2>
+      <ol class="steps">
+        <li><span class="mono n">01</span><div><h3><span lang="en">An error model</span><span lang="fr">Un modèle d'erreurs</span></h3><p><span lang="en">The official circuits (32 qubits, 5 rounds, SI1000 noise at p = 0.002) give about 2,470 error mechanisms: their probability, the detectors they light up and the logical qubits they flip. tools/qec_export.py writes them to qec/model.json.</span><span lang="fr">Les circuits officiels (32 qubits, 5 tours, bruit SI1000 à p = 0,002) donnent environ 2 470 mécanismes d'erreur : leur probabilité, les détecteurs qu'ils allument et les qubits logiques qu'ils retournent. tools/qec_export.py les écrit dans qec/model.json.</span></p></div></li>
+        <li><span class="mono n">02</span><div><h3><span lang="en">A beam, in a cascade</span><span lang="fr">Un faisceau, en cascade</span></h3><p><span lang="en">For each shot, sum the probability of every set of errors that explains the detectors, grouped by logical effect. A fast pass (K = 200) for every shot; if the decoder is unsure, K = 1,000 (about 17% of shots), then K = 2,000 (about 3.6%). The compute goes where it can change the answer.</span><span lang="fr">Pour chaque tirage, on somme la probabilité de tous les ensembles d'erreurs qui expliquent les détecteurs, regroupés par effet logique. Une passe rapide (K = 200) pour tous ; si le décodeur hésite, K = 1 000 (environ 17 % des tirages), puis K = 2 000 (environ 3,6 %). Le calcul va là où il peut changer la réponse.</span></p></div></li>
+        <li><span class="mono n">03</span><div><h3><span lang="en">A fingerprint, not a promise</span><span lang="fr">Une empreinte, pas une promesse</span></h3><p><span lang="en">JavaScript and Python are two different programs. If they give the same fingerprint on 20,000 shots, every addition happens in the same order, and nothing depends on the machine or the number of threads. tools/qec_reference.py produced qec/reference.json with the decoder we handed in on 13 November.</span><span lang="fr">Le JavaScript et le Python sont deux programmes différents. S'ils donnent la même empreinte sur 20 000 tirages, c'est que chaque addition se fait dans le même ordre, et que rien ne dépend de la machine ni du nombre de threads. tools/qec_reference.py a produit qec/reference.json avec le décodeur remis le 13 novembre.</span></p></div></li>
+      </ol>
+      <p class="credit"><span lang="en">The decoder is team FRode's (its code is public). The JavaScript port, this page and the cross-check are mine. The circuits come from the hackathon tools (University of Copenhagen, MIT licence).</span><span lang="fr">Le décodeur est celui de l'équipe FRode (son code est public). Le portage JavaScript, cette page et la vérification croisée sont de moi. Les circuits viennent des outils du hackathon (Université de Copenhague, licence MIT).</span></p>
+      <p class="more mono"><a href="https://github.com/Aking221/Aking221.github.io/blob/main/qec/decoder.js" target="_blank" rel="noopener"><span lang="en">read the port ↗</span><span lang="fr">lire le portage ↗</span></a> · <a href="https://github.com/GeranLeDev/QEC_Decoder_Hakathon_2026" target="_blank" rel="noopener"><span lang="en">the team's code ↗</span><span lang="fr">le code de l'équipe ↗</span></a> · <a href="qec/model.json">model.json</a> · <a href="qec/reference.json">reference.json</a></p>
+    </section>
+    <footer class="foot mono">© 2026 Abdou Aziz Daback Ba · <a href="story.html"><span lang="en">back to the story</span><span lang="fr">retour au récit</span></a> · <a href="index.html"><span lang="en">the city</span><span lang="fr">la ville</span></a></footer>
+  </main>
+
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="replay.js"></script>
+  <script src="cmdk.js" defer></script>
+</body>
+</html>
