@@ -69,7 +69,9 @@ API_BOX = """      <figure class="box api-box">
 secs = []
 for n, (aid, shp) in enumerate(ORDER, 1):
     a = arts[aid]
-    a = a.replace('<article class="place"', '<section class="chap" data-shape="%s"' % shp, 1).replace("    </article>\n", "    </section>\n")
+    a = a.replace('<article class="place"', '<section class="chap" data-shape="%s"' % shp, 1)
+    # Seule la fermeture du lieu (indentée de 4 espaces) devient </section> : les <article> imbriqués (ADR, projets) restent intacts
+    a = re.sub(r'^    </article>$', '    </section>', a, flags=re.M)
     a = re.sub(r'(<p class="kicker mono">)0\d( · )', r'\g<1>%02d\2' % n, a, count=1)
     a = a.replace(' data-node="%s"' % aid, '')
     if aid == "contact":
