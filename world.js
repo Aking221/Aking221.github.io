@@ -1237,16 +1237,20 @@ function start() {
     const fbm = (x, z) => { let s = 0, A = 0.5, f = 1; for (let o = 0; o < 5; o++) { s += A * vn(x * f, z * f); f *= 2.03; A *= 0.5; } return s / 0.97; };
     // Terrain à partir d'une fonction de hauteur : grille, normales lisses, couleur selon l'altitude et la pente
     const terrain = (xs, zs, hf, paint) => {
-      const pos = [], idx = [], NX = xs.length, NZ = zs.length;
-      for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) pos.push(xs[i], hf(xs[i], zs[j]), zs[j]);
+      const pos = [], uvs = [], idx = [], NX = xs.length, NZ = zs.length;
+      for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) { pos.push(xs[i], hf(xs[i], zs[j]), zs[j]); uvs.push(xs[i] / 9, zs[j] / 9); }
       for (let j = 0; j < NZ - 1; j++) for (let i = 0; i < NX - 1; i++) { const A = j * NX + i; idx.push(A, A + NX, A + 1, A + 1, A + NX, A + NX + 1); }
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2)); g.setIndex(idx); g.computeVertexNormals();
       const nr = g.attributes.normal, c = [];
       for (let k = 0; k < NX * NZ; k++) { const cc = paint(pos[3 * k], pos[3 * k + 1], pos[3 * k + 2], nr.getY(k)); c.push(cc.r, cc.g, cc.b); }
       g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); return g;
     };
     const range = (a, b, n) => Array.from({ length: n }, (_, i) => a + (b - a) * i / (n - 1));
-    const groundMatHD = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0 });
+    const detailTex = canvasTex(256, 256, (x, w, h) => {
+      x.fillStyle = '#d8d2c8'; x.fillRect(0, 0, w, h);
+      for (let k = 0; k < 9000; k++) { const v = dr(); x.fillStyle = v < 0.45 ? 'rgba(255,255,250,.35)' : v < 0.8 ? 'rgba(70,60,45,.22)' : 'rgba(40,60,25,.3)'; const r = 0.6 + dr() * 2.2; x.fillRect(dr() * w, dr() * h, r, r * (0.5 + dr())); }
+    }, { repeat: true });
+    const groundMatHD = new THREE.MeshStandardMaterial({ vertexColors: true, map: detailTex, roughness: 0.95, metalness: 0 });
 
     // Les Mamelles : deux collines volcaniques sculptées (ravines, replats), vertes au pied, sèches et rocheuses en haut
     const bump = (h, a) => 1 + 0.07 * Math.sin(a * 5 + h.x) + 0.05 * Math.sin(a * 11 + h.z);
@@ -1260,7 +1264,7 @@ function start() {
     };
     const prof = (h, a, r) => hillH(h, h.x + Math.cos(a) * r, h.z + Math.sin(a) * r);
     {
-      const G1 = col('#4f6634'), G2 = col('#6d7a3c'), DRY = col('#b4935f'), ROCK = col('#7e5f45'), DARK = col('#5b4636'), SAND = col('#d9bf8f');
+      const G1 = col('#34472a'), G2 = col('#4b5a32'), DRY = col('#6e6847'), ROCK = col('#6a5444'), DARK = col('#4a3d33'), SAND = col('#cdb88f');
       MAM.forEach(h => {
         const S2 = Q === 'low' ? 90 : 150, ext = h.R * 1.12;
         const g = terrain(range(h.x - ext, h.x + ext, S2), range(h.z - ext, h.z + ext, S2), (x, z) => hillH(h, x, z), (x, y, z, ny) => {
@@ -1273,41 +1277,99 @@ function start() {
       });
     }
 
-    // Le Monument de la Renaissance africaine, en bronze poli : l'homme, l'enfant qui montre le large, la femme au voile qui vole
-    const bronze = new THREE.MeshPhysicalMaterial({ color: '#7d4f2a', metalness: 0.88, roughness: 0.3, clearcoat: 0.5, clearcoatRoughness: 0.25, emissive: '#ff9f55', emissiveIntensity: 0, side: THREE.DoubleSide });
+    // Le Monument de la Renaissance africaine, sculpté : un champ de distance (formes fondues les unes dans les autres)
+    // polygonisé en « surface nets », normales tirées du champ. Bronze poli. Calculé juste après le chargement.
+    const bronze = new THREE.MeshPhysicalMaterial({ color: '#5a3a22', metalness: 0.62, roughness: 0.46, clearcoat: 0.25, clearcoatRoughness: 0.5, emissive: '#ff9f55', emissiveIntensity: 0, side: THREE.DoubleSide });
     {
-      const orient = (g, a, b) => { const d = b.clone().sub(a); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(UP, d.normalize())); g.translate(a.x, a.y, a.z); return g; };
-      const cap = (a, b, r) => { const L = a.distanceTo(b), g = new THREE.CapsuleGeometry(r, L, 8, 20); g.translate(0, L / 2, 0); return orient(g, a, b); };
-      const lathe = (prof2, a, b) => { const L = a.distanceTo(b), g = new THREE.LatheGeometry(prof2.map(([r, t]) => new THREE.Vector2(r, t * L)), 32); return orient(g, a, b); };
-      const head = (x, y, z, r) => { const g = new THREE.SphereGeometry(r, 32, 24); g.scale(0.9, 1.18, 1); g.translate(x, y, z); return g; };
-      // ruban : bande qui suit une courbe, s'élargit et ondule
-      const ribbon = (pts, w0, w1, n = 48) => {
-        const cv = new THREE.CatmullRomCurve3(pts), pos = [], idx = [];
-        for (let i = 0; i <= n; i++) {
-          const t = i / n, p = cv.getPointAt(t), tg = cv.getTangentAt(t), side = V(0, 1, 0).cross(tg).normalize().applyAxisAngle(tg, Math.sin(t * 7) * 0.5), w = w0 + (w1 - w0) * t;
-          pos.push(p.x - side.x * w, p.y - side.y * w, p.z - side.z * w, p.x + side.x * w, p.y + side.y * w, p.z + side.z * w);
-          if (i < n) { const A = i * 2; idx.push(A, A + 1, A + 2, A + 1, A + 3, A + 2); }
+      // primitives : [type, ...] ; 0 = cône arrondi (a, b, r1, r2), 1 = ellipsoïde (c, rx, ry, rz) ; groupe = personnage
+      const RC = (a, b, r1, r2, g = 0) => [0, ...a, ...b, r1, r2, g], EL = (c, rx, ry, rz, g = 0) => [1, ...c, rx, ry, rz, 0, 0, g];
+      const chain = (pts, rs, g) => pts.slice(1).map((p, i) => RC(pts[i], p, rs[i], rs[i + 1], g));
+      const PR = [
+        // l'homme
+        RC([-2.4, 7.6, -1.2], [-2.2, 14.5, -0.2], 1.5, 2.0), RC([-2.2, 14.5, -0.2], [-1.8, 22, 0.6], 2.1, 2.8),
+        RC([2.4, 7.6, 3.4], [2.1, 14.5, 2.4], 1.5, 2.0), RC([2.1, 14.5, 2.4], [1.9, 22, 1.2], 2.1, 2.8),
+        EL([-2.4, 7.6, 0], 1.4, 0.8, 2.4), EL([2.5, 7.6, 4.6], 1.4, 0.8, 2.4),
+        EL([0, 22.6, 0.9], 4.3, 2.8, 3.0), RC([0.1, 23.5, 1.2], [0.5, 32.6, 2.6], 3.5, 5.0),
+        EL([0.5, 32.4, 3.1], 5.7, 3.5, 3.3), EL([-4.9, 34.6, 2.6], 2.2, 2.0, 2.0), EL([5.1, 34.6, 2.2], 2.2, 2.0, 2.0),
+        RC([0.7, 35.4, 3.2], [0.85, 38.4, 3.9], 1.7, 1.5), EL([0.95, 40.6, 4.4], 2.15, 2.7, 2.45),
+        ...chain([[-5.2, 34.4, 2.8], [-7.2, 30.8, 6.4], [-5.6, 38.4, 8.2]], [1.85, 1.45, 1.15]), EL([-5.4, 39.2, 8.4], 1.25, 1.0, 1.25),
+        ...chain([[5.2, 34.4, 2.2], [8.6, 28.4, -2.4], [11.0, 24.4, -6.9]], [1.85, 1.45, 1.1]),
+        // l'enfant, assis sur la main, qui montre le large
+        RC([-5.0, 39.6, 8.0], [-4.4, 44.8, 9.0], 1.45, 1.85, 1), EL([-4.1, 47.3, 9.5], 1.4, 1.65, 1.5, 1),
+        RC([-4.8, 39.9, 8.4], [-3.5, 38.8, 10.8], 0.85, 0.7, 1), RC([-5.6, 40, 8.0], [-6.4, 38.8, 10.2], 0.85, 0.7, 1),
+        RC([-3.8, 44.4, 9.4], [0.4, 50.4, 17.0], 0.78, 0.6, 1), RC([-5.3, 44.2, 8.6], [-6.6, 41.8, 9.4], 0.7, 0.6, 1),
+        // la femme, la robe et le voile emportés par le vent
+        RC([13.6, 4.4, -15.2], [12.2, 16.6, -11.6], 5.2, 2.3, 2), RC([12.2, 16.4, -11.6], [10.8, 26.4, -7.8], 2.3, 2.8, 2),
+        EL([11.0, 24.3, -8.0], 2.7, 2.0, 2.3, 2), EL([10.8, 27.0, -7.6], 3.0, 1.5, 1.9, 2),
+        RC([10.7, 28, -7.2], [10.3, 30.2, -6.7], 1.05, 1.0, 2), EL([10.2, 31.8, -6.4], 1.65, 2.05, 1.85, 2), EL([10.5, 33.1, -7.0], 1.9, 1.35, 2.05, 2),
+        ...chain([[9.6, 27.3, -8.0], [7.6, 24.0, -12.0], [5.8, 21.4, -15.0]], [0.95, 0.8, 0.7], 2),
+        ...chain([[12.6, 13, -12.8], [16.5, 10.4, -17.4], [20.5, 7.8, -22], [24.4, 6, -26.4]], [2.6, 2.0, 1.3, 0.6], 2),
+        ...chain([[11.0, 33.0, -7.6], [14.0, 34.2, -11.0], [17.5, 35.4, -15.0], [21.0, 34.8, -19.0], [24.6, 35.8, -23.2]], [1.3, 1.1, 0.9, 0.75, 0.55], 2)
+      ];
+      const NP = PR.length, A = Float32Array.from(PR.flat());
+      const smin = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; };
+      const prim = (o, x, y, z) => {
+        if (A[o] === 1) {
+          const rx = A[o + 4], ry = A[o + 5], rz = A[o + 6], px = (x - A[o + 1]) / rx, py = (y - A[o + 2]) / ry, pz = (z - A[o + 3]) / rz;
+          const k0 = Math.sqrt(px * px + py * py + pz * pz), k1 = Math.sqrt((px / rx) ** 2 + (py / ry) ** 2 + (pz / rz) ** 2);
+          return k1 > 1e-6 ? k0 * (k0 - 1) / k1 : -Math.min(rx, ry, rz);
         }
-        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g.toNonIndexed();
+        // cône arrondi (Inigo Quilez)
+        const ax = A[o + 1], ay = A[o + 2], az = A[o + 3], bx = A[o + 4] - ax, by = A[o + 5] - ay, bz = A[o + 6] - az, r1 = A[o + 7], r2 = A[o + 8];
+        const px = x - ax, py = y - ay, pz = z - az, l2 = bx * bx + by * by + bz * bz, rr = r1 - r2, a2 = l2 - rr * rr, il2 = 1 / l2;
+        const yy = px * bx + py * by + pz * bz, zz = yy - l2;
+        const qx = px * l2 - bx * yy, qy = py * l2 - by * yy, qz = pz * l2 - bz * yy, x2 = qx * qx + qy * qy + qz * qz, y2 = yy * yy * l2, z2 = zz * zz * l2;
+        const k = Math.sign(rr) * rr * rr * x2;
+        if (Math.sign(zz) * a2 * z2 > k) return Math.sqrt(x2 + z2) * il2 - r2;
+        if (Math.sign(yy) * a2 * y2 < k) return Math.sqrt(x2 + y2) * il2 - r1;
+        return (Math.sqrt(x2 * a2 * il2) + yy * rr) * il2 - r1;
       };
-      const st = [
-        lathe([[0, 0], [13.5, 0], [13.5, 0.25], [12, 0.3], [11, 0.75], [10, 1]], P(0, 0, 0), P(0, 7, 0)),                    // socle
-        cap(P(-2.4, 7, -1), P(-1.9, 22, 0.6), 2.4), cap(P(2.3, 7, 3), P(1.9, 22, 1.1), 2.4),                                  // jambes
-        lathe([[3.6, 0], [4.6, 0.2], [5.4, 0.55], [6.3, 0.82], [5.6, 0.95], [2.2, 1]], P(0, 21, 0.8), P(0.6, 36.5, 3)),        // torse
-        cap(P(0.7, 36.2, 3.3), P(0.85, 38.6, 4), 1.7), head(0.95, 40.8, 4.4, 2.7),                                             // cou, tête
-        cap(P(-5, 34.6, 2.6), P(-7.2, 31, 6.5), 1.75), cap(P(-7.2, 31, 6.5), P(-5.4, 39, 8.4), 1.5),                            // bras qui porte l'enfant
-        cap(P(-4.9, 39.4, 7.8), P(-4.3, 45.6, 9), 1.7), head(-4.1, 48, 9.6, 1.65),                                              // l'enfant
-        cap(P(-3.6, 45, 9.1), P(0.6, 50.6, 17.4), 0.6),                                                                         // son bras tendu vers le large
-        cap(P(5, 34.6, 2), P(8.6, 28.5, -2.6), 1.75), cap(P(8.6, 28.5, -2.6), P(11, 24, -7.4), 1.35),                          // bras qui tire la femme
-        lathe([[6.4, 0], [5.6, 0.25], [4.2, 0.6], [3, 0.88], [2.5, 1]], P(14, 3.6, -15.6), P(12, 17.5, -11.4)),                 // robe évasée
-        cap(P(12, 17, -11.4), P(10.6, 28.6, -7.4), 2.5), head(10.2, 32, -6.4, 2.3),                                             // buste, tête
-        cap(P(11.3, 27, -7.2), P(11.1, 23.6, -8), 0.95), cap(P(9.4, 28.2, -7.4), P(5.6, 24, -14.8), 0.85),                      // bras
-        ribbon([P(10.8, 33.8, -7.4), P(13, 34.4, -11), P(16.5, 35.8, -15.5), P(20.5, 35, -20), P(24.5, 36.2, -24.5)], 0.9, 3.6),   // voile
-        ribbon([P(13, 10, -12.6), P(17, 8.4, -17), P(21, 6.6, -21.6), P(25, 5.6, -26)], 2.4, 3.4)                                // pan de robe
-      ].map(g => ({ g: g.index ? g.toNonIndexed() : g }));
-      const statue = new THREE.Mesh(merge(st), bronze);
-      statue.position.set(HA.x, hillH(HA, HA.x, HA.z) + 1, HA.z); statue.rotation.y = 0.32; statue.scale.setScalar(1.55);
-      add(statue, false);
+      const field = (x, y, z) => {
+        const g = [1e9, 1e9, 1e9];
+        for (let i = 0; i < NP; i++) { const o = i * 10, d = prim(o, x, y, z), gi = A[o + 9]; g[gi] = smin(g[gi], d, 0.9); }
+        return smin(smin(g[0], g[1], 0.7), g[2], 0.7);
+      };
+      // « surface nets » : un sommet par cellule traversée, un quadrilatère par arête traversée
+      const nets = (f, x0, y0, z0, h, nx, ny, nz) => {
+        const v = new Float32Array(nx * ny * nz), id = new Int32Array(nx * ny * nz).fill(-1), pos = [], ind = [], I = (i, j, k) => i + nx * (j + ny * k);
+        for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) v[I(i, j, k)] = f(x0 + i * h, y0 + j * h, z0 + k * h);
+        const E = []; for (let c = 0; c < 8; c++) for (const b of [1, 2, 4]) if (!(c & b)) E.push([c, c | b]);
+        const cv = new Float32Array(8);
+        for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+          let m = 0; for (let c = 0; c < 8; c++) { cv[c] = v[I(i + (c & 1), j + ((c >> 1) & 1), k + ((c >> 2) & 1))]; if (cv[c] < 0) m |= 1 << c; }
+          if (m === 0 || m === 255) continue;
+          let sx = 0, sy = 0, sz = 0, n = 0;
+          for (const [a, b] of E) {
+            if ((cv[a] < 0) === (cv[b] < 0)) continue;
+            const t = cv[a] / (cv[a] - cv[b]);
+            sx += (a & 1) + t * ((b & 1) - (a & 1)); sy += ((a >> 1) & 1) + t * (((b >> 1) & 1) - ((a >> 1) & 1)); sz += ((a >> 2) & 1) + t * (((b >> 2) & 1) - ((a >> 2) & 1)); n++;
+          }
+          id[I(i, j, k)] = pos.length / 3; pos.push(x0 + (i + sx / n) * h, y0 + (j + sy / n) * h, z0 + (k + sz / n) * h);
+        }
+        const quad = (a, b, c, d, flip) => { if (a < 0 || b < 0 || c < 0 || d < 0) return; if (flip) ind.push(a, c, b, a, d, c); else ind.push(a, b, c, a, c, d); };
+        for (let k = 1; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) {
+          const s = v[I(i, j, k)] < 0;
+          if (s !== (v[I(i + 1, j, k)] < 0)) quad(id[I(i, j - 1, k - 1)], id[I(i, j, k - 1)], id[I(i, j, k)], id[I(i, j - 1, k)], s);
+          if (s !== (v[I(i, j + 1, k)] < 0)) quad(id[I(i - 1, j, k - 1)], id[I(i - 1, j, k)], id[I(i, j, k)], id[I(i, j, k - 1)], s);
+          if (s !== (v[I(i, j, k + 1)] < 0)) quad(id[I(i - 1, j - 1, k)], id[I(i, j - 1, k)], id[I(i, j, k)], id[I(i - 1, j, k)], s);
+        }
+        const nor = new Float32Array(pos.length), e = h * 0.5;
+        for (let p = 0; p < pos.length; p += 3) {
+          const x = pos[p], y = pos[p + 1], z = pos[p + 2];
+          const gx = f(x + e, y, z) - f(x - e, y, z), gy = f(x, y + e, z) - f(x, y - e, z), gz = f(x, y, z + e) - f(x, y, z - e), l = Math.hypot(gx, gy, gz) || 1;
+          nor[p] = gx / l; nor[p + 1] = gy / l; nor[p + 2] = gz / l;
+        }
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setIndex(ind); return g;
+      };
+      const statue = new THREE.Group();
+      statue.position.set(HA.x, hillH(HA, HA.x, HA.z) + 1, HA.z); statue.rotation.y = 0.32; statue.scale.setScalar(1.55); scene.add(statue);
+      const ped = new THREE.LatheGeometry([[0, 0], [13.5, 0], [13.5, 1.6], [12.2, 2], [11.2, 5.4], [10, 7.2], [0, 7.2]].map(([r, y]) => new THREE.Vector2(r, y)), 64);
+      const pm = new THREE.Mesh(ped, bronze); pm.castShadow = pm.receiveShadow = true; statue.add(pm);
+      setTimeout(() => {
+        const h = Q === 'low' ? 0.5 : 0.36, x0 = -10, y0 = 5.5, z0 = -29;
+        const sm = new THREE.Mesh(nets(field, x0, y0, z0, h, Math.ceil(38 / h), Math.ceil(48 / h), Math.ceil(50 / h)), bronze);
+        sm.castShadow = true; sm.receiveShadow = true; statue.add(sm);
+      }, 600);
     }
     // L'escalier qui monte vers le monument, face à la mer
     {
@@ -1426,9 +1488,12 @@ function start() {
       for (let k = 0; k < 34; k++) {
         const lx = -40 + dr() * 80, lz = -12 + dr() * 24, x = gx + lx, z = gz + lz, y = gH(x, z);
         if (y < WATER_Y + 1.5) continue;
-        const s = 1.2 + dr() * 1.6, cr = new THREE.IcosahedronGeometry(s, 2); cr.scale(1.2, 0.85, 1.2);
-        parts.push({ g: at(new THREE.CylinderGeometry(0.18 * s, 0.26 * s, 2 * s, 8), x, y + s, z), c: col('#6b5440') });
-        parts.push({ g: at(cr, x, y + 2.4 * s, z), c: col(dr() < 0.5 ? '#4f6a34' : '#5f7a3a') });
+        const s = 0.9 + dr() * 1.2, top = y + 2.2 * s;
+        parts.push({ g: at(new THREE.CylinderGeometry(0.14 * s, 0.24 * s, 2.4 * s, 7), x, y + 1.2 * s, z, 0, 0, (dr() - 0.5) * 0.3), c: col('#6b5440') });
+        for (let b = 0; b < 5; b++) {
+          const cr = new THREE.IcosahedronGeometry(s * (0.55 + dr() * 0.35), 1); cr.scale(1.2, 0.75, 1.2);
+          parts.push({ g: at(cr, x + (dr() - 0.5) * 1.8 * s, top + dr() * 0.8 * s, z + (dr() - 0.5) * 1.8 * s), c: col(['#3f5a2c', '#4f6a34', '#5d7a3a'][b % 3]) });
+        }
       }
       solid(parts, vmat);
     }
@@ -1452,24 +1517,47 @@ function start() {
         anim.push(t => { b.position.set(x, WATER_Y + 0.22 + Math.sin(t * 1.3 + i * 1.7) * 0.07, z); b.rotation.z = Math.sin(t * 1.1 + i) * 0.04; });
       });
     }
-    // De près : buissons et rochers sur les pentes, maisons à toits plats au pied (Ouakam)
+    // De près : buissons arrondis (plus denses dans les ravines et au pied), quelques blocs de basalte,
+    // et les maisons d'Ouakam qui grimpent sur le bas des pentes
     {
-      const N = Q === 'low' ? 260 : 620, bush = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), N);
-      const M = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = V(1, 1, 1), ps = V(0, 0, 0), cB = [col('#4d5e30'), col('#62703a'), col('#7b7445'), col('#8d6e52'), col('#a08a64')];
-      for (let i = 0; i < N; i++) {
-        const h = MAM[i % 2], a = dr() * Math.PI * 2, r = Math.sqrt(dr()) * h.R * 0.95, y = prof(h, a, r), rock = dr() < 0.22;
-        const k = rock ? 2.2 + dr() * 3 : 1.6 + dr() * 2.6;
-        ps.set(h.x + Math.cos(a) * r, y + k * 0.3, h.z + Math.sin(a) * r); sc.set(k, k * (rock ? 0.55 : 0.75), k); q.setFromEuler(new THREE.Euler(0, dr() * 6, 0));
-        bush.setMatrixAt(i, M.compose(ps, q, sc)); bush.setColorAt(i, rock ? cB[3 + (i & 1)] : cB[Math.floor(dr() * 3)]);
+      const N = Q === 'low' ? 500 : 1400, geo = new THREE.IcosahedronGeometry(1, 2);
+      const bush = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ roughness: 0.9 }), N);
+      const M = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = V(1, 1, 1), ps = V(0, 0, 0), G = [col('#26391e'), col('#2f4624'), col('#3a522a'), col('#44582c')];
+      let n = 0;
+      for (let t = 0; t < N * 3 && n < N; t++) {
+        const h = MAM[t % 2], a = dr() * Math.PI * 2, r = Math.sqrt(dr()) * h.R, x = h.x + Math.cos(a) * r, z = h.z + Math.sin(a) * r, y = hillH(h, x, z);
+        const f = y / h.H, gully = fbm(x * 0.05, z * 0.05);
+        if (y < 0.5 || dr() > (1 - f) * 1.1 + 0.15 + (gully < 0.45 ? 0.3 : 0)) continue;
+        const k = 1.6 + dr() * 2.6;
+        ps.set(x, y + k * 0.35, z); sc.set(k * (1 + dr() * 0.4), k * (0.8 + dr() * 0.3), k * (1 + dr() * 0.4)); q.setFromEuler(new THREE.Euler(0, dr() * 6, 0));
+        bush.setMatrixAt(n, M.compose(ps, q, sc)); bush.setColorAt(n, G[Math.floor(dr() * 4)].clone().multiplyScalar(0.85 + dr() * 0.3)); n++;
       }
-      add(bush, false);
-      const parts = [], HC = ['#efe6d6', '#e8c98f', '#d9a46a', '#f3ede2', '#c98d6a', '#e2d3b8'];
-      for (let i = 0; i < (Q === 'low' ? 90 : 200); i++) {
-        const x = -760 + dr() * 620, z = -470 + dr() * 160;
-        if (MAM.some(m => Math.hypot(x - m.x, z - m.z) < m.R * 0.8) || z < -587) continue;
-        const w = 6 + dr() * 7, d = 6 + dr() * 7, hh = 3.5 + Math.floor(dr() * 3) * 3.2, cc = col(HC[Math.floor(dr() * HC.length)]);
-        parts.push({ g: at(new THREE.BoxGeometry(w, hh, d), x, hh / 2, z, dr()), c: cc });
-        parts.push({ g: at(new THREE.BoxGeometry(w + 0.5, 0.6, d + 0.5), x, hh + 0.3, z), c: cc.clone().multiplyScalar(0.85) });
+      bush.count = n; add(bush, false);
+      const NR = 90, rock = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: '#5e4a3c', roughness: 1, flatShading: true }), NR);
+      for (let i = 0; i < NR; i++) {
+        const h = MAM[i % 2], a = dr() * Math.PI * 2, r = (0.3 + dr() * 0.6) * h.R, x = h.x + Math.cos(a) * r, z = h.z + Math.sin(a) * r, k = 1 + dr() * 2.4;
+        ps.set(x, hillH(h, x, z) + k * 0.2, z); sc.set(k, k * 0.5, k * 0.8); q.setFromEuler(new THREE.Euler(dr(), dr() * 6, dr()));
+        rock.setMatrixAt(i, M.compose(ps, q, sc));
+      }
+      add(rock, false);
+      // Ouakam : maisons cubiques blanches et ocre, toits-terrasses, quelques étages en chantier
+      const parts = [], HC = ['#f1ebe0', '#ece1cc', '#e3c79a', '#d9a873', '#f4efe6', '#c99a74', '#e8d6bb'];
+      for (let t = 0; t < (Q === 'low' ? 260 : 620); t++) {
+        const h = MAM[t % 2], a = dr() * Math.PI * 2, r = h.R * (0.7 + dr() * 0.55), x = h.x + Math.cos(a) * r, z = h.z + Math.sin(a) * r;
+        if (z < -585 || Math.abs(a - (Math.PI / 2 - 0.32)) < 0.18 && h === HA) continue;   // pas sur la mer ni sur l'escalier
+        const y = Math.max(0, hillH(h, x, z)), w = 4 + dr() * 4, d = 4 + dr() * 4, hh = 3 + Math.floor(dr() * 3) * 2.9, c = col(HC[Math.floor(dr() * HC.length)]), ry = a + (dr() - 0.5) * 0.3;
+        parts.push({ g: at(new THREE.BoxGeometry(w, hh + 2, d), x, y + hh / 2 - 1, z, ry), c });
+        parts.push({ g: at(new THREE.BoxGeometry(w + 0.3, 0.35, d + 0.3), x, y + hh, z, ry), c: c.clone().multiplyScalar(0.82) });
+        if (dr() < 0.3) [-1, 1].forEach(sx => parts.push({ g: at(new THREE.BoxGeometry(0.25, 1.8, 0.25), x + sx * w * 0.35, y + hh + 0.9, z, ry), c: col('#8a8580') }));  // fers en attente
+        if (dr() < 0.35) parts.push({ g: at(new THREE.CylinderGeometry(0.5, 0.5, 1, 10), x + w * 0.2, y + hh + 0.5, z, ry), c: col('#e8e3da') });   // réservoir
+      }
+      for (let t = 0; t < (Q === 'low' ? 380 : 900); t++) {
+        const x = -820 + dr() * 560, z = -584 + dr() * 250;
+        if (MAM.some(m => Math.hypot(x - m.x, z - m.z) < m.R * 1.05)) continue;
+        const w = 5 + dr() * 6, d = 5 + dr() * 6, hh = 3 + Math.floor(dr() * 4) * 2.9, c = col(HC[Math.floor(dr() * HC.length)]), ry = Math.round(dr() * 3) * 0.04;
+        parts.push({ g: at(new THREE.BoxGeometry(w, hh, d), x, hh / 2, z, ry), c });
+        parts.push({ g: at(new THREE.BoxGeometry(w + 0.3, 0.35, d + 0.3), x, hh, z, ry), c: c.clone().multiplyScalar(0.82) });
+        if (dr() < 0.25) parts.push({ g: at(new THREE.CylinderGeometry(0.5, 0.5, 1, 10), x + w * 0.2, hh + 0.5, z, ry), c: col('#e8e3da') });
       }
       solid(parts, vmat);
     }
