@@ -67,6 +67,12 @@ python tools/qec_export.py
 python tools/qec_reference.py path/to/frode/submission_template/decoder.py
 ```
 
+## Credits
+
+- African Renaissance Monument 3D model: this work is based on ["statut de la rennaissance senegal"](https://sketchfab.com/3d-models/statut-de-la-rennaissance-senegal-e7bb88baecbd4f0d9975d949fba5c505) by [dobidomb](https://sketchfab.com/dobidomb), licensed under [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/). Simplified and compressed for the web (`models/monument.glb`).
+- Monument photo on the reading page: ["African Renaissance Monument Dakar 2025.jpg"](https://commons.wikimedia.org/wiki/File:African_Renaissance_Monument_Dakar_2025.jpg), Wikimedia Commons, CC0.
+- [three.js](https://threejs.org) (MIT), vendored in `vendor/`.
+
 ## Contact
 
 abdou-aziz-daback.ba@epitech.eu · [LinkedIn](https://linkedin.com/in/abdou-aziz-dabackba) · [GitHub](https://github.com/Aking221)

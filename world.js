@@ -9,6 +9,8 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { sculpt } from './dakar_sculpt.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 const root = document.documentElement;
 const canvas = document.getElementById('world');
@@ -1303,11 +1305,12 @@ function start() {
       });
     }
 
-    // Le Monument de la Renaissance africaine, sculpté (dakar_sculpt.js) : bronze patiné, calculé juste après le chargement
+    // Le Monument de la Renaissance africaine : modèle 3D « statut de la rennaissance senegal » de dobidomb (Sketchfab, CC BY 4.0),
+    // allégé pour le web (models/monument.glb). Si le fichier ne se charge pas, la version sculptée de dakar_sculpt.js prend le relais.
     const bronze = new THREE.MeshPhysicalMaterial({ color: '#ffffff', vertexColors: true, metalness: 0.18, roughness: 0.62, clearcoat: 0.1, clearcoatRoughness: 0.6, emissive: '#ff9f55', emissiveIntensity: 0 });
     {
       const statue = new THREE.Group();
-      statue.position.set(HA.x, hillH(HA, HA.x, HA.z) - 1.5, HA.z); statue.rotation.y = 0.32; statue.scale.set(-1.35, 1.35, 1.35); scene.add(statue);
+      statue.position.set(HA.x, hillH(HA, HA.x, HA.z) - 1.5, HA.z); statue.rotation.y = 0.32; scene.add(statue);
       // projecteurs du monument : il reste lisible même à contre-jour, et s'illumine la nuit
       const key = new THREE.SpotLight('#f2ecff', 11000, 520, 0.42, 0.6, 2), y0 = statue.position.y;
       key.position.set(HA.x - 70, y0 + 70, HA.z + 150); key.target.position.set(HA.x, y0 + 40, HA.z); scene.add(key, key.target);
@@ -1320,8 +1323,23 @@ function start() {
         const m = new THREE.Mesh(g, bronze); m.castShadow = m.receiveShadow = true; statue.add(m);
       };
       const h = Q === 'low' ? 0.46 : 0.3;
-      try { const w = new Worker(new URL('./dakar_worker.js', import.meta.url), { type: 'module' }); w.onmessage = e => { place(e.data); w.terminate(); }; w.onerror = () => setTimeout(() => place(sculpt(h)), 0); w.postMessage({ h }); }
-      catch (e) { setTimeout(() => place(sculpt(h)), 700); }
+      const fallback = () => {
+        statue.scale.set(-1.35, 1.35, 1.35);
+        try { const w = new Worker(new URL('./dakar_worker.js', import.meta.url), { type: 'module' }); w.onmessage = e => { place(e.data); w.terminate(); }; w.onerror = () => setTimeout(() => place(sculpt(h)), 0); w.postMessage({ h }); }
+        catch (e) { setTimeout(() => place(sculpt(h)), 700); }
+      };
+      // le vrai modèle : 1,9 unité de haut, socle compris, face vers +z ; ≈ 80 m une fois posé sur l'esplanade
+      const MS = 42;
+      setTimeout(() => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load('models/monument.glb', gl => {
+        const root = gl.scene; root.scale.setScalar(MS); root.position.y = 0.95 * MS + 1.9;
+        root.traverse(o => {
+          if (!o.isMesh) return;
+          o.castShadow = o.receiveShadow = true;
+          const m = o.material; m.emissiveMap = null; m.emissive.set('#ff9f55'); m.emissiveIntensity = 0; m.needsUpdate = true;
+          nightAnim.push(() => { m.emissiveIntensity = S.night * S.night * 0.06; });
+        });
+        statue.add(root);
+      }, undefined, e => { console.warn('monument', e); fallback(); }), 600);
     }
     // L'escalier qui monte vers le monument, face à la mer
     {
@@ -1589,7 +1607,7 @@ function start() {
       wave(0); anim.push(t => wave(t));
     };
     const [HA] = MAM, top = DAKAR.ground(HA.x, HA.z);
-    [-1, 1].forEach(sx => flag(HA.x + sx * 17, top - 1, HA.z + 13, 2.2, -0.4));      // de part et d'autre de l'escalier du monument
+    [-1, 1].forEach(sx => flag(HA.x + sx * 33, top - 1, HA.z + 22, 2.2, -0.4));      // de part et d'autre de l'escalier du monument
     flag(DAKAR.goree.x - 40, WATER_Y + 5.2, DAKAR.goree.z - 4, 1.4, 1.2);              // sur le fort de Gorée
     flag(-2.5, 0.2, 19.2, 1.25, -0.6); flag(-9.5, 0.2, 19.2, 1.25, -0.6);           // à l'entrée de la jetée
   }
@@ -1733,7 +1751,13 @@ function start() {
     el.addEventListener('click', () => { if (focused === 'sight:' + o.id) window.World.home(); else flyTo(o); });
     labelsEl.appendChild(el); o.el = el;
   });
+  // crédit du modèle 3D du monument (CC BY 4.0), affiché pendant la visite
+  const credit = document.createElement('a');
+  credit.className = 'credit3d mono'; credit.href = 'https://sketchfab.com/3d-models/statut-de-la-rennaissance-senegal-e7bb88baecbd4f0d9975d949fba5c505'; credit.target = '_blank'; credit.rel = 'noopener';
+  credit.innerHTML = '<span lang="en">3D model: “statut de la rennaissance senegal” by dobidomb, CC BY 4.0</span><span lang="fr">Modèle 3D : « statut de la rennaissance senegal » par dobidomb, CC BY 4.0</span>';
+  document.body.appendChild(credit);
   function flyTo(o) {
+    credit.classList.toggle('on', o.id === 'mamelles');
     if (focused && !String(focused).startsWith('sight:')) emit('world:pick', { id: null });
     focused = 'sight:' + o.id; setRoute([]);
     goal.target.copy(o.view.t); goal.radius = o.view.r; goal.theta = o.view.theta; goal.phi = o.view.phi;
@@ -2067,6 +2091,7 @@ function start() {
       if (reduce) { cur.target.copy(goal.target); Object.assign(cur, { radius: goal.radius, phi: goal.phi, theta: goal.theta }); }
     },
     home() {
+      credit.classList.remove('on');
       focused = null; setRoute([]);
       goal.target.copy(HOME.target); goal.radius = homeRadius(); goal.phi = HOME.phi;
       PLACES.forEach(o => byId[o.id].label.classList.remove('dim'));
