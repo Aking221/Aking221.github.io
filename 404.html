@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>404 · Abdou Aziz Daback Ba</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0b0b0d" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0b0d'/><circle cx='50' cy='50' r='16' fill='%23ffa95c'/></svg>" />
+  <script>
+    (function () {
+      var d = document.documentElement, l = localStorage.getItem('lang');
+      if (!l) l = (navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en';
+      d.dataset.lang = l; d.lang = l;
+    })();
+  </script>
+  <style>
+    @font-face { font-family: "Inter"; src: url("/fonts/inter-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+    @font-face { font-family: "Inter"; src: url("/fonts/inter-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "JetBrains Mono"; src: url("/fonts/jbm-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    [data-lang="en"] [lang="fr"], [data-lang="fr"] [lang="en"] { display: none !important; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body { background: radial-gradient(120% 80% at 50% 110%, #3a1430 0%, #160a1c 45%, #0b0b0d 75%); color: #ecebe7; font-family: Inter, system-ui, sans-serif; display: grid; place-items: center; text-align: center; padding: 24px; overflow: hidden; }
+    main { position: relative; z-index: 2; max-width: 560px; }
+    .sun { position: fixed; left: 50%; bottom: -34vmin; width: 70vmin; height: 70vmin; transform: translateX(-50%); border-radius: 50%; z-index: 0;
+      background: linear-gradient(180deg, #ffd84a 0%, #ff9a3d 40%, #ff4f8b 75%, #b14cff 100%);
+      --m: linear-gradient(180deg, #000 0 52%, transparent 52% 55%, #000 55% 63%, transparent 63% 67%, #000 67% 73%, transparent 73% 78%, #000 78% 82%, transparent 82% 88%, #000 88% 90%, transparent 90%);
+      -webkit-mask: var(--m); mask: var(--m);
+      opacity: .55; filter: blur(.3px); }
+    h1 { margin: 0; font-size: clamp(110px, 30vw, 220px); line-height: .85; letter-spacing: -.07em; font-weight: 800; font-style: italic; color: transparent;
+      background: linear-gradient(180deg, #ffd84a 0%, #ff9a3d 34%, #ff4f8b 66%, #b14cff 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 30px rgb(255 79 139 / .35)); }
+    p { color: #b9b7bf; font-size: 18px; line-height: 1.5; margin: 18px 0 30px; }
+    .k { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #ffa95c; }
+    nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    a { font-family: "JetBrains Mono", monospace; font-size: 13px; color: #ecebe7; text-decoration: none; border: 1px solid rgb(255 255 255 / .18); border-radius: 999px; padding: 10px 16px; background: rgb(11 11 13 / .5); backdrop-filter: blur(6px); }
+    a:hover, a:focus-visible { border-color: #ffa95c; }
+    a.main { background: #ffa95c; border-color: #ffa95c; color: #120a02; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="sun" aria-hidden="true"></div>
+  <main>
+    <p class="k"><span lang="en">lost at sea, off Dakar</span><span lang="fr">perdu en mer, au large de Dakar</span></p>
+    <h1>404</h1>
+    <p><span lang="en">This street does not exist, not even on the Corniche. Head back to the city, or straight to what you came for.</span><span lang="fr">Cette rue n'existe pas, même pas sur la Corniche. Retour à la ville, ou directement à ce que vous cherchiez.</span></p>
+    <nav>
+      <a class="main" href="/"><span lang="en">Back to the city</span><span lang="fr">Retour à la ville</span> →</a>
+      <a href="/story.html"><span lang="en">Read</span><span lang="fr">Lecture</span></a>
+      <a href="/match.html">Match</a>
+      <a href="/cv.html">CV</a>
+    </nav>
+  </main>
+</body>
+</html>

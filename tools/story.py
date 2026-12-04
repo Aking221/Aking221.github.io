@@ -149,7 +149,7 @@ page = head + """  <script>
     </section>
 
 """ + "\n".join(secs) + """
-    <footer class="foot mono">© 2026 Abdou Aziz Daback Ba · <span lang="en">every dot is drawn live with three.js</span><span lang="fr">chaque point est dessiné en direct avec three.js</span> · <a href="index.html" data-mode="world"><span lang="en">3D world</span><span lang="fr">monde 3D</span></a> · <a href="match.html">match</a> · <a href="cv.html">CV</a> · <a href="api/me.json">API</a> · <a href="https://github.com/Aking221/Aking221.github.io" target="_blank" rel="noopener"><span lang="en">source</span><span lang="fr">code source</span> ↗</a></footer>
+    <footer class="foot mono">© 2026 Abdou Aziz Daback Ba · <span lang="en">every dot is drawn live with three.js</span><span lang="fr">chaque point est dessiné en direct avec three.js</span> · <a href="index.html" data-mode="world"><span lang="en">3D world</span><span lang="fr">monde 3D</span></a> · <a href="match.html">match</a> · <a href="replay.html"><span lang="en">replay</span><span lang="fr">rejouer</span></a> · <a href="cv.html">CV</a> · <a href="api/me.json">API</a> · <a href="mailto:abdou-aziz-daback.ba@epitech.eu">e-mail</a> · <a href="https://github.com/Aking221/Aking221.github.io" target="_blank" rel="noopener"><span lang="en">source</span><span lang="fr">code source</span> ↗</a></footer>
   </main>
 
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
