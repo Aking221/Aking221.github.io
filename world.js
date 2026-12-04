@@ -32,6 +32,8 @@ const GX = [], GZ = [];
 for (let x = -SPAN; x <= SPAN; x += 18) GX.push(x);
 for (let z = 12; z >= (MOBILE ? -114 : -168); z -= 18) GZ.push(z);
 const BLVD = 12, RZ = 10.3, SHORE = 25.3, WATER_Y = -0.35;
+// Les Mamelles de Dakar, au nord-ouest derrière la ville : dans le champ de la vue d'accueil
+const MAM = [{ x: -575, z: -540, R: 175, H: 100 }, { x: -385, z: -625, R: 175, H: 118 }];   // [monument, phare]
 const sandY = z => 0.02 - (z - 13) * 0.03;
 const SUN_AZ = V(-0.62, 0, 0.78).normalize();      // le soleil se couche au sud-ouest
 const MOON_DIR = V(0.45, 0.62, -0.64).normalize();
@@ -672,6 +674,7 @@ function start() {
       const x = -560 + rnd() * 1080, z = zMin - 60 - rnd() * 360;
       const T = Math.exp(-(((x + 60) ** 2) / 16000 + ((z + 360) ** 2) / 7000));
       const h = 8 + rnd() * 14 + T * 80 * (0.5 + rnd() * 0.8), w = 10 + rnd() * 14, d = 10 + rnd() * 14, s = rnd();
+      if (MAM.some(m => Math.hypot(x - m.x, z - m.z) < m.R + 20)) continue;
       if (T > 0.3 && s < 0.4) farG.oct(x, 0, z, w, d, Math.min(w, d) * 0.2, h, col(pick(GLASSC)), { ...GO, uo: u8() });
       else if (T > 0.3 && s < 0.6) farG.ell(x, 0, z, w / 2, d / 2, h, col(pick(CONDO)), { seg: 16, ...CO, uo: u8() });
       else if (T > 0.3) farG.box(x, 0, z, w, h, d, col(pick(GLASSC)), { ...GO, uo: u8() });
@@ -1202,6 +1205,178 @@ function start() {
     const placeW = t => W.forEach((w, i) => { const k = THREE.MathUtils.smoothstep(Math.min(w.x - 4, 38 - w.x), 0, 3); p.set(w.x, 0.12 + Math.abs(Math.sin(t * 5 + w.ph)) * 0.04, w.z + (16.75 + (w.z - 16.9) * 0.15 - w.z) * k); M.compose(p, q, s); im.setMatrixAt(i, M); });
     placeW(0);
     anim.push((t, dt) => { W.forEach(w => { w.x += w.v * dt; if (w.x > SPAN) w.x = -SPAN; if (w.x < -SPAN) w.x = SPAN; }); placeW(t); im.instanceMatrix.needsUpdate = true; });
+  }
+
+  /* Dakar à l'horizon : les Mamelles, le Monument de la Renaissance africaine, le phare, la mosquée de la Divinité
+     et des baobabs derrière la ville ; Gorée au large ; des pirogues peintes près du rivage.
+     Un générateur aléatoire à part, pour que le reste de la ville ne bouge pas. */
+  const DAKAR = {};
+  {
+    let ds = 221;
+    const dr = () => { ds = (ds * 16807) % 2147483647; return (ds - 1) / 2147483646; };
+    const UP = V(0, 1, 0), FWD = V(0, 0, 1), P = (x, y, z) => V(x, y, z);
+    // Membre : un cylindre conique de a à b
+    const limb = (a, b, r1, r2, seg = 8) => {
+      const d = b.clone().sub(a), L = d.length(), g = new THREE.CylinderGeometry(r2, r1, L, seg, 1);
+      g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(UP, d.normalize()));
+      const m = a.clone().add(b).multiplyScalar(0.5); g.translate(m.x, m.y, m.z); return g;
+    };
+    const ball = (x, y, z, r, sx = 1, sy = 1, sz = 1, w = 12, h = 8) => { const g = new THREE.SphereGeometry(r, w, h); g.scale(sx, sy, sz); g.translate(x, y, z); return g; };
+    const dome = (w = 28, h = 10) => new THREE.SphereGeometry(1, w, h, 0, Math.PI * 2, 0, Math.PI / 2);
+    const solid = (parts, mat, cast = false) => add(new THREE.Mesh(merge(parts), mat), cast);
+
+    // Les Mamelles : deux dômes irréguliers, verts au pied, secs au sommet
+    const [HA, HB] = MAM;
+    const bump = (h, a) => 1 + 0.07 * Math.sin(a * 5 + h.x) + 0.05 * Math.sin(a * 11 + h.z);
+    const prof = (h, a, r) => { const u = Math.min(1, r / (h.R * bump(h, a))); return h.H * Math.pow(1 - u * u, 2.2); };
+    const hillMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0 });
+    [HA, HB].forEach(h => {
+      const g = new THREE.CircleGeometry(1, 48, 0, Math.PI * 2), p0 = g.attributes.position;
+      // un disque subdivisé en anneaux : on refait la géométrie en grille polaire
+      const RINGS = 16, SEG = 48, pos = [], idx = [], c = [];
+      const lo = col('#56663a'), mid = col('#7d7a48'), hi = col('#b39467'), rock = col('#8c6e52');
+      for (let k = 0; k <= RINGS; k++) for (let q = 0; q <= SEG; q++) {
+        const a = q / SEG * Math.PI * 2, r = Math.pow(k / RINGS, 0.85) * h.R * 1.06 * bump(h, a);
+        const n = 1 + 0.06 * Math.sin(a * 9 + k * 1.7) * Math.sin(k * 0.9);
+        const y = prof(h, a, r) * n, f = y / h.H;
+        pos.push(h.x + Math.cos(a) * r, y - 0.5, h.z + Math.sin(a) * r);
+        const cc = (f < 0.45 ? lo.clone().lerp(mid, f / 0.45) : mid.clone().lerp(hi, (f - 0.45) / 0.55));
+        if (Math.sin(a * 7 + k * 2.3) > 0.82 && f > 0.25) cc.lerp(rock, 0.5);
+        c.push(cc.r, cc.g, cc.b);
+      }
+      for (let k = 0; k < RINGS; k++) for (let q = 0; q < SEG; q++) {
+        const A = k * (SEG + 1) + q, B = A + SEG + 1; idx.push(A, A + 1, B, A + 1, B + 1, B);
+      }
+      g.dispose();
+      const hg = new THREE.BufferGeometry(); hg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); hg.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); hg.setIndex(idx); hg.computeVertexNormals();
+      add(new THREE.Mesh(hg, hillMat), false);
+    });
+
+    // Le Monument de la Renaissance africaine : l'homme, l'enfant qui montre le large, la femme dont le voile vole
+    const bronze = new THREE.MeshStandardMaterial({ color: '#7c5532', metalness: 0.78, roughness: 0.36, emissive: '#ff9f55', emissiveIntensity: 0 });
+    const st = [
+      limb(P(0, 0, 0), P(0, 7, 0), 13, 10, 12),                                              // socle
+      limb(P(-2.4, 7, -1), P(-1.8, 23, 0.5), 2.3, 2.8), limb(P(2.2, 7, 3), P(1.8, 23, 1), 2.3, 2.8),   // jambes
+      limb(P(0, 22, 0.8), P(0.6, 36.5, 3), 4.4, 5.8),                                        // torse
+      limb(P(0.7, 36.8, 3.4), P(0.85, 39, 4), 1.7, 1.6), ball(0.9, 40.8, 4.4, 2.7, 1, 1.15, 1), // cou, tête
+      limb(P(-4.8, 35, 2.6), P(-7.2, 31, 6.5), 1.8, 1.5), limb(P(-7.2, 31, 6.5), P(-5.4, 39, 8.4), 1.5, 1.3),  // bras qui porte l'enfant
+      limb(P(-4.9, 39.5, 7.8), P(-4.3, 46, 9), 1.8, 1.4), ball(-4.1, 48.2, 9.6, 1.6),         // l'enfant
+      limb(P(-3.4, 45.2, 9.2), P(0.8, 50.8, 17.5), 0.65, 0.5),                               // son bras tendu vers le large
+      limb(P(5, 35, 2), P(8.6, 28.5, -2.6), 1.8, 1.5), limb(P(8.6, 28.5, -2.6), P(11, 24, -7.5), 1.5, 1.2),    // bras qui tire la femme
+      limb(P(13.5, 4, -15), P(12, 17, -11.5), 5.6, 2.6, 12),                                  // robe
+      limb(P(12.4, 9, -12.8), P(22, 5, -25), 3.4, 0.4, 8),                                    // pan de robe
+      limb(P(12, 16, -11.5), P(10.6, 29, -7.4), 2.4, 3.1),                                    // buste
+      ball(10.2, 32.2, -6.4, 2.3, 1, 1.15, 1),                                                // tête
+      limb(P(10.4, 33.6, -7.2), P(20, 35.5, -19), 1.7, 0.3, 6),                               // voile
+      limb(P(11.4, 27, -7), P(11.2, 24, -7.8), 1.0, 0.9), limb(P(9.4, 28.5, -7.2), P(5.5, 24, -15), 0.9, 0.7)  // bras
+    ].map(g => ({ g }));
+    const statue = new THREE.Mesh(merge(st), bronze);
+    statue.position.set(HA.x, HA.H - 3, HA.z); statue.rotation.y = 0.32; statue.scale.setScalar(1.55);
+    add(statue, false);
+    // L'escalier qui monte vers le monument, face à la mer
+    {
+      const parts = [], a = Math.PI / 2 - 0.32, stairC = col('#e6d8bf');
+      let prev = null;
+      for (let k = 0; k <= 14; k++) {
+        const r = 16 + (HA.R * 0.92 - 16) * k / 14, y = prof(HA, a, r) + 0.6, p = P(HA.x + Math.cos(a) * r, y, HA.z + Math.sin(a) * r);
+        if (prev) { const d = p.clone().sub(prev), L = d.length(), g = new THREE.BoxGeometry(7, 0.8, L + 0.6); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(FWD, d.normalize())); const m = p.clone().add(prev).multiplyScalar(0.5); g.translate(m.x, m.y, m.z); parts.push({ g, c: stairC }); }
+        prev = p;
+      }
+      parts.push({ g: at(new THREE.BoxGeometry(40, 3, 32), HA.x, HA.H - 2.5, HA.z), c: col('#d9c9ad') });   // esplanade
+      solid(parts, vmat);
+    }
+    nightAnim.push(() => { bronze.emissiveIntensity = S.night * S.night * 0.28; });
+
+    // Le phare des Mamelles, et son faisceau la nuit
+    {
+      const W = col('#f3eee4'), parts = [
+        { g: at(new THREE.BoxGeometry(15, 6, 8), 0, 3, 0), c: W },
+        { g: at(new THREE.BoxGeometry(4.4, 16, 4.4), 5, 8, 0), c: W },
+        { g: at(new THREE.CylinderGeometry(3.1, 3.1, 0.7, 12), 5, 16.3, 0), c: col('#3b3a40') },
+        { g: at(new THREE.CylinderGeometry(2.1, 2.1, 2.6, 12), 5, 18, 0), c: col('#2f3c47') },
+        { g: at(new THREE.ConeGeometry(2.5, 2.2, 12), 5, 20.4, 0), c: col('#a8432c') }
+      ];
+      const lh = new THREE.Mesh(merge(parts), vmat); lh.position.set(HB.x, HB.H - 2, HB.z); lh.scale.setScalar(1.8); add(lh, false);
+      const lamp = new THREE.Mesh(new THREE.SphereGeometry(1.7, 12, 8), new THREE.MeshBasicMaterial({ color: '#ffd9a0' }));
+      lamp.position.set(HB.x + 9, HB.H + 30, HB.z); lamp.scale.setScalar(1.6); scene.add(lamp);
+      const flare = new THREE.Sprite(new THREE.SpriteMaterial({ map: SOFT, color: '#ffd9a0', transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+      flare.position.copy(lamp.position); flare.scale.setScalar(60); scene.add(flare);
+      let glow = 0;
+      nightAnim.push(() => { glow = Math.max(0, S.night - 0.25) / 0.75; if (reduce) { flare.material.opacity = glow * 0.5; flare.visible = glow > 0.01; } lamp.material.color.set('#ffd9a0').multiplyScalar(0.4 + S.lamp * 2.2); });
+      anim.push(t => { const b = Math.pow(Math.max(0, Math.sin(t * 1.4)), 6); flare.material.opacity = glow * (0.25 + b * 0.75); flare.visible = glow > 0.01; });
+    }
+
+    // La mosquée de la Divinité, au pied des collines : deux minarets élancés
+    {
+      const W = col('#f2ede2'), G = col('#d6b062'), parts = [
+        { g: at(new THREE.BoxGeometry(34, 11, 20), 0, 5.5, 0), c: W },
+        { g: at(new THREE.BoxGeometry(15, 4, 15), 0, 13, 0), c: W },
+        { g: (() => { const g = dome(20, 8); g.scale(7.2, 7.6, 7.2); g.translate(0, 15, 0); return g; })(), c: col('#f6f2ea') },
+        { g: at(new THREE.ConeGeometry(0.5, 4, 6), 0, 24.5, 0), c: G }
+      ];
+      [-15, 15].forEach(x => {
+        parts.push({ g: at(new THREE.CylinderGeometry(1.5, 1.9, 40, 10), x, 20, 9), c: W });
+        [27, 35].forEach(y => parts.push({ g: at(new THREE.CylinderGeometry(2.7, 2.4, 1.1, 10), x, y, 9), c: W }));
+        parts.push({ g: at(new THREE.ConeGeometry(1.9, 5.5, 10), x, 42.7, 9), c: G });
+      });
+      const m = new THREE.Mesh(merge(parts), vmat); m.position.set(-215, 0, -455); m.rotation.y = 0.25; m.scale.setScalar(1.3); add(m, false);
+    }
+
+    // Baobabs : tronc énorme, branches courtes, couronne clairsemée
+    {
+      const parts = [], bark = col('#8b7a66'), leaf = col('#5a6a38');
+      const baobab = (x, z, y0, s) => {
+        const top = P(x, y0 + 10 * s, z);
+        parts.push({ g: limb(P(x, y0 - 1, z), top, 3.4 * s, 2.3 * s, 9), c: bark });
+        const n = 5 + Math.floor(dr() * 3);
+        for (let i = 0; i < n; i++) {
+          const a = i / n * Math.PI * 2 + dr(), e = P(x + Math.cos(a) * 7 * s, y0 + (12.5 + dr() * 3.5) * s, z + Math.sin(a) * 7 * s);
+          parts.push({ g: limb(top, e, 1.0 * s, 0.35 * s, 5), c: bark });
+          parts.push({ g: ball(e.x, e.y + 0.6 * s, e.z, 2.6 * s, 1, 0.55, 1, 7, 5), c: leaf });
+        }
+      };
+      [[-250, -470], [-330, -400], [-470, -405], [-610, -370], [-720, -430], [-180, -560]].forEach(([x, z]) => baobab(x, z, 0, 1.9));
+      solid(parts, vmat);
+    }
+
+    // Gorée, au large : l'île basse, le Castel au sud, les maisons ocre du port, le fort au nord
+    {
+      const gx = -112, gz = 388, parts = [];
+      const isl = dome(30, 8); isl.scale(42, 6.5, 16); isl.translate(gx, WATER_Y - 0.8, gz); parts.push({ g: isl, c: col('#b08a5c') });
+      const cas = dome(22, 8); cas.scale(22, 17, 11); cas.translate(gx + 15, WATER_Y - 0.8, gz + 5); parts.push({ g: cas, c: col('#8c6a49') });
+      const casTop = dome(16, 6); casTop.scale(15, 3, 7); casTop.translate(gx + 15, WATER_Y + 13.5, gz + 5); parts.push({ g: casTop, c: col('#6f7d45') });
+      const HC = ['#c9824a', '#b5523b', '#e2b453', '#d98a7a', '#efe6d6', '#c9824a', '#d7a35d'];
+      for (let i = 0; i < 24; i++) {
+        const lx = -30 + i * 2.3 + dr() * 1.2, lz = -8 + dr() * 7, w = 3 + dr() * 2.6, h = 3.4 + dr() * 3.2, d = 3 + dr() * 2.4;
+        const base = WATER_Y - 0.8 + 6.5 * Math.sqrt(Math.max(0, 1 - (lx / 42) ** 2 - (lz / 16) ** 2));
+        parts.push({ g: at(new THREE.BoxGeometry(w, h, d), gx + lx, base + h / 2 - 0.6, gz + lz), c: col(HC[i % HC.length]) });
+        if (dr() < 0.55) parts.push({ g: at(new THREE.BoxGeometry(w + 0.4, 0.7, d + 0.4), gx + lx, base + h - 0.3, gz + lz), c: col('#9c3b2a') });
+      }
+      parts.push({ g: at(new THREE.CylinderGeometry(6.5, 7, 6, 18), gx - 33, WATER_Y + 3, gz - 5), c: col('#b8a68a') });
+      parts.push({ g: ball(gx - 4, WATER_Y + 7.5, gz + 1, 2.6, 1, 0.7, 1, 7, 5), c: col('#4f6a34') }, { g: ball(gx + 4, WATER_Y + 7, gz - 2, 2.2, 1, 0.7, 1, 7, 5), c: col('#4f6a34') });
+      solid(parts, vmat);
+    }
+
+    // Pirogues peintes, à l'ancre près du rivage
+    {
+      const SETS = [['#c0392b', '#f1c40f', '#2a6fb6'], ['#1f8a5b', '#f4d03f', '#c0392b'], ['#2a6fb6', '#f5f0e6', '#d35400'], ['#f1c40f', '#c0392b', '#1f8a5b']];
+      const spots = [[-17, 31.5, 0.35], [-24, 36, -0.4], [11, 32, -0.55], [33, 31, 0.5], [43, 35, -0.2], [53, 31.5, 1.05], [62, 36, -0.8]];
+      const pm = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55 });
+      spots.forEach(([x, z, ry], i) => {
+        const g = new THREE.BoxGeometry(1.8, 1.0, 12, 1, 4, 14), p = g.attributes.position, c = [], set = SETS[i % SETS.length].map(col);
+        for (let k = 0; k < p.count; k++) {
+          const zz = p.getZ(k) / 6, y0 = p.getY(k);
+          let px = p.getX(k) * Math.max(0.06, 1 - Math.pow(Math.abs(zz), 2.4));
+          if (y0 < 0) px *= 0.55;
+          p.setXYZ(k, px, y0 + Math.pow(Math.abs(zz), 3) * 1.3, p.getZ(k));
+          const cc = y0 > 0.2 ? set[0] : y0 > -0.15 ? set[1] : set[2]; c.push(cc.r, cc.g, cc.b);
+        }
+        g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.computeVertexNormals();
+        const b = new THREE.Mesh(g, pm); b.rotation.y = ry; b.position.set(x, WATER_Y + 0.22, z); add(b, false);
+        anim.push(t => { b.position.set(x, WATER_Y + 0.22 + Math.sin(t * 1.3 + i * 1.7) * 0.07, z); b.rotation.z = Math.sin(t * 1.1 + i) * 0.04; });
+      });
+    }
+    Object.assign(DAKAR, { statue: V(HA.x, HA.H + 60, HA.z), lighthouse: V(HB.x, HB.H + 30, HB.z), goree: V(-112, 6, 388) });
   }
 
   /* Bateaux : yachts et vedettes qui longent la côte, avec leur sillage */
