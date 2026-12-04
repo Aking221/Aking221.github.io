@@ -606,3 +606,11 @@ code, kbd { font-family: var(--mono); font-size: .82em; padding: 1px 6px; border
   .hud-menu #view-toggle .v-world > span { display: inline; }
   .hud-menu #view-toggle .v-world::after { content: none; }
 }
+
+/* ── Affiche rétro de la Corniche : le nom en dégradé de coucher de soleil, rayures d'horizon ── */
+.intro-name .grad { position: relative; display: inline-block; padding-right: .08em; font-style: italic; color: transparent; background: linear-gradient(180deg, #ffd84a 0%, #ff9a3d 34%, #ff4f8b 66%, #b14cff 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 22px rgb(255 79 139 / .35)); }
+.intro-name .grad::after { content: ""; position: absolute; left: 0; right: 0; bottom: .1em; height: .26em; background: repeating-linear-gradient(180deg, transparent 0 .045em, rgb(255 246 238 / .9) .045em .075em); mix-blend-mode: destination-out; pointer-events: none; }
+/* Lieux de Dakar : étiquettes à liseré coloré, cliquables pour y aller */
+.label.sight { border: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; box-shadow: 0 0 0 1.5px var(--c), 0 0 18px -2px var(--c); }
+.label.sight small::before { border-radius: 2px; transform: rotate(45deg); }
+.label.dim.off { opacity: 0; }

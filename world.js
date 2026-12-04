@@ -73,12 +73,12 @@ const RESERVED = { '-18,-15': 1, '18,-15': 1, '0,2': 1, '36,2': 1 };
 
 /* Heures : dorée, bleue, nuit (couleurs sRGB, converties en linéaire par THREE.Color) */
 const TOD = [
-  { clock: '18:47', en: 'golden hour', fr: 'heure dorée', elev: 0.075, sunC: '#ffb774', sunI: 8.5, top: '#3a4a8e', mid: '#c693b4', hor: '#ffbd8e', glow: '#ffcf8a',
-    fogA: '#e3ad9c', fogS: '#ffc48c', fogD: 0.0015, hemiS: '#b6a8e6', hemiG: '#6d4f45', hemiI: 0.12, env: 0.55, exp: 0.85, win: 0.12, lights: 0.8, lamp: 0.06, cLit: '#ffb08a', cDark: '#8d6b98', stars: 0, rays: 1 },
-  { clock: '19:36', en: 'blue hour', fr: 'heure bleue', elev: -0.03, sunC: '#ff8d6c', sunI: 1.3, top: '#131c46', mid: '#4f4d8e', hor: '#ec8c78', glow: '#ff9d72',
-    fogA: '#6a5d86', fogS: '#d88a7c', fogD: 0.0019, hemiS: '#6c76c4', hemiG: '#382a38', hemiI: 0.3, env: 0.7, exp: 1.25, win: 1.4, lights: 2.2, lamp: 1.0, cLit: '#e98879', cDark: '#3c3866', stars: 0.25, rays: 0.25 },
-  { clock: '22:15', en: 'night', fr: 'nuit', elev: -0.3, sunC: '#9db5ff', sunI: 0.7, top: '#03050c', mid: '#0c1230', hor: '#2a2b55', glow: '#3a3a6a',
-    fogA: '#191d36', fogS: '#27294d', fogD: 0.0017, hemiS: '#3c4c90', hemiG: '#120e16', hemiI: 0.4, env: 0.5, exp: 1.5, win: 2.5, lights: 3.0, lamp: 1.8, cLit: '#2a2c52', cDark: '#0b0e20', stars: 1, rays: 0 }
+  { clock: '18:47', en: 'golden hour', fr: 'heure dorée', elev: 0.075, sunC: '#ffa66a', sunI: 8.5, top: '#2a2f8a', mid: '#e27aa8', hor: '#ffab6e', glow: '#ffc06a',
+    fogA: '#eb9aa8', fogS: '#ffb07a', fogD: 0.0015, hemiS: '#b6a8e6', hemiG: '#6d4f45', hemiI: 0.12, env: 0.55, exp: 0.85, win: 0.12, lights: 0.8, lamp: 0.06, cLit: '#ffa07e', cDark: '#8a5fa6', stars: 0, rays: 1 },
+  { clock: '19:36', en: 'blue hour', fr: 'heure bleue', elev: -0.03, sunC: '#ff7f86', sunI: 1.3, top: '#120f45', mid: '#6d3a92', hor: '#ff6f8e', glow: '#ff7f7a',
+    fogA: '#7a4d90', fogS: '#ff7c9c', fogD: 0.0019, hemiS: '#6c76c4', hemiG: '#382a38', hemiI: 0.3, env: 0.7, exp: 1.25, win: 1.4, lights: 2.2, lamp: 1.0, cLit: '#ff7fa4', cDark: '#3a2c78', stars: 0.25, rays: 0.25 },
+  { clock: '22:15', en: 'night', fr: 'nuit', elev: -0.3, sunC: '#9db5ff', sunI: 0.7, top: '#04031a', mid: '#160f3e', hor: '#3a1d5e', glow: '#5a2a7a',
+    fogA: '#22163f', fogS: '#3a1f58', fogD: 0.0017, hemiS: '#3c4c90', hemiG: '#120e16', hemiI: 0.4, env: 0.5, exp: 1.5, win: 2.5, lights: 3.0, lamp: 1.8, cLit: '#2a2c52', cDark: '#0b0e20', stars: 1, rays: 0 }
 ];
 
 if (!hasWebGL()) emit('world:unavailable');
@@ -528,8 +528,8 @@ function start() {
   const GLASSC = ['#b9c9da', '#c4d3df', '#aec3d6', '#c9d0d8', '#b8cbd2', '#a9bfcf'];
   const CONDO = ['#8fb3c9', '#7fa5bd', '#9cbfc9', '#a8bccc', '#b3c4cf'];
   const ACCENT = ['#3f9f8f', '#e8806a', '#5b6fb0', '#f0b85a', '#d46a8a', '#4f8fb8'];
-  const SIGN = ['#ffd9a8', '#fff1dc', '#ffc08a', '#ffe4c4', '#ffcfb0'];
-  const HOTELS = ['CORAL', 'MARISOL', 'SUNDIAL', 'PALMA', 'AZUR', 'ATLAS', 'BELLA', 'LUNA'];
+  const SIGN = ['#ff3fa4', '#2ef2ff', '#ffd23f', '#7dff9a', '#ff7a3d'];
+  const HOTELS = ['TERANGA', 'NGOR', 'YOFF', 'GORÉE', 'MÉDINA', 'FANN', 'ALMADIES', 'OUAKAM'];
   const towerness = (x, z) => Math.exp(-(((x + 22) ** 2) / 1900 + ((z + 34) ** 2) / 1300));
   const signs = [], pools = [], trees = [];
   const WHITE = col('#fbf8f2'), RAIL = col('#d3e3ec');
@@ -936,10 +936,11 @@ function start() {
       x.fillStyle = '#1b1820'; x.fillRect(0, 0, w, h);
       HOTELS.forEach((n, i) => {
         const cx = i * 128 + 64, c = SIGN[i % SIGN.length];
-        x.strokeStyle = c; x.lineWidth = 3; x.strokeRect(i * 128 + 12, 10, 104, 492);
-        x.fillStyle = '#fff6ee'; x.font = '800 60px Inter, sans-serif'; x.textAlign = 'center';
+        x.shadowColor = c; x.shadowBlur = 18; x.strokeStyle = c; x.lineWidth = 5; x.strokeRect(i * 128 + 12, 10, 104, 492);
+        x.font = '800 ' + Math.min(60, 440 / n.length) + 'px Inter, sans-serif'; x.textAlign = 'center';
         const L = n.split(''), step = Math.min(68, 450 / L.length);
-        L.forEach((ch, k) => x.fillText(ch, cx, 72 + k * step));
+        [[c, 22], ['#fff7fb', 6]].forEach(([f, b]) => { x.fillStyle = f; x.shadowBlur = b; L.forEach((ch, k) => x.fillText(ch, cx, 72 + k * step)); });
+        x.shadowBlur = 0;
       });
     });
     const parts = [];
@@ -950,7 +951,7 @@ function start() {
     });
     if (parts.length) {
       const m = new THREE.MeshStandardMaterial({ map: atlas, emissive: '#ffffff', emissiveMap: atlas, emissiveIntensity: 0.5, roughness: 0.4 });
-      glowing.push({ m, day: 0.5, night: 2.4 });
+      glowing.push({ m, day: 0.7, night: 3.4 });
       scene.add(new THREE.Mesh(merge(parts), m));
     }
     const poolMat = new THREE.MeshStandardMaterial({ color: '#36b4c8', roughness: 0.04, metalness: 0.2, emissive: '#1a8aa0', emissiveIntensity: 0.15 });
@@ -1147,7 +1148,7 @@ function start() {
     const cars = [];
     const NC = Q === 'low' ? 34 : mobile() ? 40 : 80, NB = 18;
     const im = new THREE.InstancedMesh(g, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.32, metalness: 0.45, clearcoat: 1, clearcoatRoughness: 0.06 }), NC + NB);
-    const PAL = ['#f2efe9', '#15181f', '#b8262a', '#e9b949', '#3c87b8', '#f0a6b8', '#2f5f4d', '#c0bcb5', '#f7f3ec', '#7a1f3d', '#0f3d6e', '#ffffff'];
+    const PAL = ['#ff7eb6', '#2ec4c4', '#9ef0c9', '#ffd84a', '#f7f3ec', '#ff6f59', '#b48cff', '#15181f', '#ffffff', '#ff4f8b', '#1fa3b8', '#f9c74f'];
     const coreGZ = GZ.slice(1, 6);
     for (let i = 0; i < NC; i++) {
       const alongX = i < NC * 0.62;
@@ -1225,54 +1226,89 @@ function start() {
     const dome = (w = 28, h = 10) => new THREE.SphereGeometry(1, w, h, 0, Math.PI * 2, 0, Math.PI / 2);
     const solid = (parts, mat, cast = false) => add(new THREE.Mesh(merge(parts), mat), cast);
 
-    // Les Mamelles : deux dômes irréguliers, verts au pied, secs au sommet
     const [HA, HB] = MAM;
-    const bump = (h, a) => 1 + 0.07 * Math.sin(a * 5 + h.x) + 0.05 * Math.sin(a * 11 + h.z);
-    const prof = (h, a, r) => { const u = Math.min(1, r / (h.R * bump(h, a))); return h.H * Math.pow(1 - u * u, 2.2); };
-    const hillMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0 });
-    [HA, HB].forEach(h => {
-      const g = new THREE.CircleGeometry(1, 48, 0, Math.PI * 2), p0 = g.attributes.position;
-      // un disque subdivisé en anneaux : on refait la géométrie en grille polaire
-      const RINGS = 16, SEG = 48, pos = [], idx = [], c = [];
-      const lo = col('#56663a'), mid = col('#7d7a48'), hi = col('#b39467'), rock = col('#8c6e52');
-      for (let k = 0; k <= RINGS; k++) for (let q = 0; q <= SEG; q++) {
-        const a = q / SEG * Math.PI * 2, r = Math.pow(k / RINGS, 0.85) * h.R * 1.06 * bump(h, a);
-        const n = 1 + 0.06 * Math.sin(a * 9 + k * 1.7) * Math.sin(k * 0.9);
-        const y = prof(h, a, r) * n, f = y / h.H;
-        pos.push(h.x + Math.cos(a) * r, y - 0.5, h.z + Math.sin(a) * r);
-        const cc = (f < 0.45 ? lo.clone().lerp(mid, f / 0.45) : mid.clone().lerp(hi, (f - 0.45) / 0.55));
-        if (Math.sin(a * 7 + k * 2.3) > 0.82 && f > 0.25) cc.lerp(rock, 0.5);
-        c.push(cc.r, cc.g, cc.b);
-      }
-      for (let k = 0; k < RINGS; k++) for (let q = 0; q < SEG; q++) {
-        const A = k * (SEG + 1) + q, B = A + SEG + 1; idx.push(A, A + 1, B, A + 1, B + 1, B);
-      }
-      g.dispose();
-      const hg = new THREE.BufferGeometry(); hg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); hg.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); hg.setIndex(idx); hg.computeVertexNormals();
-      add(new THREE.Mesh(hg, hillMat), false);
-    });
+    // Bruit fractal (valeur lissée, 5 octaves) pour sculpter collines et île
+    const hsh = (x, z) => { const n = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return n - Math.floor(n); };
+    const vn = (x, z) => {
+      const xi = Math.floor(x), zi = Math.floor(z), xf = x - xi, zf = z - zi, u = xf * xf * (3 - 2 * xf), v = zf * zf * (3 - 2 * zf);
+      const a = hsh(xi, zi), b = hsh(xi + 1, zi), c = hsh(xi, zi + 1), d = hsh(xi + 1, zi + 1);
+      return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+    };
+    const fbm = (x, z) => { let s = 0, A = 0.5, f = 1; for (let o = 0; o < 5; o++) { s += A * vn(x * f, z * f); f *= 2.03; A *= 0.5; } return s / 0.97; };
+    // Terrain à partir d'une fonction de hauteur : grille, normales lisses, couleur selon l'altitude et la pente
+    const terrain = (xs, zs, hf, paint) => {
+      const pos = [], idx = [], NX = xs.length, NZ = zs.length;
+      for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) pos.push(xs[i], hf(xs[i], zs[j]), zs[j]);
+      for (let j = 0; j < NZ - 1; j++) for (let i = 0; i < NX - 1; i++) { const A = j * NX + i; idx.push(A, A + NX, A + 1, A + 1, A + NX, A + NX + 1); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+      const nr = g.attributes.normal, c = [];
+      for (let k = 0; k < NX * NZ; k++) { const cc = paint(pos[3 * k], pos[3 * k + 1], pos[3 * k + 2], nr.getY(k)); c.push(cc.r, cc.g, cc.b); }
+      g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); return g;
+    };
+    const range = (a, b, n) => Array.from({ length: n }, (_, i) => a + (b - a) * i / (n - 1));
+    const groundMatHD = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0 });
 
-    // Le Monument de la Renaissance africaine : l'homme, l'enfant qui montre le large, la femme dont le voile vole
-    const bronze = new THREE.MeshStandardMaterial({ color: '#7c5532', metalness: 0.78, roughness: 0.36, emissive: '#ff9f55', emissiveIntensity: 0 });
-    const st = [
-      limb(P(0, 0, 0), P(0, 7, 0), 13, 10, 12),                                              // socle
-      limb(P(-2.4, 7, -1), P(-1.8, 23, 0.5), 2.3, 2.8), limb(P(2.2, 7, 3), P(1.8, 23, 1), 2.3, 2.8),   // jambes
-      limb(P(0, 22, 0.8), P(0.6, 36.5, 3), 4.4, 5.8),                                        // torse
-      limb(P(0.7, 36.8, 3.4), P(0.85, 39, 4), 1.7, 1.6), ball(0.9, 40.8, 4.4, 2.7, 1, 1.15, 1), // cou, tête
-      limb(P(-4.8, 35, 2.6), P(-7.2, 31, 6.5), 1.8, 1.5), limb(P(-7.2, 31, 6.5), P(-5.4, 39, 8.4), 1.5, 1.3),  // bras qui porte l'enfant
-      limb(P(-4.9, 39.5, 7.8), P(-4.3, 46, 9), 1.8, 1.4), ball(-4.1, 48.2, 9.6, 1.6),         // l'enfant
-      limb(P(-3.4, 45.2, 9.2), P(0.8, 50.8, 17.5), 0.65, 0.5),                               // son bras tendu vers le large
-      limb(P(5, 35, 2), P(8.6, 28.5, -2.6), 1.8, 1.5), limb(P(8.6, 28.5, -2.6), P(11, 24, -7.5), 1.5, 1.2),    // bras qui tire la femme
-      limb(P(13.5, 4, -15), P(12, 17, -11.5), 5.6, 2.6, 12),                                  // robe
-      limb(P(12.4, 9, -12.8), P(22, 5, -25), 3.4, 0.4, 8),                                    // pan de robe
-      limb(P(12, 16, -11.5), P(10.6, 29, -7.4), 2.4, 3.1),                                    // buste
-      ball(10.2, 32.2, -6.4, 2.3, 1, 1.15, 1),                                                // tête
-      limb(P(10.4, 33.6, -7.2), P(20, 35.5, -19), 1.7, 0.3, 6),                               // voile
-      limb(P(11.4, 27, -7), P(11.2, 24, -7.8), 1.0, 0.9), limb(P(9.4, 28.5, -7.2), P(5.5, 24, -15), 0.9, 0.7)  // bras
-    ].map(g => ({ g }));
-    const statue = new THREE.Mesh(merge(st), bronze);
-    statue.position.set(HA.x, HA.H - 3, HA.z); statue.rotation.y = 0.32; statue.scale.setScalar(1.55);
-    add(statue, false);
+    // Les Mamelles : deux collines volcaniques sculptées (ravines, replats), vertes au pied, sèches et rocheuses en haut
+    const bump = (h, a) => 1 + 0.07 * Math.sin(a * 5 + h.x) + 0.05 * Math.sin(a * 11 + h.z);
+    const hillH = (h, x, z) => {
+      if (Math.hypot(x - h.x, z - h.z) < 20) return h.top ?? (h.top = hillH(h, h.x + 20.01, h.z));
+      const dx = x - h.x, dz = z - h.z, r = Math.hypot(dx, dz), a = Math.atan2(dz, dx), u = r / (h.R * bump(h, a));
+      if (u >= 1) return -0.6;
+      const n = fbm(x * 0.018 + h.x, z * 0.018), g = Math.abs(Math.sin(a * 9 + n * 5));
+      const base = h.H * Math.pow(1 - u * u, 2.0);
+      return base * (0.86 + 0.24 * n) - base * 0.07 * (1 - g) * u + (fbm(x * 0.09, z * 0.09) - 0.5) * 2.4 * (1 - u) - 0.6;
+    };
+    const prof = (h, a, r) => hillH(h, h.x + Math.cos(a) * r, h.z + Math.sin(a) * r);
+    {
+      const G1 = col('#4f6634'), G2 = col('#6d7a3c'), DRY = col('#b4935f'), ROCK = col('#7e5f45'), DARK = col('#5b4636'), SAND = col('#d9bf8f');
+      MAM.forEach(h => {
+        const S2 = Q === 'low' ? 90 : 150, ext = h.R * 1.12;
+        const g = terrain(range(h.x - ext, h.x + ext, S2), range(h.z - ext, h.z + ext, S2), (x, z) => hillH(h, x, z), (x, y, z, ny) => {
+          const f = Math.max(0, y) / h.H, n = fbm(x * 0.05, z * 0.05);
+          let cc = G1.clone().lerp(G2, n).lerp(DRY, THREE.MathUtils.smoothstep(f + (n - 0.5) * 0.3, 0.35, 0.85));
+          if (y < 1.5) cc.lerp(SAND, 0.6);
+          return cc.lerp(n > 0.55 ? ROCK : DARK, THREE.MathUtils.smoothstep(1 - ny, 0.28, 0.55));
+        });
+        add(new THREE.Mesh(g, groundMatHD), false);
+      });
+    }
+
+    // Le Monument de la Renaissance africaine, en bronze poli : l'homme, l'enfant qui montre le large, la femme au voile qui vole
+    const bronze = new THREE.MeshPhysicalMaterial({ color: '#7d4f2a', metalness: 0.88, roughness: 0.3, clearcoat: 0.5, clearcoatRoughness: 0.25, emissive: '#ff9f55', emissiveIntensity: 0, side: THREE.DoubleSide });
+    {
+      const orient = (g, a, b) => { const d = b.clone().sub(a); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(UP, d.normalize())); g.translate(a.x, a.y, a.z); return g; };
+      const cap = (a, b, r) => { const L = a.distanceTo(b), g = new THREE.CapsuleGeometry(r, L, 8, 20); g.translate(0, L / 2, 0); return orient(g, a, b); };
+      const lathe = (prof2, a, b) => { const L = a.distanceTo(b), g = new THREE.LatheGeometry(prof2.map(([r, t]) => new THREE.Vector2(r, t * L)), 32); return orient(g, a, b); };
+      const head = (x, y, z, r) => { const g = new THREE.SphereGeometry(r, 32, 24); g.scale(0.9, 1.18, 1); g.translate(x, y, z); return g; };
+      // ruban : bande qui suit une courbe, s'élargit et ondule
+      const ribbon = (pts, w0, w1, n = 48) => {
+        const cv = new THREE.CatmullRomCurve3(pts), pos = [], idx = [];
+        for (let i = 0; i <= n; i++) {
+          const t = i / n, p = cv.getPointAt(t), tg = cv.getTangentAt(t), side = V(0, 1, 0).cross(tg).normalize().applyAxisAngle(tg, Math.sin(t * 7) * 0.5), w = w0 + (w1 - w0) * t;
+          pos.push(p.x - side.x * w, p.y - side.y * w, p.z - side.z * w, p.x + side.x * w, p.y + side.y * w, p.z + side.z * w);
+          if (i < n) { const A = i * 2; idx.push(A, A + 1, A + 2, A + 1, A + 3, A + 2); }
+        }
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g.toNonIndexed();
+      };
+      const st = [
+        lathe([[0, 0], [13.5, 0], [13.5, 0.25], [12, 0.3], [11, 0.75], [10, 1]], P(0, 0, 0), P(0, 7, 0)),                    // socle
+        cap(P(-2.4, 7, -1), P(-1.9, 22, 0.6), 2.4), cap(P(2.3, 7, 3), P(1.9, 22, 1.1), 2.4),                                  // jambes
+        lathe([[3.6, 0], [4.6, 0.2], [5.4, 0.55], [6.3, 0.82], [5.6, 0.95], [2.2, 1]], P(0, 21, 0.8), P(0.6, 36.5, 3)),        // torse
+        cap(P(0.7, 36.2, 3.3), P(0.85, 38.6, 4), 1.7), head(0.95, 40.8, 4.4, 2.7),                                             // cou, tête
+        cap(P(-5, 34.6, 2.6), P(-7.2, 31, 6.5), 1.75), cap(P(-7.2, 31, 6.5), P(-5.4, 39, 8.4), 1.5),                            // bras qui porte l'enfant
+        cap(P(-4.9, 39.4, 7.8), P(-4.3, 45.6, 9), 1.7), head(-4.1, 48, 9.6, 1.65),                                              // l'enfant
+        cap(P(-3.6, 45, 9.1), P(0.6, 50.6, 17.4), 0.6),                                                                         // son bras tendu vers le large
+        cap(P(5, 34.6, 2), P(8.6, 28.5, -2.6), 1.75), cap(P(8.6, 28.5, -2.6), P(11, 24, -7.4), 1.35),                          // bras qui tire la femme
+        lathe([[6.4, 0], [5.6, 0.25], [4.2, 0.6], [3, 0.88], [2.5, 1]], P(14, 3.6, -15.6), P(12, 17.5, -11.4)),                 // robe évasée
+        cap(P(12, 17, -11.4), P(10.6, 28.6, -7.4), 2.5), head(10.2, 32, -6.4, 2.3),                                             // buste, tête
+        cap(P(11.3, 27, -7.2), P(11.1, 23.6, -8), 0.95), cap(P(9.4, 28.2, -7.4), P(5.6, 24, -14.8), 0.85),                      // bras
+        ribbon([P(10.8, 33.8, -7.4), P(13, 34.4, -11), P(16.5, 35.8, -15.5), P(20.5, 35, -20), P(24.5, 36.2, -24.5)], 0.9, 3.6),   // voile
+        ribbon([P(13, 10, -12.6), P(17, 8.4, -17), P(21, 6.6, -21.6), P(25, 5.6, -26)], 2.4, 3.4)                                // pan de robe
+      ].map(g => ({ g: g.index ? g.toNonIndexed() : g }));
+      const statue = new THREE.Mesh(merge(st), bronze);
+      statue.position.set(HA.x, hillH(HA, HA.x, HA.z) + 1, HA.z); statue.rotation.y = 0.32; statue.scale.setScalar(1.55);
+      add(statue, false);
+    }
     // L'escalier qui monte vers le monument, face à la mer
     {
       const parts = [], a = Math.PI / 2 - 0.32, stairC = col('#e6d8bf');
@@ -1282,10 +1318,10 @@ function start() {
         if (prev) { const d = p.clone().sub(prev), L = d.length(), g = new THREE.BoxGeometry(7, 0.8, L + 0.6); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(FWD, d.normalize())); const m = p.clone().add(prev).multiplyScalar(0.5); g.translate(m.x, m.y, m.z); parts.push({ g, c: stairC }); }
         prev = p;
       }
-      parts.push({ g: at(new THREE.BoxGeometry(40, 3, 32), HA.x, HA.H - 2.5, HA.z), c: col('#d9c9ad') });   // esplanade
+      parts.push({ g: at(new THREE.BoxGeometry(40, 3, 32), HA.x, hillH(HA, HA.x, HA.z) + 0.6, HA.z), c: col('#d9c9ad') });   // esplanade
       solid(parts, vmat);
     }
-    nightAnim.push(() => { bronze.emissiveIntensity = S.night * S.night * 0.28; });
+    nightAnim.push(() => { bronze.emissiveIntensity = S.night * S.night * 0.045; });
 
     // Le phare des Mamelles, et son faisceau la nuit
     {
@@ -1296,9 +1332,9 @@ function start() {
         { g: at(new THREE.CylinderGeometry(2.1, 2.1, 2.6, 12), 5, 18, 0), c: col('#2f3c47') },
         { g: at(new THREE.ConeGeometry(2.5, 2.2, 12), 5, 20.4, 0), c: col('#a8432c') }
       ];
-      const lh = new THREE.Mesh(merge(parts), vmat); lh.position.set(HB.x, HB.H - 2, HB.z); lh.scale.setScalar(1.8); add(lh, false);
+      const lh = new THREE.Mesh(merge(parts), vmat); lh.position.set(HB.x, hillH(HB, HB.x, HB.z), HB.z); lh.scale.setScalar(1.8); add(lh, false);
       const lamp = new THREE.Mesh(new THREE.SphereGeometry(1.7, 12, 8), new THREE.MeshBasicMaterial({ color: '#ffd9a0' }));
-      lamp.position.set(HB.x + 9, HB.H + 30, HB.z); lamp.scale.setScalar(1.6); scene.add(lamp);
+      lamp.position.set(HB.x + 9, hillH(HB, HB.x, HB.z) + 32, HB.z); lamp.scale.setScalar(1.6); scene.add(lamp);
       const flare = new THREE.Sprite(new THREE.SpriteMaterial({ map: SOFT, color: '#ffd9a0', transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
       flare.position.copy(lamp.position); flare.scale.setScalar(60); scene.add(flare);
       let glow = 0;
@@ -1339,21 +1375,61 @@ function start() {
       solid(parts, vmat);
     }
 
-    // Gorée, au large : l'île basse, le Castel au sud, les maisons ocre du port, le fort au nord
+    // Gorée, au large : falaises de basalte et plateau du Castel au sud, plage et port au nord-ouest,
+    // maisons coloniales aux volets peints et toits de tuiles, le fort d'Estrées rond au nord
     {
-      const gx = -112, gz = 388, parts = [];
-      const isl = dome(30, 8); isl.scale(42, 6.5, 16); isl.translate(gx, WATER_Y - 0.8, gz); parts.push({ g: isl, c: col('#b08a5c') });
-      const cas = dome(22, 8); cas.scale(22, 17, 11); cas.translate(gx + 15, WATER_Y - 0.8, gz + 5); parts.push({ g: cas, c: col('#8c6a49') });
-      const casTop = dome(16, 6); casTop.scale(15, 3, 7); casTop.translate(gx + 15, WATER_Y + 13.5, gz + 5); parts.push({ g: casTop, c: col('#6f7d45') });
-      const HC = ['#c9824a', '#b5523b', '#e2b453', '#d98a7a', '#efe6d6', '#c9824a', '#d7a35d'];
-      for (let i = 0; i < 24; i++) {
-        const lx = -30 + i * 2.3 + dr() * 1.2, lz = -8 + dr() * 7, w = 3 + dr() * 2.6, h = 3.4 + dr() * 3.2, d = 3 + dr() * 2.4;
-        const base = WATER_Y - 0.8 + 6.5 * Math.sqrt(Math.max(0, 1 - (lx / 42) ** 2 - (lz / 16) ** 2));
-        parts.push({ g: at(new THREE.BoxGeometry(w, h, d), gx + lx, base + h / 2 - 0.6, gz + lz), c: col(HC[i % HC.length]) });
-        if (dr() < 0.55) parts.push({ g: at(new THREE.BoxGeometry(w + 0.4, 0.7, d + 0.4), gx + lx, base + h - 0.3, gz + lz), c: col('#9c3b2a') });
+      const gx = -112, gz = 388, RX = 50, RZ2 = 19;
+      const gH = (x, z) => {
+        const lx = (x - gx) / RX, lz = (z - gz) / RZ2, n = fbm(x * 0.06, z * 0.06);
+        const e = Math.hypot(lx, lz) * (0.92 + 0.18 * n);
+        const isl = 4.6 * (1 - THREE.MathUtils.smoothstep(e, 0.86, 1.0));
+        const cd = Math.hypot((lx - 0.42) * 1.25, (lz - 0.12) * 0.9);
+        const castel = 12 * (1 - THREE.MathUtils.smoothstep(cd, 0.3, 0.62)) * (0.9 + 0.2 * n);
+        return (e > 1 ? -2.4 : 0) + isl + castel + (fbm(x * 0.25, z * 0.25) - 0.5) * 0.7 + WATER_Y - 0.9;
+      };
+      const SAND = col('#e2c793'), BAS = col('#5c4034'), RED = col('#9a5b3a'), GRN = col('#667a3e'), DRY = col('#a99060');
+      const g = terrain(range(gx - RX * 1.15, gx + RX * 1.15, Q === 'low' ? 110 : 170), range(gz - RZ2 * 1.3, gz + RZ2 * 1.3, Q === 'low' ? 46 : 70), gH, (x, y, z, ny) => {
+        const yy = y - WATER_Y, n = fbm(x * 0.12, z * 0.12);
+        let cc = yy < 1.6 ? SAND.clone() : GRN.clone().lerp(DRY, n);
+        return cc.lerp(n > 0.5 ? RED : BAS, THREE.MathUtils.smoothstep(1 - ny, 0.3, 0.6));
+      });
+      add(new THREE.Mesh(g, groundMatHD), false);
+
+      const parts = [], WALL = ['#d98a4e', '#c4553d', '#e8b85a', '#e5a08c', '#f1e6d2', '#d6a25c', '#b9703f'], SHUT = ['#2f7a5f', '#2d5f8f', '#3e8f7a', '#7a2f3d'];
+      const roof = (x, y, z, w, d, ry, c) => {
+        const sh = new THREE.Shape(); sh.moveTo(-w / 2 - 0.3, 0); sh.lineTo(w / 2 + 0.3, 0); sh.lineTo(0, w * 0.32); sh.lineTo(-w / 2 - 0.3, 0);
+        const r = new THREE.ExtrudeGeometry(sh, { depth: d + 0.6, bevelEnabled: false }); r.translate(0, 0, -(d + 0.6) / 2);
+        parts.push({ g: at(r, x, y, z, ry), c });
+      };
+      // le village, en rangées le long du port et des ruelles
+      for (let i = 0; i < 46; i++) {
+        const lx = -34 + (i % 15) * 3.9 + dr() * 1.2, lz = -9 + Math.floor(i / 15) * 5.4 + dr() * 1.2, x = gx + lx, z = gz + lz;
+        if (lx > 12) continue;
+        const base = gH(x, z), w = 3.2 + dr() * 1.4, d = 3.2 + dr() * 1.6, h = 3.4 + Math.floor(dr() * 2) * 2.6, c = col(WALL[Math.floor(dr() * WALL.length)]), ry = (dr() - 0.5) * 0.12;
+        parts.push({ g: at(new THREE.BoxGeometry(w, h, d), x, base + h / 2 - 0.4, z, ry), c });
+        if (dr() < 0.7) roof(x, base + h - 0.4, z, w, d, ry, col(dr() < 0.6 ? '#a8462e' : '#8c3a28'));
+        else parts.push({ g: at(new THREE.BoxGeometry(w + 0.3, 0.4, d + 0.3), x, base + h - 0.2, z, ry), c: c.clone().multiplyScalar(0.85) });
+        const sc = col(SHUT[Math.floor(dr() * SHUT.length)]);
+        for (let f = 0; f < (h > 5 ? 4 : 2); f++) parts.push({ g: at(new THREE.BoxGeometry(0.55, 0.95, 0.12), x - w * 0.22 + (f % 2) * w * 0.44, base + 1.3 + Math.floor(f / 2) * 2.6, z - d / 2 - 0.05, ry), c: sc });
+        if (h > 5 && dr() < 0.5) parts.push({ g: at(new THREE.BoxGeometry(w * 0.8, 0.15, 0.9), x, base + 3.6, z - d / 2 - 0.45, ry), c: col('#3b2f2a') });   // balcon
       }
-      parts.push({ g: at(new THREE.CylinderGeometry(6.5, 7, 6, 18), gx - 33, WATER_Y + 3, gz - 5), c: col('#b8a68a') });
-      parts.push({ g: ball(gx - 4, WATER_Y + 7.5, gz + 1, 2.6, 1, 0.7, 1, 7, 5), c: col('#4f6a34') }, { g: ball(gx + 4, WATER_Y + 7, gz - 2, 2.2, 1, 0.7, 1, 7, 5), c: col('#4f6a34') });
+      // le fort d'Estrées : rond, crénelé, au nord
+      const fx = gx - 40, fz = gz - 4, fb = gH(fx, fz);
+      parts.push({ g: at(new THREE.CylinderGeometry(9, 9.6, 6, 48, 1, true), fx, fb + 3, fz), c: col('#bfae92') });
+      parts.push({ g: at(new THREE.CylinderGeometry(6.4, 6.4, 6.2, 40, 1, true), fx, fb + 3, fz), c: col('#a8977c') });
+      parts.push({ g: at(new THREE.RingGeometry(6.4, 9, 48, 1).rotateX(-Math.PI / 2), fx, fb + 6, fz), c: col('#cdbd9f') });
+      parts.push({ g: at(new THREE.CircleGeometry(6.4, 40).rotateX(-Math.PI / 2), fx, fb + 1, fz), c: col('#6d7a45') });
+      for (let k = 0; k < 28; k++) { const a = k / 28 * Math.PI * 2; parts.push({ g: at(new THREE.BoxGeometry(1.1, 1.1, 0.9), fx + Math.cos(a) * 8.6, fb + 6.5, fz + Math.sin(a) * 8.6, -a), c: col('#cdbd9f') }); }
+      // la jetée du port
+      parts.push({ g: at(new THREE.BoxGeometry(2.4, 0.6, 14), gx - 12, WATER_Y + 0.5, gz - 24), c: col('#b9ab95') });
+      // arbres : houppiers lisses sur le plateau et dans les cours
+      for (let k = 0; k < 34; k++) {
+        const lx = -40 + dr() * 80, lz = -12 + dr() * 24, x = gx + lx, z = gz + lz, y = gH(x, z);
+        if (y < WATER_Y + 1.5) continue;
+        const s = 1.2 + dr() * 1.6, cr = new THREE.IcosahedronGeometry(s, 2); cr.scale(1.2, 0.85, 1.2);
+        parts.push({ g: at(new THREE.CylinderGeometry(0.18 * s, 0.26 * s, 2 * s, 8), x, y + s, z), c: col('#6b5440') });
+        parts.push({ g: at(cr, x, y + 2.4 * s, z), c: col(dr() < 0.5 ? '#4f6a34' : '#5f7a3a') });
+      }
       solid(parts, vmat);
     }
 
@@ -1376,7 +1452,64 @@ function start() {
         anim.push(t => { b.position.set(x, WATER_Y + 0.22 + Math.sin(t * 1.3 + i * 1.7) * 0.07, z); b.rotation.z = Math.sin(t * 1.1 + i) * 0.04; });
       });
     }
+    // De près : buissons et rochers sur les pentes, maisons à toits plats au pied (Ouakam)
+    {
+      const N = Q === 'low' ? 260 : 620, bush = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), N);
+      const M = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = V(1, 1, 1), ps = V(0, 0, 0), cB = [col('#4d5e30'), col('#62703a'), col('#7b7445'), col('#8d6e52'), col('#a08a64')];
+      for (let i = 0; i < N; i++) {
+        const h = MAM[i % 2], a = dr() * Math.PI * 2, r = Math.sqrt(dr()) * h.R * 0.95, y = prof(h, a, r), rock = dr() < 0.22;
+        const k = rock ? 2.2 + dr() * 3 : 1.6 + dr() * 2.6;
+        ps.set(h.x + Math.cos(a) * r, y + k * 0.3, h.z + Math.sin(a) * r); sc.set(k, k * (rock ? 0.55 : 0.75), k); q.setFromEuler(new THREE.Euler(0, dr() * 6, 0));
+        bush.setMatrixAt(i, M.compose(ps, q, sc)); bush.setColorAt(i, rock ? cB[3 + (i & 1)] : cB[Math.floor(dr() * 3)]);
+      }
+      add(bush, false);
+      const parts = [], HC = ['#efe6d6', '#e8c98f', '#d9a46a', '#f3ede2', '#c98d6a', '#e2d3b8'];
+      for (let i = 0; i < (Q === 'low' ? 90 : 200); i++) {
+        const x = -760 + dr() * 620, z = -470 + dr() * 160;
+        if (MAM.some(m => Math.hypot(x - m.x, z - m.z) < m.R * 0.8) || z < -587) continue;
+        const w = 6 + dr() * 7, d = 6 + dr() * 7, hh = 3.5 + Math.floor(dr() * 3) * 3.2, cc = col(HC[Math.floor(dr() * HC.length)]);
+        parts.push({ g: at(new THREE.BoxGeometry(w, hh, d), x, hh / 2, z, dr()), c: cc });
+        parts.push({ g: at(new THREE.BoxGeometry(w + 0.5, 0.6, d + 0.5), x, hh + 0.3, z), c: cc.clone().multiplyScalar(0.85) });
+      }
+      solid(parts, vmat);
+    }
     Object.assign(DAKAR, { statue: V(HA.x, HA.H + 60, HA.z), lighthouse: V(HB.x, HB.H + 30, HB.z), goree: V(-112, 6, 388) });
+  }
+
+  /* Néons de la Corniche : enseignes sur pylônes, face à la mer, qui s'allument au crépuscule */
+  {
+    const WORDS = [['CORNICHE', 'OUEST', '#ff3fa4'], ['SOUMBÉDIOUNE', 'MARCHÉ · PIROGUES', '#2ef2ff'], ['TERANGA', 'CLUB · LIVE', '#ffd23f'],
+                   ['DIBITERIE', 'OUVERT TARD', '#ff7a3d'], ['NGOR', 'PLAGE · SURF', '#7dff9a']];
+    const RH = 128, atlas = canvasTex(1024, RH * WORDS.length, (x, w) => {
+      x.fillStyle = '#120a1c'; x.fillRect(0, 0, w, RH * WORDS.length);
+      WORDS.forEach(([a, b, c], i) => {
+        const y = i * RH; x.textAlign = 'center';
+        x.shadowColor = c; x.shadowBlur = 16; x.strokeStyle = c; x.lineWidth = 6; x.strokeRect(10, y + 8, w - 20, RH - 16);
+        x.font = 'italic 800 ' + Math.min(70, 1500 / a.length) + 'px Inter, sans-serif';
+        [[c, 24], ['#fff6fb', 5]].forEach(([f, bl]) => { x.fillStyle = f; x.shadowBlur = bl; x.fillText(a, w / 2, y + 78); });
+        x.shadowBlur = 10; x.fillStyle = c; x.font = '700 22px "JetBrains Mono", monospace'; x.fillText(b.split('').join(' '), w / 2, y + 110);
+        x.shadowBlur = 0;
+      });
+    });
+    const m = new THREE.MeshStandardMaterial({ map: atlas, emissive: '#ffffff', emissiveMap: atlas, emissiveIntensity: 0.6, roughness: 0.5 });
+    glowing.push({ m, day: 0.7, night: 5 });
+    const faces = [], posts = [];
+    [[-74, 0], [48, 1], [74, 2], [-92, 3], [100, 4]].forEach(([x, k]) => {
+      const W = 15, g = new THREE.PlaneGeometry(W, W * RH / 1024), uv = g.attributes.uv;
+      for (let v = 0; v < uv.count; v++) uv.setY(v, 1 - (k + 1 - uv.getY(v)) / WORDS.length);
+      g.translate(x, 12.5, 19.45); faces.push({ g });
+      [-5.5, 5.5].forEach(dx => posts.push({ g: at(new THREE.CylinderGeometry(0.16, 0.2, 11.6, 6), x + dx, 5.8, 19.3), c: col('#2b2633') }));
+      posts.push({ g: at(new THREE.BoxGeometry(W + 0.4, W * RH / 1024 + 0.4, 0.25), x, 12.5, 19.3), c: col('#1a1622') });
+    });
+    scene.add(new THREE.Mesh(merge(faces), m));
+    add(new THREE.Mesh(merge(posts), vmat));
+    // Tube néon le long de la promenade, rose et turquoise en alternance
+    const tubes = [[], []];
+    for (let x = -SPAN; x < SPAN; x += 6) {
+      if (Math.abs(x + 6) < 4 || Math.abs(x + 99) < 11) continue;
+      tubes[(x / 6) & 1].push({ g: at(new THREE.BoxGeometry(5.6, 0.12, 0.12), x + 3, 0.55, 19.9) });
+    }
+    [['#ff3fa4', tubes[0]], ['#2ef2ff', tubes[1]]].forEach(([c, t]) => scene.add(new THREE.Mesh(merge(t), gl(c, 0.4, 4.5))));
   }
 
   /* Bateaux : yachts et vedettes qui longent la côte, avec leur sillage */
@@ -1503,6 +1636,29 @@ function start() {
     el.addEventListener('pointerleave', () => { byId[n.id].hoverGoal = 0; });
     labelsEl.appendChild(el); byId[n.id].label = el;
   });
+
+  /* Dakar : on peut y aller. Étiquettes cliquables, la caméra s'envole vers le monument ou vers Gorée */
+  const SIGHTS = [
+    { id: 'mamelles', at: V(MAM[0].x + 80, MAM[0].H * 0.6, MAM[0].z + 95), c: '#ff4f8b', ken: 'Dakar · the Mamelles', kfr: 'Dakar · les Mamelles', en: 'Renaissance Monument', fr: 'Monument de la Renaissance',
+      view: { t: V(MAM[0].x + 30, MAM[0].H + 34, MAM[0].z + 10), r: 240, theta: -1.3, phi: 1.42 } },
+    { id: 'goree', at: V(DAKAR.goree.x, 26, DAKAR.goree.z), c: '#2ec4c4', ken: 'Dakar · out at sea', kfr: 'Dakar · au large', en: 'Gorée Island', fr: 'Île de Gorée',
+      view: { t: V(DAKAR.goree.x + 4, 4, DAKAR.goree.z), r: 105, theta: 2.6, phi: 1.22 } }
+  ];
+  SIGHTS.forEach(o => {
+    const el = document.createElement('button');
+    el.type = 'button'; el.className = 'label sight off'; el.style.setProperty('--c', o.c);
+    el.innerHTML = '<small><span lang="en">' + o.ken + '</span><span lang="fr">' + o.kfr + '</span></small><b><span lang="en">' + o.en + '</span><span lang="fr">' + o.fr + '</span></b>';
+    el.addEventListener('click', () => { if (focused === 'sight:' + o.id) window.World.home(); else flyTo(o); });
+    labelsEl.appendChild(el); o.el = el;
+  });
+  function flyTo(o) {
+    if (focused && !String(focused).startsWith('sight:')) emit('world:pick', { id: null });
+    focused = 'sight:' + o.id; setRoute([]);
+    goal.target.copy(o.view.t); goal.radius = o.view.r; goal.theta = o.view.theta; goal.phi = o.view.phi;
+    PLACES.forEach(m => byId[m.id].label.classList.add('dim'));
+    if (reduce) { cur.target.copy(goal.target); Object.assign(cur, { radius: goal.radius, phi: goal.phi, theta: goal.theta }); }
+  }
+  addEventListener('keydown', e => { if (e.key === 'Escape' && String(focused).startsWith('sight:')) window.World.home(); });
 
   /* Carton de titre, bandes cinéma, sélecteur d'heure */
   const card = document.createElement('div'); card.className = 'titlecard'; card.setAttribute('aria-hidden', 'true');
@@ -1789,7 +1945,7 @@ function start() {
     pointers.delete(e.pointerId); canvas.classList.remove('drag');
     if (down && down.moved < 6 && pointers.size === 0) {
       const id = pickAt(e);
-      if (id) emit('world:pick', { id }); else if (focused) emit('world:pick', { id: null });
+      if (id) emit('world:pick', { id }); else if (String(focused).startsWith('sight:')) window.World.home(); else if (focused) emit('world:pick', { id: null });
     }
     if (pointers.size === 0) down = null;
     pinch = 0;
@@ -1898,9 +2054,16 @@ function start() {
       o.beacon.material.uniforms.uT.value = reduce ? 0 : t;
       proj.copy(o.world).setY(n.lh).project(camera);
       const vis = proj.z < 1 && Math.abs(proj.x) < 1.15 && Math.abs(proj.y) < 1.15;
-      o.label.classList.toggle('off', !vis || !started);
+      o.label.classList.toggle('off', !vis || !started || String(focused).startsWith('sight:'));
       o.label.classList.toggle('hot', o.hover > 0.5 || focused === n.id);
       if (vis) o.label.style.transform = 'translate(' + ((proj.x + 1) / 2 * innerWidth).toFixed(1) + 'px,' + ((1 - proj.y) / 2 * innerHeight).toFixed(1) + 'px) translate(-50%,-100%)';
+    });
+    SIGHTS.forEach(o => {
+      proj.copy(o.at).project(camera);
+      const vis = started && proj.z < 1 && Math.abs(proj.x) < 1.05 && Math.abs(proj.y) < 1.05;
+      o.el.classList.toggle('off', !vis); o.el.classList.toggle('hot', focused === 'sight:' + o.id);
+      const sx = THREE.MathUtils.clamp((proj.x + 1) / 2 * innerWidth, 130, innerWidth - 130), sy = THREE.MathUtils.clamp((1 - proj.y) / 2 * innerHeight, 150, innerHeight - 80);
+      if (vis) o.el.style.transform = 'translate(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px) translate(-50%,-100%)';
     });
     drawRadar(cur.theta, cur.target.x, cur.target.z);
 
