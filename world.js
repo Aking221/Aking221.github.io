@@ -8,6 +8,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { sculpt } from './dakar_sculpt.js';
 
 const root = document.documentElement;
 const canvas = document.getElementById('world');
@@ -482,8 +483,8 @@ function start() {
   water.rotation.x = -Math.PI / 2; water.position.y = WATER_Y; water.updateMatrixWorld(); scene.add(water);
 
   /* Sol : terre ferme, plage en pente douce sous l'eau */
-  const land = new THREE.Mesh(new THREE.PlaneGeometry(2400, 1200), lambert('#b5a596'));
-  land.rotation.x = -Math.PI / 2; land.position.set(0, 0, 13 - 600); land.receiveShadow = true; scene.add(land);
+  const land = new THREE.Mesh(new THREE.PlaneGeometry(9000, 4500), lambert('#b5a596'));
+  land.rotation.x = -Math.PI / 2; land.position.set(0, 0, 13 - 2250); land.receiveShadow = true; scene.add(land);
   {
     const g = new THREE.PlaneGeometry(2400, 44, 1, 1); g.rotateX(-Math.PI / 2); g.translate(0, 0, 13 + 22);
     const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, sandY(p.getZ(i)));
@@ -633,9 +634,9 @@ function start() {
   function lowrise(x0, z0, w, d, T, far) {
     for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) {
       const bx = x0 + w / 4 + a * w / 2, bz = z0 + d / 4 + b * d / 2;
-      if (rnd() < 0.12 + Math.min(far / 600, 0.2)) {
+      if (rnd() < 0.05) {
         flat.box(bx, 0.16, bz, w / 2 - 0.6, 0.04, d / 2 - 0.6, col('#7c9a5a'), G);
-        for (let k = 0; k < 2; k++) trees.push([bx + (rnd() - 0.5) * 3, bz + (rnd() - 0.5) * 3, 0.75 + rnd() * 0.5]);
+        for (let k = 0; k < 6; k++) trees.push([bx + (rnd() - 0.5) * 3, bz + (rnd() - 0.5) * 3, 0.75 + rnd() * 0.5]);
         continue;
       }
       const lw = w / 2 - 1.2 - rnd() * 1.4, ld = d / 2 - 1.2 - rnd() * 1.4;
@@ -669,7 +670,7 @@ function start() {
 
   /* Au loin : la skyline du centre au nord, et la côte qui continue à l'est et à l'ouest */
   {
-    const nFar = MOBILE ? 90 : 170;
+    const nFar = MOBILE ? 160 : 420;
     for (let k = 0; k < nFar; k++) {
       const x = -560 + rnd() * 1080, z = zMin - 60 - rnd() * 360;
       const T = Math.exp(-(((x + 60) ** 2) / 16000 + ((z + 360) ** 2) / 7000));
@@ -679,6 +680,12 @@ function start() {
       else if (T > 0.3 && s < 0.6) farG.ell(x, 0, z, w / 2, d / 2, h, col(pick(CONDO)), { seg: 16, ...CO, uo: u8() });
       else if (T > 0.3) farG.box(x, 0, z, w, h, d, col(pick(GLASSC)), { ...GO, uo: u8() });
       else farS.box(x, 0, z, w, h, d, col(pick(rnd() < 0.5 ? PASTEL : CITY)), { uo: u8(), vo: u8() });
+    }
+    // tissu continu d'immeubles bas entre la ville et l'horizon
+    for (let x = -600; x < 560; x += MOBILE ? 20 : 15) for (let z = zMin - 26; z > -590; z -= MOBILE ? 20 : 15) {
+      if (rnd() < 0.12 || MAM.some(m => Math.hypot(x - m.x, z - m.z) < m.R + 10)) continue;
+      const w = 8 + rnd() * 5, d = 8 + rnd() * 5, h = 5 + rnd() * 10 + (rnd() < 0.08 ? 14 : 0);
+      farS.box(x + (rnd() - 0.5) * 3, 0, z + (rnd() - 0.5) * 3, w, h, d, col(pick(rnd() < 0.5 ? PASTEL : CITY)), { uo: u8(), vo: u8() });
     }
     for (const s of [-1, 1]) for (let x = SPAN + 22; x < 640; x += 15) for (let z = 4; z > -150; z -= 17) {
       if (rnd() < 0.3) continue;
@@ -1277,99 +1284,22 @@ function start() {
       });
     }
 
-    // Le Monument de la Renaissance africaine, sculpté : un champ de distance (formes fondues les unes dans les autres)
-    // polygonisé en « surface nets », normales tirées du champ. Bronze poli. Calculé juste après le chargement.
-    const bronze = new THREE.MeshPhysicalMaterial({ color: '#5a3a22', metalness: 0.62, roughness: 0.46, clearcoat: 0.25, clearcoatRoughness: 0.5, emissive: '#ff9f55', emissiveIntensity: 0, side: THREE.DoubleSide });
+    // Le Monument de la Renaissance africaine, sculpté (dakar_sculpt.js) : bronze patiné, calculé juste après le chargement
+    const bronze = new THREE.MeshPhysicalMaterial({ color: '#8a5f3c', metalness: 0.35, roughness: 0.5, clearcoat: 0.2, clearcoatRoughness: 0.5, emissive: '#ff9f55', emissiveIntensity: 0 });
     {
-      // primitives : [type, ...] ; 0 = cône arrondi (a, b, r1, r2), 1 = ellipsoïde (c, rx, ry, rz) ; groupe = personnage
-      const RC = (a, b, r1, r2, g = 0) => [0, ...a, ...b, r1, r2, g], EL = (c, rx, ry, rz, g = 0) => [1, ...c, rx, ry, rz, 0, 0, g];
-      const chain = (pts, rs, g) => pts.slice(1).map((p, i) => RC(pts[i], p, rs[i], rs[i + 1], g));
-      const PR = [
-        // l'homme
-        RC([-2.4, 7.6, -1.2], [-2.2, 14.5, -0.2], 1.5, 2.0), RC([-2.2, 14.5, -0.2], [-1.8, 22, 0.6], 2.1, 2.8),
-        RC([2.4, 7.6, 3.4], [2.1, 14.5, 2.4], 1.5, 2.0), RC([2.1, 14.5, 2.4], [1.9, 22, 1.2], 2.1, 2.8),
-        EL([-2.4, 7.6, 0], 1.4, 0.8, 2.4), EL([2.5, 7.6, 4.6], 1.4, 0.8, 2.4),
-        EL([0, 22.6, 0.9], 4.3, 2.8, 3.0), RC([0.1, 23.5, 1.2], [0.5, 32.6, 2.6], 3.5, 5.0),
-        EL([0.5, 32.4, 3.1], 5.7, 3.5, 3.3), EL([-4.9, 34.6, 2.6], 2.2, 2.0, 2.0), EL([5.1, 34.6, 2.2], 2.2, 2.0, 2.0),
-        RC([0.7, 35.4, 3.2], [0.85, 38.4, 3.9], 1.7, 1.5), EL([0.95, 40.6, 4.4], 2.15, 2.7, 2.45),
-        ...chain([[-5.2, 34.4, 2.8], [-7.2, 30.8, 6.4], [-5.6, 38.4, 8.2]], [1.85, 1.45, 1.15]), EL([-5.4, 39.2, 8.4], 1.25, 1.0, 1.25),
-        ...chain([[5.2, 34.4, 2.2], [8.6, 28.4, -2.4], [11.0, 24.4, -6.9]], [1.85, 1.45, 1.1]),
-        // l'enfant, assis sur la main, qui montre le large
-        RC([-5.0, 39.6, 8.0], [-4.4, 44.8, 9.0], 1.45, 1.85, 1), EL([-4.1, 47.3, 9.5], 1.4, 1.65, 1.5, 1),
-        RC([-4.8, 39.9, 8.4], [-3.5, 38.8, 10.8], 0.85, 0.7, 1), RC([-5.6, 40, 8.0], [-6.4, 38.8, 10.2], 0.85, 0.7, 1),
-        RC([-3.8, 44.4, 9.4], [0.4, 50.4, 17.0], 0.78, 0.6, 1), RC([-5.3, 44.2, 8.6], [-6.6, 41.8, 9.4], 0.7, 0.6, 1),
-        // la femme, la robe et le voile emportés par le vent
-        RC([13.6, 4.4, -15.2], [12.2, 16.6, -11.6], 5.2, 2.3, 2), RC([12.2, 16.4, -11.6], [10.8, 26.4, -7.8], 2.3, 2.8, 2),
-        EL([11.0, 24.3, -8.0], 2.7, 2.0, 2.3, 2), EL([10.8, 27.0, -7.6], 3.0, 1.5, 1.9, 2),
-        RC([10.7, 28, -7.2], [10.3, 30.2, -6.7], 1.05, 1.0, 2), EL([10.2, 31.8, -6.4], 1.65, 2.05, 1.85, 2), EL([10.5, 33.1, -7.0], 1.9, 1.35, 2.05, 2),
-        ...chain([[9.6, 27.3, -8.0], [7.6, 24.0, -12.0], [5.8, 21.4, -15.0]], [0.95, 0.8, 0.7], 2),
-        ...chain([[12.6, 13, -12.8], [16.5, 10.4, -17.4], [20.5, 7.8, -22], [24.4, 6, -26.4]], [2.6, 2.0, 1.3, 0.6], 2),
-        ...chain([[11.0, 33.0, -7.6], [14.0, 34.2, -11.0], [17.5, 35.4, -15.0], [21.0, 34.8, -19.0], [24.6, 35.8, -23.2]], [1.3, 1.1, 0.9, 0.75, 0.55], 2)
-      ];
-      const NP = PR.length, A = Float32Array.from(PR.flat());
-      const smin = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; };
-      const prim = (o, x, y, z) => {
-        if (A[o] === 1) {
-          const rx = A[o + 4], ry = A[o + 5], rz = A[o + 6], px = (x - A[o + 1]) / rx, py = (y - A[o + 2]) / ry, pz = (z - A[o + 3]) / rz;
-          const k0 = Math.sqrt(px * px + py * py + pz * pz), k1 = Math.sqrt((px / rx) ** 2 + (py / ry) ** 2 + (pz / rz) ** 2);
-          return k1 > 1e-6 ? k0 * (k0 - 1) / k1 : -Math.min(rx, ry, rz);
-        }
-        // cône arrondi (Inigo Quilez)
-        const ax = A[o + 1], ay = A[o + 2], az = A[o + 3], bx = A[o + 4] - ax, by = A[o + 5] - ay, bz = A[o + 6] - az, r1 = A[o + 7], r2 = A[o + 8];
-        const px = x - ax, py = y - ay, pz = z - az, l2 = bx * bx + by * by + bz * bz, rr = r1 - r2, a2 = l2 - rr * rr, il2 = 1 / l2;
-        const yy = px * bx + py * by + pz * bz, zz = yy - l2;
-        const qx = px * l2 - bx * yy, qy = py * l2 - by * yy, qz = pz * l2 - bz * yy, x2 = qx * qx + qy * qy + qz * qz, y2 = yy * yy * l2, z2 = zz * zz * l2;
-        const k = Math.sign(rr) * rr * rr * x2;
-        if (Math.sign(zz) * a2 * z2 > k) return Math.sqrt(x2 + z2) * il2 - r2;
-        if (Math.sign(yy) * a2 * y2 < k) return Math.sqrt(x2 + y2) * il2 - r1;
-        return (Math.sqrt(x2 * a2 * il2) + yy * rr) * il2 - r1;
-      };
-      const field = (x, y, z) => {
-        const g = [1e9, 1e9, 1e9];
-        for (let i = 0; i < NP; i++) { const o = i * 10, d = prim(o, x, y, z), gi = A[o + 9]; g[gi] = smin(g[gi], d, 0.9); }
-        return smin(smin(g[0], g[1], 0.7), g[2], 0.7);
-      };
-      // « surface nets » : un sommet par cellule traversée, un quadrilatère par arête traversée
-      const nets = (f, x0, y0, z0, h, nx, ny, nz) => {
-        const v = new Float32Array(nx * ny * nz), id = new Int32Array(nx * ny * nz).fill(-1), pos = [], ind = [], I = (i, j, k) => i + nx * (j + ny * k);
-        for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) v[I(i, j, k)] = f(x0 + i * h, y0 + j * h, z0 + k * h);
-        const E = []; for (let c = 0; c < 8; c++) for (const b of [1, 2, 4]) if (!(c & b)) E.push([c, c | b]);
-        const cv = new Float32Array(8);
-        for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
-          let m = 0; for (let c = 0; c < 8; c++) { cv[c] = v[I(i + (c & 1), j + ((c >> 1) & 1), k + ((c >> 2) & 1))]; if (cv[c] < 0) m |= 1 << c; }
-          if (m === 0 || m === 255) continue;
-          let sx = 0, sy = 0, sz = 0, n = 0;
-          for (const [a, b] of E) {
-            if ((cv[a] < 0) === (cv[b] < 0)) continue;
-            const t = cv[a] / (cv[a] - cv[b]);
-            sx += (a & 1) + t * ((b & 1) - (a & 1)); sy += ((a >> 1) & 1) + t * (((b >> 1) & 1) - ((a >> 1) & 1)); sz += ((a >> 2) & 1) + t * (((b >> 2) & 1) - ((a >> 2) & 1)); n++;
-          }
-          id[I(i, j, k)] = pos.length / 3; pos.push(x0 + (i + sx / n) * h, y0 + (j + sy / n) * h, z0 + (k + sz / n) * h);
-        }
-        const quad = (a, b, c, d, flip) => { if (a < 0 || b < 0 || c < 0 || d < 0) return; if (flip) ind.push(a, c, b, a, d, c); else ind.push(a, b, c, a, c, d); };
-        for (let k = 1; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) {
-          const s = v[I(i, j, k)] < 0;
-          if (s !== (v[I(i + 1, j, k)] < 0)) quad(id[I(i, j - 1, k - 1)], id[I(i, j, k - 1)], id[I(i, j, k)], id[I(i, j - 1, k)], s);
-          if (s !== (v[I(i, j + 1, k)] < 0)) quad(id[I(i - 1, j, k - 1)], id[I(i - 1, j, k)], id[I(i, j, k)], id[I(i, j, k - 1)], s);
-          if (s !== (v[I(i, j, k + 1)] < 0)) quad(id[I(i - 1, j - 1, k)], id[I(i, j - 1, k)], id[I(i, j, k)], id[I(i - 1, j, k)], s);
-        }
-        const nor = new Float32Array(pos.length), e = h * 0.5;
-        for (let p = 0; p < pos.length; p += 3) {
-          const x = pos[p], y = pos[p + 1], z = pos[p + 2];
-          const gx = f(x + e, y, z) - f(x - e, y, z), gy = f(x, y + e, z) - f(x, y - e, z), gz = f(x, y, z + e) - f(x, y, z - e), l = Math.hypot(gx, gy, gz) || 1;
-          nor[p] = gx / l; nor[p + 1] = gy / l; nor[p + 2] = gz / l;
-        }
-        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setIndex(ind); return g;
-      };
       const statue = new THREE.Group();
-      statue.position.set(HA.x, hillH(HA, HA.x, HA.z) + 1, HA.z); statue.rotation.y = 0.32; statue.scale.setScalar(1.55); scene.add(statue);
-      const ped = new THREE.LatheGeometry([[0, 0], [13.5, 0], [13.5, 1.6], [12.2, 2], [11.2, 5.4], [10, 7.2], [0, 7.2]].map(([r, y]) => new THREE.Vector2(r, y)), 64);
-      const pm = new THREE.Mesh(ped, bronze); pm.castShadow = pm.receiveShadow = true; statue.add(pm);
+      statue.position.set(HA.x, hillH(HA, HA.x, HA.z) - 1.5, HA.z); statue.rotation.y = 0.32; statue.scale.set(-1.55, 1.55, 1.55); scene.add(statue);
+      // projecteurs du monument : il reste lisible même à contre-jour, et s'illumine la nuit
+      const key = new THREE.SpotLight('#ffd2a6', 60000, 520, 0.42, 0.6, 2), y0 = statue.position.y;
+      key.position.set(HA.x - 70, y0 + 70, HA.z + 150); key.target.position.set(HA.x, y0 + 40, HA.z); scene.add(key, key.target);
+      const rim = new THREE.SpotLight('#ffb27a', 25000, 420, 0.5, 0.7, 2);
+      rim.position.set(HA.x + 120, y0 + 50, HA.z + 60); rim.target.position.set(HA.x, y0 + 40, HA.z); scene.add(rim, rim.target);
+      nightAnim.push(() => { key.intensity = 60000 * (1 + S.night * 0.6); });
       setTimeout(() => {
-        const h = Q === 'low' ? 0.5 : 0.36, x0 = -10, y0 = 5.5, z0 = -29;
-        const sm = new THREE.Mesh(nets(field, x0, y0, z0, h, Math.ceil(38 / h), Math.ceil(48 / h), Math.ceil(50 / h)), bronze);
-        sm.castShadow = true; sm.receiveShadow = true; statue.add(sm);
-      }, 600);
+        const r = sculpt(Q === 'low' ? 0.46 : 0.3), g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.BufferAttribute(r.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(r.nor, 3)); g.setIndex(new THREE.BufferAttribute(r.ind, 1));
+        const m = new THREE.Mesh(g, bronze); m.castShadow = m.receiveShadow = true; statue.add(m);
+      }, 700);
     }
     // L'escalier qui monte vers le monument, face à la mer
     {
@@ -1380,7 +1310,7 @@ function start() {
         if (prev) { const d = p.clone().sub(prev), L = d.length(), g = new THREE.BoxGeometry(7, 0.8, L + 0.6); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(FWD, d.normalize())); const m = p.clone().add(prev).multiplyScalar(0.5); g.translate(m.x, m.y, m.z); parts.push({ g, c: stairC }); }
         prev = p;
       }
-      parts.push({ g: at(new THREE.BoxGeometry(40, 3, 32), HA.x, hillH(HA, HA.x, HA.z) + 0.6, HA.z), c: col('#d9c9ad') });   // esplanade
+      parts.push({ g: at(new THREE.BoxGeometry(40, 3, 32), HA.x, hillH(HA, HA.x, HA.z) - 1.2, HA.z), c: col('#d9c9ad') });   // esplanade
       solid(parts, vmat);
     }
     nightAnim.push(() => { bronze.emissiveIntensity = S.night * S.night * 0.045; });
@@ -1544,7 +1474,7 @@ function start() {
       const parts = [], HC = ['#f1ebe0', '#ece1cc', '#e3c79a', '#d9a873', '#f4efe6', '#c99a74', '#e8d6bb'];
       for (let t = 0; t < (Q === 'low' ? 260 : 620); t++) {
         const h = MAM[t % 2], a = dr() * Math.PI * 2, r = h.R * (0.7 + dr() * 0.55), x = h.x + Math.cos(a) * r, z = h.z + Math.sin(a) * r;
-        if (z < -585 || Math.abs(a - (Math.PI / 2 - 0.32)) < 0.18 && h === HA) continue;   // pas sur la mer ni sur l'escalier
+        if (Math.abs(a - (Math.PI / 2 - 0.32)) < 0.18 && h === HA) continue;   // pas sur la mer ni sur l'escalier
         const y = Math.max(0, hillH(h, x, z)), w = 4 + dr() * 4, d = 4 + dr() * 4, hh = 3 + Math.floor(dr() * 3) * 2.9, c = col(HC[Math.floor(dr() * HC.length)]), ry = a + (dr() - 0.5) * 0.3;
         parts.push({ g: at(new THREE.BoxGeometry(w, hh + 2, d), x, y + hh / 2 - 1, z, ry), c });
         parts.push({ g: at(new THREE.BoxGeometry(w + 0.3, 0.35, d + 0.3), x, y + hh, z, ry), c: c.clone().multiplyScalar(0.82) });
@@ -1552,7 +1482,7 @@ function start() {
         if (dr() < 0.35) parts.push({ g: at(new THREE.CylinderGeometry(0.5, 0.5, 1, 10), x + w * 0.2, y + hh + 0.5, z, ry), c: col('#e8e3da') });   // réservoir
       }
       for (let t = 0; t < (Q === 'low' ? 380 : 900); t++) {
-        const x = -820 + dr() * 560, z = -584 + dr() * 250;
+        const x = -880 + dr() * 620, z = -760 + dr() * 430;
         if (MAM.some(m => Math.hypot(x - m.x, z - m.z) < m.R * 1.05)) continue;
         const w = 5 + dr() * 6, d = 5 + dr() * 6, hh = 3 + Math.floor(dr() * 4) * 2.9, c = col(HC[Math.floor(dr() * HC.length)]), ry = Math.round(dr() * 3) * 0.04;
         parts.push({ g: at(new THREE.BoxGeometry(w, hh, d), x, hh / 2, z, ry), c });
@@ -1561,6 +1491,7 @@ function start() {
       }
       solid(parts, vmat);
     }
+    DAKAR.ground = (x, z) => Math.max(0, ...MAM.map(m => Math.hypot(x - m.x, z - m.z) < m.R * 1.15 ? hillH(m, x, z) : 0));
     Object.assign(DAKAR, { statue: V(HA.x, HA.H + 60, HA.z), lighthouse: V(HB.x, HB.H + 30, HB.z), goree: V(-112, 6, 388) });
   }
 
@@ -1598,6 +1529,31 @@ function start() {
       tubes[(x / 6) & 1].push({ g: at(new THREE.BoxGeometry(5.6, 0.12, 0.12), x + 3, 0.55, 19.9) });
     }
     [['#ff3fa4', tubes[0]], ['#2ef2ff', tubes[1]]].forEach(([c, t]) => scene.add(new THREE.Mesh(merge(t), gl(c, 0.4, 4.5))));
+  }
+
+  /* Drapeaux du Sénégal : vert, or, rouge, étoile verte ; ils ondulent au vent */
+  {
+    const tex = canvasTex(300, 200, (x, w, h) => {
+      [['#00853f', 0], ['#fdef42', 1], ['#e31b23', 2]].forEach(([c, i]) => { x.fillStyle = c; x.fillRect(i * w / 3, 0, w / 3 + 1, h); });
+      x.fillStyle = '#00853f'; x.beginPath();
+      for (let k = 0; k < 10; k++) { const r = k % 2 ? 13 : 33, a = -Math.PI / 2 + k * Math.PI / 5; x.lineTo(w / 2 + Math.cos(a) * r, h / 2 + Math.sin(a) * r); }
+      x.fill();
+    });
+    const mat = new THREE.MeshStandardMaterial({ map: tex, side: THREE.DoubleSide, roughness: 0.8 });
+    const poleMat = new THREE.MeshStandardMaterial({ color: '#d9d6d0', metalness: 0.6, roughness: 0.3 });
+    const flag = (x, y, z, s, ry) => {
+      const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; scene.add(g);
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06 * s, 0.09 * s, 9 * s, 8), poleMat); pole.position.y = 4.5 * s; pole.castShadow = true; g.add(pole);
+      const cg = new THREE.PlaneGeometry(3 * s, 2 * s, 20, 8); cg.translate(1.5 * s, 7.9 * s, 0);
+      const cloth = new THREE.Mesh(cg, mat); cloth.castShadow = true; g.add(cloth);
+      const p = cg.attributes.position, base = Float32Array.from(p.array), ph = rnd() * 6;
+      const wave = t => { for (let i = 0; i < p.count; i++) { const u = (base[i * 3] / (3 * s)); p.setZ(i, Math.sin(u * 5.5 - t * 4.2 + ph) * u * 0.32 * s + Math.sin(u * 11 - t * 6.3) * u * 0.06 * s); } p.needsUpdate = true; cg.computeVertexNormals(); };
+      wave(0); anim.push(t => wave(t));
+    };
+    const [HA] = MAM, top = DAKAR.ground(HA.x, HA.z);
+    [-1, 1].forEach(sx => flag(HA.x + sx * 17, top - 1, HA.z + 13, 2.2, -0.4));      // de part et d'autre de l'escalier du monument
+    flag(DAKAR.goree.x - 40, WATER_Y + 5.2, DAKAR.goree.z - 4, 1.4, 1.2);              // sur le fort de Gorée
+    flag(-2.5, 0.2, 19.2, 1.25, -0.6); flag(-9.5, 0.2, 19.2, 1.25, -0.6);           // à l'entrée de la jetée
   }
 
   /* Bateaux : yachts et vedettes qui longent la côte, avec leur sillage */
@@ -1728,7 +1684,7 @@ function start() {
   /* Dakar : on peut y aller. Étiquettes cliquables, la caméra s'envole vers le monument ou vers Gorée */
   const SIGHTS = [
     { id: 'mamelles', at: V(MAM[0].x + 80, MAM[0].H * 0.6, MAM[0].z + 95), c: '#ff4f8b', ken: 'Dakar · the Mamelles', kfr: 'Dakar · les Mamelles', en: 'Renaissance Monument', fr: 'Monument de la Renaissance',
-      view: { t: V(MAM[0].x + 30, MAM[0].H + 34, MAM[0].z + 10), r: 240, theta: -1.3, phi: 1.42 } },
+      view: { t: V(MAM[0].x, MAM[0].H + 42, MAM[0].z), r: 165, theta: -0.45, phi: 1.4 } },
     { id: 'goree', at: V(DAKAR.goree.x, 26, DAKAR.goree.z), c: '#2ec4c4', ken: 'Dakar · out at sea', kfr: 'Dakar · au large', en: 'Gorée Island', fr: 'Île de Gorée',
       view: { t: V(DAKAR.goree.x + 4, 4, DAKAR.goree.z), r: 105, theta: 2.6, phi: 1.22 } }
   ];
@@ -2121,6 +2077,7 @@ function start() {
       cur.target.y + cur.radius * Math.cos(cur.phi),
       cur.target.z + cur.radius * Math.sin(cur.phi) * Math.cos(cur.theta));
     if (camera.position.y < 2) camera.position.y = 2;
+    { const gy = DAKAR.ground(camera.position.x, camera.position.z) + 6; if (camera.position.y < gy) camera.position.y = gy; }
     camera.lookAt(cur.target);
     offset.x += (offset.gx - offset.x) * k; offset.y += (offset.gy - offset.y) * k;
     if (Math.abs(offset.x) > 0.5 || Math.abs(offset.y) > 0.5) camera.setViewOffset(innerWidth, innerHeight, offset.x, offset.y, innerWidth, innerHeight);
