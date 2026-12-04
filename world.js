@@ -197,6 +197,22 @@ function merge(parts) {
 }
 const at = (g, x, y, z, ry = 0, rx = 0, rz = 0) => { g.rotateX(rx); g.rotateZ(rz); g.rotateY(ry); g.translate(x, y, z); return g; };
 
+/* Matières photo (Poly Haven, CC0) : chargées tout de suite, fondues dans les façades et posées sur le sol dès qu'elles arrivent */
+const PH = {};
+const PH_READY = Promise.all(['stucco', 'stucco_n', 'concrete', 'concrete_n'].map(k => new Promise(r => { const i = new Image(); i.onload = () => { PH[k] = i; r(); }; i.onerror = () => r(); i.src = 'tex/' + k + '.webp'; })));
+// motif répété d'une photo, à la taille voulue (en pixels de la texture)
+function photoFill(x, img, size, w, h) {
+  const c = document.createElement('canvas'); c.width = c.height = size; c.getContext('2d').drawImage(img, 0, 0, size, size);
+  x.fillStyle = x.createPattern(c, 'repeat'); x.fillRect(0, 0, w, h);
+}
+function photoTex(name, o = {}) {
+  const t = new THREE.TextureLoader().load('tex/' + name + '.webp');
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
+  if (!name.endsWith('_n')) t.colorSpace = THREE.SRGBColorSpace;
+  if (o.repeat) t.repeat.set(o.repeat[0], o.repeat[1]);
+  return t;
+}
+
 function canvasTex(w, h, draw, o = {}) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   draw(c.getContext('2d'), w, h);
@@ -212,7 +228,8 @@ function stuccoTextures() {
   for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) plan.push({ i, j, balcony: rnd() < 0.22, blind: rnd() < 0.25, gold: rnd() < 0.12, lit: rnd(), tone: rnd() });
   const base = canvasTex(S, S, x => {
     x.fillStyle = '#ffffff'; x.fillRect(0, 0, S, S);
-    for (let k = 0; k < 2600; k++) { x.fillStyle = 'rgba(80,60,50,' + (rnd() * 0.05) + ')'; x.fillRect(rnd() * S, rnd() * S, 2 + rnd() * 6, 1 + rnd() * 3); }
+    if (PH.stucco) photoFill(x, PH.stucco, 256, S, S);           // enduit réel, une tuile = 4 m
+    else for (let k = 0; k < 2600; k++) { x.fillStyle = 'rgba(80,60,50,' + (rnd() * 0.05) + ')'; x.fillRect(rnd() * S, rnd() * S, 2 + rnd() * 6, 1 + rnd() * 3); }
     plan.forEach(p => {
       const px = p.i * cell, py = p.j * cell;
       x.fillStyle = 'rgba(0,0,0,.07)'; x.fillRect(px, py + 120, cell, 8);
@@ -255,7 +272,8 @@ function ribbonTextures() {
   for (let j = 0; j < 8; j++) for (let i = 0; i < 4; i++) plan.push({ i, j, lit: rnd(), tone: rnd(), blind: rnd() < 0.35, pil: rnd() < 0.25 });
   const base = canvasTex(S, S, x => {
     x.fillStyle = '#ffffff'; x.fillRect(0, 0, S, S);
-    for (let k = 0; k < 2200; k++) { x.fillStyle = 'rgba(90,70,60,' + (rnd() * 0.045) + ')'; x.fillRect(rnd() * S, rnd() * S, 2 + rnd() * 6, 1 + rnd() * 3); }
+    if (PH.concrete) photoFill(x, PH.concrete, 256, S, S);       // béton réel
+    else for (let k = 0; k < 2200; k++) { x.fillStyle = 'rgba(90,70,60,' + (rnd() * 0.045) + ')'; x.fillRect(rnd() * S, rnd() * S, 2 + rnd() * 6, 1 + rnd() * 3); }
     plan.forEach(p => {
       const px = p.i * 256, py = p.j * cell;
       const sh = x.createLinearGradient(0, py + 24, 0, py + 36); sh.addColorStop(0, 'rgba(60,40,40,.0)'); sh.addColorStop(1, 'rgba(60,40,40,.22)');
@@ -444,6 +462,17 @@ function start() {
     for (let k = 0; k < 14; k++) { x.strokeStyle = 'rgba(40,38,44,.25)'; x.lineWidth = 1 + rnd() * 2; x.beginPath(); x.moveTo(rnd() * 256, rnd() * 256); x.lineTo(rnd() * 256, rnd() * 256); x.stroke(); }
   }, { repeat: true });
   const groundMat = new THREE.MeshStandardMaterial({ vertexColors: true, map: asphaltTex, roughness: 0.7, metalness: 0.08 });
+  // asphalte réel : couleur et relief
+  groundMat.map = photoTex('asphalt'); groundMat.normalMap = photoTex('asphalt_n'); groundMat.normalScale.set(0.7, 0.7); groundMat.roughness = 0.85;
+  PH_READY.then(() => {
+    ST.base.redraw(); RT.base.redraw();
+    // relief : l'enduit et le béton ont du grain, les vitres restent lisses
+    const nrm = (img, flat) => canvasTex(1024, 1024, x => { if (img) photoFill(x, img, 256, 1024, 1024); else { x.fillStyle = 'rgb(128,128,255)'; x.fillRect(0, 0, 1024, 1024); } x.fillStyle = 'rgb(128,128,255)'; flat(x); }, { repeat: true, linear: true });
+    stuccoMat.normalMap = nrm(PH.stucco_n, x => { for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) x.fillRect(i * 128 + 26, j * 128 + 18, 76, 88); });
+    decoMat.normalMap = nrm(PH.concrete_n, x => { for (let j = 0; j < 8; j++) x.fillRect(0, j * 128 + 36, 1024, 62); });
+    stuccoMat.normalScale.set(0.9, 0.9); decoMat.normalScale.set(0.8, 0.8);
+    stuccoMat.needsUpdate = decoMat.needsUpdate = true;
+  });
   const lambert = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.82, metalness: 0.02 });
 
   /* Mer : reflet plan de la ville (tours, soleil, ciel), vagues, écume sur le rivage */
@@ -493,7 +522,9 @@ function start() {
     g.computeVertexNormals();
     const sandTex = canvasTex(256, 256, x => { x.fillStyle = '#ecd3a4'; x.fillRect(0, 0, 256, 256); for (let k = 0; k < 7000; k++) { const v = rnd(); x.fillStyle = v < 0.5 ? 'rgba(255,245,225,.5)' : 'rgba(170,135,95,.35)'; x.fillRect(rnd() * 256, rnd() * 256, 1, 1); } }, { repeat: true });
     sandTex.repeat.set(300, 6);
-    const sand = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: sandTex, roughness: 0.95 })); sand.receiveShadow = true; scene.add(sand);
+    // sable réel, teinté sable doré de Dakar, avec son relief
+    const sandMat = new THREE.MeshStandardMaterial({ map: photoTex('sand', { repeat: [600, 11] }), normalMap: photoTex('sand_n', { repeat: [600, 11] }), color: '#ffe9c4', roughness: 0.95 });
+    const sand = new THREE.Mesh(g, sandMat); sand.receiveShadow = true; scene.add(sand);
   }
 
   /* La ville */
@@ -1278,7 +1309,7 @@ function start() {
       x.fillStyle = '#d8d2c8'; x.fillRect(0, 0, w, h);
       for (let k = 0; k < 9000; k++) { const v = dr(); x.fillStyle = v < 0.45 ? 'rgba(255,255,250,.35)' : v < 0.8 ? 'rgba(70,60,45,.22)' : 'rgba(40,60,25,.3)'; const r = 0.6 + dr() * 2.2; x.fillRect(dr() * w, dr() * h, r, r * (0.5 + dr())); }
     }, { repeat: true });
-    const groundMatHD = new THREE.MeshStandardMaterial({ vertexColors: true, map: detailTex, roughness: 0.95, metalness: 0 });
+    const groundMatHD = new THREE.MeshStandardMaterial({ vertexColors: true, map: photoTex('rock'), normalMap: photoTex('rock_n'), roughness: 0.95, metalness: 0 });   // roche réelle (Poly Haven)
 
     // Les Mamelles : deux collines volcaniques sculptées (ravines, replats), vertes au pied, sèches et rocheuses en haut
     const bump = (h, a) => 1 + 0.07 * Math.sin(a * 5 + h.x) + 0.05 * Math.sin(a * 11 + h.z);
