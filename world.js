@@ -1285,16 +1285,16 @@ function start() {
     }
 
     // Le Monument de la Renaissance africaine, sculpté (dakar_sculpt.js) : bronze patiné, calculé juste après le chargement
-    const bronze = new THREE.MeshPhysicalMaterial({ color: '#8a5f3c', metalness: 0.35, roughness: 0.5, clearcoat: 0.2, clearcoatRoughness: 0.5, emissive: '#ff9f55', emissiveIntensity: 0 });
+    const bronze = new THREE.MeshPhysicalMaterial({ color: '#6b4a30', metalness: 0.45, roughness: 0.42, clearcoat: 0.2, clearcoatRoughness: 0.5, emissive: '#ff9f55', emissiveIntensity: 0 });
     {
       const statue = new THREE.Group();
       statue.position.set(HA.x, hillH(HA, HA.x, HA.z) - 1.5, HA.z); statue.rotation.y = 0.32; statue.scale.set(-1.55, 1.55, 1.55); scene.add(statue);
       // projecteurs du monument : il reste lisible même à contre-jour, et s'illumine la nuit
-      const key = new THREE.SpotLight('#ffd2a6', 60000, 520, 0.42, 0.6, 2), y0 = statue.position.y;
+      const key = new THREE.SpotLight('#ffe2c4', 20000, 520, 0.42, 0.6, 2), y0 = statue.position.y;
       key.position.set(HA.x - 70, y0 + 70, HA.z + 150); key.target.position.set(HA.x, y0 + 40, HA.z); scene.add(key, key.target);
-      const rim = new THREE.SpotLight('#ffb27a', 25000, 420, 0.5, 0.7, 2);
+      const rim = new THREE.SpotLight('#ffc8a0', 9000, 420, 0.5, 0.7, 2);
       rim.position.set(HA.x + 120, y0 + 50, HA.z + 60); rim.target.position.set(HA.x, y0 + 40, HA.z); scene.add(rim, rim.target);
-      nightAnim.push(() => { key.intensity = 60000 * (1 + S.night * 0.6); });
+      nightAnim.push(() => { key.intensity = 20000 * (1 + S.night * 0.8); });
       setTimeout(() => {
         const r = sculpt(Q === 'low' ? 0.46 : 0.3), g = new THREE.BufferGeometry();
         g.setAttribute('position', new THREE.BufferAttribute(r.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(r.nor, 3)); g.setIndex(new THREE.BufferAttribute(r.ind, 1));
@@ -1310,7 +1310,7 @@ function start() {
         if (prev) { const d = p.clone().sub(prev), L = d.length(), g = new THREE.BoxGeometry(7, 0.8, L + 0.6); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(FWD, d.normalize())); const m = p.clone().add(prev).multiplyScalar(0.5); g.translate(m.x, m.y, m.z); parts.push({ g, c: stairC }); }
         prev = p;
       }
-      parts.push({ g: at(new THREE.BoxGeometry(40, 3, 32), HA.x, hillH(HA, HA.x, HA.z) - 1.2, HA.z), c: col('#d9c9ad') });   // esplanade
+      { const y = hillH(HA, HA.x, HA.z); [[34, 3.2, '#bfae92'], [30, 2.2, '#cdbd9f'], [26.5, 1.2, '#d9c9ad']].forEach(([r, hh, c]) => parts.push({ g: at(new THREE.CylinderGeometry(r, r + 0.6, hh + 4, 12), HA.x, y - 4 + (hh + 4) / 2 - 1.5, HA.z, 0.26), c: col(c) })); }   // esplanade en gradins
       solid(parts, vmat);
     }
     nightAnim.push(() => { bronze.emissiveIntensity = S.night * S.night * 0.045; });

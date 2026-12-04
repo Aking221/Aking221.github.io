@@ -197,5 +197,25 @@ export function sculpt(h) {
     const l = Math.hypot(gx, gy, gz) || 1;
     nor[p] = gx / l; nor[p + 1] = gy / l; nor[p + 2] = gz / l;
   }
+  // lissage léger (Laplacien, 2 passes) pour effacer les facettes de la grille
+  const nb = new Array(pos.length / 3);
+  for (let t = 0; t < ind.length; t += 3) for (let e = 0; e < 3; e++) { const a = ind[t + e], b = ind[t + (e + 1) % 3]; (nb[a] || (nb[a] = new Set())).add(b); (nb[b] || (nb[b] = new Set())).add(a); }
+  for (let it = 0; it < 2; it++) {
+    const np = pos.slice();
+    for (let v = 0; v < nb.length; v++) {
+      if (!nb[v]) continue;
+      let sx = 0, sy = 0, sz = 0; for (const u of nb[v]) { sx += pos[3 * u]; sy += pos[3 * u + 1]; sz += pos[3 * u + 2]; }
+      const n = nb[v].size; np[3 * v] = pos[3 * v] * 0.5 + sx / n * 0.5; np[3 * v + 1] = pos[3 * v + 1] * 0.5 + sy / n * 0.5; np[3 * v + 2] = pos[3 * v + 2] * 0.5 + sz / n * 0.5;
+    }
+    for (let k = 0; k < pos.length; k++) pos[k] = np[k];
+  }
+  // sens des faces : chaque triangle doit tourner sa face avant vers l'extérieur (même sens que le gradient du champ)
+  for (let t = 0; t < ind.length; t += 3) {
+    const a = 3 * ind[t], b = 3 * ind[t + 1], c = 3 * ind[t + 2];
+    const ux = pos[b] - pos[a], uy = pos[b + 1] - pos[a + 1], uz = pos[b + 2] - pos[a + 2], vx = pos[c] - pos[a], vy = pos[c + 1] - pos[a + 1], vz = pos[c + 2] - pos[a + 2];
+    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    const gx = nor[a] + nor[b] + nor[c], gy = nor[a + 1] + nor[b + 1] + nor[c + 1], gz = nor[a + 2] + nor[b + 2] + nor[c + 2];
+    if (nx * gx + ny * gy + nz * gz < 0) { const tmp = ind[t + 1]; ind[t + 1] = ind[t + 2]; ind[t + 2] = tmp; }
+  }
   return { pos: new Float32Array(pos), nor, ind: pos.length / 3 > 65535 ? new Uint32Array(ind) : new Uint16Array(ind) };
 }
