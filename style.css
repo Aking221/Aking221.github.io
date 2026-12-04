@@ -615,7 +615,3 @@ code, kbd { font-family: var(--mono); font-size: .82em; padding: 1px 6px; border
 .label.sight small::before { border-radius: 2px; transform: rotate(45deg); }
 .label.dim.off { opacity: 0; }
 .hud-actions .hbtn { white-space: nowrap; }
-.credit3d { position: fixed; left: 50%; bottom: 74px; transform: translate(-50%, 8px); z-index: 30; font-size: 11px; color: #fff; background: rgb(11 11 13 / .55); backdrop-filter: blur(8px); padding: 6px 12px; border-radius: 999px; text-decoration: none; opacity: 0; pointer-events: none; transition: opacity .4s, transform .4s; white-space: nowrap; max-width: calc(100vw - 24px); overflow: hidden; text-overflow: ellipsis; }
-.credit3d.on { opacity: .85; transform: translate(-50%, 0); pointer-events: auto; }
-.credit3d:hover { opacity: 1; text-decoration: underline; }
-@media (max-width: 700px) { .credit3d { bottom: 64px; font-size: 10px; } }

@@ -1817,13 +1817,7 @@ function start() {
     el.addEventListener('click', () => { if (focused === 'sight:' + o.id) window.World.home(); else flyTo(o); });
     labelsEl.appendChild(el); o.el = el;
   });
-  // crédit du modèle 3D du monument (CC BY 4.0), affiché pendant la visite
-  const credit = document.createElement('a');
-  credit.className = 'credit3d mono'; credit.href = 'https://sketchfab.com/3d-models/statut-de-la-rennaissance-senegal-e7bb88baecbd4f0d9975d949fba5c505'; credit.target = '_blank'; credit.rel = 'noopener';
-  credit.innerHTML = '<span lang="en">3D model: “statut de la rennaissance senegal” by dobidomb, CC BY 4.0</span><span lang="fr">Modèle 3D : « statut de la rennaissance senegal » par dobidomb, CC BY 4.0</span>';
-  document.body.appendChild(credit);
   function flyTo(o) {
-    credit.classList.toggle('on', o.id === 'mamelles');
     if (focused && !String(focused).startsWith('sight:')) emit('world:pick', { id: null });
     focused = 'sight:' + o.id; setRoute([]);
     goal.target.copy(o.view.t); goal.radius = o.view.r; goal.theta = o.view.theta; goal.phi = o.view.phi;
@@ -2157,7 +2151,6 @@ function start() {
       if (reduce) { cur.target.copy(goal.target); Object.assign(cur, { radius: goal.radius, phi: goal.phi, theta: goal.theta }); }
     },
     home() {
-      credit.classList.remove('on');
       focused = null; setRoute([]);
       goal.target.copy(HOME.target); goal.radius = homeRadius(); goal.phi = HOME.phi;
       PLACES.forEach(o => byId[o.id].label.classList.remove('dim'));
