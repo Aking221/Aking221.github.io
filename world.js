@@ -731,6 +731,27 @@ function start() {
   /* Lieux : géométries dédiées */
   const anim = [], nightAnim = [];
   const add = (o, cast = true) => { o.traverse(m => { if (m.isMesh) { m.castShadow = cast; m.receiveShadow = true; } }); scene.add(o); return o; };
+  // Vrais modèles 3D (Sketchfab, CC BY : crédits dans le README et le pied de page) : chargés une fois, répétés en instances
+  const GLB = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), glbCache = {};
+  const glb = url => glbCache[url] || (glbCache[url] = GLB.loadAsync(url));
+  // list : { x, y, z, ry, s, tilt } ; tilt penche l'arbre vers la mer (+z)
+  const instGLB = (url, list, o = {}) => glb(url).then(g => {
+    g.scene.updateMatrixWorld(true);
+    const out = [], M = new THREE.Matrix4(), qy = new THREE.Quaternion(), qt = new THREE.Quaternion(), sc = V(1, 1, 1), X = V(1, 0, 0), Y = V(0, 1, 0);
+    g.scene.traverse(m => {
+      if (!m.isMesh) return;
+      // positions et normales quantifiées (entiers normalisés) : on repasse en flottants avant de transformer, sinon tout est ramené dans [-1, 1]
+      const geo = m.geometry.clone(), mat = m.material;
+      ['position', 'normal'].forEach(k => { const a = geo.attributes[k]; if (!a || a.array instanceof Float32Array) return; const f = new Float32Array(a.count * 3); for (let i = 0; i < a.count; i++) { f[i * 3] = a.getX(i); f[i * 3 + 1] = a.getY(i); f[i * 3 + 2] = a.getZ(i); } geo.setAttribute(k, new THREE.BufferAttribute(f, 3)); });
+      geo.applyMatrix4(m.matrixWorld);
+      if (mat.alphaTest > 0 || mat.transparent) { mat.transparent = false; mat.alphaTest = Math.max(mat.alphaTest, 0.45); mat.side = THREE.DoubleSide; if (msaa) mat.alphaToCoverage = true; }
+      if (o.tint) mat.color.set(o.tint);
+      const im = new THREE.InstancedMesh(geo, mat, list.length);
+      list.forEach((p, i) => { qy.setFromAxisAngle(Y, p.ry || 0); qt.setFromAxisAngle(X, p.tilt || 0); sc.setScalar(p.s || 1); M.compose(V(p.x, p.y, p.z), qt.multiply(qy), sc); im.setMatrixAt(i, M); });
+      im.castShadow = o.shadow !== false; im.receiveShadow = true; scene.add(im); out.push(im);
+    });
+    return out;
+  });
   const glowing = [];   // matériaux dont l'intensité suit la nuit : { m, day, night }
   const gl = (c, day, night) => { const m = new THREE.MeshStandardMaterial({ color: '#111', emissive: c, emissiveIntensity: day }); glowing.push({ m, day, night }); return m; };
 
@@ -1096,11 +1117,13 @@ function start() {
     R.length = 0; R1.forEach(e => R.push(e));
     const Cc = Cc0.filter(([x, z, ry, sc]) => !SIGHT(x + Math.cos(ry) * 2.2 * sc, 9.5 * sc, z - Math.sin(ry) * 2.2 * sc, 5));
     const trunkMat = new THREE.MeshStandardMaterial({ map: ringTex, roughness: 0.9 });
-    inst(royalTrunk, trunkMat, R, null, ground);
-    inst(shaft, lambert('#6f8a4a'), R, null, ground);
-    inst(royalCrown, frondMat, R, frondDepth, ground);
-    inst(cocoTrunk, trunkMat, Cc, null, ground);
-    inst(cocoCrown, frondMat, Cc, frondDepth, ground);
+    const old = [inst(royalTrunk, trunkMat, R, null, ground), inst(shaft, lambert('#6f8a4a'), R, null, ground), inst(royalCrown, frondMat, R, frondDepth, ground),
+                 inst(cocoTrunk, trunkMat, Cc, null, ground), inst(cocoCrown, frondMat, Cc, frondDepth, ground)];
+    // vrai palmier (« Realistic Palm Tree 4 », NextSpring) : 16 m, droit sur le boulevard, plus bas et penché vers la mer sur la plage
+    instGLB('models/palm.glb', [
+      ...R.map(([x, z, ry, sc]) => ({ x, y: ground(x, z), z, ry, s: 0.95 * sc })),
+      ...Cc.map(([x, z, ry, sc]) => ({ x, y: ground(x, z), z, ry: ry * 3, s: 0.62 * sc, tilt: 0.16 + (sc - 0.85) * 0.4 }))
+    ]).then(() => old.forEach(m => { m.visible = false; })).catch(e => console.warn('palm', e));
   }
 
   /* Arbres des jardins */
@@ -1115,6 +1138,9 @@ function start() {
     const trunks = new THREE.InstancedMesh(trunkG, lambert('#6b5646'), trees.length);
     trees.forEach(([x, z, sc], i) => { q.setFromEuler(new THREE.Euler(0, rnd() * 6, 0)); s.setScalar(sc); M.compose(V(x, 0.2, z), q, s); crowns.setMatrixAt(i, M); trunks.setMatrixAt(i, M); crowns.setColorAt(i, col(pick(['#5f8a45', '#6f9a4e', '#557d3f', '#7aa257']))); });
     [crowns, trunks].forEach(m => { m.castShadow = m.receiveShadow = true; scene.add(m); });
+    // vrais baobabs (PlantCatalog) dans les jardins
+    instGLB('models/baobab.glb', trees.map(([x, z, sc]) => ({ x, y: 0.2, z, ry: rnd() * 6.28, s: sc * 1.35 })))
+      .then(() => { crowns.visible = trunks.visible = false; }).catch(e => console.warn('baobab', e));
   }
 
   /* Lampadaires et feux tricolores */
@@ -1434,8 +1460,11 @@ function start() {
           parts.push({ g: ball(e.x, e.y + 0.6 * s, e.z, 2.6 * s, 1, 0.55, 1, 7, 5), c: leaf });
         }
       };
-      [[-250, -470], [-330, -400], [-470, -405], [-610, -370], [-720, -430], [-180, -560]].forEach(([x, z]) => baobab(x, z, 0, 1.9));
-      solid(parts, vmat);
+      const BB = [[-250, -470], [-330, -400], [-470, -405], [-610, -370], [-720, -430], [-180, -560]];
+      BB.forEach(([x, z]) => baobab(x, z, 0, 1.9));
+      const oldBB = solid(parts, vmat);
+      instGLB('models/baobab.glb', BB.map(([x, z], i) => ({ x, y: 0, z, ry: i * 1.7, s: 5.2 + (i % 3) * 0.6 })))
+        .then(() => { if (oldBB) oldBB.visible = false; }).catch(() => {});
     }
 
     // Gorée, au large : falaises de basalte et plateau du Castel au sud, plage et port au nord-ouest,
@@ -1530,7 +1559,13 @@ function start() {
           const cc = y0 > 0.2 ? set[0] : y0 > -0.15 ? set[1] : set[2]; c.push(cc.r, cc.g, cc.b);
         }
         g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.computeVertexNormals();
-        const b = new THREE.Mesh(g, pm); b.rotation.y = ry; b.position.set(x, WATER_Y + 0.22, z); add(b, false);
+        const b = new THREE.Group(), drawn = new THREE.Mesh(g, pm); b.add(drawn); b.rotation.y = ry; b.position.set(x, WATER_Y + 0.22, z); add(b, false);
+        // vraie pirogue (« Piroga », Alex Martire), teintée comme les pirogues peintes de Soumbédioune
+        glb('models/pirogue.glb').then(gl => {
+          const m = gl.scene.clone(true); m.rotation.y = Math.PI / 2; m.scale.setScalar(0.78); m.position.y = 0.35;
+          m.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.color.copy(set[i % 3]).lerp(col('#ffffff'), 0.25); o.castShadow = true; } });
+          b.remove(drawn); b.add(m);
+        }).catch(() => {});
         anim.push(t => { b.position.set(x, WATER_Y + 0.22 + Math.sin(t * 1.3 + i * 1.7) * 0.07, z); b.rotation.z = Math.sin(t * 1.1 + i) * 0.04; });
       });
     }

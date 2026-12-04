@@ -70,6 +70,9 @@ python tools/qec_reference.py path/to/frode/submission_template/decoder.py
 ## Credits
 
 - African Renaissance Monument 3D model: this work is based on ["statut de la rennaissance senegal"](https://sketchfab.com/3d-models/statut-de-la-rennaissance-senegal-e7bb88baecbd4f0d9975d949fba5c505) by [dobidomb](https://sketchfab.com/dobidomb), licensed under [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/). Simplified and compressed for the web (`models/monument.glb`).
+- Palm tree 3D model: ["Realistic Palm Tree 4 Free"](https://sketchfab.com/3d-models/realistic-palm-tree-4-free-917c18d6b2d04d33950dea6e20bc074f) by [Next Spring](https://sketchfab.com/NextSpring), licensed under [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/). Compressed for the web (`models/palm.glb`).
+- Baobab 3D model: ["Realistic HD African continental baobab (11/20)"](https://sketchfab.com/3d-models/realistic-hd-african-continental-baobab-1120-3a5e785df05e4b4f88954887e62b6bd2) by [PlantCatalog](https://sketchfab.com/PlantCatalog), licensed under [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/). Simplified and compressed (`models/baobab.glb`).
+- Pirogue 3D model: ["Piroga (pirogue)"](https://sketchfab.com/3d-models/piroga-pirogue-36b2e4c732834705880f44e3981f5ed8) by [Alex Martire](https://sketchfab.com/alexmartire), licensed under [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/). Compressed and recoloured (`models/pirogue.glb`).
 - Monument photo on the reading page: ["African Renaissance Monument Dakar 2025.jpg"](https://commons.wikimedia.org/wiki/File:African_Renaissance_Monument_Dakar_2025.jpg), Wikimedia Commons, CC0.
 - Photo materials in `tex/` (stucco, concrete, asphalt, sand, rock, paving): [Poly Haven](https://polyhaven.com), CC0.
 - [three.js](https://threejs.org) (MIT), vendored in `vendor/`.
