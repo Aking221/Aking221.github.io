@@ -1304,19 +1304,19 @@ function start() {
     }
 
     // Le Monument de la Renaissance africaine, sculpté (dakar_sculpt.js) : bronze patiné, calculé juste après le chargement
-    const bronze = new THREE.MeshPhysicalMaterial({ color: '#6b4a30', metalness: 0.45, roughness: 0.42, clearcoat: 0.2, clearcoatRoughness: 0.5, emissive: '#ff9f55', emissiveIntensity: 0 });
+    const bronze = new THREE.MeshPhysicalMaterial({ color: '#ffffff', vertexColors: true, metalness: 0.18, roughness: 0.62, clearcoat: 0.1, clearcoatRoughness: 0.6, emissive: '#ff9f55', emissiveIntensity: 0 });
     {
       const statue = new THREE.Group();
-      statue.position.set(HA.x, hillH(HA, HA.x, HA.z) - 1.5, HA.z); statue.rotation.y = 0.32; statue.scale.set(-1.55, 1.55, 1.55); scene.add(statue);
+      statue.position.set(HA.x, hillH(HA, HA.x, HA.z) - 1.5, HA.z); statue.rotation.y = 0.32; statue.scale.set(-1.35, 1.35, 1.35); scene.add(statue);
       // projecteurs du monument : il reste lisible même à contre-jour, et s'illumine la nuit
-      const key = new THREE.SpotLight('#ffe2c4', 20000, 520, 0.42, 0.6, 2), y0 = statue.position.y;
+      const key = new THREE.SpotLight('#f2ecff', 11000, 520, 0.42, 0.6, 2), y0 = statue.position.y;
       key.position.set(HA.x - 70, y0 + 70, HA.z + 150); key.target.position.set(HA.x, y0 + 40, HA.z); scene.add(key, key.target);
-      const rim = new THREE.SpotLight('#ffc8a0', 9000, 420, 0.5, 0.7, 2);
+      const rim = new THREE.SpotLight('#ffe0cc', 5500, 420, 0.5, 0.7, 2);
       rim.position.set(HA.x + 120, y0 + 50, HA.z + 60); rim.target.position.set(HA.x, y0 + 40, HA.z); scene.add(rim, rim.target);
       nightAnim.push(() => { key.intensity = 20000 * (1 + S.night * 0.8); });
       const place = r => {
         const g = new THREE.BufferGeometry();
-        g.setAttribute('position', new THREE.BufferAttribute(r.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(r.nor, 3)); g.setIndex(new THREE.BufferAttribute(r.ind, 1));
+        g.setAttribute('position', new THREE.BufferAttribute(r.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(r.nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(r.col, 3)); g.setIndex(new THREE.BufferAttribute(r.ind, 1));
         const m = new THREE.Mesh(g, bronze); m.castShadow = m.receiveShadow = true; statue.add(m);
       };
       const h = Q === 'low' ? 0.46 : 0.3;

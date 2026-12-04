@@ -18,18 +18,18 @@ const PR = [
   EL([2.5, 18.6, 1.4], 2.3, 2.8, 2.6, MAN), EL([-2.3, 18.8, -0.6], 2.3, 2.8, 2.6, MAN),             // cuisses
   EL([0, 23.2, 0.6], 4.1, 2.9, 3.0, MAN),                                                              // bassin
   EL([0, 21.4, 0.9], 4.7, 2.7, 3.7, MAN), RC([0.2, 21.6, 3.2], [0.6, 15.6, 4.2], 2.1, 1.3, MAN),      // pagne et son pan
-  RC([0, 23.6, 0.8], [0.3, 29.2, 2.0], 3.3, 3.8, MAN), EL([0.2, 26.6, 2.9], 2.6, 2.6, 1.2, MAN),     // abdomen
-  EL([0.4, 31.6, 2.6], 5.3, 3.6, 3.0, MAN), EL([0.3, 31.2, 0.7], 5.1, 4.0, 2.4, MAN),
-  EL([-2.1, 31.4, 4.7], 2.6, 1.9, 1.3, MAN), EL([2.7, 31.4, 4.5], 2.6, 1.9, 1.3, MAN),               // pectoraux
+  RC([0, 23.6, 0.8], [0.3, 29.2, 2.0], 2.7, 3.5, MAN), EL([0.3, 29.0, 0.9], 4.7, 3.0, 2.5, MAN), EL([0.2, 26.6, 2.9], 2.6, 2.6, 1.2, MAN),     // abdomen
+  EL([0.4, 31.8, 2.6], 6.1, 3.5, 3.0, MAN), EL([0.3, 31.4, 0.7], 6.0, 3.9, 2.4, MAN),
+  EL([-2.4, 31.6, 4.8], 3.0, 2.0, 1.35, MAN), EL([3.0, 31.6, 4.6], 3.0, 2.0, 1.35, MAN),               // pectoraux
   EL([0.4, 34.5, 1.8], 4.7, 1.4, 2.0, MAN),
-  EL([-5.4, 34.2, 2.5], 2.3, 2.5, 2.3, MAN), EL([5.3, 33.6, 2.0], 2.2, 2.4, 2.2, MAN),               // deltoïdes
+  EL([-6.3, 34.0, 2.4], 2.6, 2.7, 2.5, MAN), EL([6.2, 33.4, 2.0], 2.5, 2.6, 2.4, MAN),               // deltoïdes
   RC([0.5, 34.6, 2.4], [0.6, 37.2, 3.3], 1.8, 1.55, MAN),
   EL([0.6, 39.4, 3.8], 2.0, 2.5, 2.3, MAN), EL([0.6, 38.2, 4.8], 1.45, 1.15, 1.25, MAN),
   EL([0.6, 39.7, 6.0], 0.42, 0.62, 0.55, MAN), EL([0.6, 40.5, 5.3], 1.6, 0.45, 0.7, MAN),
-  EL([0.6, 41.5, 3.6], 2.0, 0.95, 2.1, MAN),                                                           // cheveux à plat
-  ...chain([[-5.6, 34.6, 2.4], [-9.0, 40.2, 3.0], [-6.8, 44.4, 1.4]], [2.05, 1.6, 1.2], MAN),        // bras levé qui tient l'enfant
+  EL([0.6, 41.6, 3.6], 2.05, 1.15, 2.15, MAN), EL([0.6, 40.9, 3.7], 2.2, 0.32, 2.25, MAN),             // calotte et son bandeau
+  ...chain([[-6.4, 34.6, 2.4], [-9.6, 40.2, 3.0], [-7.2, 44.4, 1.4]], [2.2, 1.7, 1.25], MAN),        // bras levé qui tient l'enfant
   EL([-7.4, 37.4, 2.8], 1.7, 2.4, 1.7, MAN), EL([-8.0, 42.4, 2.1], 1.4, 2.0, 1.3, MAN), EL([-6.6, 44.9, 1.6], 1.3, 1.1, 1.0, MAN),
-  ...chain([[5.4, 33.4, 2.0], [7.6, 28.4, 1.6], [7.2, 24.4, 1.6]], [1.95, 1.5, 1.15], MAN),          // bras qui tient la main de la femme
+  ...chain([[6.2, 33.4, 2.0], [8.0, 28.4, 1.6], [7.4, 24.4, 1.6]], [2.1, 1.6, 1.2], MAN),          // bras qui tient la main de la femme
   EL([6.6, 31.0, 1.8], 1.6, 2.2, 1.6, MAN), EL([7.3, 23.7, 1.8], 1.0, 1.2, 1.0, MAN),
 
   // ── l'enfant, assis sur l'épaule, qui montre le large ──
@@ -38,17 +38,18 @@ const PR = [
   EL([-5.6, 45.6, 4.6], 1.3, 1.55, 1.42, CHILD), EL([-5.6, 45.3, 5.8], 0.5, 0.48, 0.45, CHILD),
   ...chain([[-4.6, 38.6, 4.4], [-4.3, 37.0, 6.2], [-4.4, 34.4, 6.6]], [0.72, 0.6, 0.48], CHILD),
   ...chain([[-5.9, 38.6, 4.3], [-6.1, 37.0, 6.0], [-6.1, 34.6, 6.4]], [0.72, 0.6, 0.48], CHILD),
-  ...chain([[-4.2, 43.0, 4.4], [-2.4, 45.2, 7.8], [-0.6, 47.6, 11.4]], [0.68, 0.58, 0.45], CHILD),   // le bras tendu vers l'océan
-  EL([-0.3, 48.0, 12.1], 0.42, 0.42, 0.75, CHILD),
-  ...chain([[-6.8, 42.8, 3.8], [-7.4, 41.0, 4.8]], [0.6, 0.5], CHILD),
+  ...chain([[-5.8, 43.0, 4.6], [-8.2, 45.0, 7.0], [-11.0, 46.8, 9.2]], [0.68, 0.58, 0.45], CHILD),   // le bras tendu vers l'océan
+  EL([-11.5, 47.0, 9.6], 0.75, 0.42, 0.55, CHILD),
+  ...chain([[-4.4, 42.8, 3.8], [-3.6, 41.2, 4.8]], [0.6, 0.5], CHILD),
 
   // ── la femme : au premier plan, jambe tendue jusqu'au bas du rocher, bras tendu en arrière ──
   ...chain([[10.2, 21.0, 0.4], [13.6, 14.6, 2.6], [16.6, 7.6, 3.6]], [2.0, 1.45, 1.0], WOMAN),       // jambe en grande foulée
   EL([17.2, 7.0, 4.4], 0.9, 0.6, 1.7, WOMAN),
   ...chain([[9.2, 20.6, -0.6], [9.6, 15.0, -2.6]], [1.9, 1.5], WOMAN),
   EL([10.0, 21.2, 0.0], 3.3, 2.7, 2.7, WOMAN),                                                         // pagne noué sur les hanches
+  BX([13.4, 19.0, 0.2], 3.0, 1.0, 0.3, 0.15, -0.35, WOMAN), BX([14.6, 17.6, -0.6], 2.4, 0.7, 0.25, 0.3, -0.5, WOMAN),   // pans de la robe au vent
   RC([10.8, 20.4, 1.8], [12.6, 14.2, 3.4], 2.0, 0.9, WOMAN), RC([9.0, 20.6, -2.2], [8.0, 15.6, -4.6], 1.8, 0.7, WOMAN),
-  RC([10.0, 22.0, 0.0], [9.6, 29.6, -0.3], 1.9, 2.4, WOMAN),                                           // buste
+  RC([10.0, 22.0, 0.0], [9.0, 29.6, 0.2], 1.9, 2.4, WOMAN),                                           // buste
   EL([8.9, 27.4, 1.4], 1.15, 1.15, 1.05, WOMAN), EL([10.7, 27.4, 1.4], 1.15, 1.15, 1.05, WOMAN),
   EL([9.7, 30.2, -0.4], 2.7, 1.25, 1.5, WOMAN),
   RC([9.7, 30.6, -0.2], [9.9, 32.2, 0.3], 0.95, 0.9, WOMAN),
@@ -60,7 +61,7 @@ const PR = [
   ...chain([[8.0, 29.8, 0.0], [7.4, 26.8, 1.6], [7.6, 24.6, 1.8]], [0.9, 0.78, 0.62], WOMAN),        // main dans celle de l'homme
 
   // ── le rocher taillé en facettes, avec le grand pilier derrière l'enfant ──
-  BX([2.0, 2.5, -1.0], 14, 3.5, 10, 0.15, 0.05, ROCK), BX([-6.0, 3.5, -3.0], 8, 5.0, 8, -0.25, 0.08, ROCK), BX([8.0, 2.0, 2.0], 8, 3.0, 7, 0.5, -0.06, ROCK),
+  BX([2.0, 2.5, -1.0], 10, 3.0, 8, 0.15, 0.05, ROCK), BX([0.5, 11.0, -1.5], 7.5, 8.0, 5.5, 0.25, 0.1, ROCK), BX([4.5, 9.0, 1.0], 5.5, 7.0, 4.5, -0.45, -0.12, ROCK), BX([-4.0, 13.0, 0.5], 4.0, 7.0, 4.0, 0.7, 0.18, ROCK), BX([-6.0, 3.5, -3.0], 8, 5.0, 8, -0.25, 0.08, ROCK), BX([8.0, 2.0, 2.0], 8, 3.0, 7, 0.5, -0.06, ROCK),
   BX([-1.5, 9.0, -3.0], 9.5, 4.5, 7.5, 0.3, 0.12, ROCK),
   BX([1.0, 13.5, -4.0], 6.5, 3.5, 5.0, -0.2, -0.1, ROCK),
   BX([-8.5, 18.0, -6.0], 3.6, 16.0, 4.2, 0.22, 0.02, ROCK),
@@ -72,13 +73,18 @@ const PR = [
   BX([-6.0, 25.0, -7.5], 2.4, 4.0, 2.8, -0.35, 0.1, ROCK),
   BX([13.0, 3.0, 4.0], 4.0, 2.5, 3.5, 0.3, -0.12, ROCK)
 ];
-// l'enfant, un peu agrandi autour de ses hanches
-const HIP = [-5.2, 38.6, 3.4], CS = 1.2;
-PR.forEach(q => {
-  if (q[9] !== CHILD) return;
-  for (const o of q[0] === 0 ? [1, 4] : [1]) for (let a = 0; a < 3; a++) q[o + a] = HIP[a] + (q[o + a] - HIP[a]) * CS;
-  for (const o of q[0] === 0 ? [7, 8] : [4, 5, 6]) q[o] *= CS;
-});
+// déplace / agrandit une partie autour d'un point : centres, extrémités et rayons
+function xf(groups, c, k, d = [0, 0, 0]) {
+  PR.forEach(q => {
+    if (!groups.includes(q[9])) return;
+    for (const o of q[0] === 0 ? [1, 4] : [1]) for (let a = 0; a < 3; a++) q[o + a] = c[a] + (q[o + a] - c[a]) * k + d[a];
+    for (const o of q[0] === 0 ? [7, 8] : [4, 5, 6]) q[o] *= k;
+  });
+}
+// l'enfant, agrandi et posé sur la main levée de l'homme, au-dessus de sa tête
+xf([CHILD], [-5.2, 38.6, 3.4], 1.2, [-1.4, 5.0, -1.6]);
+// sur le vrai monument, les personnages dominent : le rocher ne monte qu'aux cuisses de l'homme
+xf([MAN, CHILD, WOMAN], [1, 16, 0], 1.25);
 const NP = PR.length, A = Float32Array.from(PR.flat());
 // sphère englobante de chaque primitive, pour sauter le calcul quand elle est loin
 const BS = new Float32Array(NP * 4);
@@ -127,6 +133,7 @@ function prim(o, x, y, z) {
 }
 
 const K = [0.85, 0.6, 0.75, 0.35];
+let LAST = null;
 export function field(x, y, z) {
   const g = [1e9, 1e9, 1e9, 1e9];
   for (let i = 0; i < NP; i++) {
@@ -141,13 +148,14 @@ export function field(x, y, z) {
     g[2] += 0.22 * f * Math.sin(a * 11 + y * 0.35);
   }
   // roche : relief bosselé
-  if (g[3] < 1) g[3] += (vn3(x * 0.9, y * 0.9, z * 0.9) - 0.5) * 0.25;
+  if (g[3] < 1.5) g[3] += (vn3(x * 0.9, y * 0.9, z * 0.9) - 0.5) * 0.25 + 0.13 * Math.abs(Math.sin(x * 1.3 + z * 1.1 + vn3(x * 0.35, y * 0.1, z * 0.35) * 7)) - 0.06;
+  LAST = g;
   let d = smin(g[0], g[1], 0.5);
   d = smin(d, g[2], 0.55);
   return smin(d, g[3], 0.9);
 }
 
-export const BOX = { x0: -19, y0: -1, z0: -16, sx: 42, sy: 52, sz: 32 };
+export const BOX = { x0: -22, y0: -1, z0: -16, sx: 50, sy: 63, sz: 33 };
 
 // Surface nets sur bande étroite : une grille grossière repère la surface, la fine n'est calculée qu'autour
 export function sculpt(h) {
@@ -217,5 +225,23 @@ export function sculpt(h) {
     const gx = nor[a] + nor[b] + nor[c], gy = nor[a + 1] + nor[b + 1] + nor[c + 1], gz = nor[a + 2] + nor[b + 2] + nor[c + 2];
     if (nx * gx + ny * gy + nz * gz < 0) { const tmp = ind[t + 1]; ind[t + 1] = ind[t + 2]; ind[t + 2] = tmp; }
   }
-  return { pos: new Float32Array(pos), nor, ind: pos.length / 3 > 65535 ? new Uint32Array(ind) : new Uint16Array(ind) };
+  // couleurs par sommet (linéaires) : bronze sombre à patine vert-gris sur les surfaces qui regardent le ciel,
+  // roche brun-rouge striée ; le tout assombri par l'occlusion ambiante, sondée le long de la normale
+  const col = new Float32Array(pos.length), lin = c => Math.pow(c, 2.2);
+  const BR = [0.25, 0.235, 0.20].map(lin), PA = [0.40, 0.44, 0.38].map(lin), HI = [0.50, 0.45, 0.36].map(lin), RK = [0.50, 0.30, 0.22].map(lin), RD = [0.30, 0.18, 0.14].map(lin);
+  for (let p = 0; p < pos.length; p += 3) {
+    const x = pos[p], y = pos[p + 1], z = pos[p + 2], nx = nor[p], ny = nor[p + 1], nz = nor[p + 2];
+    let occ = 0, w = 1;
+    for (const d of [0.5, 1.2, 2.4, 4.2]) { occ += w * Math.max(0, d - field(x + nx * d, y + ny * d, z + nz * d)) / d; w *= 0.6; }
+    const ao = Math.max(0.12, Math.min(1, 1 - occ * 0.75));
+    field(x, y, z); let g = 0; for (let i = 1; i < 4; i++) if (LAST[i] < LAST[g]) g = i;
+    let c;
+    if (g === 3) { const st = vn3(x * 0.25, y * 1.4, z * 0.25), t = Math.min(1, Math.max(0, st * 1.3 - 0.15)); c = RK.map((v, i) => v + (RD[i] - v) * t); }
+    else {
+      const up = Math.max(0, ny), pat = Math.min(1, up * 1.1 * (0.6 + 0.8 * vn3(x * 0.8, y * 0.8, z * 0.8))), sh = Math.max(0, 1 - occ * 2.2) * 0.35;
+      c = BR.map((v, i) => v + (PA[i] - v) * pat + (HI[i] - v) * sh);
+    }
+    col[p] = c[0] * ao; col[p + 1] = c[1] * ao; col[p + 2] = c[2] * ao;
+  }
+  return { pos: new Float32Array(pos), nor, col, ind: pos.length / 3 > 65535 ? new Uint32Array(ind) : new Uint16Array(ind) };
 }
