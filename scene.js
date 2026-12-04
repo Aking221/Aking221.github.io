@@ -3,6 +3,7 @@
 // → « 1ST · 3RD » → barres de progression → anneau.
 // Chaque <section data-shape="..."> de la page désigne la forme à afficher.
 import * as THREE from 'three';
+import { sculpt } from './dakar_sculpt.js';
 
 const root = document.documentElement;
 const canvas = document.getElementById('scene');
@@ -376,6 +377,21 @@ function ring() {
 }
 
 // Nuage d'attente
+// Le Monument de la Renaissance africaine, en points (la même sculpture que dans la ville 3D)
+function monument() {
+  const s = shape(), r = sculpt(0.8), P = r.pos, n = P.length / 3, k = 4.7 / 52;
+  for (let i = 0; i < N; i++) {
+    if (i < N * 0.88) {
+      const v = Math.floor(rnd() * n) * 3, y = P[v + 1], fig = y > 11;
+      put(s, i, -P[v] * k + gauss() * 0.012, (y - 26) * k + gauss() * 0.012, P[v + 2] * k + gauss() * 0.012,
+        fig ? mixc(WHITE, AMBER, Math.min(1, Math.max(0, (y - 20) / 30))) : DIM, fig ? 0.75 + 0.25 * rnd() : 0.55);
+    } else {
+      const a = rnd() * Math.PI * 2, rr = 2.6 + rnd() * 1.6;
+      put(s, i, Math.cos(a) * rr, Math.sin(a) * rr * 0.7, gauss() * 0.4, DIM, 0.22);
+    }
+  }
+  return s;
+}
 function cloud() {
   const s = shape();
   for (let i = 0; i < N; i++) { const z = rnd() * 2 - 1, th = rnd() * Math.PI * 2, q = Math.sqrt(1 - z * z), rr = 2.2 * Math.cbrt(rnd()); put(s, i, q * Math.cos(th) * rr, z * rr, q * Math.sin(th) * rr, DIM, 0.5); }
@@ -401,9 +417,8 @@ function start() {
   camera.position.set(0, 0, CAMZ);
 
   const SH = { cloud: cloud(), globe: globe(), graph: graph(), layers: layers(), fork: fork(), podium: podium(), bars: bars(), ring: ring() };
-  SH.portrait = SH.cloud;
+  SH.portrait = monument();
   const EXT = {}; Object.keys(SH).forEach(k => { EXT[k] = extent(SH[k]); });
-  EXT.portrait = { hw: PW / 2, hh: PW / 2 };
 
   const pos = new Float32Array(N * 3), col = new Float32Array(N * 3), rnds = new Float32Array(N), dir = new Float32Array(N * 3);
   for (let i = 0; i < N; i++) {
@@ -448,12 +463,6 @@ function start() {
   const photo = new THREE.Mesh(new THREE.PlaneGeometry(PW, PW), photoMat); photo.renderOrder = 1; photo.visible = false;
   spinner.add(photo);
   let photoIn = 0, photoReady = false;
-  const img = new Image(); img.src = 'photo.jpg';
-  img.decode().then(() => {
-    const sub = subject(img);
-    SH.portrait = portrait(sub); dirty = true;
-    photoMat.map = photoTexture(img, sub); photoMat.needsUpdate = true; photo.visible = true; photoReady = true;
-  }).catch(e => console.warn('portrait', e));
 
   // Sections → formes
   const sections = Array.from(document.querySelectorAll('[data-shape]'));

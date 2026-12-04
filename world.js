@@ -715,10 +715,12 @@ function start() {
     billboard.tex = canvasTex(1024, 512, (x, w, h) => {
       const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#fff6ea'); g.addColorStop(1, '#ffd8ae');
       x.fillStyle = g; x.fillRect(0, 0, w, h);
-      if (billboard.img) {
-        x.drawImage(billboard.img, 102, 20, 516, 600, 0, 0, 440, 512);
-        const fade = x.createLinearGradient(380, 0, 470, 0); fade.addColorStop(0, 'rgba(255,240,224,0)'); fade.addColorStop(1, 'rgba(255,232,210,1)');
-        x.fillStyle = fade; x.fillRect(380, 0, 90, 512);
+      { // soleil rétro rayé au-dessus de la mer, et l'étoile verte du drapeau
+        const sg = x.createLinearGradient(0, 70, 0, 430); sg.addColorStop(0, '#ffd84a'); sg.addColorStop(0.5, '#ff7a3d'); sg.addColorStop(1, '#ff3f8e');
+        x.save(); x.beginPath(); x.arc(225, 250, 175, 0, Math.PI * 2); x.clip(); x.fillStyle = sg; x.fillRect(40, 70, 380, 360);
+        for (let k = 0; k < 7; k++) { const y = 290 + k * 22; x.clearRect(40, y, 380, 4 + k * 1.6); x.fillStyle = '#ffe2c4'; x.fillRect(40, y, 380, 4 + k * 1.6); }
+        x.restore();
+        x.fillStyle = '#00853f'; x.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? 16 : 40, a = -Math.PI / 2 + k * Math.PI / 5; x.lineTo(225 + Math.cos(a) * r, 190 + Math.sin(a) * r); } x.fill();
       }
       const fr = lang() === 'fr';
       x.fillStyle = '#1c1922'; x.font = '800 78px Inter, sans-serif'; x.fillText('Abdou Aziz', 470, 150);
@@ -736,8 +738,6 @@ function start() {
     [-5, 5].forEach(x => { const leg = new THREE.Mesh(new THREE.BoxGeometry(0.4, 1.2, 0.4), lambert('#2d2a33')); leg.position.set(x, 0.1, -0.3); board.add(leg); });
     const lamp = new THREE.Mesh(new THREE.BoxGeometry(14, 0.25, 0.6), gl('#ffd7a0', 0.6, 3)); lamp.position.set(0, 0.6, 0.7); board.add(lamp);
     add(board);
-    const img = new Image(); img.src = 'photo.jpg';
-    img.decode().then(() => { billboard.img = img; billboard.tex.redraw(); }).catch(() => {});
     const basin = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.8, 0.6, 32), lambert('#efe7da')); basin.position.set(0, 0.46, 5.2); add(basin);
     const pool = new THREE.Mesh(new THREE.CircleGeometry(2.3, 32), new THREE.MeshStandardMaterial({ color: '#4fa9b8', roughness: 0.05, metalness: 0.3 })); pool.rotation.x = -Math.PI / 2; pool.position.set(0, 0.77, 5.2); scene.add(pool);
     const jet = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.25, 2.2, 10, 1, true), new THREE.MeshBasicMaterial({ color: '#e6f6ff', transparent: true, opacity: 0.5, depthWrite: false })); jet.position.set(0, 1.84, 5.2); scene.add(jet);

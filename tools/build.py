@@ -54,7 +54,6 @@ def resume(me):
         "basics": {
             "name": p["name"],
             "label": en(p["title"]),
-            "image": p["photo"],
             "email": c["email"],
             "url": c["site"],
             "summary": en(p["summary"]) + " " + en(me["availability"]["note"]),
@@ -121,7 +120,6 @@ def vcard(me):
         f"X-SOCIALPROFILE;TYPE=github:{c['github']}",
         f"ADR;TYPE=HOME:;;;{p['location']['city']};;;{p['location']['country']}",
         f"NOTE:{esc(en(me['availability']['note']))}",
-        f"PHOTO;VALUE=URI:{p['photo']}",
         "END:VCARD",
     ]
     return "\r\n".join(lines) + "\r\n"

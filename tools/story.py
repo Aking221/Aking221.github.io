@@ -83,7 +83,7 @@ nav = "\n".join('      <a href="#%s" data-for="%s"><i></i><span lang="en">%s</sp
 p = me["person"]
 ld = {
     "@context": "https://schema.org", "@type": "Person", "name": p["name"], "givenName": p["given"], "familyName": p["family"],
-    "jobTitle": p["title"]["en"], "url": p["contact"]["site"], "email": "mailto:" + p["contact"]["email"], "image": p["photo"],
+    "jobTitle": p["title"]["en"], "url": p["contact"]["site"], "email": "mailto:" + p["contact"]["email"], "image": p["contact"]["site"].rstrip("/") + "/og.jpg",
     "address": {"@type": "PostalAddress", "addressLocality": "Rennes", "addressCountry": "FR"},
     "alumniOf": [{"@type": "CollegeOrUniversity", "name": e["org"]} for e in me["education"]],
     "worksFor": {"@type": "Organization", "name": "OVHcloud"},
