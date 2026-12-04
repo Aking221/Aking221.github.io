@@ -3,7 +3,6 @@
 // → « 1ST · 3RD » → barres de progression → anneau.
 // Chaque <section data-shape="..."> de la page désigne la forme à afficher.
 import * as THREE from 'three';
-import { sculpt } from './dakar_sculpt.js';
 
 const root = document.documentElement;
 const canvas = document.getElementById('scene');
@@ -377,20 +376,19 @@ function ring() {
 }
 
 // Nuage d'attente
-// Le Monument de la Renaissance africaine, en points (la même sculpture que dans la ville 3D)
-function monument() {
-  const s = shape(), r = sculpt(0.8), P = r.pos, n = P.length / 3, k = 4.7 / 52;
-  for (let i = 0; i < N; i++) {
-    if (i < N * 0.88) {
-      const v = Math.floor(rnd() * n) * 3, y = P[v + 1], fig = y > 11;
-      put(s, i, -P[v] * k + gauss() * 0.012, (y - 26) * k + gauss() * 0.012, P[v + 2] * k + gauss() * 0.012,
-        fig ? mixc(WHITE, AMBER, Math.min(1, Math.max(0, (y - 20) / 30))) : DIM, fig ? 0.75 + 0.25 * rnd() : 0.55);
-    } else {
-      const a = rnd() * Math.PI * 2, rr = 2.6 + rnd() * 1.6;
-      put(s, i, Math.cos(a) * rr, Math.sin(a) * rr * 0.7, gauss() * 0.4, DIM, 0.22);
-    }
+// Le Monument de la Renaissance africaine : une vraie photo détourée (monument.png, Wikimedia Commons, CC0),
+// redessiné en points comme une photo, puis l'image nette qui apparaît par-dessus
+function monumentSub(img) {
+  const M = 256, cv = document.createElement('canvas'); cv.width = cv.height = M;
+  const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, M, M);
+  const d = x.getImageData(0, 0, M, M).data, L = new Float32Array(M * M), a = new Float32Array(M * M);
+  for (let i = 0; i < M * M; i++) {
+    a[i] = d[i * 4 + 3] / 255;
+    // le bronze est sombre sur la photo : on l'éclaire et on le réchauffe pour les points
+    d[i * 4] = Math.min(255, d[i * 4] * 1.2); d[i * 4 + 1] = Math.min(255, d[i * 4 + 1] * 1.08); d[i * 4 + 2] = Math.min(255, d[i * 4 + 2] * 0.95);
+    L[i] = (d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11) / 255;
   }
-  return s;
+  return { M, a, d, L };
 }
 function cloud() {
   const s = shape();
@@ -417,7 +415,7 @@ function start() {
   camera.position.set(0, 0, CAMZ);
 
   const SH = { cloud: cloud(), globe: globe(), graph: graph(), layers: layers(), fork: fork(), podium: podium(), bars: bars(), ring: ring() };
-  SH.portrait = monument();
+  SH.portrait = SH.cloud;
   const EXT = {}; Object.keys(SH).forEach(k => { EXT[k] = extent(SH[k]); });
 
   const pos = new Float32Array(N * 3), col = new Float32Array(N * 3), rnds = new Float32Array(N), dir = new Float32Array(N * 3);
@@ -463,6 +461,12 @@ function start() {
   const photo = new THREE.Mesh(new THREE.PlaneGeometry(PW, PW), photoMat); photo.renderOrder = 1; photo.visible = false;
   spinner.add(photo);
   let photoIn = 0, photoReady = false;
+  const img = new Image(); img.src = 'monument.png';
+  img.decode().then(() => {
+    SH.portrait = portrait(monumentSub(img)); dirty = true;
+    const tex = new THREE.Texture(img); tex.colorSpace = THREE.SRGBColorSpace; tex.needsUpdate = true;
+    photoMat.map = tex; photoMat.needsUpdate = true; photo.visible = true; photoReady = true;
+  }).catch(e => console.warn('monument', e));
 
   // Sections → formes
   const sections = Array.from(document.querySelectorAll('[data-shape]'));
