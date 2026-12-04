@@ -115,7 +115,7 @@ page = head + """  <script>
 
   <header class="top">
     <a class="brand" href="#top" aria-label="Back to top"><b>Abdou Aziz Daback Ba</b><small class="mono"><span lang="en">backend &amp; infrastructure</span><span lang="fr">backend &amp; infrastructure</span></small></a>
-    <div class="top-r">
+    <div class="top-r" id="top-menu">
       <span class="avail mono"><i></i><span lang="en">open to work · 09/2027</span><span lang="fr">dispo en CDI · 09/2027</span></span>
       <div class="modes mono" role="group" aria-label="View">
         <a href="index.html" class="mode-link" data-mode="world"><span lang="en">3D<span class="m-hide"> world</span></span><span lang="fr"><span class="m-hide">monde </span>3D</span></a>
@@ -123,9 +123,10 @@ page = head + """  <script>
         <a href="match.html" class="mode-link">match</a>
         <a href="replay.html" class="mode-link"><span lang="en">replay</span><span lang="fr">rejouer</span></a>
       </div>
-      <button class="tbtn mono" type="button" data-cmdk aria-label="Search (Ctrl K)">⌘K</button>
-      <button class="tbtn mono" id="lang-toggle" type="button" aria-label="Switch language"><span lang="en">FR</span><span lang="fr">EN</span></button>
+      <button class="tbtn mono" type="button" data-cmdk aria-label="Search (Ctrl K)">⌘K<span class="ml"><span lang="en">Search</span><span lang="fr">Rechercher</span></span></button>
+      <button class="tbtn mono" id="lang-toggle" type="button" aria-label="Switch language"><span lang="en">FR</span><span lang="fr">EN</span><span class="ml"><span lang="en">Français</span><span lang="fr">English</span></span></button>
     </div>
+    <button class="tbtn burger" type="button" data-menu aria-controls="top-menu" aria-expanded="false" aria-label="Menu"><span class="bg-ic" aria-hidden="true"><i></i><i></i><i></i></span></button>
   </header>
 
   <nav class="rail mono" aria-label="Chapters">
@@ -154,6 +155,7 @@ page = head + """  <script>
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
   <script src="story.js" defer></script>
   <script src="cmdk.js" defer></script>
+  <script src="menu.js" defer></script>
   <script type="module" src="scene.js"></script>
 </body>
 </html>

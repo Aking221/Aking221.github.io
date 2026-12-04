@@ -28,7 +28,7 @@
   <a class="skip" href="#lab"><span lang="en">Skip to the decoder</span><span lang="fr">Aller au décodeur</span></a>
   <header class="top">
     <a class="brand" href="story.html"><b>Abdou Aziz Daback Ba</b><small class="mono">backend &amp; infrastructure</small></a>
-    <div class="top-r">
+    <div class="top-r" id="top-menu">
       <span class="avail mono"><i></i><span lang="en">open to work · 09/2027</span><span lang="fr">dispo en CDI · 09/2027</span></span>
       <nav class="modes mono" aria-label="Views">
         <a href="index.html"><span lang="en">3D<span class="m-hide"> world</span></span><span lang="fr"><span class="m-hide">monde </span>3D</span></a>
@@ -36,9 +36,10 @@
         <a href="match.html">match</a>
         <span class="mode-on"><span lang="en">replay</span><span lang="fr">rejouer</span></span>
       </nav>
-      <button class="tbtn mono" type="button" data-cmdk aria-label="Command palette">⌘K</button>
-      <button class="tbtn mono" id="lang-toggle" type="button" aria-label="Switch language"><span lang="en">FR</span><span lang="fr">EN</span></button>
+      <button class="tbtn mono" type="button" data-cmdk aria-label="Command palette">⌘K<span class="ml"><span lang="en">Search</span><span lang="fr">Rechercher</span></span></button>
+      <button class="tbtn mono" id="lang-toggle" type="button" aria-label="Switch language"><span lang="en">FR</span><span lang="fr">EN</span><span class="ml"><span lang="en">Français</span><span lang="fr">English</span></span></button>
     </div>
+    <button class="tbtn burger" type="button" data-menu aria-controls="top-menu" aria-expanded="false" aria-label="Menu"><span class="bg-ic" aria-hidden="true"><i></i><i></i><i></i></span></button>
   </header>
 
   <main class="m-wrap">
@@ -125,5 +126,6 @@
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="replay.js"></script>
   <script src="cmdk.js" defer></script>
+  <script src="menu.js" defer></script>
 </body>
 </html>

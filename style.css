@@ -582,3 +582,27 @@ code, kbd { font-family: var(--mono); font-size: .82em; padding: 1px 6px; border
 /* Fiche ouverte : le bandeau de station se range à gauche de la fiche (et disparaît sur petit écran) */
 .panel-open .radio-toast { right: calc(min(600px, 100vw - 36px) + 40px); }
 @media (max-width: 860px) { .panel-open .radio-toast { display: none; } }
+
+/* ── Menu burger de la ville : sous 1 100 px, tout sauf l'histoire et la radio passe dans un panneau ── */
+.hud-menu { display: contents; }
+.hbtn .ml, .hbtn.burger { display: none; }
+.bg-ic { display: inline-grid; gap: 3.4px; width: 16px; }
+.bg-ic i { display: block; height: 1.6px; border-radius: 2px; background: currentColor; transition: transform .3s var(--ease), opacity .2s; }
+.menu-open .bg-ic i:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+.menu-open .bg-ic i:nth-child(2) { opacity: 0; }
+.menu-open .bg-ic i:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+@media (max-width: 1100px) {
+  .hud-actions { position: relative; }
+  .hud-actions .avail { display: none; }
+  .hud-actions .hbtn.burger { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 34px; padding: 0 11px; }
+  .menu-open .hbtn.burger { background: var(--ink); color: var(--paper); }
+  .hud-menu { display: flex; position: absolute; top: calc(100% + 8px); right: 0; width: min(300px, calc(100vw - 24px)); flex-direction: column; align-items: stretch; gap: 2px; padding: 8px; border-radius: 20px; background: rgb(250 246 240 / .97); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 24px 60px rgb(40 22 12 / .28); visibility: hidden; opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s .25s; }
+  .menu-open .hud-menu { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition: opacity .25s var(--ease), transform .25s var(--ease); }
+  .hud-menu .hbtn, .hud-menu #term-open, .hud-menu [data-cmdk] { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 13px 14px; border-radius: 12px; font-size: 15px; font-family: var(--sans); font-weight: 600; text-align: left; white-space: nowrap; }
+  .hud-menu button.hbtn { flex-direction: row-reverse; font: 700 11.5px var(--mono); color: var(--ink-3, #7a7480); }
+  .hud-menu .ml { display: inline; font: 600 15px var(--sans); color: var(--ink); }
+  .hud-menu #lang-toggle, .hud-menu #view-toggle { border-top: 1px solid rgb(28 25 34 / .08); border-radius: 0 0 12px 12px; }
+  .hud-menu #view-toggle { font: 600 15px var(--sans); color: var(--ink); flex-direction: row; }
+  .hud-menu #view-toggle .v-world > span { display: inline; }
+  .hud-menu #view-toggle .v-world::after { content: none; }
+}

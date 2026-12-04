@@ -68,13 +68,17 @@
     <div class="hud-actions">
       <span class="avail mono"><i></i><span lang="en">open to work · 09/2027</span><span lang="fr">dispo en CDI · 09/2027</span></span>
       <button class="hbtn mono story-btn" id="story-open" type="button" title="Story (S)"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span lang="en">my story</span><span lang="fr">mon histoire</span></button>
-      <a class="hbtn mono read-link" href="story.html" title="Scroll version"><span lang="en">read</span><span lang="fr">lecture</span> →</a>
-      <a class="hbtn mono read-link" href="match.html" title="Test your job offer">match</a>
-      <button class="hbtn mono" type="button" data-cmdk title="Search (Ctrl K)">⌘K</button>
-      <button class="hbtn mono" id="term-open" type="button" title="Terminal (T)">&gt;_</button>
+      <div class="hud-menu" id="hud-menu">
+        <a class="hbtn mono read-link" href="story.html" title="Scroll version"><span lang="en">read</span><span lang="fr">lecture</span> →</a>
+        <a class="hbtn mono read-link" href="match.html" title="Test your job offer">match</a>
+        <a class="hbtn mono read-link" href="replay.html" title="Replay my quantum decoder"><span lang="en">replay</span><span lang="fr">rejouer</span></a>
+        <button class="hbtn mono" type="button" data-cmdk title="Search (Ctrl K)">⌘K<span class="ml"><span lang="en">Search</span><span lang="fr">Rechercher</span></span></button>
+        <button class="hbtn mono" id="term-open" type="button" title="Terminal (T)">&gt;_<span class="ml"><span lang="en">Terminal</span><span lang="fr">Terminal</span></span></button>
+        <button class="hbtn mono" id="lang-toggle" type="button" aria-label="Switch language"><span lang="en">FR</span><span lang="fr">EN</span><span class="ml"><span lang="en">Français</span><span lang="fr">English</span></span></button>
+        <button class="hbtn mono" id="view-toggle" type="button"><span class="v-world"><span lang="en">classic view</span><span lang="fr">vue classique</span></span><span class="v-classic"><span lang="en">3D world</span><span lang="fr">monde 3D</span></span></button>
+      </div>
       <button class="hbtn mono music" id="music-toggle" type="button" aria-pressed="false" aria-expanded="false" aria-controls="radio" title="Radio (M)" aria-label="Radio (M)"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
-      <button class="hbtn mono" id="lang-toggle" type="button" aria-label="Switch language"><span lang="en">FR</span><span lang="fr">EN</span></button>
-      <button class="hbtn mono" id="view-toggle" type="button"><span class="v-world"><span lang="en">classic view</span><span lang="fr">vue classique</span></span><span class="v-classic"><span lang="en">3D world</span><span lang="fr">monde 3D</span></span></button>
+      <button class="hbtn burger" type="button" data-menu aria-controls="hud-menu" aria-expanded="false" aria-label="Menu"><span class="bg-ic" aria-hidden="true"><i></i><i></i><i></i></span></button>
     </div>
   </header>
 
@@ -422,6 +426,7 @@
 
   <script src="main.js" defer></script>
   <script src="cmdk.js" defer></script>
+  <script src="menu.js" defer></script>
   <script src="music.js" defer></script>
   <script type="module" src="world.js"></script>
 </body>
