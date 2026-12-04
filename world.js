@@ -2005,6 +2005,7 @@ function start() {
   /* API pour main.js */
   if (/[?&]debug(=|&|$)/.test(location.search)) window.__w = { renderer, composer, atmo, bloom, grade, scene, sun, camera, get Q() { return Q; }, set refl(v) { reflOn = v; }, get scale() { return scale; }, set scale(v) { scale = v; resize(); }, GPU };
   window.World = {
+    visit(id) { const o = SIGHTS.find(q => q.id === id); if (o) { if (!started) this.start(); flyTo(o); } },
     start() {
       if (started) return; started = true;
       goal.target.copy(HOME.target); goal.radius = homeRadius(); goal.phi = HOME.phi; goal.theta = HOME.theta;

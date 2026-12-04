@@ -11,3 +11,9 @@
     addEventListener('resize', function () { if (getComputedStyle(btn).display === 'none') set(false); });
   });
 })();
+
+// Boutons « Dakar » : la caméra s'envole vers le monument (ville 3D)
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-visit]');
+  if (b && window.World && World.visit) World.visit(b.getAttribute('data-visit'));
+});

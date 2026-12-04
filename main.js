@@ -130,6 +130,7 @@
     startWorld();
     var id = location.hash.slice(1);
     if (ALIAS[id]) setTimeout(function () { open(id); }, reduce ? 0 : 1600);
+    else if ((id === 'mamelles' || id === 'goree') && window.World && World.visit) setTimeout(function () { World.visit(id); }, reduce ? 0 : 1600);
   });
   $('#start-story').addEventListener('click', function () { startWorld(); setTimeout(storyStart, reduce ? 0 : 1300); });
   $('#intro-classic').addEventListener('click', function () { setClassic(true); });

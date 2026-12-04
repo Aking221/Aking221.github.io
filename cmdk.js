@@ -80,6 +80,9 @@
     if (term) P(G.act, '>_', t('Open the terminal', 'Ouvrir le terminal'), 'T', function () { term.click(); }, 'shell console');
     if (window.Music) P(G.act, '♪', t('Radio: my playlists from +221 to +33, 30-second previews', 'Radio : mes playlists de +221 à +33, en extraits de 30 s'), 'M', function () { setTimeout(function () { window.Music.open(); }, 50); }, 'music musique son sound audio radio spotify apple playlist');
 
+    [['mamelles', t('Fly to the Renaissance Monument', 'Survoler le Monument de la Renaissance'), t('Dakar · the Mamelles', 'Dakar · les Mamelles')], ['goree', t('Fly to Gorée Island', 'Survoler l’île de Gorée'), t('Dakar · out at sea', 'Dakar · au large')]].forEach(function (d) {
+      P(G.pages, '◆', d[1], d[2], function () { if (window.World && World.visit) World.visit(d[0]); else go('index.html#' + d[0]); }, 'dakar senegal sénégal monument renaissance mamelles goree gorée ile island');
+    });
     if (page !== 'index') P(G.pages, '3D', t('3D world', 'Monde 3D'), t('explore the city', 'explorer la ville'), function () { go('index.html'); }, 'world monde city ville');
     if (page !== 'story') P(G.pages, '¶', t('Story, scroll version', 'Récit, version lecture'), 'story.html', function () { go('story.html'); }, 'read lecture scroll');
     if (page !== 'match') P(G.pages, '≈', 'Match', t('does my profile fit your role?', 'mon profil correspond-il à votre poste ?'), function () { go('match.html'); });
