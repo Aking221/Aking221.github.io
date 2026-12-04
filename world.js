@@ -528,7 +528,7 @@ function start() {
   }
 
   /* La ville */
-  const flat = Builder(), stucco = Builder(), deco = Builder(), glass = Builder(), trim = Builder(), rail = Builder(), metal = Builder(), lights = Builder(), farS = Builder(), farG = Builder();
+  let flat = Builder(), stucco = Builder(), deco = Builder(), glass = Builder(), trim = Builder(), rail = Builder(), metal = Builder(), lights = Builder(), farS = Builder(), farG = Builder();
   const ASPH = col('#5b585f'), SIDE = col('#cfc5b6'), MARK = col('#f2ede4'), GRASS = col('#7aa35a'), PROM = col('#ead9c2');
   const xMin = GX[0], xMax = GX[GX.length - 1], zMin = GZ[GZ.length - 1];
   const G = { tu: 1 / 6 };
@@ -633,6 +633,7 @@ function start() {
       trim.box(cx, y0 + H, cz, lw + 2.6, 1.8, ld + 2.8, wc, { solid: true });
       if (rnd() < 0.5) lights.box(cx, y0 + H + 1.8, cz + ld / 2 + 1.4, lw + 2.6, 0.08, 0.08, col('#fff1dc'), { solid: true });
     }
+    return y0 + H + 2;
   }
 
   // Tour de bureaux : pans coupés et retraits successifs, ou cylindre ; couronne éclairée
@@ -647,7 +648,7 @@ function start() {
       glass.ell(cx, y, cz, r, r, H, gc, { seg: 32, ...GO, uo: u8() });
       trim.ell(cx, y + H, cz, r + 0.15, r + 0.15, 1.2, col('#dfe3e8'), { seg: 32, solid: true });
       metal.box(cx, y + H + 1.2, cz, 0.3, 10 + rnd() * 8, 0.3, col('#d8d8d8'), { solid: true });
-      return;
+      return y + H + 1.2;
     }
     const tiers = rnd() < 0.55 ? 3 : 2;
     let left = H;
@@ -661,6 +662,7 @@ function start() {
     }
     metal.box(cx, y, cz, ww * 0.8, 2, dd * 0.8, col('#c9ccd0'), { solid: true });
     if (rnd() < 0.5) metal.box(cx, y + 2, cz, 0.3, 8 + rnd() * 10, 0.3, col('#d8d8d8'), { solid: true });
+    return y + 2;
   }
 
   // Petits immeubles de ville : quatre lots, toits techniques ; les lots vides deviennent des jardins plantés
@@ -675,6 +677,7 @@ function start() {
       const lw = w / 2 - 1.2 - rnd() * 1.4, ld = d / 2 - 1.2 - rnd() * 1.4;
       const h = 6.6 + Math.floor(rnd() * 4 + T * 4) * 3.2;
       const c = col(pick(rnd() < 0.55 ? PASTEL : CITY));
+      if (LOTS) LOTS.push({ a, b, bx, bz, lw, ld, h });
       stucco.box(bx, 0.16, bz, lw, h, ld, c, { uo: u8(), vo: u8() });
       trim.box(bx, 0.16 + h, bz, lw + 0.25, 0.6, ld + 0.25, c, { solid: true, roof: col('#ddd6cc') });
       if (rnd() < 0.5) { const tx = bx + (rnd() - 0.5) * lw * 0.4, tz = bz + (rnd() - 0.5) * ld * 0.4; metal.cyl(tx, 0.16 + h + 1.6, tz, 1, 2.2, col('#9a8573'), { seg: 10, solid: true }); [-0.6, 0.6].forEach(dx => metal.box(tx + dx, 0.16 + h, tz, 0.12, 1.6, 0.12, col('#6a5c50'), { solid: true })); }
@@ -682,6 +685,15 @@ function start() {
     }
   }
 
+  // Vrais immeubles : chaque bloc garde sa version dessinée (en secours, construite à part) et note où poser les modèles
+  const REAL = [], REALB = { stucco: Builder(), glass: Builder(), trim: Builder(), rail: Builder(), metal: Builder(), lights: Builder() };
+  let LOTS = null;
+  const asReal = fn => {
+    const keep = { stucco, glass, trim, rail, metal, lights };
+    ({ stucco, glass, trim, rail, metal, lights } = REALB);
+    try { return fn(); } finally { ({ stucco, glass, trim, rail, metal, lights } = keep); }
+  };
+  const hsh = (i, j, k = 0) => ((i * 73856093) ^ (j * 19349663) ^ (k * 83492791)) >>> 0;
   for (let i = 0; i < GX.length - 1; i++) for (let j = 0; j < GZ.length - 1; j++) {
     const x0 = GX[i] + 2.5, x1 = GX[i + 1] - 2.5, z1 = GZ[j] - (GZ[j] === BLVD ? 4.5 : 2.5), z0 = GZ[j + 1] + 2.5;
     const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, w = x1 - x0, d = z1 - z0;
@@ -696,9 +708,9 @@ function start() {
     }
     if (mobile() && far > 130) continue;
     const T = towerness(cx, cz), r = rnd();
-    if (T > 0.4 && r < 0.85) office(cx, cz, w, d, T);
-    else if (j <= 4 && r < 0.4 + T * 0.4) condo(cx, cz, w, d, T);
-    else lowrise(x0, z0, w, d, T, far);
+    if (T > 0.4 && r < 0.85) REAL.push({ k: 'tower', cx, cz, w, d, i, j, top: asReal(() => office(cx, cz, w, d, T)) });
+    else if (j <= 4 && r < 0.4 + T * 0.4) REAL.push({ k: 'tower', cx, cz, w, d, i, j, top: asReal(() => condo(cx, cz, w, d, T)) });
+    else { LOTS = []; asReal(() => lowrise(x0, z0, w, d, T, far)); REAL.push({ k: 'low', cx, cz, w, d, i, j, lots: LOTS }); LOTS = null; }
   }
 
   /* Au loin : la skyline du centre au nord, et la côte qui continue à l'est et à l'ouest */
@@ -746,8 +758,9 @@ function start() {
       geo.applyMatrix4(m.matrixWorld);
       if (mat.alphaTest > 0 || mat.transparent) { mat.transparent = false; mat.alphaTest = Math.max(mat.alphaTest, 0.45); mat.side = THREE.DoubleSide; if (msaa) mat.alphaToCoverage = true; }
       if (o.tint) mat.color.set(o.tint);
+      if (o.glow && mat.map) { mat.emissive = col('#ffd2a0'); mat.emissiveMap = mat.map; mat.emissiveIntensity = 0; nightAnim.push(() => { mat.emissiveIntensity = S.night * 0.22; }); }
       const im = new THREE.InstancedMesh(geo, mat, list.length);
-      list.forEach((p, i) => { qy.setFromAxisAngle(Y, p.ry || 0); qt.setFromAxisAngle(X, p.tilt || 0); sc.setScalar(p.s || 1); M.compose(V(p.x, p.y, p.z), qt.multiply(qy), sc); im.setMatrixAt(i, M); });
+      list.forEach((p, i) => { qy.setFromAxisAngle(Y, p.ry || 0); qt.setFromAxisAngle(X, p.tilt || 0); const k = p.s || 1; sc.set(k, k * (p.sy || 1), k); M.compose(V(p.x, p.y, p.z), qt.multiply(qy), sc); im.setMatrixAt(i, M); if (p.tint) im.setColorAt(i, col(p.tint)); });
       im.castShadow = o.shadow !== false; im.receiveShadow = true; scene.add(im); out.push(im);
     });
     return out;
@@ -1730,6 +1743,47 @@ function start() {
     scene.add(birds);
     const M = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = V(1, 1, 1), eu = new THREE.Euler();
     anim.push(t => { B.forEach((b, i) => { const a = b.a + t * b.s; q.setFromEuler(eu.set(0, -a, Math.sin(t * 6 + b.ph) * 0.1)); sc.set(1, 1 + Math.sin(t * 8 + b.ph) * 0.8, 1); M.compose(V(b.cx + Math.cos(a) * b.r, b.h + Math.sin(t + b.ph) * 1.5, b.cz + Math.sin(a) * b.r * 0.6), q, sc); birds.setMatrixAt(i, M); }); birds.instanceMatrix.needsUpdate = true; });
+  }
+
+  // Vrais immeubles (Sketchfab, CC BY) posés sur les blocs ; la version dessinée reste affichée tant qu'ils ne sont pas tous chargés
+  {
+    const fallback = new THREE.Group();
+    [['stucco', stuccoMat], ['glass', glassMat], ['trim', vmat], ['rail', railMat], ['metal', metalMat], ['lights', lightMat]].forEach(([k, m]) => {
+      const me = REALB[k].mesh(m); me.castShadow = k !== 'lights'; me.receiveShadow = true; fallback.add(me);
+    });
+    scene.add(fallback);
+    const TINT = ['#ffffff', '#fff3e4', '#ffeede', '#f4f1ec', '#ffe6d2', '#f7efe6'];
+    const Q4 = [0, Math.PI / 2, Math.PI, Math.PI * 1.5];
+    const put = {}; const at2 = (url, it) => (put[url] || (put[url] = [])).push(it);
+    REAL.forEach(b => {
+      const h = hsh(b.i, b.j);
+      if (b.k === 'tower') {
+        at2(h % 2 ? 'models/b_hirise.glb' : 'models/b_miami.glb', { x: b.cx, y: 0.16, z: b.cz, W: b.w - 0.6, D: b.d - 0.6, H: b.top, maxY: 1.7, ry: Q4[h % 4], tint: TINT[h % TINT.length] });
+        return;
+      }
+      const L = b.lots, front = L.filter(l => l.b === 1);
+      let rest = L;
+      if (front.length === 2 && h % 3 !== 0) {
+        const z = front[0].bz, D = Math.min(front[0].ld, front[1].ld) + 0.6;
+        at2('models/b_medit.glb', { x: b.cx, y: 0.16, z, W: b.w - 1.2, D, H: Math.max(front[0].h, front[1].h), maxY: 1.4, ry: 0, tint: TINT[(h >> 3) % TINT.length] });
+        rest = L.filter(l => l.b === 0);
+      }
+      rest.forEach(l => {
+        const k = hsh(b.i, b.j, l.a * 2 + l.b + 1);
+        at2(k % 3 === 0 ? 'models/b_eclectic.glb' : 'models/b_urban.glb', { x: l.bx, y: 0.16, z: l.bz, W: l.lw + 0.4, D: l.ld + 0.4, H: l.h, maxY: 1.3, ry: l.b ? 0 : Math.PI, tint: TINT[k % TINT.length] });
+      });
+    });
+    const fit = (url, items) => glb(url).then(g => {
+      g.scene.updateMatrixWorld(true);
+      const bb = new THREE.Box3().setFromObject(g.scene), sz = bb.getSize(V(0, 0, 0)), c = bb.getCenter(V(0, 0, 0));
+      return instGLB(url, items.map(it => {
+        const turn = Math.round(it.ry / (Math.PI / 2)) % 2 === 1, fx = turn ? sz.z : sz.x, fz = turn ? sz.x : sz.z;
+        const s = Math.min(it.W / fx, it.D / fz), sy = THREE.MathUtils.clamp(it.H / (sz.y * s), 1, it.maxY);
+        const cs = Math.cos(it.ry), sn = Math.sin(it.ry);
+        return { x: it.x - (c.x * cs + c.z * sn) * s, y: it.y - bb.min.y * s * sy, z: it.z - (-c.x * sn + c.z * cs) * s, ry: it.ry, s, sy, tint: it.tint };
+      }), { glow: true });
+    });
+    Promise.all(Object.keys(put).map(u => fit(u, put[u]))).then(() => { fallback.visible = false; }).catch(e => console.warn('immeubles', e));
   }
 
   // Maillages fusionnés de la ville
