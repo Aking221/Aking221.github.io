@@ -591,7 +591,7 @@ code, kbd { font-family: var(--mono); font-size: .82em; padding: 1px 6px; border
 .menu-open .bg-ic i:nth-child(1) { transform: translateY(5px) rotate(45deg); }
 .menu-open .bg-ic i:nth-child(2) { opacity: 0; }
 .menu-open .bg-ic i:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
-@media (max-width: 1100px) {
+@media (max-width: 1320px) {
   .hud-actions { position: relative; }
   .hud-actions .avail { display: none; }
   .hud-actions .hbtn.burger { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 34px; padding: 0 11px; }
@@ -614,3 +614,4 @@ code, kbd { font-family: var(--mono); font-size: .82em; padding: 1px 6px; border
 .label.sight { border: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; box-shadow: 0 0 0 1.5px var(--c), 0 0 18px -2px var(--c); }
 .label.sight small::before { border-radius: 2px; transform: rotate(45deg); }
 .label.dim.off { opacity: 0; }
+.hud-actions .hbtn { white-space: nowrap; }

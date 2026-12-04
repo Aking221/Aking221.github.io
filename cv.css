@@ -75,3 +75,13 @@ section { margin-bottom: 3.2mm; }
 }
 .demo { font-size: 7.5pt; color: var(--ink-3); margin: .6mm 0 0; }
 .demo a { color: var(--acc, #c2602a); text-decoration: none; font-weight: 700; }
+
+/* La feuille garde sa largeur A4 et se réduit à l'écran (cv.js), au lieu d'être écrasée par le flex */
+.sheet { flex: none; }
+.stage { overflow: hidden; }
+@media (max-width: 560px) {
+  .bar { gap: 6px; padding: 10px; }
+  .b { padding: 7px 11px; }
+  .m-hide { display: none; }
+  .seg button { padding: 5px 9px; }
+}

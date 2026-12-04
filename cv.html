@@ -18,7 +18,7 @@
 </head>
 <body>
   <div class="bar" role="toolbar" aria-label="CV">
-    <a class="b" href="story.html">← <span lang="en">portfolio</span><span lang="fr">portfolio</span></a>
+    <a class="b" href="story.html" aria-label="Back to the portfolio">←<span class="m-hide"> <span lang="en">portfolio</span><span lang="fr">portfolio</span></span></a>
     <span class="grow"></span>
     <span class="seg" id="mode" hidden>
       <button type="button" data-mode="general"><span lang="en">general</span><span lang="fr">générale</span></button>
@@ -26,7 +26,7 @@
     </span>
     <button class="b" id="lang-toggle" type="button"><span lang="en">FR</span><span lang="fr">EN</span></button>
     <button class="b" type="button" data-cmdk>⌘K</button>
-    <button class="b main" id="print" type="button"><span lang="en">Print / save as PDF</span><span lang="fr">Imprimer / PDF</span></button>
+    <button class="b main" id="print" type="button"><span lang="en">Print<span class="m-hide"> / save as PDF</span></span><span lang="fr">PDF</span></button>
   </div>
   <div class="stage"><article class="sheet" id="sheet" aria-live="polite"></article></div>
   <script src="cv.js" defer></script>

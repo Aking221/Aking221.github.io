@@ -1199,6 +1199,23 @@ function start() {
     nightAnim.push(() => { hl.material.color.set('#fff4dc').multiplyScalar(0.6 + S.lamp * 3); tlm.material.color.set('#ff2a2a').multiplyScalar(0.8 + S.lamp * 2.5); });
   }
 
+  const WAX = ['#1f6fb2', '#f2c230', '#d9452b', '#2e8b57', '#7b3fa0', '#f4f1ea', '#e86a5a', '#ff8c42', '#00a6a6', '#c2185b', '#1b1b24'];
+  const SKIN = ['#3b2418', '#4a2c1d', '#5c3a24', '#2e1c12', '#6b4630'];
+  /* La plage, l'après-midi : du monde assis ou debout sur le sable, en boubous et maillots de foot */
+  {
+    const n = Q === 'low' ? 40 : 90, body = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.22, 1.0, 3, 6).translate(0, 0.72, 0), new THREE.MeshStandardMaterial({ roughness: 0.8 }), n);
+    const head = new THREE.InstancedMesh(new THREE.SphereGeometry(0.17, 10, 8).translate(0, 1.6, 0), new THREE.MeshStandardMaterial({ roughness: 0.6 }), n);
+    const M = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = V(1, 1, 1), ps = V(0, 0, 0);
+    let k = 0;
+    for (let t = 0; t < n * 4 && k < n; t++) {
+      const x = -95 + rnd() * 205, z = 20.6 + rnd() * 5.2;
+      if (Math.abs(x - 21) < 9 || Math.abs(x + 6) < 3 || Math.abs(x + 37) < 14) continue;
+      const sit = rnd() < 0.45; ps.set(x, sandY(z), z); sc.set(1, sit ? 0.55 : 0.95 + rnd() * 0.12, 1); q.setFromEuler(new THREE.Euler(0, rnd() * 6, 0));
+      M.compose(ps, q, sc); body.setMatrixAt(k, M); head.setMatrixAt(k, M); body.setColorAt(k, col(pick(WAX))); head.setColorAt(k, col(pick(SKIN))); k++;
+    }
+    body.count = head.count = k; body.castShadow = true; scene.add(body, head);
+  }
+
   /* Promeneurs sur la promenade */
   {
     const n = MOBILE ? 36 : 70;
@@ -1206,11 +1223,13 @@ function start() {
     const W = [];
     for (let i = 0; i < n; i++) {
       W.push({ x: -SPAN + rnd() * SPAN * 2, z: 16.9 + rnd() * 2.7, v: (0.9 + rnd() * 0.7) * (rnd() < 0.5 ? 1 : -1), ph: rnd() * 6 });
-      im.setColorAt(i, col(pick(['#f4f1ea', '#2b2a33', '#e86a5a', '#3f8f88', '#f0b85a', '#5b6fb0', '#d9c2a8', '#f7b2bd'])));
+      im.setColorAt(i, col(pick(WAX)));
     }
     im.castShadow = true; scene.add(im);
+    const heads = new THREE.InstancedMesh(new THREE.SphereGeometry(0.17, 10, 8).translate(0, 1.7, 0), new THREE.MeshStandardMaterial({ roughness: 0.6 }), n);
+    for (let i = 0; i < n; i++) heads.setColorAt(i, col(pick(SKIN))); scene.add(heads);
     const M = new THREE.Matrix4(), q = new THREE.Quaternion(), s = V(1, 1, 1), p = V(0, 0, 0);
-    const placeW = t => W.forEach((w, i) => { const k = THREE.MathUtils.smoothstep(Math.min(w.x - 4, 38 - w.x), 0, 3); p.set(w.x, 0.12 + Math.abs(Math.sin(t * 5 + w.ph)) * 0.04, w.z + (16.75 + (w.z - 16.9) * 0.15 - w.z) * k); M.compose(p, q, s); im.setMatrixAt(i, M); });
+    const placeW = t => W.forEach((w, i) => { heads.instanceMatrix.needsUpdate = true; const k = THREE.MathUtils.smoothstep(Math.min(w.x - 4, 38 - w.x), 0, 3); p.set(w.x, 0.12 + Math.abs(Math.sin(t * 5 + w.ph)) * 0.04, w.z + (16.75 + (w.z - 16.9) * 0.15 - w.z) * k); M.compose(p, q, s); im.setMatrixAt(i, M); heads.setMatrixAt(i, M); });
     placeW(0);
     anim.push((t, dt) => { W.forEach(w => { w.x += w.v * dt; if (w.x > SPAN) w.x = -SPAN; if (w.x < -SPAN) w.x = SPAN; }); placeW(t); im.instanceMatrix.needsUpdate = true; });
   }
@@ -1295,11 +1314,14 @@ function start() {
       const rim = new THREE.SpotLight('#ffc8a0', 9000, 420, 0.5, 0.7, 2);
       rim.position.set(HA.x + 120, y0 + 50, HA.z + 60); rim.target.position.set(HA.x, y0 + 40, HA.z); scene.add(rim, rim.target);
       nightAnim.push(() => { key.intensity = 20000 * (1 + S.night * 0.8); });
-      setTimeout(() => {
-        const r = sculpt(Q === 'low' ? 0.46 : 0.3), g = new THREE.BufferGeometry();
+      const place = r => {
+        const g = new THREE.BufferGeometry();
         g.setAttribute('position', new THREE.BufferAttribute(r.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(r.nor, 3)); g.setIndex(new THREE.BufferAttribute(r.ind, 1));
         const m = new THREE.Mesh(g, bronze); m.castShadow = m.receiveShadow = true; statue.add(m);
-      }, 700);
+      };
+      const h = Q === 'low' ? 0.46 : 0.3;
+      try { const w = new Worker(new URL('./dakar_worker.js', import.meta.url), { type: 'module' }); w.onmessage = e => { place(e.data); w.terminate(); }; w.onerror = () => setTimeout(() => place(sculpt(h)), 0); w.postMessage({ h }); }
+      catch (e) { setTimeout(() => place(sculpt(h)), 700); }
     }
     // L'escalier qui monte vers le monument, face à la mer
     {
@@ -1404,6 +1426,22 @@ function start() {
         const sc = col(SHUT[Math.floor(dr() * SHUT.length)]);
         for (let f = 0; f < (h > 5 ? 4 : 2); f++) parts.push({ g: at(new THREE.BoxGeometry(0.55, 0.95, 0.12), x - w * 0.22 + (f % 2) * w * 0.44, base + 1.3 + Math.floor(f / 2) * 2.6, z - d / 2 - 0.05, ry), c: sc });
         if (h > 5 && dr() < 0.5) parts.push({ g: at(new THREE.BoxGeometry(w * 0.8, 0.15, 0.9), x, base + 3.6, z - d / 2 - 0.45, ry), c: col('#3b2f2a') });   // balcon
+        if (dr() < 0.4) for (let b = 0; b < 3; b++) { const bg = new THREE.IcosahedronGeometry(0.55 + dr() * 0.4, 1); bg.scale(1.3, 0.8, 0.6); parts.push({ g: at(bg, x + (dr() - 0.5) * w * 0.8, base + h - 0.9 - dr() * 1.6, z - d / 2 - 0.25, ry), c: col(dr() < 0.5 ? '#d63384' : '#e64a9b') }); }   // bougainvilliers
+      }
+      // la Maison des Esclaves : rose-ocre, double escalier en fer à cheval vers l'étage, la porte qui ouvre sur la mer
+      {
+        const mx = gx - 2, mz = gz - 12.5, mb = gH(mx, mz), W2 = 10, D2 = 7, H1 = 4, H2 = 3.6, C1 = col('#c9715a'), C2 = col('#b85c47');
+        parts.push({ g: at(new THREE.BoxGeometry(W2, H1, D2), mx, mb + H1 / 2 - 0.4, mz), c: C1 });
+        parts.push({ g: at(new THREE.BoxGeometry(W2, H2, D2), mx, mb + H1 + H2 / 2 - 0.4, mz), c: C1 });
+        parts.push({ g: at(new THREE.BoxGeometry(W2 + 0.6, 0.3, D2 + 0.6), mx, mb + H1 - 0.4, mz), c: C2 });
+        roof(mx, mb + H1 + H2 - 0.4, mz, W2, D2, Math.PI / 2, col('#9c3f2a'));
+        parts.push({ g: at(new THREE.BoxGeometry(1.4, 2.4, 0.2), mx, mb + 0.8, mz - D2 / 2 - 0.05), c: col('#1d1410') });                 // la porte du voyage sans retour
+        for (let f = -2; f <= 2; f++) if (f) parts.push({ g: at(new THREE.BoxGeometry(0.8, 1.4, 0.15), mx + f * 1.9, mb + H1 + 1.4, mz - D2 / 2 - 0.05), c: col('#2f5f4d') });
+        parts.push({ g: at(new THREE.BoxGeometry(3.4, 0.25, 1.8), mx, mb + H1 - 0.5, mz - D2 / 2 - 0.9), c: C2 });                       // palier
+        [-1, 1].forEach(sx => { for (let k = 0; k < 10; k++) {                                                                                // les deux escaliers courbes
+          const a = (k / 9) * Math.PI / 2, r = 3.2, x = mx + sx * (1.6 + Math.sin(a) * r * 0.55), z = mz - D2 / 2 - 0.9 - Math.cos(a) * r + (1 - Math.cos(a)) * 0.2;
+          parts.push({ g: at(new THREE.BoxGeometry(1.1, 0.42, 0.8), x, mb + (9 - k) / 9 * (H1 - 0.6) - 0.2, z - 0.2, sx * a * 0.8), c: col('#d7b49a') });
+        } });
       }
       // le fort d'Estrées : rond, crénelé, au nord
       const fx = gx - 40, fz = gz - 4, fb = gH(fx, fz);

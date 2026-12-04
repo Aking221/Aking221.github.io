@@ -350,3 +350,7 @@ main { position: relative; z-index: 5; }
   .top-r .ml { display: inline; font: 600 15px var(--sans); color: var(--text); }
   .top-r .avail { display: flex; order: 9; justify-content: center; padding: 12px 0 4px; border-top: 1px solid var(--line); font-size: 11.5px; }
 }
+
+/* Même affiche que la ville : les mots forts des grands titres en dégradé de coucher de soleil */
+h1 .acc { color: transparent; background: linear-gradient(180deg, #ffd84a 0%, #ff9a3d 38%, #ff4f8b 72%, #c45cff 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 26px rgb(255 79 139 / .28)); padding-right: .04em; }
+.hero h1 .acc { font-style: italic; }
