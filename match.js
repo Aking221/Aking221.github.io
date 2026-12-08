@@ -15,9 +15,9 @@
 
   /* ───────── Exemples d'offres (fictives) ───────── */
   var SAMPLES = {
-    backend: {
-      en: 'Backend Engineer, Python (permanent, full-time)\nRennes, hybrid (2 days remote)\n\nYou will design and run the REST APIs behind our platform. Stack: Python, FastAPI, PostgreSQL, Redis, Celery, Docker, Kubernetes, CI/CD with GitLab CI. You care about documentation and data modelling.\nNice to have: Kafka, Terraform.\nJunior profiles and new graduates welcome. Professional English.',
-      fr: 'Ingénieur Backend Python (CDI)\nRennes, hybride (2 jours de télétravail)\n\nVous concevez et exploitez les API REST de notre plateforme. Stack : Python, FastAPI, PostgreSQL, Redis, Celery, Docker, Kubernetes, CI/CD avec GitLab CI. Vous aimez la documentation et la modélisation de données.\nUn plus : Kafka, Terraform.\nJeunes diplômés bienvenus. Anglais professionnel.'
+    ai: {
+      en: 'AI Software Engineer (permanent, full-time)\nRennes, hybrid (2 days remote)\n\nYou will build and ship features powered by language models: Python, PyTorch, LLM APIs, retrieval (RAG), evaluation pipelines, FastAPI services, Docker. You measure model quality before you ship and keep results reproducible.\nA plus: fine-tuning, Kubernetes.\nJunior profiles and new graduates welcome. Professional English.',
+      fr: 'Ingénieur logiciel IA (CDI)\nRennes, hybride (2 jours de télétravail)\n\nVous construisez et livrez des fonctionnalités fondées sur des modèles de langage : Python, PyTorch, API de LLM, recherche documentaire (RAG), pipelines d\'évaluation, services FastAPI, Docker. Vous mesurez la qualité des modèles avant de livrer et gardez des résultats reproductibles.\nUn plus : fine-tuning, Kubernetes.\nJeunes diplômés bienvenus. Anglais professionnel.'
     },
     sre: {
       en: 'Site Reliability Engineer / Platform (permanent)\nParis or full remote\n\nYou keep our Kubernetes platform reliable: Helm, ArgoCD, Terraform, Ansible, Prometheus and Grafana, on AWS. Go or Python for tooling, solid Linux and Bash. On-call rotation.\n3+ years of experience.',
@@ -100,7 +100,7 @@
     var out = [], A = ME.availability;
     // Poste
     var track = null;
-    var ai = has(txt, /\b(ml engineer|machine learning engineer|mlops|ai engineer|ingenieur ia|ingenieur ml|ingenieur en ia|ingenieur intelligence artificielle|llm engineer|applied scientist)\b/);
+    var ai = has(txt, /\b(ml engineer|machine learning engineer|mlops|ai engineer|ingenieur ia|ingenieur ml|ingenieur en ia|ingenieur intelligence artificielle|llm engineer|applied scientist|ai software engineer|software engineer, ai|software engineer ai|ingenieur logiciel ia|ingenieur logiciel en ia|ingenieur logiciel specialise en ia)\b/);
     if (has(txt, /\b(sre|site reliability|devops|platform engineer|ingenieur plateforme|infrastructure|infra|cloud engineer|ingenieur cloud|ingenieur systeme|system engineer|systems engineer)\b/)) track = 'infra';
     if (has(txt, /\b(back[- ]?end|backend)\b/)) track = track === 'infra' ? 'both' : 'backend';
     if (!track && has(txt, /\b(full[- ]?stack)\b/)) track = 'full';
