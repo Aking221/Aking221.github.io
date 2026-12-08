@@ -19,12 +19,16 @@
     "location": {
       "city": "Rennes",
       "country": "France",
-      "code": "FR"
+      "code": "FR",
+      "lat": 48.1173,
+      "lon": -1.6778
     },
     "origin": {
       "city": "Dakar",
       "country": "Senegal",
-      "code": "SN"
+      "code": "SN",
+      "lat": 14.6928,
+      "lon": -17.4467
     },
     "summary": {
       "en": "If I can't replay it, I don't trust it: a quantum decoder that gives the same answer byte for byte on 5 or 48 threads, self-driving agents judged by a rule written before the races, a CMDB chosen on a benchmark. I started coding in Dakar; today I build infrastructure at OVHcloud while finishing my MSc at Epitech Rennes.",
@@ -222,7 +226,29 @@
         "cloud",
         "pipelines"
       ],
-      "link": "story.html#ovh"
+      "link": "story.html#ovh",
+      "steps": [
+        {
+          "en": "Model the infrastructure",
+          "fr": "Modéliser l'infrastructure"
+        },
+        {
+          "en": "Choose with evidence",
+          "fr": "Choisir sur preuves"
+        },
+        {
+          "en": "Keep it in sync",
+          "fr": "Garder tout synchronisé"
+        },
+        {
+          "en": "Hand it over",
+          "fr": "Transmettre"
+        }
+      ],
+      "question": {
+        "en": "What breaks if this vRack goes down?",
+        "fr": "Qu'est-ce qui tombe si ce vRack tombe ?"
+      }
     },
     {
       "id": "etayage",
@@ -1835,16 +1861,16 @@
         "fr": "Me spécialiser en IA"
       },
       "context": {
-        "en": "Full-stack work at Etayage (Nest.js, Flutter) and web apps at Epitech (Next.js, Spring Boot).",
-        "fr": "Du fullstack chez Etayage (Nest.js, Flutter) et des applis web à Epitech (Next.js, Spring Boot)."
+        "en": "Full-stack work at Etayage and web apps at Epitech; my best results came from models: reinforcement learning in Crash & Learn, an XGBoost model built as a team at the Élysée hackathon, LLMs in ImpactCV.",
+        "fr": "Du fullstack chez Etayage et des applis web à Epitech ; mes meilleurs résultats sont venus des modèles : l'apprentissage par renforcement dans Crash & Learn, un modèle XGBoost construit en équipe au hackathon de l'Élysée, des LLM dans ImpactCV."
       },
       "decision": {
         "en": "Go deep on the layers underneath: data, services, infrastructure.",
         "fr": "Aller en profondeur dans les couches du dessous : données, services, infrastructure."
       },
       "consequences": {
-        "en": "The OVHcloud CMDB: systems that map the real world precisely, run reliably and can be handed over.",
-        "fr": "La CMDB d'OVHcloud : des systèmes qui décrivent le réel avec précision, tournent de façon fiable et se transmettent."
+        "en": "Models I can defend with numbers: 3rd prize as a team at the Élysée hackathon, 540/540 races in the final test, decision rules written before the results.",
+        "fr": "Des modèles que je défends avec des chiffres : 3e prix en équipe au hackathon de l'Élysée, 540 courses sur 540 à l'épreuve finale, des règles de décision écrites avant les résultats."
       }
     },
     {
@@ -3432,5 +3458,264 @@
       "blue": "plus33",
       "night": "shatta"
     }
-  }
+  },
+  "site": {
+    "story": {
+      "lede": {
+        "en": "From Dakar to OVHcloud, I build systems that give the same answer every time, and I prove it before I claim it.",
+        "fr": "De Dakar à OVHcloud, je construis des systèmes qui donnent la même réponse à chaque fois, et je le prouve avant de l'affirmer."
+      },
+      "road": [
+        {
+          "year": "2027",
+          "next": true,
+          "label": {
+            "en": "next chapter",
+            "fr": "prochain chapitre"
+          },
+          "title": {
+            "en": "MSc in hand, full-time from September",
+            "fr": "MSc en poche, en CDI dès septembre"
+          },
+          "text": {
+            "en": "Looking for a software engineering role in AI.",
+            "fr": "Je cherche un poste d'ingénieur logiciel en IA."
+          }
+        },
+        {
+          "year": "2026",
+          "label": {
+            "en": "Kaggle · Niels Bohr Institute",
+            "fr": "Kaggle · Niels Bohr Institute"
+          },
+          "title": {
+            "en": "3rd of 92 · QEC hackathon",
+            "fr": "3e sur 92 · hackathon QEC"
+          },
+          "text": {
+            "en": "A decoder written from scratch that gives the same answer on every machine.",
+            "fr": "Un décodeur écrit de zéro, qui rend la même réponse sur toutes les machines."
+          }
+        },
+        {
+          "year": "2026",
+          "label": {
+            "en": "apprenticeship",
+            "fr": "alternance"
+          },
+          "title": {
+            "en": "OVHcloud · Software Engineer",
+            "fr": "OVHcloud · Software Engineer"
+          },
+          "text": {
+            "en": "A CMDB for the Exchange infrastructure.",
+            "fr": "Une CMDB pour l'infrastructure Exchange."
+          }
+        },
+        {
+          "year": "2025",
+          "label": {
+            "en": "Palais de l'Alma",
+            "fr": "Palais de l'Alma"
+          },
+          "title": {
+            "en": "3rd prize · national hackathon, Élysée",
+            "fr": "3e prix · hackathon national, Élysée"
+          },
+          "text": {
+            "en": "850 students, 15 campuses, public data for the flu vaccination strategy.",
+            "fr": "850 étudiants, 15 campus, des données publiques pour la stratégie de vaccination contre la grippe."
+          }
+        },
+        {
+          "year": "2024",
+          "label": {
+            "en": "4,000 km north",
+            "fr": "4 000 km au nord"
+          },
+          "title": {
+            "en": "New city, new start",
+            "fr": "Nouvelle ville, nouveau départ"
+          },
+          "text": {
+            "en": "Epitech Rennes' MSc in work-study: nine weeks in a company for one at school.",
+            "fr": "Le MSc d'Epitech Rennes en alternance : neuf semaines en entreprise pour une à l'école."
+          }
+        },
+        {
+          "year": "2022",
+          "label": {
+            "en": "ESP Dakar",
+            "fr": "ESP Dakar"
+          },
+          "title": {
+            "en": "Where it started",
+            "fr": "Là où tout a commencé"
+          },
+          "text": {
+            "en": "A DST in Computer Science, two internships, first real code.",
+            "fr": "Un DST Informatique, deux stages, le premier vrai code."
+          }
+        }
+      ],
+      "contact": {
+        "en": "Looking for a software engineer in AI <em>from September 2027?</em>",
+        "fr": "Vous cherchez un ingénieur logiciel en IA <em>pour septembre 2027 ?</em>"
+      }
+    },
+    "footer": {
+      "en": "Built by hand: no framework, no tracker. The data lives in one file,",
+      "fr": "Fait à la main : pas de framework, pas de traceur. Les données tiennent dans un seul fichier,"
+    }
+  },
+  "credits": [
+    {
+      "what": {
+        "en": "African Renaissance Monument 3D model",
+        "fr": "Modèle 3D du monument de la Renaissance africaine"
+      },
+      "title": "statut de la rennaissance senegal",
+      "by": "dobidomb",
+      "url": "https://sketchfab.com/3d-models/statut-de-la-rennaissance-senegal-e7bb88baecbd4f0d9975d949fba5c505",
+      "license": "CC BY 4.0",
+      "changes": {
+        "en": "simplified and compressed",
+        "fr": "simplifié et compressé"
+      }
+    },
+    {
+      "what": {
+        "en": "Palm tree 3D model",
+        "fr": "Modèle 3D de palmier"
+      },
+      "title": "Realistic Palm Tree 4 Free",
+      "by": "Next Spring",
+      "url": "https://sketchfab.com/3d-models/realistic-palm-tree-4-free-917c18d6b2d04d33950dea6e20bc074f",
+      "license": "CC BY 4.0",
+      "changes": {
+        "en": "compressed",
+        "fr": "compressé"
+      }
+    },
+    {
+      "what": {
+        "en": "Baobab 3D model",
+        "fr": "Modèle 3D de baobab"
+      },
+      "title": "Realistic HD African continental baobab (11/20)",
+      "by": "PlantCatalog",
+      "url": "https://sketchfab.com/3d-models/realistic-hd-african-continental-baobab-1120-3a5e785df05e4b4f88954887e62b6bd2",
+      "license": "CC BY 4.0",
+      "changes": {
+        "en": "simplified and compressed",
+        "fr": "simplifié et compressé"
+      }
+    },
+    {
+      "what": {
+        "en": "Pirogue 3D model",
+        "fr": "Modèle 3D de pirogue"
+      },
+      "title": "Piroga (pirogue)",
+      "by": "Alex Martire",
+      "url": "https://sketchfab.com/3d-models/piroga-pirogue-36b2e4c732834705880f44e3981f5ed8",
+      "license": "CC BY 4.0",
+      "changes": {
+        "en": "compressed and recoloured",
+        "fr": "compressé et recoloré"
+      }
+    },
+    {
+      "what": {
+        "en": "Building 3D model",
+        "fr": "Modèle 3D d'immeuble"
+      },
+      "title": "Hi rise apartment building",
+      "by": "aitortilla01",
+      "url": "https://sketchfab.com/3d-models/none-f8c0a550cd1e441f85b46caeba6632f3",
+      "license": "CC BY 4.0",
+      "changes": {
+        "en": "simplified and compressed",
+        "fr": "simplifié et compressé"
+      }
+    },
+    {
+      "what": {
+        "en": "Building 3D model",
+        "fr": "Modèle 3D d'immeuble"
+      },
+      "title": "Miami style condominium",
+      "by": "aitortilla01",
+      "url": "https://sketchfab.com/3d-models/none-b3e16399830045a7b67ec8e02447fd27",
+      "license": "CC BY 4.0",
+      "changes": {
+        "en": "simplified and compressed",
+        "fr": "simplifié et compressé"
+      }
+    },
+    {
+      "what": {
+        "en": "Building 3D model",
+        "fr": "Modèle 3D d'immeuble"
+      },
+      "title": "Modular modernist mediterranean buildings kit",
+      "by": "ChristosRami.studio",
+      "url": "https://sketchfab.com/3d-models/none-77d55a1a3d144af2975b22b4b439d854",
+      "license": "CC BY 4.0",
+      "changes": {
+        "en": "simplified and compressed",
+        "fr": "simplifié et compressé"
+      }
+    },
+    {
+      "what": {
+        "en": "Building 3D model",
+        "fr": "Modèle 3D d'immeuble"
+      },
+      "title": "Modular modernist eclectic building",
+      "by": "ChristosRami.studio",
+      "url": "https://sketchfab.com/3d-models/none-7003371cd8ba430c819ebd78eb0594cf",
+      "license": "CC BY 4.0",
+      "changes": {
+        "en": "simplified and compressed",
+        "fr": "simplifié et compressé"
+      }
+    },
+    {
+      "what": {
+        "en": "Building 3D model",
+        "fr": "Modèle 3D d'immeuble"
+      },
+      "title": "Stylized Urban Building – Tier I",
+      "by": "Mrigua Mohamed",
+      "url": "https://sketchfab.com/3d-models/none-b121c0122a0348bca2630b95dedf8767",
+      "license": "CC BY 4.0",
+      "changes": {
+        "en": "simplified and compressed",
+        "fr": "simplifié et compressé"
+      }
+    },
+    {
+      "what": {
+        "en": "Photo materials (stucco, concrete, asphalt, sand, rock, paving)",
+        "fr": "Matières photo (stuc, béton, asphalte, sable, roche, pavés)"
+      },
+      "title": "Poly Haven",
+      "by": "Poly Haven",
+      "url": "https://polyhaven.com",
+      "license": "CC0",
+      "changes": null
+    },
+    {
+      "what": {
+        "en": "3D engine",
+        "fr": "Moteur 3D"
+      },
+      "title": "three.js",
+      "by": "three.js authors",
+      "url": "https://threejs.org",
+      "license": "MIT",
+      "changes": null
+    }
+  ]
 }
