@@ -1,0 +1,59 @@
+
+/* HOME · first screen. One default path, three proofs, everything in one window. */
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; }
+.brand .short { display: none; }
+.stage { flex: 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: clamp(24px, 4vw, 72px); padding: 8px var(--pad) 24px; width: 100%; max-width: 1480px; margin: 0 auto; }
+.copy { min-width: 0; }
+.avail { margin-bottom: 18px; }
+.display { margin-bottom: 14px; font-size: clamp(42px, 6.6vw, 104px); }
+.role { margin-bottom: 16px; }
+.lede { margin-bottom: 22px; max-width: 34em; }
+.tiles { max-width: 620px; margin-bottom: 26px; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+.more { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14.5px; color: var(--muted); }
+.more a { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+/* the city: a framed still that becomes the live view when the 3D is ready */
+.view { aspect-ratio: 16 / 10.4; }
+.view::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, transparent 55%, rgb(11 11 13 / .78)); pointer-events: none; }
+.view .tag { position: absolute; z-index: 2; right: 16px; top: 14px; }
+.view figcaption { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 14px; color: #fff8ef; }
+.view figcaption b { display: block; font-size: 17px; font-style: italic; font-weight: 800; letter-spacing: -.02em; }
+.view figcaption span { display: block; font: 12.5px var(--mono); opacity: .85; }
+.meter { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 3px; background: rgb(255 255 255 / .16); opacity: 0; }
+.meter i { display: block; height: 100%; width: var(--p, 62%); background: var(--sunset-x); transition: width .3s linear; }
+/* loading: same button, same place. It says what it does and how far it is */
+.btn-go .loading { display: none; }
+.is-loading .btn-go { background: var(--bg-2); color: var(--text); cursor: progress; box-shadow: inset 0 0 0 1.5px var(--line); }
+.is-loading .btn-go::before { content: ""; position: absolute; z-index: -1; left: 0; top: 0; bottom: 0; width: var(--p, 62%); background: var(--sunset-x); opacity: .36; transition: width .3s linear; }
+.is-loading .btn-go::after { display: none; }
+.is-loading .btn-go .ready { display: none; } .is-loading .btn-go .loading { display: inline; }
+.is-loading .btn-line { opacity: .5; cursor: progress; }
+.is-loading .meter { opacity: 1; } .is-loading .view img { filter: saturate(.7) brightness(.8); }
+.ticker { flex: none; }
+.palm.a { right: -2vw; } .palm.b { right: 10vw; }
+/* 1366 x 768 laptops: everything stays in the window */
+@media (max-height: 760px) and (min-width: 901px) {
+  .ticker { display: none; }
+  .display { font-size: clamp(40px, 5.4vw, 78px); margin-bottom: 10px; }
+  .avail { margin-bottom: 12px; } .role { margin-bottom: 10px; } .lede { margin-bottom: 16px; font-size: 17px; }
+  .tiles { margin-bottom: 18px; } .tiles li { padding: 9px 14px 10px; } .btn { min-height: 48px; }
+}
+/* tablets and phones: one column. The picture is a banner, the button comes before the proofs */
+@media (max-width: 900px) {
+  html, body { height: auto; }
+  .stage { grid-template-columns: 1fr; align-items: start; gap: 20px; padding-top: 4px; }
+  .view { order: -1; aspect-ratio: auto; height: clamp(150px, 26vh, 280px); border-radius: 18px; }
+  .copy { display: flex; flex-direction: column; align-items: flex-start; }
+  .copy > * { max-width: 100%; }
+  .cta { order: 1; width: 100%; } .cta .btn { flex: 1 1 100%; }
+  .tiles { order: 2; width: 100%; max-width: none; margin: 8px 0 18px; } .more { order: 3; }
+  .ticker { display: none; }
+  .sky { --sun-w: 70vw; --sun-b: -38vw; }
+}
+@media (max-width: 560px) {
+  .brand .full { display: none; } .brand .short { display: inline; }
+  .avail .long { display: none; }
+  .display { font-size: clamp(42px, 13.5vw, 64px); }
+  .view figcaption span { display: none; }
+}

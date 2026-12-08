@@ -109,19 +109,24 @@
   $('#view-toggle').addEventListener('click', function () { setClassic(!isClassic()); });
 
   // ═════════════ INTRO ═════════════
-  var intro = $('#intro'), startBtn = $('#start'), barEl = $('#boot-bar'), worldReady = false, barDone = false;
-  function maybeReady() {
-    if (!(worldReady && barDone)) return;
-    startBtn.disabled = false; $('#start-story').disabled = false;
-    $('#boot').textContent = t('world ready', 'monde prêt');
+  var intro = $('#intro'), startBtn = $('#start'), barEl = $('#boot-bar'), worldReady = false;
+  // vraie progression : world.js annonce ses étapes (moteur chargé, construction, prête)
+  function progress(p) {
+    p = Math.max(0, Math.min(100, Math.round(p)));
+    intro.style.setProperty('--p', p + '%');
+    if (barEl) barEl.style.width = p + '%';
+    Array.prototype.forEach.call(document.querySelectorAll('#intro .pct'), function (el) { el.textContent = p; });
   }
-  (function fill() {
-    var p = 0;
-    var iv = setInterval(function () {
-      p = Math.min(100, p + 6 + Math.random() * 14); barEl.style.width = p + '%';
-      if (p >= 100) { clearInterval(iv); barDone = true; maybeReady(); }
-    }, 90);
-  })();
+  progress(8);
+  document.addEventListener('world:progress', function (e) { if (!worldReady) progress(e.detail); });
+  function maybeReady() {
+    if (!worldReady) return;
+    progress(100);
+    startBtn.disabled = false; $('#start-story').disabled = false;
+    if ($('#boot')) $('#boot').textContent = t('world ready', 'monde prêt');
+    setTimeout(function () { intro.classList.remove('is-loading'); }, reduce ? 0 : 350);
+  }
+  if ($('#intro-lang')) $('#intro-lang').addEventListener('click', function () { $('#lang-toggle').click(); });
   function startWorld() {
     if (started) return; started = true;
     intro.classList.add('gone');

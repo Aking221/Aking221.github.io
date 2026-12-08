@@ -1,0 +1,178 @@
+/* ════════════════════════════════════════════════════════════════════
+   GOLDEN HOUR · wow layer (v3) · loaded after motion.css
+   Thirteen more patterns (19 to 31). Same grammar, same off switch:
+     · every hidden start state is gated by html.js, or by a class the script adds
+     · prefers-reduced-motion, html.static and print show the end state
+   19 page transitions, one per destination     25 the footer word
+   20 the framed city becomes the city          26 the pointer ring
+   21 the opening of the home page              27 the ticker follows the scroll
+   22 letters that land one by one              28 one colour per chapter, the sun sets as you read
+   23 the bar that prints a heading             29 the interface of the city lands
+   24 the sentence that lights up as you read   30 digits that roll
+   ════════════════════════════════════════════════════════════════════ */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── 19. Page transitions. <html data-fx="kind"> picks the layer, .leaving closes it, .arriving opens it ──
+   bands → Read · scan → Match · dots → Replay · sheet → CV · iris → the city · zoom → from the framed city (see 20) */
+@property --fxr { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fxh { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.fx { position: fixed; inset: 0; z-index: 100; pointer-events: none; overflow: hidden; }
+html.leaving .fx { pointer-events: auto; }
+.fx > div { position: absolute; inset: 0; visibility: hidden; }
+.fx-label { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 6vw; text-align: center; font-size: clamp(56px, 15vw, 240px); font-style: italic; font-weight: 800; line-height: .9; letter-spacing: -.06em; text-transform: uppercase; color: #0b0b0d; opacity: 0; translate: 0 26px; transition: opacity .25s, translate .5s var(--ease-out); }
+html.leaving .fx-label { opacity: 1; translate: 0 0; transition-delay: .24s; }
+html.arriving .fx-label { opacity: 1; translate: 0 0; animation: fx-label-out .3s ease-in 90ms forwards; }
+html[data-fx="zoom"] .fx-label { display: none; }
+@keyframes fx-label-out { to { opacity: 0; translate: 0 -22px; } }
+
+/* bands: eight strips of sunset, alternating sides */
+html[data-fx="bands"] .fx-bands { visibility: visible; display: grid; grid-template-rows: repeat(8, 1fr); }
+.fx-bands i { margin-bottom: -1px; transform: scaleX(0); transform-origin: 0 50%; transition: transform .46s var(--ease-in-out) calc(var(--n) * 34ms); will-change: transform; }
+.fx-bands i:nth-child(even) { transform-origin: 100% 50%; }
+.fx-bands i:nth-child(1) { --n: 0; background: #ffd84a; } .fx-bands i:nth-child(2) { --n: 1; background: #ffbd44; }
+.fx-bands i:nth-child(3) { --n: 2; background: #ff9a3d; } .fx-bands i:nth-child(4) { --n: 3; background: #ff7860; }
+.fx-bands i:nth-child(5) { --n: 4; background: #ff4f8b; } .fx-bands i:nth-child(6) { --n: 5; background: #ea4eb0; }
+.fx-bands i:nth-child(7) { --n: 6; background: #cf4dd8; } .fx-bands i:nth-child(8) { --n: 7; background: #b14cff; }
+html.leaving[data-fx="bands"] .fx-bands i { transform: scaleX(1); }
+html.arriving[data-fx="bands"] .fx-bands i { transform: scaleX(1); transform-origin: 100% 50%; animation: fx-band-open .62s var(--ease-in-out) calc(var(--n) * 38ms + 150ms) forwards; }
+html.arriving[data-fx="bands"] .fx-bands i:nth-child(even) { transform-origin: 0 50%; }
+@keyframes fx-band-open { to { transform: scaleX(0); } }
+
+/* dots: a halftone screen. Every dot grows until the dots touch, then shrinks on the other side */
+html[data-fx="dots"] .fx-dots { visibility: visible; }
+.fx-dots { --fxr: 0px; background: linear-gradient(160deg, #b99bff, #ff7aa8); -webkit-mask: radial-gradient(circle, #000 var(--fxr), transparent calc(var(--fxr) + 1.5px)) 50% 50% / 46px 46px; mask: radial-gradient(circle, #000 var(--fxr), transparent calc(var(--fxr) + 1.5px)) 50% 50% / 46px 46px; transition: --fxr .62s var(--ease-in-out); }
+html.leaving[data-fx="dots"] .fx-dots { --fxr: 34px; }
+html.arriving[data-fx="dots"] .fx-dots { --fxr: 34px; animation: fx-dots-open .66s var(--ease-in-out) 170ms forwards; }
+@keyframes fx-dots-open { to { --fxr: 0px; } }
+
+/* scan: a panel crosses the screen behind a line of light, like the scanner of the match page */
+html[data-fx="scan"] .fx-scan { visibility: visible; }
+.fx-scan { background: #4fe0c8 repeating-linear-gradient(90deg, rgb(0 0 0 / .08) 0 1px, transparent 1px 46px); transform: translateX(-102%); transition: transform .58s var(--ease-in-out); }
+.fx-scan::before, .fx-scan::after { content: ""; position: absolute; top: 0; bottom: 0; width: 6px; background: #fff; box-shadow: 0 0 40px 12px rgb(79 224 200 / .9), 0 0 130px 44px rgb(79 224 200 / .5); }
+.fx-scan::after { right: -6px; } .fx-scan::before { left: -6px; }
+html.leaving[data-fx="scan"] .fx-scan { transform: none; }
+html.arriving[data-fx="scan"] .fx-scan { transform: none; animation: fx-scan-out .62s var(--ease-in-out) 170ms forwards; }
+@keyframes fx-scan-out { to { transform: translateX(102%); } }
+
+/* sheet: a sheet of paper comes up, slightly askew, and keeps going */
+html[data-fx="sheet"] .fx-sheet { visibility: visible; }
+.fx > .fx-sheet { inset: -8% -6%; background: #f6f0e7 linear-gradient(90deg, #ffd84a, #ff9a3d, #ff4f8b, #b14cff) 0 0 / 100% 12px no-repeat; box-shadow: 0 -30px 90px rgb(0 0 0 / .5); transform: translateY(106%) rotate(5deg); transform-origin: 0 100%; transition: transform .62s var(--ease-in-out); }
+html.leaving[data-fx="sheet"] .fx-sheet { transform: none; }
+html.arriving[data-fx="sheet"] .fx-sheet { transform: none; animation: fx-sheet-out .66s var(--ease-in-out) 170ms forwards; }
+@keyframes fx-sheet-out { to { transform: translateY(-110%) rotate(-4deg); } }
+
+/* iris: the sunset opens from where you clicked, then a hole opens in its centre */
+html[data-fx="iris"] .fx-iris { visibility: visible; }
+.fx-iris { background: repeating-linear-gradient(180deg, transparent 0 9%, rgb(11 11 13 / .1) 9% 10.5%), linear-gradient(180deg, #ffd84a, #ff9a3d 34%, #ff4f8b 66%, #b14cff); clip-path: circle(0 at var(--fx-x, 50%) var(--fx-y, 50%)); transition: clip-path .64s var(--ease-in-out); }
+html.leaving[data-fx="iris"] .fx-iris { clip-path: circle(150vmax at var(--fx-x, 50%) var(--fx-y, 50%)); }
+html.arriving[data-fx="iris"] .fx-iris { clip-path: none; --fxh: 0px; -webkit-mask: radial-gradient(circle at 50% 50%, transparent var(--fxh), #000 calc(var(--fxh) + 2px)); mask: radial-gradient(circle at 50% 50%, transparent var(--fxh), #000 calc(var(--fxh) + 2px)); animation: fx-iris-open .74s var(--ease-in-out) 160ms forwards; }
+@keyframes fx-iris-open { to { --fxh: 150vmax; } }
+/* safety net for every kind: whatever happens, nothing covers the page after two seconds */
+html.arriving .fx { animation: fx-kill 0s linear 2s forwards; } @keyframes fx-kill { to { visibility: hidden; } }
+
+/* ── 20. The framed city becomes the city: the picture grows to the full screen, the next page starts on it ── */
+.fx-zoom { position: fixed; z-index: 101; margin: 0; object-fit: cover; border-radius: 28px; transform-origin: 50% 50%; box-shadow: 0 40px 120px rgb(0 0 0 / .6); will-change: transform; }
+html.zooming body > *:not(.fx-zoom) { opacity: 0; transition: opacity .5s; }
+html.arriving[data-fx="zoom"] .fx::after { content: ""; position: absolute; inset: 0; background: #fff8ef; animation: fx-flash .7s ease-out forwards; } @keyframes fx-flash { from { opacity: .8; } to { opacity: 0; } }
+html.arriving[data-fx="zoom"] .scene { animation: scene-land 1.5s var(--ease-out) both; } @keyframes scene-land { from { transform: scale(1.16); filter: brightness(1.5) saturate(1.3); } }
+
+/* ── 21. The opening of the home page, once per visit: the sun comes up, fills the screen, blinds open ── */
+@property --bb { syntax: "<percentage>"; inherits: false; initial-value: 12.6%; }
+.boot { display: none; }
+html.boot { --t0: 1500ms; }
+html.boot .boot { display: block; position: fixed; inset: 0; z-index: 99; pointer-events: none; overflow: hidden; background: #0b0b0d; --bb: 12.6%; -webkit-mask: repeating-linear-gradient(180deg, #000 0 var(--bb), transparent var(--bb) 12.5%); mask: repeating-linear-gradient(180deg, #000 0 var(--bb), transparent var(--bb) 12.5%); animation: boot-open .75s var(--ease-in-out) 1.2s forwards, fx-kill 0s linear 2.1s forwards; }
+@keyframes boot-open { to { --bb: 0%; } }
+html.boot .boot i { position: absolute; left: 50%; top: 50%; width: 30vmin; aspect-ratio: 1; margin: -15vmin 0 0 -15vmin; border-radius: 50%; background: linear-gradient(180deg, #ffd84a, #ff9a3d 34%, #ff4f8b 66%, #b14cff); -webkit-mask: linear-gradient(180deg, #000 0 52%, transparent 52% 55%, #000 55% 64%, transparent 64% 68%, #000 68% 76%, transparent 76% 81%, #000 81% 88%, transparent 88% 94%, #000 94%); mask: linear-gradient(180deg, #000 0 52%, transparent 52% 55%, #000 55% 64%, transparent 64% 68%, #000 68% 76%, transparent 76% 81%, #000 81% 88%, transparent 88% 94%, #000 94%); animation: boot-sun 1.25s var(--ease-in-out) both; }
+@keyframes boot-sun { 0% { transform: translateY(46vh) scale(.6); opacity: 0; } 38% { transform: none; opacity: 1; } 60% { transform: scale(1.1); } 100% { transform: scale(9); } }
+
+/* ── 22. Letters that land one by one (the script splits the plain lines of a display title) ── */
+html.js .display .ch { display: inline-block; white-space: pre; transform-origin: 50% 100%; animation: ch-in .95s var(--ease-out) calc(var(--t0) + var(--d, 0) * 75ms + var(--c) * 42ms) backwards; }
+.display .l > [aria-hidden] { white-space: nowrap; }
+@keyframes ch-in { from { opacity: 0; transform: translateY(.55em) rotate(9deg) scale(.82); } }
+
+/* ── 23. The bar that prints a heading: data-reveal="bar". A band of sunset crosses, the words are there when it has passed ── */
+html.js [data-reveal="bar"] { position: relative; width: fit-content; max-width: 100%; opacity: 1; transform: none; -webkit-text-fill-color: transparent; transition: -webkit-text-fill-color 0s calc(var(--i, 0) * 80ms + .43s); }
+html.js [data-reveal="bar"]::after { content: ""; position: absolute; inset: -.04em -.12em; background: var(--sunset-x); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+html.js [data-reveal="bar"].in { -webkit-text-fill-color: currentcolor; clip-path: none; }
+html.js [data-reveal="bar"].in::after { animation: bar-pass .86s var(--ease-in-out) calc(var(--i, 0) * 80ms) both; }
+@keyframes bar-pass { 0% { transform: scaleX(0); transform-origin: 0 50%; } 49.9% { transform: scaleX(1); transform-origin: 0 50%; } 50% { transform: scaleX(1); transform-origin: 100% 50%; } 100% { transform: scaleX(0); transform-origin: 100% 50%; } }
+
+/* ── 24. The sentence that lights up as you read: data-read. One sentence per page, never a paragraph ── */
+html.js [data-read] .w { opacity: clamp(.22, calc((var(--read, 1) * 1.2 - var(--w)) * 9 + .22), 1); transition: opacity .25s linear; }
+
+/* ── 25. The footer word: the page ends on the logotype ── */
+.bigword { position: relative; z-index: 1; overflow: hidden; margin: clamp(40px, 8vw, 110px) 0 -1.6vw; padding: 0 var(--pad); text-align: center; font-size: 17.4vw; font-style: italic; font-weight: 800; line-height: .92; letter-spacing: -.065em; text-transform: uppercase; white-space: nowrap; }
+.bigword .stripe { padding-right: .1em; }
+/* v4: outside the home page the end word is the link to the next page of the tour */
+a.bigword.next { display: block; color: inherit; text-decoration: none; } a.bigword.next small { display: block; margin-bottom: .5em; font: 700 var(--fs-label) var(--mono); font-style: normal; letter-spacing: .14em; line-height: 1.2; color: var(--muted); }
+a.bigword.next .arrow { display: inline-block; color: var(--acc); transition: transform .3s var(--ease-out); } a.bigword.next:hover .arrow, a.bigword.next:focus-visible .arrow { transform: translateX(.14em); } a.bigword.next:focus-visible { outline: 3px solid var(--acc); outline-offset: -8px; }
+
+/* ── 26. (removed) The pointer ring. It was an ornament. ── */
+
+/* ── 28. One colour per chapter: data-tone="1…4" walks down the sunset, yellow to violet ── */
+[data-theme="neon"] [data-tone="1"] { --acc: #ffd84a; --on-acc: #1a1400; } [data-theme="neon"] [data-tone="2"] { --acc: #ffa95c; --on-acc: #170f05; }
+[data-theme="neon"] [data-tone="3"] { --acc: #ff7aa8; --on-acc: #1d0610; } [data-theme="neon"] [data-tone="4"] { --acc: #b99bff; --on-acc: #130a2b; }
+[data-theme="paper"] [data-tone="1"] { --acc: #855700; } [data-theme="paper"] [data-tone="2"] { --acc: #9e4623; }
+[data-theme="paper"] [data-tone="3"] { --acc: #b02e60; } [data-theme="paper"] [data-tone="4"] { --acc: #5a3fb8; }
+
+/* ── 30. Digits that roll: the markup is in the page, so the number is right even without the script ── */
+.odo { display: inline-flex; overflow: hidden; height: 1.14em; line-height: 1.14; padding: 0 .05em; margin: 0 -.05em; font-variant-numeric: tabular-nums; }
+.odo .od { display: block; } .odo .od i { display: block; font-style: inherit; transform: translateY(calc(var(--to) * -10%)); }
+.odo .od u { display: block; height: 1.14em; text-decoration: none; }
+html.js .odo .od i { transform: none; transition: transform 1.6s var(--ease-out) calc(var(--n) * 120ms + 150ms); }
+html.js .odo.in .od i { transform: translateY(calc(var(--to) * -10%)); }
+
+/* ── 31. The lattice wakes up in a wave, column after column (decoder page) ── */
+.lattice i:nth-child(28n+1) { --col: 1; } .lattice i:nth-child(28n+2) { --col: 2; } .lattice i:nth-child(28n+3) { --col: 3; } .lattice i:nth-child(28n+4) { --col: 4; } .lattice i:nth-child(28n+5) { --col: 5; } .lattice i:nth-child(28n+6) { --col: 6; } .lattice i:nth-child(28n+7) { --col: 7; } .lattice i:nth-child(28n+8) { --col: 8; } .lattice i:nth-child(28n+9) { --col: 9; } .lattice i:nth-child(28n+10) { --col: 10; } .lattice i:nth-child(28n+11) { --col: 11; } .lattice i:nth-child(28n+12) { --col: 12; } .lattice i:nth-child(28n+13) { --col: 13; } .lattice i:nth-child(28n+14) { --col: 14; } .lattice i:nth-child(28n+15) { --col: 15; } .lattice i:nth-child(28n+16) { --col: 16; } .lattice i:nth-child(28n+17) { --col: 17; } .lattice i:nth-child(28n+18) { --col: 18; } .lattice i:nth-child(28n+19) { --col: 19; } .lattice i:nth-child(28n+20) { --col: 20; } .lattice i:nth-child(28n+21) { --col: 21; } .lattice i:nth-child(28n+22) { --col: 22; } .lattice i:nth-child(28n+23) { --col: 23; } .lattice i:nth-child(28n+24) { --col: 24; } .lattice i:nth-child(28n+25) { --col: 25; } .lattice i:nth-child(28n+26) { --col: 26; } .lattice i:nth-child(28n+27) { --col: 27; } .lattice i:nth-child(28n) { --col: 28; }
+html.js .lattice i { animation: cell-in .55s var(--ease-spring) calc(var(--t0) + .5s + var(--col, 0) * 26ms) backwards; }
+@keyframes cell-in { from { opacity: 0; scale: 0; } }
+
+/* ── Off switch ── */
+@media (prefers-reduced-motion: reduce) {
+  .fx, .boot, .fx-zoom { display: none !important; }
+  html.js .display .ch, html.js .lattice i { animation: none !important; }
+  html.js [data-reveal="bar"] { -webkit-text-fill-color: currentcolor !important; } html.js [data-reveal="bar"]::after { display: none !important; }
+  html.js [data-read] .w { opacity: 1 !important; }
+  html.js .odo .od i { transform: translateY(calc(var(--to) * -10%)) !important; transition: none !important; }
+}
+html.static .boot { display: none !important; }
+html.static [data-reveal="bar"] { -webkit-text-fill-color: currentcolor !important; }
+html.static [data-read] .w { opacity: 1 !important; }
+html.static .odo .od i { transform: translateY(calc(var(--to) * -10%)) !important; }
+/* previews of a closed transition: build variants add .leaving and data-fx */
+html.static.leaving .fx-label { opacity: 1 !important; translate: 0 0 !important; }
+@media print {
+  .fx, .boot, .bigword { display: none !important; }
+  html.js [data-reveal="bar"] { -webkit-text-fill-color: currentcolor !important; } html.js [data-reveal="bar"]::after { display: none !important; }
+  html.js [data-read] .w { opacity: 1 !important; }
+  html.js .odo .od i { transform: translateY(calc(var(--to) * -10%)) !important; }
+}
+
+/* short screens: the sun of the match page stays behind, never under the text */
+@media (max-height: 800px) { [data-page="match"] .sky .sun { opacity: .14; } }
+
+/* ── 32. Three more page transitions, one per new page ──
+   route   (the trip)       a slanted sunset sheet crosses the screen from the south-west to the north-east, like the flight
+   rain    (the case study) fourteen streaks fall from the top, out of step, then drain away downwards
+   shutter (the proof page) two teal halves close on the middle line, then open again */
+html[data-fx="route"] .fx-route { visibility: visible; }
+.fx > .fx-route { inset: -90%; background: repeating-linear-gradient(180deg, transparent 0 4.6%, rgb(11 11 13 / .12) 4.6% 5%), linear-gradient(180deg, #ffd84a, #ff9a3d 34%, #ff4f8b 66%, #b14cff); transform: rotate(32deg) translateY(112%); transition: transform .68s var(--ease-in-out); will-change: transform; }
+html.leaving[data-fx="route"] .fx-route { transform: rotate(32deg) translateY(0); }
+html.arriving[data-fx="route"] .fx-route { transform: rotate(32deg) translateY(0); animation: fx-route-out .72s var(--ease-in-out) 170ms forwards; }
+@keyframes fx-route-out { to { transform: rotate(32deg) translateY(-112%); } }
+
+html[data-fx="rain"] .fx-rain { visibility: visible; display: grid; grid-template-columns: repeat(14, 1fr); }
+.fx-rain i { margin-right: -1px; background: linear-gradient(180deg, #6d5cff, #b99bff 55%, #ff7aa8); transform: scaleY(0); transform-origin: 50% 0; transition: transform .4s cubic-bezier(.6, 0, .9, .4) calc(var(--n) * 26ms); will-change: transform; }
+.fx-rain i:nth-child(1) { --n: 3; } .fx-rain i:nth-child(2) { --n: 9; } .fx-rain i:nth-child(3) { --n: 0; } .fx-rain i:nth-child(4) { --n: 6; } .fx-rain i:nth-child(5) { --n: 11; } .fx-rain i:nth-child(6) { --n: 2; } .fx-rain i:nth-child(7) { --n: 8; }
+.fx-rain i:nth-child(8) { --n: 4; } .fx-rain i:nth-child(9) { --n: 10; } .fx-rain i:nth-child(10) { --n: 1; } .fx-rain i:nth-child(11) { --n: 7; } .fx-rain i:nth-child(12) { --n: 5; } .fx-rain i:nth-child(13) { --n: 12; } .fx-rain i:nth-child(14) { --n: 3; }
+html.leaving[data-fx="rain"] .fx-rain i { transform: scaleY(1); }
+html.arriving[data-fx="rain"] .fx-rain i { transform: scaleY(1); transform-origin: 50% 100%; animation: fx-rain-out .5s cubic-bezier(.6, 0, .9, .4) calc(var(--n) * 28ms + 150ms) forwards; }
+@keyframes fx-rain-out { to { transform: scaleY(0); } }
+
+html[data-fx="shutter"] .fx-shutter { visibility: visible; }
+.fx-shutter::before, .fx-shutter::after { content: ""; position: absolute; left: 0; right: 0; height: 50.5%; background: #4fe0c8 repeating-linear-gradient(90deg, rgb(0 0 0 / .08) 0 1px, transparent 1px 46px); transition: transform .56s var(--ease-in-out); will-change: transform; }
+.fx-shutter::before { top: 0; transform: translateY(-101%); border-bottom: 3px solid #0b0b0d; } .fx-shutter::after { bottom: 0; transform: translateY(101%); border-top: 3px solid #0b0b0d; }
+html.leaving[data-fx="shutter"] .fx-shutter::before, html.leaving[data-fx="shutter"] .fx-shutter::after { transform: none; }
+html.arriving[data-fx="shutter"] .fx-shutter::before { transform: none; animation: fx-shut-up .6s var(--ease-in-out) 190ms forwards; }
+html.arriving[data-fx="shutter"] .fx-shutter::after { transform: none; animation: fx-shut-down .6s var(--ease-in-out) 190ms forwards; }
+@keyframes fx-shut-up { to { transform: translateY(-101%); } } @keyframes fx-shut-down { to { transform: translateY(101%); } }

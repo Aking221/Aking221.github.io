@@ -86,7 +86,10 @@ const TOD = [
 
 if (!hasWebGL()) emit('world:unavailable');
 else {
+  emit('world:progress', 45);   // moteur 3D et modules téléchargés
   (document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]) : Promise.resolve())
+    // on laisse l'écran afficher l'étape avant la construction, qui bloque le fil
+    .then(() => { emit('world:progress', 70); return new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))); })
     .then(() => { try { start(); } catch (e) { console.error(e); emit('world:unavailable'); } });
 }
 
