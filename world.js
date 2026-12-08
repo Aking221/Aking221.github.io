@@ -1840,6 +1840,7 @@ function start() {
   }
   function routeFrom(a, b) {
     const A = byId[a], B = byId[b];
+    if (!A || !B) return [];
     const up = [...A.tail.slice().reverse(), A.node];
     const [xa, za] = A.node, [xb, zb] = B.node;
     const grid = zb === RZ ? [[xa, zb]] : [[xb, za]];
@@ -2192,7 +2193,8 @@ function start() {
       const n = byId[id]; if (!n) return;
       if (focused !== id) {
         showCard(id);
-        const from = focused || lastPlace;
+        // un lieu de Dakar (« sight:… ») n'a pas de trajet dans la grille : on part du dernier lieu de la ville
+        const from = byId[focused] ? focused : lastPlace;
         setRoute(from && from !== id ? routeFrom(from, id) : []);
         lastPlace = id;
       }
