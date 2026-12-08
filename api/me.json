@@ -86,8 +86,8 @@
     "from": "2027-09",
     "contract": "CDI",
     "roles": [
-      "backend",
-      "infrastructure"
+      "software engineering",
+      "AI"
     ],
     "based": "Rennes, France",
     "note": {
@@ -1831,8 +1831,8 @@
       "year": "2026",
       "status": "accepted",
       "title": {
-        "en": "Specialise in backend and infrastructure",
-        "fr": "Me spécialiser dans le backend et l'infrastructure"
+        "en": "Specialise in AI",
+        "fr": "Me spécialiser en IA"
       },
       "context": {
         "en": "Full-stack work at Etayage (Nest.js, Flutter) and web apps at Epitech (Next.js, Spring Boot).",
