@@ -3566,6 +3566,88 @@
     "footer": {
       "en": "Built by hand: no framework, no tracker. The data lives in one file,",
       "fr": "Fait à la main : pas de framework, pas de traceur. Les données tiennent dans un seul fichier,"
+    },
+    "case": {
+      "eyebrow": {
+        "en": "Case study · Crash & Learn · Epitech · 2026",
+        "fr": "Étude de cas · Crash & Learn · Epitech · 2026"
+      },
+      "title": [
+        {
+          "en": "In the rain,",
+          "fr": "Sous la pluie,"
+        },
+        {
+          "en": "my driver",
+          "fr": "mon pilote"
+        },
+        {
+          "en": "fell apart.",
+          "fr": "s'effondrait."
+        }
+      ],
+      "lede_b": {
+        "en": "I trained a self-driving racer with reinforcement learning.",
+        "fr": "J'ai entraîné un pilote autonome par apprentissage par renforcement."
+      },
+      "lede": {
+        "en": "In the dry it finished 116 races out of 120. In heavy simulated rain: 48.",
+        "fr": "Au sec, il terminait 116 courses sur 120. Sous une forte pluie simulée : 48."
+      },
+      "team": {
+        "en": "A team project at Epitech, five students. This page shows my part: the driver1 pilot, its experiments, its journal and its 117 tests. The simulator comes from the school; the shared environment and the other pilots are the team’s work.",
+        "fr": "Projet d’équipe à Epitech, cinq étudiants. Cette page montre ma partie : le pilote driver1, ses expériences, son journal et ses 117 tests. Le simulateur vient de l’école ; l’environnement commun et les autres pilotes sont le travail de l’équipe."
+      },
+      "said": {
+        "dry": {
+          "en": "Melbourne, seed 304, dry track. Every ray stops at a wall; the lap closes in 49 seconds.",
+          "fr": "Melbourne, graine 304, piste sèche. Chaque rayon s’arrête sur un mur ; le tour se boucle en 49 secondes."
+        },
+        "rain": {
+          "en": "Same race, heavy rain. At 46 seconds, two front rays report 15 m of free road; the wall is 0.9 m away. The car hits it and never gets going again.",
+          "fr": "Même course, forte pluie. À 46 secondes, deux rayons de face annoncent 15 m de route libre ; le mur est à 0,9 m. La voiture le percute et ne repart plus."
+        },
+        "fixed": {
+          "en": "Same race, same rain, release 6: a median filter on the LiDAR, three models trained in the rain that vote. It finishes.",
+          "fr": "Même course, même pluie, rendu 6 : un filtre médian sur le LiDAR, trois modèles entraînés sous la pluie qui votent. Il termine."
+        }
+      },
+      "what": {
+        "dry": {
+          "en": "Every ray stops at a wall.",
+          "fr": "Chaque rayon s’arrête sur un mur."
+        },
+        "rain": {
+          "en": "Two rays go straight through the wall.",
+          "fr": "Deux rayons traversent le mur."
+        },
+        "fixed": {
+          "en": "The same scan, after the filter: the wall is back.",
+          "fr": "Le même relevé, après le filtre : le mur revient."
+        }
+      },
+      "how": {
+        "dry": {
+          "en": "13 of the 30 rays the model reads, the ones facing forward. Tall bar, free road. Short bar, wall close.",
+          "fr": "13 des 30 rayons que lit le modèle, ceux tournés vers l’avant. Barre haute, route libre. Barre basse, mur proche."
+        },
+        "rain": {
+          "en": "The last scan before the impact. The rays at +9° and −2° say 15 m; the wall is at 0.96 m and 0.92 m. The model believes them.",
+          "fr": "Le dernier relevé avant le choc. Les rayons à +9° et −2° disent 15 m ; le mur est à 0,96 m et 0,92 m. Le modèle les croit."
+        },
+        "fixed": {
+          "en": "Each ray is replaced by the middle value of itself and its two neighbours. One lying ray among three is outvoted.",
+          "fr": "Chaque rayon est remplacé par la valeur du milieu entre lui et ses deux voisins. Un rayon qui ment sur trois est mis en minorité."
+        }
+      },
+      "source_race": {
+        "en": "Real data. The same race in all three tabs, replayed with the repository’s code (experiments/driver1/replay.py) and identical, bit for bit, to the recorded trajectory. The bars are the scan of step 918, one step before the impact. Road and car drawn wider than scale, pace sped up five times. Track: f1tenth_racetracks, GPL-3.0.",
+        "fr": "Données réelles. La même course dans les trois onglets, rejouée avec le code du dépôt (experiments/driver1/replay.py), identique bit à bit à la trajectoire enregistrée. Les barres sont le relevé du pas 918, un pas avant le choc. Route et voiture dessinées plus larges qu’à l’échelle, allure accélérée cinq fois. Piste : f1tenth_racetracks, GPL-3.0."
+      },
+      "hypothesis": {
+        "en": "The rain is the team’s variant of the simulator (experiments/driver1/weather.py). Its strength comes from the brief; the shape of a corrupted ray, which reads the maximum range, is our hypothesis.",
+        "fr": "La pluie est la variante du simulateur faite par l’équipe (experiments/driver1/weather.py). Sa force vient du sujet ; la forme d’un rayon corrompu, qui renvoie la portée maximale, est notre hypothèse."
+      }
     }
   },
   "credits": [

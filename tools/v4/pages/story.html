@@ -57,77 +57,62 @@
 </style>
 <main id="main">
   <header class="hero wrap" data-exit>
-    <p class="eyebrow rise" style="--d:0">Software Engineer · AI</p>
-    <h1 class="display"><span class="l rise" style="--d:1">Abdou Aziz</span><span class="l rise" style="--d:2"><span class="stripe-glow"><span class="stripe">Daback Ba</span></span></span></h1>
-    <p class="lede rise" style="--d:4"><b>If I can't replay it, I don't trust it.</b> From Dakar to OVHcloud, I build systems that give the same answer every time, and I prove it before I claim it.</p>
-    <div class="cta rise" style="--d:5"><a class="btn btn-go" href="match.html" data-curtain="Match">Hiring? Test your job offer <span class="arrow">→</span></a><a class="btn btn-line" href="cv.html" data-curtain="CV">CV, one page</a><a class="link" href="index.html" data-curtain="The city">or watch it in 3D <span class="arrow">→</span></a></div>
-    <p class="scrollcue rise" style="--d:7"><i></i>eight chapters · six minutes</p>
+    <p class="eyebrow rise" style="--d:0">{{bi(me['person']['title'])}}</p>
+    <h1 class="display"><span class="l rise" style="--d:1">{{esc(' '.join(me['person']['name'].split()[:2]))}}</span><span class="l rise" style="--d:2"><span class="stripe-glow"><span class="stripe">{{esc(' '.join(me['person']['name'].split()[2:]))}}</span></span></span></h1>
+    <p class="lede rise" style="--d:4"><b>{{bi(me['person']['thesis'])}}</b> {{bi(me['site']['story']['lede'])}}</p>
+    <div class="cta rise" style="--d:5"><a class="btn btn-go" href="match.html" data-curtain="Match">{{L('Hiring? Test your job offer','Vous recrutez ? Testez votre offre')}} <span class="arrow">→</span></a><a class="btn btn-line" href="cv.html" data-curtain="CV">{{L('CV, one page','CV, une page')}}</a><a class="link" href="index.html" {{A('data-curtain','The city','La ville')}}>{{L('or watch it in 3D','ou regardez-le en 3D')}} <span class="arrow">→</span></a></div>
+    <p class="scrollcue rise" style="--d:7"><i></i>{{scrollcue()}}</p>
   </header>
-  <div class="ticker" aria-hidden="true"><div class="track"><span>Who I am</span><span>Dakar → Rennes</span><span>Decisions</span><span>OVHcloud</span><span>Projects</span><span>Hackathons</span><span>Discipline</span><span>Contact</span><span>Who I am</span><span>Dakar → Rennes</span><span>Decisions</span><span>OVHcloud</span><span>Projects</span><span>Hackathons</span><span>Discipline</span><span>Contact</span></div></div>
+  <div class="ticker" aria-hidden="true"><div class="track">{{story_ticker()}}</div></div>
   <div class="wrap book" style="margin-top:clamp(40px,6vw,80px)">
-    <nav class="rail" aria-label="Chapters"><a href="#me" class="is-here">01 Who I am</a><a href="#journey">02 Dakar → Rennes</a><a href="#decisions">03 Decisions</a><a href="#ovh">04 OVHcloud</a><a href="#projects">05 Projects</a><a href="#arena">06 Hackathons</a><a href="#offduty">07 Discipline</a><a href="#contact">08 Contact</a></nav>
+    <nav class="rail" {{A('aria-label','Chapters','Chapitres')}}>{{rail()}}</nav>
     <div>
       <section class="sec" id="me">
-        <div class="sec-head"><p class="eyebrow" data-reveal>01 · who I am</p><h2 class="quote" data-reveal="blinds">“If I can't replay it, <em>I don't trust it.</em>”</h2></div>
+        <div class="sec-head"><p class="eyebrow" data-reveal>{{eyebrow('me')}}</p><h2 class="quote" data-reveal="blinds">{{L('“' + esc(me['person']['thesis']['en']).replace(', ', ', <em>', 1).rstrip('.') + '</em>”', '« ' + esc(me['person']['thesis']['fr']).replace('ce que', '<em>ce que', 1).rstrip('.') + '</em> »')}}</h2></div>
         <div class="about">
-          <p class="prose" data-reveal>A quantum decoder that gives the same answer, byte for byte, on 5 or 48 threads. Self-driving agents judged by a rule written before the races. A CMDB chosen on a benchmark, not a hunch. I started coding in Dakar; today I build infrastructure at <b>OVHcloud</b> while finishing my MSc at <b>Epitech Rennes</b>.</p>
-          <ul class="facts" data-reveal="right"><li><span>role</span><span>Software Engineer · AI</span></li><li><span>team</span><span>OVHcloud · Exchange</span></li><li><span>school</span><span>Epitech Rennes · MSc '27</span></li><li><span>languages</span><span>French native · English fluent</span></li></ul>
+          <p class="prose" data-reveal>{{bi(me['person']['summary'])}}</p>
+          <ul class="facts" data-reveal="right">{{facts()}}</ul>
         </div>
         <ul class="tiles" data-reveal>
-          <li><b>3rd<span class="u">/ 92</span></b><small>quantum decoder hackathon</small></li>
-          <li><b>3rd<span class="u">prize</span></b><small>national hackathon, Élysée</small></li>
-          <li><b>≈ <span data-count="4000">4,000</span><span class="u">km</span></b><small>from Dakar to Rennes</small></li>
-          <li><b><span data-count="540">540</span><span class="u">/ 540</span></b><small>races finished, rain included</small></li>
+          {{story_tiles()}}
         </ul>
       </section>
       <section class="sec" id="journey">
-        <div class="sec-head"><p class="eyebrow" data-reveal>02 · the road</p><h2 class="h2" data-reveal>From Dakar <em>to Rennes</em></h2></div>
+        <div class="sec-head"><p class="eyebrow" data-reveal>{{eyebrow('journey')}}</p><h2 class="h2" data-reveal>{{L('From Dakar <em>to Rennes</em>','De Dakar <em>à Rennes</em>')}}</h2></div>
         <div class="road" data-stagger>
-          <div class="stop next" data-reveal="left"><div class="card"><span class="yr">2027</span><p class="label">next chapter</p><h3 class="h3">MSc in hand, full-time from September</h3><p>Looking for a software engineering role in AI.</p></div></div>
-          <div class="stop" data-reveal="left"><div class="card"><span class="yr">2026</span><p class="label">Kaggle · Niels Bohr Institute</p><h3 class="h3">3rd of 92 · QEC hackathon</h3><p>A decoder written from scratch that gives the same answer on every machine.</p></div></div>
-          <div class="stop" data-reveal="left"><div class="card"><span class="yr">2026</span><p class="label">apprenticeship</p><h3 class="h3">OVHcloud · Software Engineer</h3><p>A CMDB for the Exchange infrastructure.</p></div></div>
-          <div class="stop" data-reveal="left"><div class="card"><span class="yr">2025</span><p class="label">Palais de l'Alma</p><h3 class="h3">3rd prize · national hackathon, Élysée</h3><p>850 students, 15 campuses, public data for the flu vaccination strategy.</p></div></div>
-          <div class="stop" data-reveal="left"><div class="card"><span class="yr">2024</span><p class="label">4,000 km north</p><h3 class="h3">New city, new start</h3><p>Epitech Rennes' MSc in work-study: nine weeks in a company for one at school.</p></div></div>
-          <div class="stop" data-reveal="left"><div class="card"><span class="yr">2022</span><p class="label">ESP Dakar</p><h3 class="h3">Where it started</h3><p>A DST in Computer Science, two internships, first real code.</p></div></div>
+          {{road()}}
         </div>
       </section>
       <section class="sec" id="decisions">
-        <div class="sec-head"><p class="eyebrow" data-reveal>03 · decisions</p><h2 class="h2" data-reveal>Three forks in the road, <em>written down like ADRs</em></h2></div>
+        <div class="sec-head"><p class="eyebrow" data-reveal>{{eyebrow('decisions')}}</p><h2 class="h2" data-reveal>{{L(nwords(len(me['decisions']),'en').capitalize() + ' forks in the road, <em>written down like ADRs</em>', nwords(len(me['decisions']),'fr').capitalize() + ' bifurcations, <em>écrites comme des ADR</em>')}}</h2></div>
         <div class="adr" data-stagger>
-          <article class="card" data-reveal><p class="id">ADR-001 · 2024<br /><b>accepted</b></p><div><h3 class="h3">Leave Dakar for Rennes, in work-study</h3><dl><dt>context</dt><dd>Two years of DST in Computer Science at ESP Dakar, two internships.</dd><dt>decision</dt><dd>Join Epitech Rennes' MSc, in work-study: 9 weeks in company, 1 week at school.</dd><dt>result</dt><dd>About 4,000 km from home. Learning in companies as much as at school.</dd></dl></div></article>
-          <article class="card" data-reveal><p class="id">ADR-002 · 2026<br /><b>accepted</b></p><div><h3 class="h3">Specialise in AI</h3><dl><dt>context</dt><dd>Full-stack work at Etayage and web apps at Epitech.</dd><dt>decision</dt><dd>Specialise in AI, as a software engineer: models that have to hold up outside the lab.</dd><dt>result</dt><dd>Results anyone can replay: every number on this site comes with a way to check it.</dd></dl></div></article>
-          <article class="card" data-reveal><p class="id">ADR-003 · 2026<br /><b>accepted</b></p><div><h3 class="h3">Choose the CMDB design on evidence</h3><dl><dt>context</dt><dd>One source of truth was needed: adopt an open-source CMDB, or build one?</dd><dt>decision</dt><dd>Benchmark the options, then prove the choice with a proof of concept.</dd><dt>result</dt><dd>An architecture documented in ADRs that the team can own and run.</dd></dl></div></article>
+          {{adrs()}}
         </div>
       </section>
       <section class="sec" id="ovh">
-        <div class="sec-head"><p class="eyebrow" data-reveal>04 · OVHcloud</p><h2 class="big-q" data-reveal="blinds">“What breaks if this vRack goes down?”</h2></div>
-        <ul class="grid steps" data-stagger><li data-reveal>Model the infrastructure</li><li data-reveal>Choose with evidence</li><li data-reveal>Keep it in sync</li><li data-reveal>Hand it over</li></ul>
+        <div class="sec-head"><p class="eyebrow" data-reveal>{{eyebrow('ovh')}}</p><h2 class="big-q" data-reveal="blinds">{{L('“' + esc(find('experience','ovh')['question']['en']) + '”', '« ' + esc(find('experience','ovh')['question']['fr']) + ' »')}}</h2></div>
+        <ul class="grid steps" data-stagger>{{ovh_steps()}}</ul>
       </section>
       <section class="sec" id="projects">
-        <div class="sec-head"><p class="eyebrow" data-reveal>05 · projects</p><h2 class="h2" data-reveal>Things <em>I've built</em></h2></div>
+        <div class="sec-head"><p class="eyebrow" data-reveal>{{eyebrow('projects')}}</p><h2 class="h2" data-reveal>{{L("Things <em>I've built</em>","Ce que <em>j'ai construit</em>")}}</h2></div>
         <div class="grid proj" style="--cols:3" data-stagger>
-          <article class="card wide" data-reveal="zoom"><p class="label">2026 · team project</p><h3 class="h3">ImpactCV</h3><p>AI career assistant: reads a CV, finds matching offers, writes tailored applications and trains the candidate with a real-time voice interview.</p><div class="chips"><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">Celery</span><span class="chip">WebRTC</span><span class="chip">Ollama</span></div></article>
-          <article class="card" data-reveal="zoom"><p class="label">2026 · Epitech</p><h3 class="h3">Crash &amp; Learn</h3><p>Reinforcement learning for autonomous racing. 116 races finished out of 120 in the dry.</p><div class="chips"><span class="chip">PyTorch</span><span class="chip">ONNX</span></div></article>
-          <article class="card" data-reveal="zoom"><p class="label">2026 · personal</p><h3 class="h3">Gateway</h3><p>Privacy-first LLM gateway: scans the context for sensitive data before anything leaves the machine.</p><div class="chips"><span class="chip">Python</span><span class="chip">Ollama</span></div></article>
-          <article class="card" data-reveal="zoom"><p class="label">2026 · personal</p><h3 class="h3">Carnet</h3><p>Turns explanations from LLM conversations into short, linked notes with spaced-repetition review.</p><div class="chips"><span class="chip">Python</span><span class="chip">LLM</span></div></article>
-          <article class="card" data-reveal="zoom"><p class="label">2025 · Epitech</p><h3 class="h3">Time Manager</h3><p>Work-time tracking for teams: dashboards, roles, JWT authentication behind Nginx.</p><div class="chips"><span class="chip">Next.js</span><span class="chip">Spring Boot</span></div></article>
+          {{projects()}}
         </div>
       </section>
       <section class="sec" id="arena">
-        <div class="sec-head"><p class="eyebrow" data-reveal>06 · hackathons</p><h2 class="h2" data-reveal>Two hackathons, <em>two podiums</em></h2></div>
+        <div class="sec-head"><p class="eyebrow" data-reveal>{{eyebrow('arena')}}</p><h2 class="h2" data-reveal>{{L(nwords(len(me['competitions']),'en').capitalize() + ' hackathons, <em>' + nwords(len(me['competitions']),'en') + ' podiums</em>', nwords(len(me['competitions']),'fr').capitalize() + ' hackathons, <em>' + nwords(len(me['competitions']),'fr') + ' podiums</em>')}}</h2></div>
         <div class="grid podium" data-stagger>
-          <article class="card" data-reveal><p class="rank">3<small>rd of 92</small></p><h3 class="h3">QEC decoder for the [[18,4,4]] quantum code</h3><p>Team FRode. A beam maximum-likelihood decoder written from scratch with NumPy and Numba.</p><p><a class="link" href="replay.html" data-curtain="Replay">Replay it in your browser, byte for byte <span class="arrow">→</span></a></p></article>
-          <article class="card" data-reveal><p class="rank">3<small>rd prize</small></p><h3 class="h3">Hospitalisation prediction</h3><p>Public data for the flu vaccination strategy. 850 students from 15 campuses, final at the Palais de l'Alma.</p><p><a class="link" href="#">Read the Élysée announcement <span class="arrow">↗</span></a></p></article>
+          {{podiums()}}
         </div>
       </section>
       <section class="sec" id="offduty">
-        <div class="sec-head"><p class="eyebrow" data-reveal>07 · discipline</p><h2 class="h2" data-reveal>What keeps me <em>consistent</em></h2></div>
-        <ul class="grid loop" data-stagger><li class="card" data-reveal><b>Gym</b><p>Progressive overload: small increments, tracked, every week.</p></li><li class="card" data-reveal><b>Running</b><p>Endurance and a clear head.</p></li><li class="card" data-reveal><b>Football</b><p>Team play: knowing your role, covering for others.</p></li></ul>
+        <div class="sec-head"><p class="eyebrow" data-reveal>{{eyebrow('offduty')}}</p><h2 class="h2" data-reveal>{{L('What keeps me <em>consistent</em>','Ce qui me rend <em>régulier</em>')}}</h2></div>
+        <ul class="grid loop" data-stagger>{{loop()}}</ul>
       </section>
       <section class="contact" id="contact">
-        <p class="eyebrow" data-reveal>08 · what's next, with you</p>
-        <h2 class="h2" data-reveal="blinds">Looking for a software engineer in AI <em>from September 2027?</em></h2>
-        <div class="cta" data-reveal><a class="btn btn-go" href="#">Write to me <span class="arrow">→</span></a><a class="btn btn-line" href="match.html" data-curtain="Match">Test your job offer</a><a class="btn btn-line" href="cv.html" data-curtain="CV">CV, one page</a></div>
+        <p class="eyebrow" data-reveal>{{eyebrow('contact')}}</p>
+        <h2 class="h2" data-reveal="blinds">{{L(me['site']['story']['contact']['en'], me['site']['story']['contact']['fr'])}}</h2>
+        <div class="cta" data-reveal><a class="btn btn-go" href="{{mail()}}">{{L('Write to me','Écrivez-moi')}} <span class="arrow">→</span></a><a class="btn btn-line" href="match.html" data-curtain="Match">{{L('Test your job offer','Tester votre offre')}}</a><a class="btn btn-line" href="cv.html" data-curtain="CV">{{L('CV, one page','CV, une page')}}</a></div>
       </section>
     </div>
   </div>

@@ -24,7 +24,7 @@ ROOT = '' if AT_ROOT else '../'          # from a page to the site root
 me = json.loads((SITE / 'api' / 'me.json').read_text(encoding='utf-8'))
 
 # Pages already ported. A link to a page that is not yet ported goes to the current site.
-PORTED = ['index']
+PORTED = ['index', 'story', 'case']
 
 PAGES = {  # page: (data-page, theme, title, nav key, progress bar, palms, footer)
     'index':   ('home',   'neon',  ('Abdou Aziz Daback Ba · Software Engineer, AI', 'Abdou Aziz Daback Ba · Ingénieur logiciel, IA'), 'home', False, True, False),
@@ -101,8 +101,11 @@ def manifest():
     return json.dumps(out)
 
 
-ENV = dict(me=me, esc=esc, L=L, bi=bi, A=A, month_en=month_en, month_fr=month_fr, nwords=nwords, exp=exp, edu=edu,
-           tiles=tiles, ticker=ticker, len=len, ROOT=ROOT)
+ENV = dict(find=find, me=me, esc=esc, L=L, bi=bi, A=A, month_en=month_en, month_fr=month_fr, nwords=nwords, exp=exp, edu=edu,
+           tiles=tiles, ticker=ticker, len=len, ROOT=ROOT, HERE=HERE)
+
+
+exec((HERE / 'content.py').read_text(encoding='utf-8'), ENV)
 
 
 def fill(src):
@@ -134,7 +137,7 @@ FAVICON = '<link rel="icon" href="data:image/svg+xml,<svg xmlns=\'http://www.w3.
 HEAD_JS = ("<script>(function(r){r.classList.add('js');try{var l=localStorage.getItem('lang');if(!l)l=(navigator.language||'en').toLowerCase().indexOf('fr')===0?'fr':'en';r.lang=l;r.setAttribute('data-lang',l);"
            "var t=localStorage.getItem('theme');if(t&&!r.hasAttribute('data-theme-lock'))r.setAttribute('data-theme',t);var f=sessionStorage.getItem('fx');if(f){r.classList.add('arriving');r.setAttribute('data-fx',f.split('|')[0])}"
            "else if(r.hasAttribute('data-boot')&&!sessionStorage.getItem('booted'))r.classList.add('boot')}catch(e){}})(document.documentElement)</script>")
-LANG_CSS = '<style>[data-lang="en"] [lang="fr"], [data-lang="fr"] [lang="en"] { display: none !important; }</style>'
+LANG_CSS = '<style>[data-lang="en"] [lang="fr"], [data-lang="fr"] [lang="en"] { display: none !important; } main { overflow-x: clip; }</style>'  # clip: an element waiting to slide in from the right must not widen the page
 # Language: the same key as the current site. Attributes carry their French copy in data-fr-<name>.
 LANG_JS = """<script>
 (function () {
@@ -157,12 +160,50 @@ LANG_JS = """<script>
 </script>"""
 
 
+TONE = {'me': 1, 'journey': 1, 'decisions': 2, 'ovh': 2, 'projects': 3, 'arena': 3, 'offduty': 4, 'contact': 4}
+NEXT = {'story': ('journey', ('The trip', 'Le trajet')), 'journey': ('case', ('In the rain', 'Sous la pluie')), 'case': ('proof', ('Proof', 'Preuves')),
+        'proof': ('replay', ('Replay', 'Décodeur')), 'replay': ('match', ('Match', 'Match')), 'match': ('cv', ('CV', 'CV'))}
+
+
+def transform(name, src):
+    """The kit's build steps (build_v4_kit.py, transform)."""
+    src = src.replace('<h2 class="h2" data-reveal>', '<h2 class="h2" data-reveal="bar">')
+    if name == 'story':
+        src = src.replace('</h2></div>\n        <div class="road"', '</h2><a class="link" href="journey.html" %s data-reveal>%s <span class="arrow">→</span></a></div>\n        <div class="road"' % (A('data-curtain', 'The trip', 'Le trajet'), L('Travel the whole trip', 'Faire tout le trajet')), 1)
+        src = src.replace('<h2 class="quote" data-reveal="blinds">', '<h2 class="quote" data-read>')
+        for k, t in TONE.items():
+            for cls in ('sec', 'contact'):
+                src = src.replace('<section class="%s" id="%s">' % (cls, k), '<section class="%s" id="%s" data-tone="%d">' % (cls, k, t))
+    if name in ('index', 'story', 'case', 'proof'):
+        src = re.sub(r'<span data-count="(\d+)">(.*?)</span>(?=<span class="u">)', lambda m: odo(m.group(1)), src)
+    return src
+
+
+def bigword(name):
+    """The giant word above the footer: the link to the next page of the tour (kit pattern 25)."""
+    if name not in NEXT:
+        return '<div class="bigword" aria-hidden="true" data-reveal="zoom"><span class="stripe-glow"><span class="stripe">Daback Ba</span></span></div>'
+    page, lab = NEXT[name]
+    return ('<a class="bigword next" id="next" href="%s.html" %s data-reveal="zoom" style="font-size:min(17.4vw, %.1fvw)"><small>%s</small><span class="stripe-glow"><span class="stripe">%s</span></span><span class="arrow" aria-hidden="true"> →</span></a>'
+            % (page, A('data-curtain', *lab), 150.0 / (max(len(lab[0]), len(lab[1])) + 2), L('Next stop', 'Prochain arrêt'), L(esc(lab[0]), esc(lab[1]))))
+
+
+def footer():
+    c = me['person']['contact']
+    return ('<footer class="foot"><div class="wrap"><span>%s <a class="link" href="%sapi/me.json">api/me.json</a>.</span>' % (bi(me['site']['footer']), ROOT)
+            + '<a class="link" href="journey.html" %s>%s</a>' % (A('data-curtain', 'The trip', 'Le trajet'), L('The trip', 'Le trajet'))
+            + '<a class="link" href="case.html" %s>%s</a>' % (A('data-curtain', 'In the rain', 'Sous la pluie'), L('Case study', 'Étude de cas'))
+            + '<a class="link" href="proof.html" %s>%s</a>' % (A('data-curtain', 'Proof', 'Preuves'), L('Check every claim', 'Vérifier chaque affirmation'))
+            + '<a class="link" href="proof.html#credits" %s>%s</a>' % (A('data-curtain', 'Proof', 'Preuves'), L('Credits: 3D models CC BY 4.0, textures CC0', 'Crédits : modèles 3D CC BY 4.0, textures CC0'))
+            + '<a class="link" href="%s" rel="noopener">GitHub</a><a class="link" href="%s" rel="noopener">LinkedIn</a><a class="link" href="mailto:%s">%s</a></div></footer>' % (esc(c['github']), esc(c['linkedin']), esc(c['email']), L('Email', 'E-mail')))
+
+
 def cur(key, k): return ' aria-current="page"' if key == k else ''
 
 
 def page(name):
     dp, theme, title, key, prog, palms, foot = PAGES[name]
-    src = fill((HERE / 'pages' / (name + '.html')).read_text(encoding='utf-8'))
+    src = transform(name, fill((HERE / 'pages' / (name + '.html')).read_text(encoding='utf-8')))
     css, body = src.split('</style>', 1); css = css.split('<style>', 1)[1]
     script = ''
     if '<script>' in body: body, script = body.split('<script>', 1); script = '<script>' + script
@@ -188,6 +229,7 @@ def page(name):
                  + '  <button class="pill icon" type="button" data-theme-toggle %s><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>\n' % A('aria-label', 'Switch between night and day theme', 'Passer du thème nuit au thème jour')
                  + '  <button class="pill" type="button" data-lang-toggle %s>%s</button>\n</header>' % (A('aria-label', 'Passer en français', 'Switch to English'), L('FR', 'EN')))
     h.append(body.strip())
+    if foot: h.append(bigword(name) + footer())
     if name not in ('cv', '404'):
         h.append('<nav class="tabbar" aria-label="Site">' + ''.join('<a href="%s" %s%s><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg>%s</a>' % (hr, A('data-curtain', *c), cur(key, k), ico, L(*short)) for k, hr, c, _, short, ico in NAV) + '</nav>')
     h.append('<script src="assets/motion.js"></script>')
@@ -204,6 +246,8 @@ def assets():
     for f in ('system.css', 'motion.css', 'motion.js', 'wow.css', 'wow.js'):
         s = (HERE / 'assets' / f).read_text(encoding='utf-8').replace('https://aking221.github.io/fonts/', fonts)
         (OUT / 'assets' / f).write_text(s, encoding='utf-8', newline='\n')
+    # F1TENTH racetracks geometry: its own folder, with its licence (GPL-3.0) and its credit
+    shutil.copytree(HERE / 'data' / 'tracks', OUT / 'data' / 'tracks', dirs_exist_ok=True)
 
 
 assets()
