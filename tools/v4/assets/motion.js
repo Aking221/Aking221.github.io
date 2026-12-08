@@ -23,10 +23,24 @@
   };
   if (still || !('IntersectionObserver' in window)) targets.forEach(function (el) { el.classList.add('in'); });
   else {
+    /* a wiped or masked element is fully clipped before it shows, so the observer never sees it: it watches an invisible box laid over it instead */
+    var proxy = new Map();
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { io.unobserve(en.target); seen(en.target); } });
-    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
-    targets.forEach(function (el) { io.observe(el); });
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        (proxy.get(en.target) || [en.target]).forEach(seen);
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
+    targets.forEach(function (el) {
+      var r = el.getAttribute('data-reveal');
+      if (r === 'wipe' || r === 'blinds') {
+        var m = document.createElement('i'); m.setAttribute('aria-hidden', 'true');
+        m.style.cssText = 'position:absolute;inset:0;pointer-events:none;visibility:hidden';
+        if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+        el.appendChild(m); proxy.set(m, [el]); io.observe(m);
+      } else io.observe(el);
+    });
   }
 
   /* 13. Count up: <span data-count="540">540</span>. The final value is in the HTML. */
@@ -53,13 +67,13 @@
   window.GoldenHour = { scramble: scramble, count: count, seen: seen };
 
   /* 7 + 8. Scroll: bar state, progress (fallback), parallax. One rAF per frame, passive listener. */
-  var bar = $('.bar'), progress = $('.progress'), cssScroll = window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'), ticking = false;
+  var skyEl = $('.sky'), bar = $('.bar'), progress = $('.progress'), cssScroll = window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'), ticking = false;
   function onScroll() {
     ticking = false;
     var y = window.scrollY || 0, max = document.documentElement.scrollHeight - innerHeight;
     if (bar) bar.classList.toggle('is-stuck', y > 8);
     if (progress && !cssScroll) progress.style.setProperty('--sp', max > 0 ? (y / max).toFixed(4) : 0);
-    if (!still) root.style.setProperty('--sy', Math.round(y));
+    if (!still && skyEl) skyEl.style.setProperty('--sy', Math.round(y));
   }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
@@ -125,4 +139,12 @@
       });
     });
   });
+
+  /* "Pages" menu: closes on a click outside or Escape; the phone's "More" tab opens it */
+  var pagesMenu = $('.pages');
+  if (pagesMenu) {
+    document.addEventListener('click', function (e) { if (pagesMenu.open && !pagesMenu.contains(e.target) && !e.target.closest('[data-pages]')) pagesMenu.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pagesMenu.open) { pagesMenu.open = false; pagesMenu.querySelector('summary').focus(); } });
+    $$('[data-pages]').forEach(function (b) { b.addEventListener('click', function () { pagesMenu.open = !pagesMenu.open; }); });
+  }
 })();

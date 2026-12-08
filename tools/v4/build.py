@@ -47,6 +47,24 @@ NAV = [('home', 'index.html', ('The city', 'La ville'), ('3D story', 'Histoire 3
        ('replay', 'replay.html', ('Replay', 'Décodeur'), ('Run my decoder', 'Lancer mon décodeur'), ('Replay', 'Décodeur'), '<path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 9v6l5-3z" fill="currentColor"/>')]
 
 
+# Every page, with one line on what it holds: the "Pages" menu (header) and the fifth tab (phone)
+ALLPAGES = [('index', 'index.html', ('Home', 'Accueil'), ('who I am, in one screen', 'qui je suis, en un écran')),
+         ('world', 'world.html', ('The 3D city', 'La ville 3D'), ('Dakar and Rennes, sewn together: my story in 9 chapters', 'Dakar et Rennes cousues : mon histoire en 9 chapitres')),
+         ('story', 'story.html', ('Read', 'Lire'), ('the same story, as a page', 'la même histoire, en page')),
+         ('case', 'case.html', ('In the rain', 'Sous la pluie'), ('Crash & Learn: the races, from 48 to 540 of 540', 'Crash & Learn : les courses, de 48 à 540 sur 540')),
+         ('journey', 'journey.html', ('The trip', 'Le trajet'), ('Dakar to Rennes, 3,989 km, two decisions', 'Dakar à Rennes, 3 989 km, deux décisions')),
+         ('proof', 'proof.html', ('Proof', 'Preuves'), ('every claim, with the way to check it', 'chaque affirmation, avec le moyen de la vérifier')),
+         ('match', 'match.html', ('Match', 'Match'), ('paste a job offer, see the evidence', 'collez une offre, voyez les preuves')),
+         ('replay', 'replay.html', ('Decoder', 'Décodeur'), ('the quantum decoder, running in your browser', 'le décodeur quantique, dans votre navigateur')),
+         ('cv', 'cv.html', ('CV', 'CV'), ('one page, printable', 'une page, imprimable'))]
+
+
+def pages_menu(name):
+    li = ''.join('<li><a href="%s"%s %s><b>%s</b><small>%s</small></a></li>' % (hr, ' aria-current="page"' if k == name else '', A('data-curtain', *t), L(*t), L(esc(d[0]), esc(d[1]))) for k, hr, t, d in ALLPAGES)
+    return ('<details class="pages"><summary class="pill" %s><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="pages-l">%s</span></summary>'
+            '<div class="pages-panel"><p class="label">%s</p><ul>%s</ul></div></details>') % (A('aria-label', 'All pages', 'Toutes les pages'), L('Pages', 'Pages'), L('All pages', 'Toutes les pages'), li)
+
+
 # ───────── helpers available inside {{ ... }} ─────────
 def esc(s): return H.escape(str(s), quote=True)
 def L(en, fr): return '<span lang="en">%s</span><span lang="fr">%s</span>' % (en, fr)
@@ -232,13 +250,13 @@ def page(name):
         h.append('<header class="bar">\n  <a class="brand" href="index.html" %s>' % A('data-curtain', 'The city', 'La ville') + MARK
                  + '<span><b><span class="full">%s</span><span class="short">A. A. Daback Ba</span></b><small>%s</small></span></a>\n  <nav class="nav" aria-label="Site">' % (esc(me['person']['name']), L('software engineer · AI', 'ingénieur logiciel · IA'))
                  + ''.join('<a href="%s" %s%s>%s</a>' % (hr, A('data-curtain', *c), cur(key, k), L(*lab)) for k, hr, c, lab, _, _ in NAV)
-                 + '</nav>\n  <a class="pill cv" href="cv.html" data-curtain="CV">CV</a>\n'
+                 + '</nav>' + pages_menu(name) + '\n  <a class="pill cv" href="cv.html" data-curtain="CV">CV</a>\n'
                  + '  <button class="pill icon" type="button" data-theme-toggle %s><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>\n' % A('aria-label', 'Switch between night and day theme', 'Passer du thème nuit au thème jour')
                  + '  <button class="pill" type="button" data-lang-toggle %s>%s</button>\n</header>' % (A('aria-label', 'Passer en français', 'Switch to English'), L('FR', 'EN')))
     h.append(body.strip())
     if foot: h.append(bigword(name) + footer())
     if name not in ('cv', '404'):
-        h.append('<nav class="tabbar" aria-label="Site">' + ''.join('<a href="%s" %s%s><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg>%s</a>' % (hr, A('data-curtain', *c), cur(key, k), ico, L(*short)) for k, hr, c, _, short, ico in NAV) + '</nav>')
+        h.append('<nav class="tabbar" aria-label="Site">' + ''.join('<a href="%s" %s%s><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg>%s</a>' % (hr, A('data-curtain', *c), cur(key, k), ico, L(*short)) for k, hr, c, _, short, ico in NAV) + '<button type="button" data-pages><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>%s</button></nav>' % L('More', 'Plus'))
     h.append('<script src="assets/motion.js"></script>')
     h.append('<script src="assets/wow.js"></script>')
     h.append(LANG_JS)

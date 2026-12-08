@@ -35,8 +35,8 @@ def eyebrow(k):
 def scrollcue():
     words = sum(len(str(v).split()) for v in walk_en(me))
     mins = max(1, round(words / 230 / 2))     # the page shows about half of me.json
-    return L('%s chapters · %s minutes' % (nwords(len(CHAPTERS), 'en'), nwords(min(mins, 10), 'en')),
-             '%s chapitres · %s minutes' % (nwords(len(CHAPTERS), 'fr'), nwords(min(mins, 10), 'fr')))
+    return L('%s parts · %s minutes of reading' % (nwords(len(CHAPTERS), 'en'), nwords(min(mins, 10), 'en')),
+             '%s parties · %s minutes de lecture' % (nwords(len(CHAPTERS), 'fr'), nwords(min(mins, 10), 'fr')))
 
 
 def walk_en(o):

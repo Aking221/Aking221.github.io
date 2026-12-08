@@ -18,7 +18,7 @@
 .act .body > p { max-width: 34em; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; color: var(--muted); } .act .body > p b { color: var(--text); font-weight: 700; }
 /* the chart */
 .chart { margin: 10px 0 0; padding: clamp(18px, 2.4vw, 28px); border-radius: var(--r-3); border: 1px solid var(--line); background: color-mix(in srgb, var(--bg-2) 82%, transparent); }
-.chart figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; margin-bottom: 18px; } .chart figcaption b { font-size: 17px; } .chart figcaption span { font: var(--fs-label) var(--mono); color: var(--faint); }
+.chart figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; margin-bottom: 18px; } .chart figcaption b { font-size: 17px; } .chart figcaption > span { font: var(--fs-label) var(--mono); color: var(--faint); }
 .bars { display: grid; gap: 14px; }
 .bar-row { position: relative; display: grid; grid-template-columns: 128px minmax(0, 1fr) 96px; align-items: center; gap: 14px; outline-offset: 6px; border-radius: 4px; }
 .bar-row .k { font-size: 15px; color: var(--muted); } .bar-row .v { font-size: 15px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; } .bar-row .v b { font-size: 20px; color: var(--text); }

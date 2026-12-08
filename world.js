@@ -1844,6 +1844,7 @@ function start(D) {
     if (!reduce) anim.forEach(f => f(t, dt));
     else if (animPosed < anim.length) { const n = anim.length; for (; animPosed < n; animPosed++) anim[animPosed](0, 0); }
 
+    const tags = [];
     PLACES.forEach(n => {
       const o = byId[n.id];
       o.hover += (o.hoverGoal - o.hover) * Math.min(1, dt * 10);
@@ -1854,12 +1855,27 @@ function start(D) {
       const vis = proj.z < 1 && Math.abs(proj.x) < 1.15 && Math.abs(proj.y) < 1.15;
       o.label.classList.toggle('off', !vis || !started);
       o.label.classList.toggle('hot', o.hover > 0.5 || focused === n.id);
-      if (vis) o.label.style.transform = 'translate(' + ((proj.x + 1) / 2 * innerWidth).toFixed(1) + 'px,' + ((1 - proj.y) / 2 * innerHeight).toFixed(1) + 'px) translate(-50%,-100%)';
+      if (vis) tags.push({ o, x: (proj.x + 1) / 2 * innerWidth, y: (1 - proj.y) / 2 * innerHeight });
+    });
+    // Labels never cover each other: the lowest on screen keeps its place, any label that would overlap one already placed climbs above it
+    if (frameN % 30 === 0 || !tags.every(g => g.o.lw)) tags.forEach(g => { g.o.lw = g.o.label.offsetWidth; g.o.lh = g.o.label.offsetHeight; });
+    tags.sort((a, b) => b.y - a.y);
+    const placed = [];
+    tags.forEach(g => {
+      const w = g.o.lw || 120, h = g.o.lh || 44; let y = g.y;
+      g.x = Math.min(innerWidth - w / 2 - 10, Math.max(w / 2 + 10, g.x));   // a label at the edge stays whole on screen
+      for (let k = 0; k < 6; k++) {
+        const hit = placed.find(r => Math.abs(r.x - g.x) < (r.w + w) / 2 + 6 && y > r.y - r.h - 4 && y - h < r.y + 4);
+        if (!hit) break; y = hit.y - hit.h - 6;
+      }
+      g.o.ly = g.o.ly == null || Math.abs(g.o.ly - y) > 200 ? y : g.o.ly + (y - g.o.ly) * Math.min(1, dt * 12);
+      placed.push({ x: g.x, y: g.o.ly, w, h });
+      g.o.label.style.transform = 'translate(' + g.x.toFixed(1) + 'px,' + g.o.ly.toFixed(1) + 'px) translate(-50%,-100%)';
     });
     drawRadar(cur.theta, cur.target.x, cur.target.z);
 
     // Rendu : ombres un cadre sur deux, reflet de la mer, scène, puis post-traitement
-    if (frameN++ % (Q === 'high' ? 2 : 3) === 0) { fitShadow(); renderer.shadowMap.needsUpdate = true; }
+    if (frameN++ % (Q === 'high' ? 2 : Q === 'mid' ? 3 : 6) === 0) { fitShadow(); renderer.shadowMap.needsUpdate = true; }   // the sun barely moves: on a weak chip the shadows follow every sixth frame
     waterU.uHasRefl.value = reflOn && renderReflection() ? 1 : 0;
     renderer.setRenderTarget(sceneRT); renderer.clear(); renderer.render(scene, camera); renderer.setRenderTarget(null);
     atmo.uniforms.uProjInv.value.copy(camera.projectionMatrixInverse); atmo.uniforms.uFocal.value = camera.projectionMatrix.elements[5]; atmo.uniforms.uAspect.value = camera.aspect; atmo.uniforms.uViewInv.value.copy(camera.matrixWorld); atmo.uniforms.uCam.value.copy(camera.position);

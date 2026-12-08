@@ -108,7 +108,8 @@
   });
   function paintReads() {
     reads.forEach(function (el) {
-      var r = el.getBoundingClientRect(), p = (innerHeight * .84 - r.top) / (r.height + innerHeight * .4);
+      var r = el.getBoundingClientRect(); if (r.bottom < -50 || r.top > innerHeight + 50) return;
+      var p = (innerHeight * .84 - r.top) / (r.height + innerHeight * .4);
       el.style.setProperty('--read', Math.max(0, Math.min(1, p)).toFixed(3));
     });
   }

@@ -58,7 +58,7 @@ html.static .flyby { display: none; } @media (prefers-reduced-motion: reduce) { 
 .bag-list a { display: grid; align-content: center; gap: 3px; min-height: 66px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--line); border-left: 4px solid var(--acc); background: color-mix(in srgb, var(--bg-2) 82%, transparent); color: var(--text); text-decoration: none; transition: border-color .2s, transform .25s var(--ease-out); }
 .bag-list a:hover, .bag-list a:focus-visible { border-color: var(--acc); transform: translateY(-2px); }
 .bag-list b { font-size: 16px; line-height: 1.25; } .bag-list small { font: 12px var(--mono); letter-spacing: .04em; color: var(--muted); }
-.bag-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; font-size: 14.5px; color: var(--muted); } .bag-key span { display: inline-flex; align-items: center; gap: 8px; } .bag-key i { width: 4px; height: 16px; border-radius: 2px; background: var(--acc); } .bag-key .how { margin-left: auto; color: var(--faint); }
+.bag-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; font-size: 14.5px; color: var(--muted); } .bag-key > span { display: inline-flex; align-items: center; gap: 8px; } .bag-key i { width: 4px; height: 16px; border-radius: 2px; background: var(--acc); } .bag-key .how { margin-left: auto; color: var(--faint); }
 .arrive { padding: clamp(50px, 8vw, 120px) 0; text-align: center; display: grid; justify-items: center; gap: 22px; }
 .arrive .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 @media (max-width: 900px) {

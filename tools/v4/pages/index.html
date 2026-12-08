@@ -19,7 +19,7 @@ body { display: flex; flex-direction: column; }
 .view .tag { position: absolute; z-index: 2; right: 16px; top: 14px; }
 .view figcaption { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 14px; color: #fff8ef; }
 .view figcaption b { display: block; font-size: 17px; font-style: italic; font-weight: 800; letter-spacing: -.02em; }
-.view figcaption span { display: block; font: 12.5px var(--mono); opacity: .85; }
+.view figcaption > span { display: block; font: 12.5px var(--mono); opacity: .85; }
 .meter { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 3px; background: rgb(255 255 255 / .16); opacity: 0; }
 .meter i { display: block; height: 100%; width: var(--p, 62%); background: var(--sunset-x); transition: width .3s linear; }
 /* loading: same button, same place. It says what it does and how far it is */
@@ -55,7 +55,7 @@ body { display: flex; flex-direction: column; }
   .brand .full { display: none; } .brand .short { display: inline; }
   .avail .long { display: none; }
   .display { font-size: clamp(42px, 13.5vw, 64px); }
-  .view figcaption span { display: none; }
+  .view figcaption > span { display: none; }
 }
 </style>
 
@@ -72,16 +72,16 @@ body { display: flex; flex-direction: column; }
       <a class="btn btn-go" href="world.html#story" data-fx="zoom" {{A('data-curtain', 'Chapter one','Chapitre un')}}>
         <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
         <span class="ready">{{L('Watch my story','Voir mon histoire')}}</span><span class="loading">{{L('Loading the city…','Chargement de la ville…')}} <span id="pct">0</span> %</span>
-        <small class="ready">2 min</small>
+        <small class="ready">{{story_minutes()}} min</small>
       </a>
       <a class="btn btn-line" href="world.html" data-fx="zoom" {{A('data-curtain', 'The city','La ville')}}>{{L('Explore the city','Explorer la ville')}}</a>
     </div>
     <p class="more rise" style="--d:7"><a class="link" href="story.html" {{A('data-curtain', 'Read','Lire')}}>{{L('Read it instead','Le lire plutôt')}} <span class="arrow">→</span></a><a class="link" href="cv.html" data-curtain="CV">{{L('CV, one page','CV, une page')}} <span class="arrow">→</span></a><a class="link" href="match.html" data-curtain="Match">{{L('Test your job offer','Tester votre offre')}} <span class="arrow">→</span></a></p>
   </div>
   <figure class="frame view rise" style="--d:3" data-tilt="5">
-    <img src="{{ROOT}}og.jpg" {{A('alt', 'The 3D city at golden hour: towers, palm trees, the African Renaissance Monument on its hill', "La ville 3D à l'heure dorée : des tours, des palmiers, le monument de la Renaissance africaine sur sa colline")}} />
+    <img src="{{ROOT}}og.jpg" {{A('alt', 'The 3D city at golden hour: the African Renaissance Monument on its hill, Dakar around it, the Mamelles lighthouse behind', "La ville 3D à l’heure dorée : le monument de la Renaissance africaine sur sa colline, Dakar autour, le phare des Mamelles derrière")}} />
     <span class="tag"><i></i>{{L('3D CITY · DAKAR × RENNES','VILLE 3D · DAKAR × RENNES')}}</span>
-    <figcaption><b>{{L(nwords(len(me['story']),'en').capitalize() + ' scenes, one city', nwords(len(me['story']),'fr').capitalize() + ' scènes, une ville')}}</b><span>{{L('each district is a chapter','chaque quartier est un chapitre')}}</span></figcaption>
+    <figcaption><b>{{L(nwords(len(me['story']),'en').capitalize() + ' chapters, one city', nwords(len(me['story']),'fr').capitalize() + ' chapitres, une ville')}}</b><span>{{L('Dakar and Rennes, from OpenStreetMap, sewn together', 'Dakar et Rennes, d’après OpenStreetMap, cousues ensemble')}}</span></figcaption>
     <div class="meter" aria-hidden="true"><i></i></div>
   </figure>
 </main>

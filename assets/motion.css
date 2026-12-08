@@ -38,7 +38,7 @@ html.js .display .l.rise { animation-name: rise-title; animation-duration: 1.1s;
 html.js .stripe { animation: stripes-in 1.2s var(--ease-out) calc(var(--t0) + var(--d, 2) * 75ms + 380ms) backwards; }
 @keyframes stripes-in { from { -webkit-mask-size: 100% 300%; mask-size: 100% 300%; } to { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; } }
 /* 4. the sun rises once, then its bands drift for ever, very slowly */
-html.js .sun { animation: sun-up 1.8s var(--ease-out) var(--t0) backwards, sun-drift 7s linear infinite; }
+html.js .sun { animation: sun-up 1.8s var(--ease-out) var(--t0) backwards; }
 @keyframes sun-up { from { transform: translateY(46%); opacity: 0; } }
 @keyframes sun-drift { to { -webkit-mask-position: 0 var(--band); mask-position: 0 var(--band); } }
 html.js .palm { animation: sway 7s ease-in-out infinite alternate; } html.js .palm.b { animation-duration: 9s; animation-delay: -3s; }
