@@ -184,7 +184,8 @@ function start(D) {
   const GPU = (() => { try { const gl = renderer.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'); return String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); } catch (e) { return ''; } })();
   if (!QP && /intel|uhd|iris|mali|adreno|powervr|swiftshader|llvmpipe|basic render/i.test(GPU)) Q = 'low';
   let scale = 1;  // baisse si la machine peine encore au niveau bas
-  const PR = () => Math.min(devicePixelRatio || 1, Q === 'high' ? 1.6 : Q === 'mid' ? 1.25 : 1) * scale;
+  // never under 0.85 of a CSS pixel: below that a phone (3 screen pixels per CSS pixel) shows big blocks
+  const PR = () => Math.max(Math.min(devicePixelRatio || 1, 1) * 0.85, Math.min(devicePixelRatio || 1, Q === 'high' ? 1.6 : Q === 'mid' ? 1.25 : 1) * scale);
   renderer.setPixelRatio(PR());
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true;
@@ -468,7 +469,9 @@ function start(D) {
     const pos = new Float32Array(NX * NZ * 3), uv = new Float32Array(NX * NZ * 2), idx = [];
     for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) {
       const k = j * NX + i, x = xs[i], z = zs[j];
-      pos[k * 3] = x; pos[k * 3 + 1] = groundAt(x, z); pos[k * 3 + 2] = z;
+      // past the mapped box the map has nothing: instead of stretching its last row to the horizon, the ground slips under the sea
+      const out = Math.max(X0 - x, x - X1, Z0 - z, z - Z1, 0);
+      pos[k * 3] = x; pos[k * 3 + 1] = out > 0 ? Math.min(groundAt(x, z), -25) : groundAt(x, z); pos[k * 3 + 2] = z;
       uv[k * 2] = (x - X0) / BW; uv[k * 2 + 1] = 1 - (z - Z0) / BH;
     }
     for (let j = 0; j < NZ - 1; j++) for (let i = 0; i < NX - 1; i++) { const a = j * NX + i; idx.push(a, a + NX, a + 1, a + 1, a + NX, a + NX + 1); }
