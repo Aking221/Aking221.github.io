@@ -2238,6 +2238,7 @@ function start() {
     grade.uniforms.uNight.value = S.night;
   }
   applyLook(); updateEnv();
+  let animPosed = 0;
   function frame() {
     const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
     const beat = window.Music && Music.level ? Music.level() : 0;   // les colonnes de lumière battent sur les basses
@@ -2268,7 +2269,9 @@ function start() {
     waterU.uTime.value = reduce ? 0 : t; waterU.uCam.value.copy(camera.position);
     routeMat.uniforms.uT.value = reduce ? 0 : t;
     sky.position.copy(camera.position);
+    // mouvement réduit : chaque objet animé est posé une fois à sa place (sinon il reste à l'origine, dans la tour de la Place)
     if (!reduce) anim.forEach(f => f(t, dt));
+    else if (animPosed < anim.length) { const n = anim.length; for (; animPosed < n; animPosed++) anim[animPosed](0, 0); }
 
     PLACES.forEach(n => {
       const o = byId[n.id];
