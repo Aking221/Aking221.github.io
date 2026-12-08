@@ -51,7 +51,7 @@ def facts():
     ovh = find('experience', 'ovh'); ep = find('education', 'epitech')
     langs = me['person']['languages']
     rows = [(('role', 'rôle'), bi(me['person']['title'])),
-            (('team', 'équipe'), esc('%s · %s' % (ovh['org'], ovh['team']))),
+            (('company', 'entreprise'), esc(ovh['org'])),
             (('school', 'école'), esc("%s · MSc '%s" % (ep['org'], ep['end'][2:]))),
             (('languages', 'langues'), L(esc(' · '.join('%s %s' % (x['name']['en'], x['level']['en']) for x in langs)), esc(' · '.join('%s %s' % (x['name']['fr'], x['level']['fr']) for x in langs))))]
     return ''.join('<li><span>%s</span><span>%s</span></li>' % (L(*k), v) for k, v in rows)
@@ -76,9 +76,14 @@ def road():
     return '\n          '.join(out)
 
 
+def story_decisions():
+    # owner's rule: OVHcloud only in the most general terms, so its decision record stays off the page
+    return [a for a in me['decisions'] if 'CMDB' not in a['title']['en']]
+
+
 def adrs():
     out = []
-    for a in me['decisions']:
+    for a in story_decisions():
         out.append('<article class="card" data-reveal><p class="id">%s · %s<br /><b>%s</b></p><div><h3 class="h3">%s</h3><dl><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd></dl></div></article>'
                    % (a['id'], a['year'], L(a['status'], {'accepted': 'acceptée'}.get(a['status'], a['status'])), bi(a['title']),
                       L('context', 'contexte'), bi(a['context']), L('decision', 'décision'), bi(a['decision']), L('result', 'résultat'), bi(a['consequences'])))
@@ -99,7 +104,13 @@ def skill_name(sid):
 
 def projects():
     out = []
-    for i, p in enumerate([p for p in me['projects'] if p['id'] != 'jobboard']):
+    ps = [p for p in me['projects'] if p['id'] != 'jobboard']
+    ps.sort(key=lambda p: {'crash': 0, 'impactcv': 2}.get(p['id'], 1))   # the wide card goes to the project the page can say most about
+    for i, p in enumerate(ps):
+        if p['id'] == 'impactcv':   # owner's rule: for ImpactCV, only the test count and the CI
+            out.append('<article class="card%s" data-reveal="zoom"><p class="label">%s · %s</p><h3 class="h3">%s</h3><p>%s</p></article>'
+                       % (' wide' if i == 0 else '', p['when'], bi(p['kind']), esc(p['name']), L('About 475 automated tests, run by its CI on every push. The code is not public.', 'Environ 475 tests automatiques, lancés par sa CI à chaque push. Le code n’est pas public.')))
+            continue
         chips = ''.join('<span class="chip">%s</span>' % esc(skill_name(s)) for s in p['skills'][:4 if i == 0 else 2])
         more = ''
         if p['id'] == 'crash': more = '<a class="link" href="case.html" %s>%s <span class="arrow">→</span></a>' % (A('data-curtain', 'In the rain', 'Sous la pluie'), L('Read the case study', "Lire l'étude de cas"))

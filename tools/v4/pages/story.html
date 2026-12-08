@@ -84,14 +84,14 @@
         </div>
       </section>
       <section class="sec" id="decisions">
-        <div class="sec-head"><p class="eyebrow" data-reveal>{{eyebrow('decisions')}}</p><h2 class="h2" data-reveal>{{L(nwords(len(me['decisions']),'en').capitalize() + ' forks in the road, <em>written down like ADRs</em>', nwords(len(me['decisions']),'fr').capitalize() + ' bifurcations, <em>écrites comme des ADR</em>')}}</h2></div>
+        <div class="sec-head"><p class="eyebrow" data-reveal>{{eyebrow('decisions')}}</p><h2 class="h2" data-reveal>{{L(nwords(len(story_decisions()),'en').capitalize() + ' forks in the road, <em>written down like ADRs</em>', nwords(len(story_decisions()),'fr').capitalize() + ' bifurcations, <em>écrites comme des ADR</em>')}}</h2></div>
         <div class="adr" data-stagger>
           {{adrs()}}
         </div>
       </section>
       <section class="sec" id="ovh">
-        <div class="sec-head"><p class="eyebrow" data-reveal>{{eyebrow('ovh')}}</p><h2 class="big-q" data-reveal="blinds">{{L('“' + esc(find('experience','ovh')['question']['en']) + '”', '« ' + esc(find('experience','ovh')['question']['fr']) + ' »')}}</h2></div>
-        <ul class="grid steps" data-stagger>{{ovh_steps()}}</ul>
+        <div class="sec-head"><p class="eyebrow" data-reveal>{{eyebrow('ovh')}}</p><h2 class="h2" data-reveal>{{L('Today, <em>OVHcloud</em>', 'Aujourd’hui, <em>OVHcloud</em>')}}</h2></div>
+        <p class="prose" data-reveal>{{L('Software engineer in work-study since 2026, on the infrastructure side. What I build there belongs to the company: ask me about the method, not the system.', 'Ingénieur logiciel en alternance depuis 2026, côté infrastructure. Ce que j’y construis appartient à l’entreprise : demandez-moi la méthode, pas le système.')}}</p>
       </section>
       <section class="sec" id="projects">
         <div class="sec-head"><p class="eyebrow" data-reveal>{{eyebrow('projects')}}</p><h2 class="h2" data-reveal>{{L("Things <em>I've built</em>","Ce que <em>j'ai construit</em>")}}</h2></div>

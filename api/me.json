@@ -31,8 +31,8 @@
       "lon": -17.4467
     },
     "summary": {
-      "en": "If I can't replay it, I don't trust it: a quantum decoder that gives the same answer byte for byte on 5 or 48 threads, self-driving agents judged by a rule written before the races, a CMDB chosen on a benchmark. I started coding in Dakar; today I build infrastructure at OVHcloud while finishing my MSc at Epitech Rennes.",
-      "fr": "Je ne crois que ce que je peux rejouer : un décodeur quantique qui rend la même réponse octet pour octet sur 5 ou 48 threads, des pilotes autonomes jugés par une règle écrite avant les courses, une CMDB choisie sur un benchmark. J'ai commencé à coder à Dakar ; aujourd'hui je construis de l'infrastructure chez OVHcloud en finissant mon MSc à Epitech Rennes."
+      "en": "If I can't replay it, I don't trust it: a quantum decoder that gives the same answer byte for byte on 5 or 48 threads, and self-driving agents judged by a rule written before the races. I started coding in Dakar; today I build infrastructure at OVHcloud while finishing my MSc at Epitech Rennes.",
+      "fr": "Je ne crois que ce que je peux rejouer : un décodeur quantique qui rend la même réponse octet pour octet sur 5 ou 48 threads, et des pilotes autonomes jugés par une règle écrite avant les courses. J'ai commencé à coder à Dakar ; aujourd'hui je construis de l'infrastructure chez OVHcloud en finissant mon MSc à Epitech Rennes."
     },
     "languages": [
       {
@@ -3508,8 +3508,8 @@
             "fr": "OVHcloud · Software Engineer"
           },
           "text": {
-            "en": "A CMDB for the Exchange infrastructure.",
-            "fr": "Une CMDB pour l'infrastructure Exchange."
+            "en": "Software engineer in work-study, on the infrastructure side.",
+            "fr": "Ingénieur logiciel en alternance, côté infrastructure."
           }
         },
         {
