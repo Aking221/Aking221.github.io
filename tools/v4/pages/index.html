@@ -1,0 +1,113 @@
+<style>
+/* HOME · first screen. One default path, three proofs, everything in one window. */
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; }
+.brand .short { display: none; }
+.stage { flex: 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: clamp(24px, 4vw, 72px); padding: 8px var(--pad) 24px; width: 100%; max-width: 1480px; margin: 0 auto; }
+.copy { min-width: 0; }
+.avail { margin-bottom: 18px; }
+.display { margin-bottom: 14px; font-size: clamp(42px, 6.6vw, 104px); }
+.role { margin-bottom: 16px; }
+.lede { margin-bottom: 22px; max-width: 34em; }
+.tiles { max-width: 620px; margin-bottom: 26px; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+.more { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14.5px; color: var(--muted); }
+.more a { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+/* the city: a framed still that becomes the live view when the 3D is ready */
+.view { aspect-ratio: 16 / 10.4; }
+.view::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, transparent 55%, rgb(11 11 13 / .78)); pointer-events: none; }
+.view .tag { position: absolute; z-index: 2; right: 16px; top: 14px; }
+.view figcaption { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 14px; color: #fff8ef; }
+.view figcaption b { display: block; font-size: 17px; font-style: italic; font-weight: 800; letter-spacing: -.02em; }
+.view figcaption span { display: block; font: 12.5px var(--mono); opacity: .85; }
+.meter { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 3px; background: rgb(255 255 255 / .16); opacity: 0; }
+.meter i { display: block; height: 100%; width: var(--p, 62%); background: var(--sunset-x); transition: width .3s linear; }
+/* loading: same button, same place. It says what it does and how far it is */
+.btn-go .loading { display: none; }
+.is-loading .btn-go { background: var(--bg-2); color: var(--text); cursor: progress; box-shadow: inset 0 0 0 1.5px var(--line); }
+.is-loading .btn-go::before { content: ""; position: absolute; z-index: -1; left: 0; top: 0; bottom: 0; width: var(--p, 62%); background: var(--sunset-x); opacity: .36; transition: width .3s linear; }
+.is-loading .btn-go::after { display: none; }
+.is-loading .btn-go .ready { display: none; } .is-loading .btn-go .loading { display: inline; }
+.is-loading .btn-line { opacity: .5; cursor: progress; }
+.is-loading .meter { opacity: 1; } .is-loading .view img { filter: saturate(.7) brightness(.8); }
+.ticker { flex: none; }
+.palm.a { right: -2vw; } .palm.b { right: 10vw; }
+/* 1366 x 768 laptops: everything stays in the window */
+@media (max-height: 760px) and (min-width: 901px) {
+  .ticker { display: none; }
+  .display { font-size: clamp(40px, 5.4vw, 78px); margin-bottom: 10px; }
+  .avail { margin-bottom: 12px; } .role { margin-bottom: 10px; } .lede { margin-bottom: 16px; font-size: 17px; }
+  .tiles { margin-bottom: 18px; } .tiles li { padding: 9px 14px 10px; } .btn { min-height: 48px; }
+}
+/* tablets and phones: one column. The picture is a banner, the button comes before the proofs */
+@media (max-width: 900px) {
+  html, body { height: auto; }
+  .stage { grid-template-columns: 1fr; align-items: start; gap: 20px; padding-top: 4px; }
+  .view { order: -1; aspect-ratio: auto; height: clamp(150px, 26vh, 280px); border-radius: 18px; }
+  .copy { display: flex; flex-direction: column; align-items: flex-start; }
+  .copy > * { max-width: 100%; }
+  .cta { order: 1; width: 100%; } .cta .btn { flex: 1 1 100%; }
+  .tiles { order: 2; width: 100%; max-width: none; margin: 8px 0 18px; } .more { order: 3; }
+  .ticker { display: none; }
+  .sky { --sun-w: 70vw; --sun-b: -38vw; }
+}
+@media (max-width: 560px) {
+  .brand .full { display: none; } .brand .short { display: inline; }
+  .avail .long { display: none; }
+  .display { font-size: clamp(42px, 13.5vw, 64px); }
+  .view figcaption span { display: none; }
+}
+</style>
+
+<main class="stage" id="main">
+  <div class="copy">
+    <p class="chip avail rise" style="--d:0"><i></i><span>{{L('<b>Open to work</b> · <span class="long">full-time from </span>' + month_en(me['availability']['from']), '<b>Disponible</b> · <span class="long">en CDI dès </span>' + month_fr(me['availability']['from']))}}</span></p>
+    <h1 class="display"><span class="l rise" style="--d:1">{{esc(' '.join(me['person']['name'].split()[:2]))}}</span><span class="l rise" style="--d:2"><span class="stripe-glow"><span class="stripe">{{esc(' '.join(me['person']['name'].split()[2:]))}}</span></span></span></h1>
+    <p class="eyebrow plain role rise" style="--d:3">{{bi(me['person']['title'])}}</p>
+    <p class="lede rise" style="--d:4"><b>{{bi(me['person']['thesis'])}}</b> {{L(exp('ovh','en') + ', ' + edu('epitech','en') + ', from ' + me['person']['origin']['city'] + ' to ' + me['person']['location']['city'] + '.', exp('ovh','fr') + ', ' + edu('epitech','fr') + ', de ' + me['person']['origin']['city'] + ' à ' + me['person']['location']['city'] + '.')}}</p>
+    <ul class="tiles rise" style="--d:5" {{A('aria-label', 'Three proofs','Trois preuves')}}>
+{{tiles()}}
+    </ul>
+    <div class="cta rise" style="--d:6">
+      <a class="btn btn-go" href="world.html#story" data-fx="zoom" {{A('data-curtain', 'Chapter one','Chapitre un')}}>
+        <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+        <span class="ready">{{L('Watch my story','Voir mon histoire')}}</span><span class="loading">{{L('Loading the city…','Chargement de la ville…')}} <span id="pct">0</span> %</span>
+        <small class="ready">2 min</small>
+      </a>
+      <a class="btn btn-line" href="world.html" data-fx="zoom" {{A('data-curtain', 'The city','La ville')}}>{{L('Explore the city','Explorer la ville')}}</a>
+    </div>
+    <p class="more rise" style="--d:7"><a class="link" href="story.html" {{A('data-curtain', 'Read','Lire')}}>{{L('Read it instead','Le lire plutôt')}} <span class="arrow">→</span></a><a class="link" href="cv.html" data-curtain="CV">{{L('CV, one page','CV, une page')}} <span class="arrow">→</span></a><a class="link" href="match.html" data-curtain="Match">{{L('Test your job offer','Tester votre offre')}} <span class="arrow">→</span></a></p>
+  </div>
+  <figure class="frame view rise" style="--d:3" data-tilt="5">
+    <img src="{{ROOT}}og.jpg" {{A('alt', 'The 3D city at golden hour: towers, palm trees, the African Renaissance Monument on its hill', "La ville 3D à l'heure dorée : des tours, des palmiers, le monument de la Renaissance africaine sur sa colline")}} />
+    <span class="tag"><i></i>{{L('3D CITY · DAKAR × RENNES','VILLE 3D · DAKAR × RENNES')}}</span>
+    <figcaption><b>{{L(nwords(len(me['story']),'en').capitalize() + ' scenes, one city', nwords(len(me['story']),'fr').capitalize() + ' scènes, une ville')}}</b><span>{{L('each district is a chapter','chaque quartier est un chapitre')}}</span></figcaption>
+    <div class="meter" aria-hidden="true"><i></i></div>
+  </figure>
+</main>
+<div class="ticker" aria-hidden="true"><div class="track">
+  {{ticker()}}
+</div></div>
+<script>
+/* The city loads here, before the click: world.html then opens from the cache.
+   The button says how far it is, in real bytes (sizes written by the build). */
+(function () {
+  var r = document.documentElement, files = {{MANIFEST}}, total = 0, got = 0, pct = document.getElementById('pct');
+  files.forEach(function (f) { total += f[1]; });
+  function paint() { var p = Math.min(100, Math.round(got / total * 100)); r.style.setProperty('--p', p + '%'); pct.textContent = p; }
+  if (!window.fetch || !window.ReadableStream || navigator.connection && navigator.connection.saveData) return;
+  r.classList.add('is-loading'); paint();
+  var left = files.length;
+  function done() { if (--left === 0) { got = total; paint(); setTimeout(function () { r.classList.remove('is-loading'); }, 300); } }
+  files.forEach(function (f) {
+    fetch(f[0]).then(function (res) {
+      if (!res.ok || !res.body) { got += f[1]; paint(); return done(); }
+      var rd = res.body.getReader(), n = 0;
+      (function pump() { rd.read().then(function (c) {
+        if (c.done) { got += Math.max(0, f[1] - n); paint(); return done(); }
+        n += c.value.length; got += c.value.length; paint(); pump();
+      }, function () { done(); }); })();
+    }, function () { got += f[1]; paint(); done(); });
+  });
+})();
+</script>

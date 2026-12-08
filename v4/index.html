@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neon" data-page="home" data-boot>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2305060b'/><path d='M50 14 84 34v32L50 86 16 66V34z' fill='none' stroke='%2322e1ff' stroke-width='7'/><circle cx='50' cy='50' r='9' fill='%23b6ff3b'/></svg>" />
+<title>Abdou Aziz Daback Ba · Software Engineer, AI</title>
+<script>window.__titles={"en": "Abdou Aziz Daback Ba · Software Engineer, AI", "fr": "Abdou Aziz Daback Ba · Ingénieur logiciel, IA"}</script>
+<script>(function(r){r.classList.add('js');try{var l=localStorage.getItem('lang');if(!l)l=(navigator.language||'en').toLowerCase().indexOf('fr')===0?'fr':'en';r.lang=l;r.setAttribute('data-lang',l);var t=localStorage.getItem('theme');if(t&&!r.hasAttribute('data-theme-lock'))r.setAttribute('data-theme',t);var f=sessionStorage.getItem('fx');if(f){r.classList.add('arriving');r.setAttribute('data-fx',f.split('|')[0])}else if(r.hasAttribute('data-boot')&&!sessionStorage.getItem('booted'))r.classList.add('boot')}catch(e){}})(document.documentElement)</script>
+<style>[data-lang="en"] [lang="fr"], [data-lang="fr"] [lang="en"] { display: none !important; }</style>
+<link rel="stylesheet" href="assets/system.css" />
+<link rel="stylesheet" href="assets/motion.css" />
+<link rel="stylesheet" href="assets/wow.css" />
+<style>
+/* HOME · first screen. One default path, three proofs, everything in one window. */
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; }
+.brand .short { display: none; }
+.stage { flex: 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: clamp(24px, 4vw, 72px); padding: 8px var(--pad) 24px; width: 100%; max-width: 1480px; margin: 0 auto; }
+.copy { min-width: 0; }
+.avail { margin-bottom: 18px; }
+.display { margin-bottom: 14px; font-size: clamp(42px, 6.6vw, 104px); }
+.role { margin-bottom: 16px; }
+.lede { margin-bottom: 22px; max-width: 34em; }
+.tiles { max-width: 620px; margin-bottom: 26px; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+.more { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14.5px; color: var(--muted); }
+.more a { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+/* the city: a framed still that becomes the live view when the 3D is ready */
+.view { aspect-ratio: 16 / 10.4; }
+.view::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, transparent 55%, rgb(11 11 13 / .78)); pointer-events: none; }
+.view .tag { position: absolute; z-index: 2; right: 16px; top: 14px; }
+.view figcaption { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 14px; color: #fff8ef; }
+.view figcaption b { display: block; font-size: 17px; font-style: italic; font-weight: 800; letter-spacing: -.02em; }
+.view figcaption span { display: block; font: 12.5px var(--mono); opacity: .85; }
+.meter { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 3px; background: rgb(255 255 255 / .16); opacity: 0; }
+.meter i { display: block; height: 100%; width: var(--p, 62%); background: var(--sunset-x); transition: width .3s linear; }
+/* loading: same button, same place. It says what it does and how far it is */
+.btn-go .loading { display: none; }
+.is-loading .btn-go { background: var(--bg-2); color: var(--text); cursor: progress; box-shadow: inset 0 0 0 1.5px var(--line); }
+.is-loading .btn-go::before { content: ""; position: absolute; z-index: -1; left: 0; top: 0; bottom: 0; width: var(--p, 62%); background: var(--sunset-x); opacity: .36; transition: width .3s linear; }
+.is-loading .btn-go::after { display: none; }
+.is-loading .btn-go .ready { display: none; } .is-loading .btn-go .loading { display: inline; }
+.is-loading .btn-line { opacity: .5; cursor: progress; }
+.is-loading .meter { opacity: 1; } .is-loading .view img { filter: saturate(.7) brightness(.8); }
+.ticker { flex: none; }
+.palm.a { right: -2vw; } .palm.b { right: 10vw; }
+/* 1366 x 768 laptops: everything stays in the window */
+@media (max-height: 760px) and (min-width: 901px) {
+  .ticker { display: none; }
+  .display { font-size: clamp(40px, 5.4vw, 78px); margin-bottom: 10px; }
+  .avail { margin-bottom: 12px; } .role { margin-bottom: 10px; } .lede { margin-bottom: 16px; font-size: 17px; }
+  .tiles { margin-bottom: 18px; } .tiles li { padding: 9px 14px 10px; } .btn { min-height: 48px; }
+}
+/* tablets and phones: one column. The picture is a banner, the button comes before the proofs */
+@media (max-width: 900px) {
+  html, body { height: auto; }
+  .stage { grid-template-columns: 1fr; align-items: start; gap: 20px; padding-top: 4px; }
+  .view { order: -1; aspect-ratio: auto; height: clamp(150px, 26vh, 280px); border-radius: 18px; }
+  .copy { display: flex; flex-direction: column; align-items: flex-start; }
+  .copy > * { max-width: 100%; }
+  .cta { order: 1; width: 100%; } .cta .btn { flex: 1 1 100%; }
+  .tiles { order: 2; width: 100%; max-width: none; margin: 8px 0 18px; } .more { order: 3; }
+  .ticker { display: none; }
+  .sky { --sun-w: 70vw; --sun-b: -38vw; }
+}
+@media (max-width: 560px) {
+  .brand .full { display: none; } .brand .short { display: inline; }
+  .avail .long { display: none; }
+  .display { font-size: clamp(42px, 13.5vw, 64px); }
+  .view figcaption span { display: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+<div class="fx" aria-hidden="true"><div class="fx-bands"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fx-dots"></div><div class="fx-scan"></div><div class="fx-sheet"></div><div class="fx-iris"></div><div class="fx-route"></div><div class="fx-rain"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fx-shutter"></div><b class="fx-label"></b></div><div class="boot" aria-hidden="true"><i></i></div>
+<div class="sky" aria-hidden="true"><div class="sun"></div><svg class="palm b" viewBox="0 0 200 300"><path d="M95 300C90 222 104 152 99 92h10c6 60-5 130 2 208z"/><path d="M104 92C130 50 170 48 197 78 168 64 136 68 104 92z"/><path d="M104 92C142 80 174 100 188 142 166 110 138 98 104 92z"/><path d="M104 92C78 50 38 48 11 78 40 64 72 68 104 92z"/><path d="M104 92C66 80 34 100 20 142 42 110 70 98 104 92z"/><path d="M104 92C110 52 134 24 168 14 142 36 121 60 104 92z"/><path d="M104 92C98 52 74 24 40 14 66 36 87 60 104 92z"/><path d="M104 92C128 98 146 122 150 162 138 130 124 108 104 92z"/><path d="M104 92C80 98 62 122 58 162 70 130 84 108 104 92z"/></svg><svg class="palm a" viewBox="0 0 200 300"><path d="M95 300C90 222 104 152 99 92h10c6 60-5 130 2 208z"/><path d="M104 92C130 50 170 48 197 78 168 64 136 68 104 92z"/><path d="M104 92C142 80 174 100 188 142 166 110 138 98 104 92z"/><path d="M104 92C78 50 38 48 11 78 40 64 72 68 104 92z"/><path d="M104 92C66 80 34 100 20 142 42 110 70 98 104 92z"/><path d="M104 92C110 52 134 24 168 14 142 36 121 60 104 92z"/><path d="M104 92C98 52 74 24 40 14 66 36 87 60 104 92z"/><path d="M104 92C128 98 146 122 150 162 138 130 124 108 104 92z"/><path d="M104 92C80 98 62 122 58 162 70 130 84 108 104 92z"/></svg></div>
+<div class="grain" aria-hidden="true"></div>
+<header class="bar">
+  <a class="brand" href="index.html" data-curtain="The city" data-fr-data-curtain="La ville" data-fx="iris"><svg viewBox="0 0 100 100" width="30" height="30" aria-hidden="true"><path d="M50 10 87 31v38L50 90 13 69V31z" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="50" cy="50" r="10" fill="#ff9a3d"/></svg><span><b><span class="full">Abdou Aziz Daback Ba</span><span class="short">A. A. Daback Ba</span></b><small><span lang="en">software engineer · AI</span><span lang="fr">ingénieur logiciel · IA</span></small></span></a>
+  <nav class="nav" aria-label="Site"><a href="index.html" data-curtain="The city" data-fr-data-curtain="La ville" aria-current="page" data-fx="iris"><span lang="en">3D story</span><span lang="fr">Histoire 3D</span></a><a href="../story.html" data-curtain="Read" data-fr-data-curtain="Lire" data-fx="bands"><span lang="en">Read</span><span lang="fr">Lire</span></a><a href="../match.html" data-curtain="Match" data-fr-data-curtain="Match" data-fx="scan"><span lang="en">Test your job offer</span><span lang="fr">Tester votre offre</span></a><a href="../replay.html" data-curtain="Replay" data-fr-data-curtain="Décodeur" data-fx="dots"><span lang="en">Run my decoder</span><span lang="fr">Lancer mon décodeur</span></a></nav>
+  <a class="pill cv" href="../cv.html" data-curtain="CV" data-fx="sheet">CV</a>
+  <button class="pill icon" type="button" data-theme-toggle aria-label="Switch between night and day theme" data-fr-aria-label="Passer du thème nuit au thème jour"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
+  <button class="pill" type="button" data-lang-toggle aria-label="Passer en français" data-fr-aria-label="Switch to English"><span lang="en">FR</span><span lang="fr">EN</span></button>
+</header>
+<main class="stage" id="main">
+  <div class="copy">
+    <p class="chip avail rise" style="--d:0"><i></i><span><span lang="en"><b>Open to work</b> · <span class="long">full-time from </span>September 2027</span><span lang="fr"><b>Disponible</b> · <span class="long">en CDI dès </span>septembre 2027</span></span></p>
+    <h1 class="display"><span class="l rise" style="--d:1">Abdou Aziz</span><span class="l rise" style="--d:2"><span class="stripe-glow"><span class="stripe">Daback Ba</span></span></span></h1>
+    <p class="eyebrow plain role rise" style="--d:3"><span lang="en">Software Engineer · AI</span><span lang="fr">Ingénieur logiciel · spécialité IA</span></p>
+    <p class="lede rise" style="--d:4"><b><span lang="en">If I can&#x27;t replay it, I don&#x27;t trust it.</span><span lang="fr">Je ne crois que ce que je peux rejouer.</span></b> <span lang="en">Apprentice at OVHcloud, MSc at Epitech Rennes, from Dakar to Rennes.</span><span lang="fr">Alternant chez OVHcloud, MSc à Epitech Rennes, de Dakar à Rennes.</span></p>
+    <ul class="tiles rise" style="--d:5" aria-label="Three proofs" data-fr-aria-label="Trois preuves">
+      <li><b><span lang="en">3rd</span><span lang="fr">3e</span><span class="u"><span lang="en">/ 92</span><span lang="fr">/ 92</span></span></b><small><span lang="en">quantum decoding hackathon</span><span lang="fr">hackathon de décodage quantique</span></small></li>
+      <li><b><span lang="en">3rd</span><span lang="fr">3e</span><span class="u"><span lang="en">prize</span><span lang="fr">prix</span></span></b><small><span lang="en">national hackathon, Élysée</span><span lang="fr">hackathon national, Élysée</span></small></li>
+      <li><b><span class="sr">540</span><span class="odo" aria-hidden="true"><span class="od" style="--to:5;--n:0"><i><u>0</u><u>1</u><u>2</u><u>3</u><u>4</u><u>5</u><u>6</u><u>7</u><u>8</u><u>9</u></i></span><span class="od" style="--to:4;--n:1"><i><u>0</u><u>1</u><u>2</u><u>3</u><u>4</u><u>5</u><u>6</u><u>7</u><u>8</u><u>9</u></i></span><span class="od" style="--to:0;--n:2"><i><u>0</u><u>1</u><u>2</u><u>3</u><u>4</u><u>5</u><u>6</u><u>7</u><u>8</u><u>9</u></i></span></span><span class="u"><span lang="en">/ 540</span><span lang="fr">/ 540</span></span></b><small><span lang="en">races finished, rain included</span><span lang="fr">courses finies, pluie comprise</span></small></li>
+    </ul>
+    <div class="cta rise" style="--d:6">
+      <a class="btn btn-go" href="../index.html#story" data-fx="zoom" data-curtain="Chapter one" data-fr-data-curtain="Chapitre un">
+        <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+        <span class="ready"><span lang="en">Watch my story</span><span lang="fr">Voir mon histoire</span></span><span class="loading"><span lang="en">Loading the city…</span><span lang="fr">Chargement de la ville…</span> <span id="pct">0</span> %</span>
+        <small class="ready">2 min</small>
+      </a>
+      <a class="btn btn-line" href="../index.html" data-fx="zoom" data-curtain="The city" data-fr-data-curtain="La ville"><span lang="en">Explore the city</span><span lang="fr">Explorer la ville</span></a>
+    </div>
+    <p class="more rise" style="--d:7"><a class="link" href="../story.html" data-curtain="Read" data-fr-data-curtain="Lire" data-fx="bands"><span lang="en">Read it instead</span><span lang="fr">Le lire plutôt</span> <span class="arrow">→</span></a><a class="link" href="../cv.html" data-curtain="CV" data-fx="sheet"><span lang="en">CV, one page</span><span lang="fr">CV, une page</span> <span class="arrow">→</span></a><a class="link" href="../match.html" data-curtain="Match" data-fx="scan"><span lang="en">Test your job offer</span><span lang="fr">Tester votre offre</span> <span class="arrow">→</span></a></p>
+  </div>
+  <figure class="frame view rise" style="--d:3" data-tilt="5">
+    <img src="../og.jpg" alt="The 3D city at golden hour: towers, palm trees, the African Renaissance Monument on its hill" data-fr-alt="La ville 3D à l&#x27;heure dorée : des tours, des palmiers, le monument de la Renaissance africaine sur sa colline" />
+    <span class="tag"><i></i><span lang="en">3D CITY · DAKAR × RENNES</span><span lang="fr">VILLE 3D · DAKAR × RENNES</span></span>
+    <figcaption><b><span lang="en">Nine scenes, one city</span><span lang="fr">Neuf scènes, une ville</span></b><span><span lang="en">each district is a chapter</span><span lang="fr">chaque quartier est un chapitre</span></span></figcaption>
+    <div class="meter" aria-hidden="true"><i></i></div>
+  </figure>
+</main>
+<div class="ticker" aria-hidden="true"><div class="track">
+  <span><span lang="en">Byte for byte</span><span lang="fr">Octet pour octet</span></span><span><span lang="en">3rd of 92</span><span lang="fr">3e sur 92</span></span><span><span lang="en">Dakar → Rennes</span><span lang="fr">Dakar → Rennes</span></span><span><span lang="en">540 / 540</span><span lang="fr">540 / 540</span></span><span><span lang="en">The rule before the result</span><span lang="fr">La règle avant le résultat</span></span><span><span lang="en">Open to work 09 / 2027</span><span lang="fr">Dispo en CDI 09 / 2027</span></span><span><span lang="en">Byte for byte</span><span lang="fr">Octet pour octet</span></span><span><span lang="en">3rd of 92</span><span lang="fr">3e sur 92</span></span><span><span lang="en">Dakar → Rennes</span><span lang="fr">Dakar → Rennes</span></span><span><span lang="en">540 / 540</span><span lang="fr">540 / 540</span></span><span><span lang="en">The rule before the result</span><span lang="fr">La règle avant le résultat</span></span><span><span lang="en">Open to work 09 / 2027</span><span lang="fr">Dispo en CDI 09 / 2027</span></span>
+</div></div>
+<nav class="tabbar" aria-label="Site"><a href="index.html" data-curtain="The city" data-fr-data-curtain="La ville" aria-current="page" data-fx="iris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l5-3v15M8 21V3l8 4v14M16 21v-9l5 2v7M2 21h20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span lang="en">City</span><span lang="fr">Ville</span></a><a href="../story.html" data-curtain="Read" data-fr-data-curtain="Lire" data-fx="bands"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 10h14M5 15h9M5 20h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span lang="en">Read</span><span lang="fr">Lire</span></a><a href="../match.html" data-curtain="Match" data-fr-data-curtain="Match" data-fx="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8 12.5 2.8 2.8L16.2 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Match</span><span lang="fr">Offre</span></a><a href="../replay.html" data-curtain="Replay" data-fr-data-curtain="Décodeur" data-fx="dots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 9v6l5-3z" fill="currentColor"/></svg><span lang="en">Replay</span><span lang="fr">Décodeur</span></a></nav>
+<script src="assets/motion.js"></script>
+<script src="assets/wow.js"></script>
+<script>
+(function () {
+  var r = document.documentElement, ATTR = ['aria-label', 'alt', 'title', 'data-curtain'];
+  function apply(l) {
+    r.lang = l; r.setAttribute('data-lang', l);
+    ATTR.forEach(function (a) {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-fr-' + a + ']'), function (el) {
+        if (!el.hasAttribute('data-en-' + a)) el.setAttribute('data-en-' + a, el.getAttribute(a) || '');
+        el.setAttribute(a, el.getAttribute('data-' + l + '-' + a));
+      });
+    });
+    if (window.__titles) document.title = window.__titles[l];
+  }
+  apply(r.getAttribute('data-lang') || 'en');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lang-toggle]'), function (b) {
+    b.addEventListener('click', function () { var l = r.lang === 'fr' ? 'en' : 'fr'; try { localStorage.setItem('lang', l); } catch (e) {} apply(l); });
+  });
+})();
+</script>
+<script>
+/* The city loads here, before the click: world.html then opens from the cache.
+   The button says how far it is, in real bytes (sizes written by the build). */
+(function () {
+  var r = document.documentElement, files = [["../world.js", 174771], ["../dakar_sculpt.js", 18299], ["../vendor/three.module.min.js", 691648], ["../vendor/addons/postprocessing/EffectComposer.js", 4651], ["../vendor/addons/postprocessing/ShaderPass.js", 1576], ["../vendor/addons/postprocessing/UnrealBloomPass.js", 12410], ["../vendor/addons/postprocessing/OutputPass.js", 2524], ["../vendor/addons/loaders/GLTFLoader.js", 110273], ["../vendor/addons/libs/meshopt_decoder.module.js", 24850], ["../models/b_eclectic.glb", 102144], ["../models/b_hirise.glb", 187288], ["../models/b_medit.glb", 271352], ["../models/b_miami.glb", 188732], ["../models/b_urban.glb", 174880], ["../models/baobab.glb", 399680], ["../models/monument.glb", 1421876], ["../models/palm.glb", 627480], ["../models/pirogue.glb", 292900], ["../tex/asphalt.webp", 96118], ["../tex/asphalt_n.webp", 40838], ["../tex/concrete.webp", 19678], ["../tex/concrete_n.webp", 29714], ["../tex/paving.webp", 50668], ["../tex/paving_n.webp", 142888], ["../tex/rock.webp", 273426], ["../tex/rock_n.webp", 56914], ["../tex/sand.webp", 225844], ["../tex/sand_n.webp", 54604], ["../tex/stucco.webp", 29358], ["../tex/stucco_n.webp", 84898]], total = 0, got = 0, pct = document.getElementById('pct');
+  files.forEach(function (f) { total += f[1]; });
+  function paint() { var p = Math.min(100, Math.round(got / total * 100)); r.style.setProperty('--p', p + '%'); pct.textContent = p; }
+  if (!window.fetch || !window.ReadableStream || navigator.connection && navigator.connection.saveData) return;
+  r.classList.add('is-loading'); paint();
+  var left = files.length;
+  function done() { if (--left === 0) { got = total; paint(); setTimeout(function () { r.classList.remove('is-loading'); }, 300); } }
+  files.forEach(function (f) {
+    fetch(f[0]).then(function (res) {
+      if (!res.ok || !res.body) { got += f[1]; paint(); return done(); }
+      var rd = res.body.getReader(), n = 0;
+      (function pump() { rd.read().then(function (c) {
+        if (c.done) { got += Math.max(0, f[1] - n); paint(); return done(); }
+        n += c.value.length; got += c.value.length; paint(); pump();
+      }, function () { done(); }); })();
+    }, function () { got += f[1]; paint(); done(); });
+  });
+})();
+</script>
+</body>
+</html>

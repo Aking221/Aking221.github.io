@@ -1,0 +1,277 @@
+<style>
+/* CASE STUDY · new page · one project told as a proof: what broke, the rule, the fix, the bug.
+   Every number and sentence comes from api/me.json (project "Crash & Learn" and story scenes 5 and 6). Nothing is added.
+   The chart follows one rule set: one measure, one axis (share of races finished), one hue, direct labels in text colour, a table for the same numbers. */
+.brand .short { display: none; }
+@media (max-width: 560px) { .brand .full { display: none; } .brand .short { display: inline; } }
+.sky { --sun-x: 90%; --sun-w: 26vw; --sun-b: -14vw; } .sky .sun { opacity: .16; } [data-theme="paper"] .sky .sun { opacity: .14; }
+.c-hero { display: grid; gap: 20px; padding-block: clamp(28px, 5vw, 70px) clamp(30px, 4vw, 56px); }
+.c-hero .display { font-size: clamp(48px, 9.4vw, 150px); }
+.c-hero .tiles { max-width: 760px; }
+.jump { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .22em; font-size: clamp(64px, 15vw, 240px); font-weight: 800; font-style: italic; letter-spacing: -.07em; line-height: .9; font-variant-numeric: tabular-nums; }
+.jump .from { color: var(--faint); } .jump .to { font-style: normal; font-size: .46em; color: var(--muted); letter-spacing: 0; }
+.jump small { flex-basis: 100%; margin-top: .9em; font-size: clamp(15px, 1.4vw, 18px); font-style: normal; font-weight: 400; letter-spacing: 0; line-height: 1.5; color: var(--muted); }
+.act { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(20px, 5vw, 80px); padding: clamp(40px, 6vw, 90px) 0; border-top: 1px solid var(--line); }
+.act .n { position: sticky; top: 100px; align-self: start; display: grid; gap: 12px; }
+.act .n b { font-size: clamp(60px, 9vw, 130px); font-weight: 800; font-style: italic; letter-spacing: -.07em; line-height: .8; color: transparent; -webkit-text-stroke: 2px var(--acc); }
+.act .body { display: grid; gap: 18px; }
+.act .body > p { max-width: 34em; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; color: var(--muted); } .act .body > p b { color: var(--text); font-weight: 700; }
+/* the chart */
+.chart { margin: 10px 0 0; padding: clamp(18px, 2.4vw, 28px); border-radius: var(--r-3); border: 1px solid var(--line); background: color-mix(in srgb, var(--bg-2) 82%, transparent); }
+.chart figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; margin-bottom: 18px; } .chart figcaption b { font-size: 17px; } .chart figcaption span { font: var(--fs-label) var(--mono); color: var(--faint); }
+.bars { display: grid; gap: 14px; }
+.bar-row { position: relative; display: grid; grid-template-columns: 128px minmax(0, 1fr) 96px; align-items: center; gap: 14px; outline-offset: 6px; border-radius: 4px; }
+.bar-row .k { font-size: 15px; color: var(--muted); } .bar-row .v { font-size: 15px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; } .bar-row .v b { font-size: 20px; color: var(--text); }
+.bar-row .track { position: relative; height: 16px; background: linear-gradient(90deg, transparent calc(50% - .5px), var(--line) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)), color-mix(in srgb, var(--text) 6%, transparent); border-right: 1px solid var(--line-2); }
+.bar-row .track i { position: absolute; inset: 0; border-radius: 0 4px 4px 0; background: var(--acc); }
+.bar-row .tip { position: absolute; z-index: 2; left: 142px; bottom: calc(100% + 6px); padding: 6px 10px; border-radius: 8px; background: var(--text); color: var(--bg); font-size: 13.5px; white-space: nowrap; opacity: 0; pointer-events: none; translate: 0 4px; transition: opacity .15s, translate .2s var(--ease-out); }
+.bar-row:hover .tip, .bar-row:focus-visible .tip { opacity: 1; translate: 0 0; }
+.axis { display: grid; grid-template-columns: 128px minmax(0, 1fr) 96px; gap: 14px; margin-top: 8px; font: var(--fs-label) var(--mono); color: var(--faint); } .axis div { display: flex; justify-content: space-between; }
+.chart details { margin-top: 16px; font-size: 14.5px; color: var(--muted); } .chart summary { cursor: pointer; min-height: 32px; } .chart table { margin-top: 8px; border-collapse: collapse; } .chart th, .chart td { padding: 6px 18px 6px 0; text-align: left; border-bottom: 1px solid var(--line); font-weight: 400; } .chart th { color: var(--faint); font: 700 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+/* six candidates, six rejected */
+.jury { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; max-width: 640px; margin: 0; padding: 0; list-style: none; }
+.jury li { display: grid; justify-items: center; gap: 6px; padding: 14px 4px 12px; border-radius: 14px; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg-2) 82%, transparent); font: 12px var(--mono); color: var(--faint); }
+.jury li b { font: italic 800 26px var(--sans); color: var(--text); } .jury li span { color: var(--no); font-weight: 700; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pair .card p { color: var(--muted); }
+.code { display: block; width: fit-content; max-width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg-2) 90%, transparent); font: 15px var(--mono); color: var(--text); overflow-x: auto; } .code u { text-decoration: none; color: var(--acc); }
+.c-end { padding: clamp(50px, 8vw, 120px) 0; display: grid; gap: 22px; border-top: 1px solid var(--line); }
+.c-end .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 900px) {
+  .act { grid-template-columns: 1fr; } .act .n { position: static; grid-auto-flow: column; justify-content: start; align-items: end; gap: 16px; }
+  .bar-row, .axis { grid-template-columns: 1fr auto; } .bar-row .track { grid-column: 1 / -1; grid-row: 2; } .axis > span { display: none; } .axis div { grid-column: 1 / -1; } .bar-row .tip { left: 0; }
+  .jury { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pair { grid-template-columns: 1fr; }
+}
+/* THE RACE · three situations on one track. The stage is a night scene in both themes. Without the script the "Heavy rain" tab is shown. */
+.race { --lap: path("M120 210C120 110 200 70 300 70L470 70C540 70 560 130 520 170C490 200 500 240 560 240L640 240C700 240 720 290 690 330C670 356 640 360 600 360L240 360C160 360 120 300 120 210Z"); --hit-a: path("M300 70L536 70"); --hit-b: path("M120 210C120 110 200 70 300 70L470 70C540 70 560 130 520 170C490 200 500 240 560 240L703 240"); display: grid; gap: 12px; padding-block: 6px clamp(26px, 4vw, 50px); }
+.race-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+.modes { display: inline-flex; padding: 4px; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg-2) 82%, transparent); }
+.modes button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: 600 15px var(--sans); cursor: pointer; transition: background .3s, color .3s; }
+.modes button[aria-selected="true"] { background: var(--acc); color: var(--on-acc); }
+.race .score { font-size: 16px; color: var(--muted); font-variant-numeric: tabular-nums; } .race .score b { font-size: clamp(30px, 3.4vw, 46px); font-weight: 800; font-style: italic; letter-spacing: -.04em; color: var(--text); }
+.race [class^="m-"] { display: none; } .race[data-mode="dry"] .m-dry, .race[data-mode="rain"] .m-rain, .race[data-mode="fixed"] .m-fixed { display: inline; }
+.stage { position: relative; border-radius: var(--r-3); overflow: hidden; background: radial-gradient(120% 90% at 50% 0%, #1d1830, #0c0b11 70%); border: 1px solid rgb(255 255 255 / .12); transition: filter .6s; }
+.stage svg { display: block; width: 100%; height: auto; }
+.stage .wall { fill: none; stroke: #f1eadd; stroke-width: 66; stroke-linejoin: round; } .stage .road { fill: none; stroke: #23212b; stroke-width: 60; stroke-linejoin: round; transition: stroke .6s; }
+.stage .mid { fill: none; stroke: rgb(255 255 255 / .2); stroke-width: 1.5; stroke-dasharray: 10 12; } .stage .grid-line { stroke: #fff; stroke-width: 5; stroke-dasharray: 5 5; }
+.race[data-mode="rain"] .road, .race[data-mode="fixed"] .road { stroke: #1b2033; }
+.car { offset-path: var(--lap); offset-rotate: auto; offset-distance: 8%; } .car.b { offset-distance: 44%; } .car.c { offset-distance: 77%; }
+.car .wheel { fill: #050507; } .car .shell { stroke: rgb(0 0 0 / .5); stroke-width: 1; } .car .lidar { fill: #fff; }
+.car .fan { fill: #fff; opacity: .07; } .car .rays { fill: none; stroke: #fff; stroke-opacity: .34; stroke-width: 1; }
+.car .rays.bad { display: none; stroke: #ff5d7a; stroke-opacity: 1; stroke-width: 1.8; } .car .rays.ok2 { stroke-opacity: .34; }
+.race[data-mode="rain"] .car.a .bad, .race[data-mode="rain"] .car.b .bad { display: block; } .race[data-mode="rain"] .car.a .ok2, .race[data-mode="rain"] .car.b .ok2 { display: none; }
+.race[data-mode="fixed"] .car .ok2 { stroke: #7fd0aa; stroke-opacity: 1; stroke-width: 1.8; stroke-dasharray: 4 3; }               /* the two rays, repaired */
+.race[data-mode="rain"] .car.a { offset-path: var(--hit-a); offset-distance: 100%; } .race[data-mode="rain"] .car.b { offset-path: var(--hit-b); offset-distance: 100%; }
+.bang { display: none; } .bang path { fill: #ffd84a; stroke: #ff4f8b; stroke-width: 3; stroke-linejoin: round; transform-box: fill-box; transform-origin: 50% 50%; }
+.bang.a { transform: translate(553px, 68px); } .bang.b { transform: translate(720px, 240px); } .race[data-mode="rain"] .bang { display: block; }
+.rain { position: absolute; inset: -20% 0 0; pointer-events: none; opacity: 0; transition: opacity .6s; background: repeating-linear-gradient(104deg, transparent 0 17px, rgb(190 205 255 / .2) 17px 18px), repeating-linear-gradient(104deg, transparent 0 41px, rgb(190 205 255 / .32) 41px 42.5px); background-size: 100% 300px, 100% 420px; }
+.race[data-mode="rain"] .rain, .race[data-mode="fixed"] .rain { opacity: 1; }
+.stage .said { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 40px clamp(14px, 2vw, 24px) 14px; font-size: clamp(15px, 1.4vw, 18px); font-weight: 600; line-height: 1.4; color: #f4efe7; background: linear-gradient(180deg, transparent, rgb(8 7 12 / .9) 60%); }
+.race .note { font: var(--fs-label) var(--mono); color: var(--faint); }
+.race-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; } .race-foot .pill { min-width: 92px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; font-size: 14.5px; color: var(--muted); } .legend li { display: none; align-items: center; gap: 8px; } .legend li:first-child, .race[data-mode="rain"] .legend .m-rain, .race[data-mode="fixed"] .legend .m-fixed { display: flex; }
+.legend i { width: 26px; height: 0; border-top: 2px solid var(--muted); } .legend .k-bad { border-color: #ff5d7a; } .legend .k-ok { border-top: 2px dashed var(--ok); }
+.race.paused .car, .race.paused .sees b, .race.paused .sees .lie::after, .race.paused .car .body, .race.paused .bang path, .race.paused .rain, .race.paused .stage, .race.paused .bad { animation-play-state: paused !important; }
+/* what the orange car sees: 11 bars, one per LiDAR ray. Tall = free road, short = wall close. Heights are computed from the drawn walls (tools/make_sees.py) */
+.sees { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px clamp(18px, 3.4vw, 52px); align-items: end; padding: clamp(16px, 2vw, 26px); border-radius: var(--r-3); background: #0c0b11; border: 1px solid rgb(255 255 255 / .12); color: #f4efe7; }
+.sees figcaption { display: grid; gap: 8px; align-content: end; } .sees p { margin: 0; }
+.sees .kick { display: flex; align-items: center; gap: 10px; font: 700 var(--fs-label) var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #ffb066; } .sees .kick::before { content: ""; width: 18px; height: 10px; border-radius: 3px; background: #ff9a3d; }
+.sees .what { font-size: clamp(19px, 1.9vw, 26px); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; } .sees .how { font-size: 15.5px; line-height: 1.5; color: rgb(244 239 231 / .74); max-width: 46ch; }
+.sees .scope { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; }
+.sees .y { display: flex; flex-direction: column; justify-content: space-between; font: 12px var(--mono); color: rgb(244 239 231 / .6); text-align: right; }
+.sees .bars { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 0 clamp(3px, .6vw, 8px); height: clamp(104px, 12vw, 156px); border-bottom: 2px solid rgb(255 255 255 / .55); }
+.sees .bars i { position: relative; display: block; border-radius: 4px 4px 0 0; background: rgb(255 255 255 / .06); overflow: hidden; }
+.sees .bars b { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; border-radius: 4px 4px 0 0; background: #f1eadd; transition: background-color .4s; }
+.sees .x { grid-column: 2; display: flex; justify-content: space-between; font: 12px var(--mono); color: rgb(244 239 231 / .6); }
+.sees .lie::after { content: ""; position: absolute; inset: 0; opacity: 0; background: repeating-linear-gradient(135deg, #ff5d7a 0 3px, transparent 3px 7px); transition: opacity .4s; }
+.race[data-mode="rain"] .sees .lie::after { opacity: 1; } .race[data-mode="fixed"] .sees .lie::after { opacity: .3; } .race[data-mode="fixed"] .sees .lie b { background: #7fd0aa; }
+html.js .race[data-mode="rain"] .sees .lie::after { animation: flick2 .5s steps(2, jump-none) infinite; } @keyframes flick2 { from { opacity: 1; } to { opacity: .5; } }
+.sees .key { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 0; list-style: none; margin: 4px 0 0; font-size: 14px; color: rgb(244 239 231 / .8); } .sees .key li { display: none; align-items: center; gap: 8px; } .sees .key li:first-child, .race[data-mode="rain"] .sees .key .m-rain, .race[data-mode="fixed"] .sees .key .m-fixed { display: flex; }
+.sees .key u { width: 12px; height: 12px; border-radius: 3px; background: #f1eadd; } .sees .key .k-lie { background: repeating-linear-gradient(135deg, #ff5d7a 0 3px, transparent 3px 7px); } .sees .key .k-fix { background: #7fd0aa; }
+@media (max-width: 900px) { .sees { grid-template-columns: minmax(0, 1fr); } }
+/* generated by tools/make_sees.py from the drawn track: 11 rays, one keyframe set per ray */
+@keyframes see-lap-1 { 0% { height: 27%; } 4.2% { height: 25%; } 8.3% { height: 27%; } 12.5% { height: 27%; } 16.7% { height: 27%; } 20.8% { height: 27%; } 25% { height: 27%; } 29.2% { height: 25%; } 33.3% { height: 24%; } 37.5% { height: 83%; } 41.7% { height: 34%; } 45.8% { height: 27%; } 50% { height: 25%; } 54.2% { height: 25%; } 58.3% { height: 25%; } 62.5% { height: 27%; } 66.7% { height: 27%; } 70.8% { height: 27%; } 75% { height: 27%; } 79.2% { height: 27%; } 83.3% { height: 27%; } 87.5% { height: 25%; } 91.7% { height: 25%; } 95.8% { height: 27%; } 100% { height: 27%; } }
+@keyframes see-lap-2 { 0% { height: 29%; } 4.2% { height: 27%; } 8.3% { height: 29%; } 12.5% { height: 29%; } 16.7% { height: 32%; } 20.8% { height: 32%; } 25% { height: 32%; } 29.2% { height: 27%; } 33.3% { height: 25%; } 37.5% { height: 69%; } 41.7% { height: 44%; } 45.8% { height: 32%; } 50% { height: 27%; } 54.2% { height: 25%; } 58.3% { height: 27%; } 62.5% { height: 31%; } 66.7% { height: 32%; } 70.8% { height: 32%; } 75% { height: 32%; } 79.2% { height: 32%; } 83.3% { height: 32%; } 87.5% { height: 29%; } 91.7% { height: 27%; } 95.8% { height: 29%; } 100% { height: 29%; } }
+@keyframes see-lap-3 { 0% { height: 34%; } 4.2% { height: 31%; } 8.3% { height: 34%; } 12.5% { height: 36%; } 16.7% { height: 39%; } 20.8% { height: 39%; } 25% { height: 37%; } 29.2% { height: 29%; } 33.3% { height: 27%; } 37.5% { height: 59%; } 41.7% { height: 69%; } 45.8% { height: 39%; } 50% { height: 29%; } 54.2% { height: 27%; } 58.3% { height: 29%; } 62.5% { height: 37%; } 66.7% { height: 39%; } 70.8% { height: 39%; } 75% { height: 39%; } 79.2% { height: 39%; } 83.3% { height: 39%; } 87.5% { height: 32%; } 91.7% { height: 31%; } 95.8% { height: 34%; } 100% { height: 34%; } }
+@keyframes see-lap-4 { 0% { height: 41%; } 4.2% { height: 36%; } 8.3% { height: 41%; } 12.5% { height: 44%; } 16.7% { height: 54%; } 20.8% { height: 54%; } 25% { height: 49%; } 29.2% { height: 32%; } 33.3% { height: 31%; } 37.5% { height: 51%; } 41.7% { height: 100%; } 45.8% { height: 53%; } 50% { height: 32%; } 54.2% { height: 32%; } 58.3% { height: 34%; } 62.5% { height: 51%; } 66.7% { height: 54%; } 70.8% { height: 54%; } 75% { height: 54%; } 79.2% { height: 54%; } 83.3% { height: 53%; } 87.5% { height: 37%; } 91.7% { height: 37%; } 95.8% { height: 42%; } 100% { height: 41%; } }
+@keyframes see-lap-5 { 0% { height: 54%; } 4.2% { height: 46%; } 8.3% { height: 56%; } 12.5% { height: 66%; } 16.7% { height: 100%; } 20.8% { height: 97%; } 25% { height: 64%; } 29.2% { height: 39%; } 33.3% { height: 36%; } 37.5% { height: 44%; } 41.7% { height: 100%; } 45.8% { height: 71%; } 50% { height: 39%; } 54.2% { height: 37%; } 58.3% { height: 41%; } 62.5% { height: 92%; } 66.7% { height: 100%; } 70.8% { height: 100%; } 75% { height: 100%; } 79.2% { height: 100%; } 83.3% { height: 75%; } 87.5% { height: 47%; } 91.7% { height: 47%; } 95.8% { height: 59%; } 100% { height: 54%; } }
+@keyframes see-lap-6 { 0% { height: 75%; } 4.2% { height: 63%; } 8.3% { height: 85%; } 12.5% { height: 100%; } 16.7% { height: 100%; } 20.8% { height: 100%; } 25% { height: 83%; } 29.2% { height: 47%; } 33.3% { height: 44%; } 37.5% { height: 37%; } 41.7% { height: 75%; } 45.8% { height: 92%; } 50% { height: 46%; } 54.2% { height: 46%; } 58.3% { height: 54%; } 62.5% { height: 100%; } 66.7% { height: 100%; } 70.8% { height: 100%; } 75% { height: 100%; } 79.2% { height: 100%; } 83.3% { height: 100%; } 87.5% { height: 63%; } 91.7% { height: 64%; } 95.8% { height: 88%; } 100% { height: 75%; } }
+@keyframes see-lap-7 { 0% { height: 100%; } 4.2% { height: 88%; } 8.3% { height: 100%; } 12.5% { height: 100%; } 16.7% { height: 100%; } 20.8% { height: 100%; } 25% { height: 100%; } 29.2% { height: 58%; } 33.3% { height: 100%; } 37.5% { height: 32%; } 41.7% { height: 46%; } 45.8% { height: 100%; } 50% { height: 56%; } 54.2% { height: 58%; } 58.3% { height: 83%; } 62.5% { height: 100%; } 66.7% { height: 100%; } 70.8% { height: 100%; } 75% { height: 100%; } 79.2% { height: 100%; } 83.3% { height: 100%; } 87.5% { height: 85%; } 91.7% { height: 97%; } 95.8% { height: 100%; } 100% { height: 100%; } }
+@keyframes see-lap-8 { 0% { height: 100%; } 4.2% { height: 100%; } 8.3% { height: 100%; } 12.5% { height: 81%; } 16.7% { height: 54%; } 20.8% { height: 54%; } 25% { height: 100%; } 29.2% { height: 69%; } 33.3% { height: 100%; } 37.5% { height: 29%; } 41.7% { height: 36%; } 45.8% { height: 100%; } 50% { height: 68%; } 54.2% { height: 75%; } 58.3% { height: 100%; } 62.5% { height: 59%; } 66.7% { height: 54%; } 70.8% { height: 54%; } 75% { height: 54%; } 79.2% { height: 54%; } 83.3% { height: 69%; } 87.5% { height: 100%; } 91.7% { height: 100%; } 95.8% { height: 100%; } 100% { height: 100%; } }
+@keyframes see-lap-9 { 0% { height: 100%; } 4.2% { height: 100%; } 8.3% { height: 56%; } 12.5% { height: 46%; } 16.7% { height: 39%; } 20.8% { height: 39%; } 25% { height: 41%; } 29.2% { height: 83%; } 33.3% { height: 88%; } 37.5% { height: 27%; } 41.7% { height: 31%; } 45.8% { height: 39%; } 50% { height: 81%; } 54.2% { height: 93%; } 58.3% { height: 100%; } 62.5% { height: 41%; } 66.7% { height: 39%; } 70.8% { height: 39%; } 75% { height: 39%; } 79.2% { height: 39%; } 83.3% { height: 39%; } 87.5% { height: 100%; } 91.7% { height: 100%; } 95.8% { height: 51%; } 100% { height: 100%; } }
+@keyframes see-lap-10 { 0% { height: 36%; } 4.2% { height: 46%; } 8.3% { height: 37%; } 12.5% { height: 34%; } 16.7% { height: 32%; } 20.8% { height: 32%; } 25% { height: 32%; } 29.2% { height: 98%; } 33.3% { height: 69%; } 37.5% { height: 25%; } 41.7% { height: 27%; } 45.8% { height: 32%; } 50% { height: 95%; } 54.2% { height: 100%; } 58.3% { height: 58%; } 62.5% { height: 32%; } 66.7% { height: 32%; } 70.8% { height: 32%; } 75% { height: 32%; } 79.2% { height: 32%; } 83.3% { height: 32%; } 87.5% { height: 44%; } 91.7% { height: 44%; } 95.8% { height: 36%; } 100% { height: 36%; } }
+@keyframes see-lap-11 { 0% { height: 31%; } 4.2% { height: 32%; } 8.3% { height: 31%; } 12.5% { height: 29%; } 16.7% { height: 27%; } 20.8% { height: 27%; } 25% { height: 27%; } 29.2% { height: 100%; } 33.3% { height: 49%; } 37.5% { height: 24%; } 41.7% { height: 25%; } 45.8% { height: 27%; } 50% { height: 100%; } 54.2% { height: 100%; } 58.3% { height: 36%; } 62.5% { height: 29%; } 66.7% { height: 27%; } 70.8% { height: 27%; } 75% { height: 27%; } 79.2% { height: 27%; } 83.3% { height: 27%; } 87.5% { height: 32%; } 91.7% { height: 32%; } 95.8% { height: 29%; } 100% { height: 31%; } }
+@keyframes see-hit-1 { 0% { height: 27%; } 2.8% { height: 27%; } 5.5% { height: 27%; } 8.2% { height: 27%; } 11% { height: 27%; } 13.8% { height: 27%; } 16.5% { height: 25%; } 19.2% { height: 15%; } 22% { height: 3%; } 96% { height: 3%; } 100% { height: 27%; } }
+@keyframes see-hit-2 { 0% { height: 32%; } 2.8% { height: 32%; } 5.5% { height: 32%; } 8.2% { height: 32%; } 11% { height: 32%; } 13.8% { height: 31%; } 16.5% { height: 25%; } 19.2% { height: 15%; } 22% { height: 3%; } 96% { height: 3%; } 100% { height: 32%; } }
+@keyframes see-hit-3 { 0% { height: 39%; } 2.8% { height: 39%; } 5.5% { height: 39%; } 8.2% { height: 39%; } 11% { height: 39%; } 13.8% { height: 36%; } 16.5% { height: 29%; } 19.2% { height: 17%; } 22% { height: 3%; } 96% { height: 3%; } 100% { height: 39%; } }
+@keyframes see-hit-4 { 0% { height: 54%; } 2.8% { height: 54%; } 5.5% { height: 54%; } 8.2% { height: 54%; } 11% { height: 53%; } 13.8% { height: 46%; } 16.5% { height: 32%; } 19.2% { height: 17%; } 22% { height: 3%; } 96% { height: 3%; } 100% { height: 54%; } }
+@keyframes see-hit-5 { 0% { height: 100%; } 2.8% { height: 100%; } 5.5% { height: 100%; } 8.2% { height: 90%; } 11% { height: 75%; } 13.8% { height: 58%; } 16.5% { height: 39%; } 19.2% { height: 20%; } 22% { height: 3%; } 96% { height: 3%; } 100% { height: 100%; } }
+@keyframes see-hit-6 { 0% { height: 100%; } 2.8% { height: 100%; } 5.5% { height: 100%; } 8.2% { height: 100%; } 11% { height: 100%; } 13.8% { height: 75%; } 16.5% { height: 49%; } 19.2% { height: 24%; } 22% { height: 3%; } 96% { height: 3%; } 100% { height: 100%; } }
+@keyframes see-hit-7 { 0% { height: 100%; } 2.8% { height: 100%; } 5.5% { height: 100%; } 8.2% { height: 100%; } 11% { height: 100%; } 13.8% { height: 92%; } 16.5% { height: 61%; } 19.2% { height: 32%; } 22% { height: 3%; } 96% { height: 3%; } 100% { height: 100%; } }
+@keyframes see-hit-8 { 0% { height: 54%; } 2.8% { height: 54%; } 5.5% { height: 54%; } 8.2% { height: 54%; } 11% { height: 100%; } 13.8% { height: 100%; } 16.5% { height: 76%; } 19.2% { height: 42%; } 22% { height: 3%; } 96% { height: 3%; } 100% { height: 54%; } }
+@keyframes see-hit-9 { 0% { height: 39%; } 2.8% { height: 39%; } 5.5% { height: 39%; } 8.2% { height: 39%; } 11% { height: 39%; } 13.8% { height: 100%; } 16.5% { height: 90%; } 19.2% { height: 56%; } 22% { height: 3%; } 96% { height: 3%; } 100% { height: 39%; } }
+@keyframes see-hit-10 { 0% { height: 32%; } 2.8% { height: 32%; } 5.5% { height: 32%; } 8.2% { height: 32%; } 11% { height: 32%; } 13.8% { height: 32%; } 16.5% { height: 100%; } 19.2% { height: 75%; } 22% { height: 3%; } 96% { height: 3%; } 100% { height: 32%; } }
+@keyframes see-hit-11 { 0% { height: 27%; } 2.8% { height: 27%; } 5.5% { height: 27%; } 8.2% { height: 27%; } 11% { height: 27%; } 13.8% { height: 29%; } 16.5% { height: 41%; } 19.2% { height: 92%; } 22% { height: 3%; } 96% { height: 3%; } 100% { height: 27%; } }
+.sees i:nth-child(1) b { height: 27%; } .sees i:nth-child(2) b { height: 29%; } .sees i:nth-child(3) b { height: 32%; } .sees i:nth-child(4) b { height: 41%; } .sees i:nth-child(5) b { height: 54%; } .sees i:nth-child(6) b { height: 81%; } .sees i:nth-child(7) b { height: 100%; } .sees i:nth-child(8) b { height: 100%; } .sees i:nth-child(9) b { height: 58%; } .sees i:nth-child(10) b { height: 37%; } .sees i:nth-child(11) b { height: 31%; }
+.race[data-mode="rain"] .sees i:nth-child(1) b { height: 3%; } .race[data-mode="rain"] .sees i:nth-child(2) b { height: 3%; } .race[data-mode="rain"] .sees i:nth-child(3) b { height: 3%; } .race[data-mode="rain"] .sees i:nth-child(4) b { height: 3%; } .race[data-mode="rain"] .sees i:nth-child(5) b { height: 3%; } .race[data-mode="rain"] .sees i:nth-child(6) b { height: 3%; } .race[data-mode="rain"] .sees i:nth-child(7) b { height: 3%; } .race[data-mode="rain"] .sees i:nth-child(8) b { height: 3%; } .race[data-mode="rain"] .sees i:nth-child(9) b { height: 3%; } .race[data-mode="rain"] .sees i:nth-child(10) b { height: 3%; } .race[data-mode="rain"] .sees i:nth-child(11) b { height: 3%; }
+html.js .sees i:nth-child(1) b { animation: see-lap-1 11s linear infinite; } html.js .sees i:nth-child(2) b { animation: see-lap-2 11s linear infinite; } html.js .sees i:nth-child(3) b { animation: see-lap-3 11s linear infinite; } html.js .sees i:nth-child(4) b { animation: see-lap-4 11s linear infinite; } html.js .sees i:nth-child(5) b { animation: see-lap-5 11s linear infinite; } html.js .sees i:nth-child(6) b { animation: see-lap-6 11s linear infinite; } html.js .sees i:nth-child(7) b { animation: see-lap-7 11s linear infinite; } html.js .sees i:nth-child(8) b { animation: see-lap-8 11s linear infinite; } html.js .sees i:nth-child(9) b { animation: see-lap-9 11s linear infinite; } html.js .sees i:nth-child(10) b { animation: see-lap-10 11s linear infinite; } html.js .sees i:nth-child(11) b { animation: see-lap-11 11s linear infinite; }
+html.js .race[data-mode="rain"] .sees i:nth-child(1) b { animation: see-hit-1 8s linear infinite; } html.js .race[data-mode="rain"] .sees i:nth-child(2) b { animation: see-hit-2 8s linear infinite; } html.js .race[data-mode="rain"] .sees i:nth-child(3) b { animation: see-hit-3 8s linear infinite; } html.js .race[data-mode="rain"] .sees i:nth-child(4) b { animation: see-hit-4 8s linear infinite; } html.js .race[data-mode="rain"] .sees i:nth-child(5) b { animation: see-hit-5 8s linear infinite; } html.js .race[data-mode="rain"] .sees i:nth-child(6) b { animation: see-hit-6 8s linear infinite; } html.js .race[data-mode="rain"] .sees i:nth-child(7) b { animation: see-hit-7 8s linear infinite; } html.js .race[data-mode="rain"] .sees i:nth-child(8) b { animation: see-hit-8 8s linear infinite; } html.js .race[data-mode="rain"] .sees i:nth-child(9) b { animation: see-hit-9 8s linear infinite; } html.js .race[data-mode="rain"] .sees i:nth-child(10) b { animation: see-hit-10 8s linear infinite; } html.js .race[data-mode="rain"] .sees i:nth-child(11) b { animation: see-hit-11 8s linear infinite; }
+/* motion: the cars lap; in the rain two of them take the false opening */
+html.js .car { animation: lap 11s linear infinite; } html.js .car.b { animation-delay: -4s; } html.js .car.c { animation-delay: -7.6s; }
+@keyframes lap { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+html.js .race[data-mode="rain"] .car.a { animation: hit-a 8s linear infinite; } html.js .race[data-mode="rain"] .car.b { animation: hit-b 8s linear infinite; }
+@keyframes hit-a { 0% { offset-distance: 0%; opacity: 1; } 22% { offset-distance: 100%; } 88% { offset-distance: 100%; opacity: 1; } 96%, 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes hit-b { 0% { offset-distance: 0%; opacity: 1; } 62% { offset-distance: 100%; } 88% { offset-distance: 100%; opacity: 1; } 96%, 100% { offset-distance: 100%; opacity: 0; } }
+html.js .race[data-mode="rain"] .car.a .body { animation: jolt-a 8s linear infinite; } html.js .race[data-mode="rain"] .car.b .body { animation: jolt-b 8s linear infinite; }
+@keyframes jolt-a { 0%, 21.9% { transform: none; } 22.5% { transform: translate(-7px, 2px) rotate(-16deg); } 24% { transform: translate(-3px, 0) rotate(9deg); } 26%, 100% { transform: translate(-4px, 1px) rotate(-5deg); } }
+@keyframes jolt-b { 0%, 61.9% { transform: none; } 62.5% { transform: translate(-7px, -2px) rotate(15deg); } 64% { transform: translate(-3px, 0) rotate(-8deg); } 66%, 100% { transform: translate(-4px, -1px) rotate(6deg); } }
+html.js .race[data-mode="rain"] .bang.a path { animation: bang-a 8s linear infinite; } html.js .race[data-mode="rain"] .bang.b path { animation: bang-b 8s linear infinite; }
+@keyframes bang-a { 0%, 21.9% { transform: scale(0); opacity: 1; } 23.5% { transform: scale(1.5) rotate(20deg); } 26% { transform: scale(1); opacity: 1; } 40%, 100% { transform: scale(1.1); opacity: 0; } }
+@keyframes bang-b { 0%, 61.9% { transform: scale(0); opacity: 1; } 63.5% { transform: scale(1.5) rotate(-20deg); } 66% { transform: scale(1); opacity: 1; } 80%, 100% { transform: scale(1.1); opacity: 0; } }
+html.js .race[data-mode="rain"] .bad { animation: flick .5s steps(2, jump-none) infinite; } @keyframes flick { from { stroke-opacity: 1; } to { stroke-opacity: .35; } }
+html.js .race[data-mode="rain"] .stage { animation: thud 8s linear infinite; } @keyframes thud { 0%, 21.9%, 24%, 61.9%, 64%, 100% { transform: none; } 22.4% { transform: translate(5px, -3px); } 23% { transform: translate(-4px, 2px); } 62.4% { transform: translate(-5px, 3px); } 63% { transform: translate(4px, -2px); } }
+html.js .rain { animation: fall .5s linear infinite; } @keyframes fall { to { background-position: -75px 300px, -105px 420px; } }
+html.static .car, html.static .sees b, html.static .sees .lie::after, html.static .car .body, html.static .bang path, html.static .rain, html.static .stage, html.static .bad { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { html.js .car, html.js .sees b, html.js .sees .lie::after, html.js .car .body, html.js .bang path, html.js .rain, html.js .stage, html.js .bad { animation: none !important; } }
+@media (max-width: 900px) { .race-head { display: grid; } .modes { width: 100%; } .modes button { flex: 1; padding: 0 8px; font-size: 14px; } .stage .said { position: static; padding: 12px 14px 14px; background: #0c0b11; } }
+@media print { .rain { display: none; } }
+</style>
+<main id="main">
+  <header class="c-hero wrap" data-exit>
+    <p class="eyebrow rise" style="--d:0">Case study · Crash &amp; Learn · Epitech · 2026</p>
+    <h1 class="display"><span class="l rise" style="--d:1">In the rain,</span><span class="l rise" style="--d:2">my drivers</span><span class="l rise" style="--d:3"><span class="stripe-glow"><span class="stripe">fall apart.</span></span></span></h1>
+    <p class="lede rise" style="--d:5"><b>I train a self-driving racer with reinforcement learning.</b> In the dry it finishes 116 races out of 120. In the rain the brief announced: 48.</p>
+    <div class="chips rise" style="--d:6"><span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">ONNX</span><span class="chip">Docker</span><span class="chip">CI</span><span class="chip">F1TENTH simulator</span></div>
+  </header>
+
+  <section class="race wrap" data-mode="rain" aria-label="The race, in three situations">
+    <!-- REAL DATA GOES HERE (the other pages keep working without it):
+         1. the track: replace the d of #lap with the centre line of the real map, in the 800 x 420 view box
+         2. the laps: replace the three path() strings in the CSS above (--lap, --hit-a, --hit-b) with recorded trajectories
+         3. the rays: the two long rays (.bad) stand for the corrupted ones; replace them with the real indices and ranges
+         Until then this is a drawing of what happens, and the caption under the scene says so. -->
+    <div class="race-head">
+      <div class="modes" role="tablist" aria-label="Situation">
+        <button type="button" role="tab" data-mode="dry" aria-selected="false">Dry track</button>
+        <button type="button" role="tab" data-mode="rain" aria-selected="true">Heavy rain</button>
+        <button type="button" role="tab" data-mode="fixed" aria-selected="false">After the fix</button>
+      </div>
+      <p class="score"><span class="m-dry"><b>116</b> / 120 races finished</span><span class="m-rain"><b>48</b> / 120 races finished</span><span class="m-fixed"><b>540</b> / 540 races finished</span></p>
+    </div>
+    <div class="stage">
+      <svg viewBox="0 0 800 420" role="img" aria-label="A race track seen from above, with three small cars and the rays of their LiDAR.">
+        <path class="wall" d="M120 210C120 110 200 70 300 70L470 70C540 70 560 130 520 170C490 200 500 240 560 240L640 240C700 240 720 290 690 330C670 356 640 360 600 360L240 360C160 360 120 300 120 210Z"/><path class="road" d="M120 210C120 110 200 70 300 70L470 70C540 70 560 130 520 170C490 200 500 240 560 240L640 240C700 240 720 290 690 330C670 356 640 360 600 360L240 360C160 360 120 300 120 210Z"/><path class="mid" id="lap" d="M120 210C120 110 200 70 300 70L470 70C540 70 560 130 520 170C490 200 500 240 560 240L640 240C700 240 720 290 690 330C670 356 640 360 600 360L240 360C160 360 120 300 120 210Z"/>
+        <path class="grid-line" d="M90 210H150"/>
+        <g class="bang a"><path d="M0-22 5-7 20-12 9 0 20 12 5 7 0 22-5 7-20 12-9 0-20-12-5-7Z"/></g>
+        <g class="bang b"><path d="M0-22 5-7 20-12 9 0 20 12 5 7 0 22-5 7-20 12-9 0-20-12-5-7Z"/></g>
+        <g class="car a"><g class="body"><g transform="scale(1.4)"><path class="fan" d="M10 0L38.7 -78.9A84 84 0 0 1 38.7 78.9Z"/><path class="rays" d="M10 0L38.7 -78.9M10 0L57.0 -69.6M10 0L72.4 -56.2M10 0L84.2 -39.4M10 0L91.5 20.3M10 0L84.2 39.4M10 0L72.4 56.2M10 0L57.0 69.6M10 0L38.7 78.9"/><path class="rays ok2" d="M10 0L91.5 -20.3M10 0L94.0 0.0"/><path class="rays bad" d="M10 0L213.8 -50.8M10 0L240.0 0.0"/><rect class="wheel" x="-11" y="-9.5" width="7" height="4" rx="1"/><rect class="wheel" x="5" y="-9.5" width="7" height="4" rx="1"/><rect class="wheel" x="-11" y="5.5" width="7" height="4" rx="1"/><rect class="wheel" x="5" y="5.5" width="7" height="4" rx="1"/><rect class="shell" x="-13" y="-7" width="26" height="14" rx="4.5" fill="#ff9a3d"/><rect x="0" y="-5" width="6" height="10" rx="2" fill="#0b0b0d" opacity=".72"/><circle class="lidar" cx="8" cy="0" r="2.2"/></g></g></g><g class="car b"><g class="body"><g transform="scale(1.4)"><path class="fan" d="M10 0L38.7 -78.9A84 84 0 0 1 38.7 78.9Z"/><path class="rays" d="M10 0L38.7 -78.9M10 0L57.0 -69.6M10 0L72.4 -56.2M10 0L84.2 -39.4M10 0L91.5 20.3M10 0L84.2 39.4M10 0L72.4 56.2M10 0L57.0 69.6M10 0L38.7 78.9"/><path class="rays ok2" d="M10 0L91.5 -20.3M10 0L94.0 0.0"/><path class="rays bad" d="M10 0L213.8 -50.8M10 0L240.0 0.0"/><rect class="wheel" x="-11" y="-9.5" width="7" height="4" rx="1"/><rect class="wheel" x="5" y="-9.5" width="7" height="4" rx="1"/><rect class="wheel" x="-11" y="5.5" width="7" height="4" rx="1"/><rect class="wheel" x="5" y="5.5" width="7" height="4" rx="1"/><rect class="shell" x="-13" y="-7" width="26" height="14" rx="4.5" fill="#ff4f8b"/><rect x="0" y="-5" width="6" height="10" rx="2" fill="#0b0b0d" opacity=".72"/><circle class="lidar" cx="8" cy="0" r="2.2"/></g></g></g><g class="car c"><g class="body"><g transform="scale(1.4)"><path class="fan" d="M10 0L38.7 -78.9A84 84 0 0 1 38.7 78.9Z"/><path class="rays" d="M10 0L38.7 -78.9M10 0L57.0 -69.6M10 0L72.4 -56.2M10 0L84.2 -39.4M10 0L91.5 20.3M10 0L84.2 39.4M10 0L72.4 56.2M10 0L57.0 69.6M10 0L38.7 78.9"/><path class="rays ok2" d="M10 0L91.5 -20.3M10 0L94.0 0.0"/><path class="rays bad" d="M10 0L213.8 -50.8M10 0L240.0 0.0"/><rect class="wheel" x="-11" y="-9.5" width="7" height="4" rx="1"/><rect class="wheel" x="5" y="-9.5" width="7" height="4" rx="1"/><rect class="wheel" x="-11" y="5.5" width="7" height="4" rx="1"/><rect class="wheel" x="5" y="5.5" width="7" height="4" rx="1"/><rect class="shell" x="-13" y="-7" width="26" height="14" rx="4.5" fill="#b99bff"/><rect x="0" y="-5" width="6" height="10" rx="2" fill="#0b0b0d" opacity=".72"/><circle class="lidar" cx="8" cy="0" r="2.2"/></g></g></g>
+      </svg>
+      <div class="rain" aria-hidden="true"></div>
+      <p class="said"><span class="m-dry">Clean rays, clean laps.</span><span class="m-rain">Two corrupted rays see an opening where there is a wall. The car takes it.</span><span class="m-fixed">A median filter on the LiDAR, three models that decide together. Same rain.</span></p>
+    </div>
+    <figure class="sees" aria-label="What the orange car's LiDAR reads, ray by ray">
+      <!-- REAL DATA GOES HERE: 11 bars stand for the scan the model receives. Replace 11 by the real number of rays (or a downsampled scan),
+           and the generated keyframes (see-lap-N, see-hit-N) by recorded scans: tools/make_sees.py, function emit(). -->
+      <figcaption>
+        <p class="kick">What the orange car sees</p>
+        <p class="what"><span class="m-dry">Every ray stops at a wall.</span><span class="m-rain">Two rays go straight through the wall.</span><span class="m-fixed">The same two rays still lie. Nobody listens.</span></p>
+        <p class="how"><span class="m-dry">One bar per LiDAR ray. Tall bar, free road. Short bar, wall close. The model drives from these distances.</span><span class="m-rain">The sensor reports a free road where the wall stands. The model believes it and keeps going straight.</span><span class="m-fixed">A median filter replaces any ray that disagrees with its neighbours. The model gets the green bars.</span></p>
+        <ul class="key"><li><u></u>where the wall really is</li><li class="m-rain"><u class="k-lie"></u>what the sensor reports</li><li class="m-fixed"><u class="k-fix"></u>after the filter</li></ul>
+      </figcaption>
+      <div class="scope" aria-hidden="true">
+        <p class="y"><span>far</span><span>near</span></p>
+        <div class="bars"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i class="lie"><b></b></i><i class="lie"><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        <p class="x"><span>left</span><span>straight ahead</span><span>right</span></p>
+      </div>
+    </figure>
+    <div class="race-foot"><ul class="legend" aria-label="How to read the scene"><li><i class="k-ray"></i>LiDAR ray</li><li class="m-rain"><i class="k-bad"></i>corrupted ray: it sees further than the wall</li><li class="m-fixed"><i class="k-ok"></i>the same ray, after the median filter</li></ul><button class="pill" type="button" id="hold" aria-pressed="false">Pause</button></div>
+    <p class="note">A drawing of what happens, not a recorded lap. The bars are computed from the walls of this drawing.</p>
+  </section>
+  <div class="wrap">
+    <p class="jump" data-reveal="zoom"><span class="from"><span data-count="48">48</span></span><span class="to">→</span><span class="stripe-glow"><span class="stripe">540</span></span><small>Races finished: 48 out of 120 in heavy rain, then 540 out of 540 in the final test, in all three weathers.</small></p>
+
+    <section class="act">
+      <div class="n"><b aria-hidden="true">01</b><p class="eyebrow">what broke</p></div>
+      <div class="body">
+        <h2 class="h2" data-reveal>A wall that looks like <em>an opening</em></h2>
+        <p data-reveal>The culprit: <b>corrupted LiDAR rays that see an opening where there is a wall.</b> In the dry the driver is fine. In heavy rain it drives into what it believes is free track.</p>
+        <figure class="chart" data-reveal>
+          <figcaption><b>Share of races finished</b><span>one bar per test · longer is better</span></figcaption>
+          <div class="bars" role="img" aria-label="Dry track: 116 of 120 races finished, 97 percent. Heavy rain: 48 of 120, 40 percent. Final test in three weathers: 540 of 540, 100 percent.">
+            <div class="bar-row" tabindex="0"><span class="k">Dry track</span><div class="track"><i class="fill" style="--v:.967"></i></div><span class="v"><b>116</b> / 120</span><span class="tip">97 % of 120 races, before the fix</span></div>
+            <div class="bar-row" tabindex="0"><span class="k">Heavy rain</span><div class="track"><i class="fill" style="--v:.4"></i></div><span class="v"><b>48</b> / 120</span><span class="tip">40 % of 120 races, before the fix</span></div>
+            <div class="bar-row" tabindex="0"><span class="k">Final test</span><div class="track"><i class="fill" style="--v:1"></i></div><span class="v"><b>540</b> / 540</span><span class="tip">100 % of 540 races, three weathers, after the fix</span></div>
+          </div>
+          <div class="axis" aria-hidden="true"><span></span><div><span>0</span><span>50 %</span><span>100 %</span></div><span></span></div>
+          <details><summary>The same numbers as a table</summary>
+            <table><tr><th>Test</th><th>Finished</th><th>Started</th><th>Share</th></tr><tr><td>Dry track, before the fix</td><td>116</td><td>120</td><td>97 %</td></tr><tr><td>Heavy rain, before the fix</td><td>48</td><td>120</td><td>40 %</td></tr><tr><td>Final test, three weathers</td><td>540</td><td>540</td><td>100 %</td></tr></table>
+          </details>
+        </figure>
+      </div>
+    </section>
+
+    <section class="act">
+      <div class="n"><b aria-hidden="true">02</b><p class="eyebrow">the method</p></div>
+      <div class="body">
+        <h2 class="h2" data-reveal>The rule <em>before the result</em></h2>
+        <p data-reveal>Every candidate is judged by <b>a rule written and committed before the races.</b> Since release 6: six candidates tested, six rejected.</p>
+        <ol class="jury" data-stagger aria-label="Six candidates tested, six rejected"><li data-reveal="zoom"><b>1</b><span>rejected</span></li><li data-reveal="zoom"><b>2</b><span>rejected</span></li><li data-reveal="zoom"><b>3</b><span>rejected</span></li><li data-reveal="zoom"><b>4</b><span>rejected</span></li><li data-reveal="zoom"><b>5</b><span>rejected</span></li><li data-reveal="zoom"><b>6</b><span>rejected</span></li></ol>
+      </div>
+    </section>
+
+    <section class="act">
+      <div class="n"><b aria-hidden="true">03</b><p class="eyebrow">the fix</p></div>
+      <div class="body">
+        <h2 class="h2" data-reveal>Two changes, <em>540 out of 540</em></h2>
+        <div class="pair" data-stagger>
+          <article class="card" data-reveal><p class="label">on the sensor</p><h3 class="h3">A median filter on the LiDAR</h3><p>The corrupted rays stop deciding where the track is.</p></article>
+          <article class="card" data-reveal><p class="label">on the driver</p><h3 class="h3">An ensemble of three models</h3><p>Three policies answer, not one.</p></article>
+        </div>
+        <p data-reveal>The final test: <b>540 races finished out of 540, in all three weathers.</b></p>
+      </div>
+    </section>
+
+    <section class="act">
+      <div class="n"><b aria-hidden="true">04</b><p class="eyebrow">the bug I proved</p></div>
+      <div class="body">
+        <h2 class="h2" data-reveal>A race that depended on <em>the one before</em></h2>
+        <p data-reveal>Along the way I found and proved a bug in the school's simulator: <b>resetting with a seed did not reset the LiDAR noise.</b> A race depended on the one played just before.</p>
+        <code class="code" data-reveal="wipe"><u>reset(seed)</u>  # did not reset the LiDAR noise</code>
+      </div>
+    </section>
+
+    <section class="act">
+      <div class="n"><b aria-hidden="true">05</b><p class="eyebrow">shipped as it runs</p></div>
+      <div class="body">
+        <h2 class="h2" data-reveal>Checked the way <em>the tournament loads it</em></h2>
+        <p data-reveal>The ONNX policies are verified <b>exactly as the tournament loads them</b>, and the contracts are tested in continuous integration.</p>
+      </div>
+    </section>
+
+    <section class="c-end">
+      <p class="eyebrow" data-reveal>same method, other fields</p>
+      <h2 class="h2" data-reveal data-read>If I can't replay it, <em>I don't trust it.</em></h2>
+      <div class="cta" data-reveal><a class="btn btn-go" href="replay.html" data-curtain="Replay">Replay my decoder <span class="arrow">→</span></a><a class="btn btn-line" href="proof.html" data-curtain="Proof">Check every claim</a><a class="btn btn-line" href="story.html" data-curtain="Read">The whole story</a></div>
+    </section>
+  </div>
+</main>
+<script>
+(function () {
+  /* the race: three tabs. They turn by themselves until someone touches them. Without this script the page shows "Heavy rain". */
+  var race = document.querySelector('.race'); if (!race) return;
+  var tabs = [].slice.call(race.querySelectorAll('.modes button')), order = ['dry', 'rain', 'fixed'], timer = null;
+  function show(mode) {
+    race.setAttribute('data-mode', mode);
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-mode') === mode ? 'true' : 'false'); });
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  var hold = document.getElementById('hold');
+  if (hold) hold.addEventListener('click', function () {
+    var on = race.classList.toggle('paused'); stop();
+    hold.setAttribute('aria-pressed', on ? 'true' : 'false'); hold.textContent = on ? 'Play' : 'Pause';
+  });
+  tabs.forEach(function (t) { t.addEventListener('click', function () { stop(); show(t.getAttribute('data-mode')); }); });
+  var still = document.documentElement.classList.contains('static') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still) timer = setInterval(function () { show(order[(order.indexOf(race.getAttribute('data-mode')) + 1) % 3]); }, 8000);
+})();
+</script>

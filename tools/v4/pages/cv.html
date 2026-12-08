@@ -1,0 +1,89 @@
+<style>
+/* CV · always paper, always printable. On screen it is a sheet on a desk; on paper it is just the sheet. */
+.sky { --sun-x: 12%; --sun-w: 26vw; --sun-b: -15vw; }
+.tools { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px var(--pad); background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+.tools .back { margin-right: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; text-decoration: none; }
+.seg { display: inline-flex; padding: 4px; border-radius: var(--r-pill); border: 1px solid var(--line); }
+.seg button { min-height: 36px; padding: 0 16px; border: 0; border-radius: var(--r-pill); background: none; font: 600 13.5px var(--sans); color: var(--muted); cursor: pointer; transition: background .3s, color .3s; }
+.seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.desk { position: relative; z-index: 1; padding: clamp(16px, 4vw, 48px) var(--pad) 80px; }
+.sheet { position: relative; max-width: 860px; margin: 0 auto; padding: clamp(22px, 5vw, 54px); background: #fffdf9; border-radius: 6px; box-shadow: 0 1px 0 rgb(28 25 34 / .08), 0 40px 80px -40px rgb(60 30 10 / .5); font-size: 14.5px; line-height: 1.5; }
+.sheet::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; border-radius: 6px 6px 0 0; background: var(--sunset-x); }
+.cv-head { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; align-items: end; padding-bottom: 18px; border-bottom: 2px solid var(--text); }
+.cv-head h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; letter-spacing: -.05em; line-height: .95; }
+.cv-head h1 em { font-style: italic; color: var(--acc); }
+.cv-head .t { margin-top: 8px; font: 700 12.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.cv-head ul { text-align: right; font: 12.5px/1.7 var(--mono); color: var(--muted); }
+.cv-head .ok { color: var(--ok); font-weight: 700; }
+.cols { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 0 34px; margin-top: 20px; }
+.cv-sec { margin-bottom: 20px; }
+.cv-sec > h2 { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font: 700 12.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--acc); }
+.cv-sec > h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.item { margin-bottom: 12px; break-inside: avoid; }
+.item h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font-size: 15.5px; font-weight: 800; letter-spacing: -.015em; }
+.item h3 span { font: 12.5px var(--mono); font-weight: 400; color: var(--faint); }
+.item .r { font-size: 13.5px; font-weight: 600; color: var(--muted); }
+.item p { color: var(--muted); }
+.tagrow { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.tagrow span { padding: 1px 8px; border-radius: 5px; border: 1px solid var(--line); font: 12px/1.6 var(--mono); color: var(--muted); transition: background .5s, color .5s, border-color .5s; }
+/* tailored mode: what the offer asked for lights up, nothing else changes place */
+.is-tailored .tagrow .hit { background: var(--text); border-color: var(--text); color: #fffdf9; font-weight: 700; }
+.banner { display: none; margin: 0 auto 14px; max-width: 860px; padding: 12px 16px; border-radius: var(--r-2); border: 1px solid var(--line); background: var(--bg-2); font-size: 14.5px; }
+.is-tailored .banner { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+.banner b { font-weight: 800; }
+@media (max-width: 700px) { .seg { order: 3; flex: 1 1 100%; } .seg button { flex: 1; } .cols { grid-template-columns: 1fr; } .cv-head { grid-template-columns: 1fr; } .cv-head ul { text-align: left; } }
+@media print { .tools, .banner { display: none !important; } .desk { padding: 0; } .sheet { box-shadow: none; max-width: none; padding: 0; } .sheet::before { display: none; } @page { size: A4; margin: 14mm; } }
+</style>
+<div class="tools">
+  <a class="back link" href="index.html" data-curtain="The city"><span aria-hidden="true">←</span> Portfolio</a>
+  <div class="seg" role="group" aria-label="Version"><button type="button" aria-pressed="true" id="g">General</button><button type="button" aria-pressed="false" id="t">Tailored to an offer</button></div>
+  <button class="pill" type="button" aria-label="Passer en français">FR</button>
+  <button class="btn btn-go sm" type="button" onclick="print()">Print or save as PDF</button>
+</div>
+<main class="desk" id="main">
+  <p class="banner"><b>Tailored to: Backend Python offer.</b><span>The skills the offer asks for are highlighted. Nothing is added, nothing is hidden.</span><a class="link" href="match.html" data-curtain="Match">Change the offer →</a></p>
+  <article class="sheet rise" style="--d:1">
+    <header class="cv-head">
+      <div><h1>Abdou Aziz <em>Daback Ba</em></h1><p class="t">Software Engineer · AI</p></div>
+      <ul><li>Rennes, France</li><li>email · LinkedIn · GitHub</li><li class="ok">Open to work · full-time · 09/2027</li></ul>
+    </header>
+    <div class="cols">
+      <div>
+        <section class="cv-sec" data-reveal><h2>Experience</h2>
+          <div class="item"><h3>OVHcloud · Exchange <span>2026 — 2027</span></h3><p class="r">Software Engineer · apprenticeship</p><p>Building a CMDB for the Exchange infrastructure: one place that knows every asset and how it connects.</p><div class="tagrow"><span class="hit">Python</span><span class="hit">PostgreSQL</span><span>Temporal</span><span class="hit">Docker</span><span>Kubernetes</span></div></div>
+          <div class="item"><h3>Etayage <span>2025</span></h3><p class="r">Full-stack Developer</p><p>Nest.js and Flutter apps, API integration, Bash automation, Docker.</p></div>
+          <div class="item"><h3>CSE <span>2024</span></h3><p class="r">Intern</p><p>A full-stack web app to manage topography equipment.</p></div>
+          <div class="item"><h3>KTY Consulting <span>2023</span></h3><p class="r">Intern</p><p>A billing database to maintain and improve, data work to automate.</p></div>
+        </section>
+        <section class="cv-sec" data-reveal><h2>Competitions</h2>
+          <div class="item"><h3>3rd of 92 · quantum decoding hackathon <span>2026</span></h3><p class="r">Kaggle · Niels Bohr Institute</p><p>Team FRode: beam maximum-likelihood decoder for the [[18,4,4]] qLDPC code in NumPy + Numba, bit-identical across platforms.</p></div>
+          <div class="item"><h3>3rd prize · national hackathon, Élysée <span>2025</span></h3><p class="r">Présidence de la République (DataLab) × Epitech</p><p>Public data and the flu vaccination strategy: a hybrid XGBoost + Random Forest model to predict hospitalisations. 850 students, 15 campuses.</p></div>
+        </section>
+        <section class="cv-sec" data-reveal><h2>Projects</h2>
+          <div class="item"><h3>ImpactCV <span>2026 · team</span></h3><p>AI career assistant: reads a CV, finds matching offers, writes tailored applications and trains the candidate with a real-time voice interview.</p><div class="tagrow"><span class="hit">FastAPI</span><span class="hit">PostgreSQL</span><span class="hit">Celery</span><span class="hit">Redis</span><span>Next.js</span><span>WebRTC</span></div></div>
+          <div class="item"><h3>Crash &amp; Learn <span>2026 · Epitech</span></h3><p>Reinforcement learning for autonomous racing in an F1TENTH simulator. Every candidate judged by a rule written before the races.</p></div>
+          <div class="item"><h3>Gateway <span>2026 · personal</span></h3><p>Privacy-first LLM gateway: scans the context for sensitive data before anything leaves the machine.</p></div>
+        </section>
+      </div>
+      <div>
+        <section class="cv-sec" data-reveal><h2>Every day</h2><div class="tagrow"><span class="hit">Python</span><span class="hit">PostgreSQL</span><span>Temporal</span><span class="hit">Docker</span><span>Kubernetes</span><span class="hit">FastAPI</span><span class="hit">Git</span><span class="hit">Linux</span><span class="hit">REST APIs</span><span>Data modelling</span><span>ADR</span><span>Cloud</span></div></section>
+        <section class="cv-sec" data-reveal><h2>Solid</h2><div class="tagrow"><span class="hit">Celery</span><span class="hit">Redis</span><span>CDS</span><span class="hit">GitHub Actions</span><span>Nest.js</span><span>Node.js</span><span>Next.js</span><span>TypeScript</span><span>React</span><span>Flutter</span><span>Nginx</span><span>Bash</span><span class="hit">CI/CD</span></div></section>
+        <section class="cv-sec" data-reveal><h2>Explored</h2><div class="tagrow"><span>PyTorch</span><span>ONNX</span><span>scikit-learn</span><span>XGBoost</span><span>pandas</span><span>NumPy</span><span>Numba</span><span>Java</span><span>Spring Boot</span><span>C</span></div></section>
+        <section class="cv-sec" data-reveal><h2>Education</h2>
+          <div class="item"><h3>Epitech Rennes <span>2024 — 2027</span></h3><p class="r">MSc · work-study</p></div>
+          <div class="item"><h3>ESP Dakar <span>2022 — 2024</span></h3><p class="r">DST in Computer Science</p></div>
+        </section>
+        <section class="cv-sec" data-reveal><h2>Languages</h2><p>French, native · English, fluent</p></section>
+        <section class="cv-sec" data-reveal><h2>Off duty</h2><p>Gym, running, football: measure, adjust, go again.</p></section>
+      </div>
+    </div>
+  </article>
+</main>
+<script>
+(function () {
+  var r = document.documentElement, g = document.getElementById('g'), t = document.getElementById('t');
+  function set(on) { r.classList.toggle('is-tailored', on); g.setAttribute('aria-pressed', String(!on)); t.setAttribute('aria-pressed', String(on)); }
+  g.addEventListener('click', function () { set(false); }); t.addEventListener('click', function () { set(true); });
+  if (location.hash === '#tailored') set(true);
+})();
+</script>

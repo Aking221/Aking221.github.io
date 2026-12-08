@@ -1,0 +1,389 @@
+<style>
+/* THE CITY · v3 · a game interface drawn over the live 3D view (a still picture stands in for the canvas).
+   Six states, one class on <html> each:
+     free roam (none) · chapter wheel (is-wheel) · chapter open (is-panel) · story (is-story) · chapter complete (is-story is-done) · pause menu (is-pause)
+   Everything here is DOM over the canvas: none of it needs a change in world.js beyond the events it already sends. */
+html, body { height: 100%; overflow: hidden; }
+.brand .short { display: none; }
+.k { display: inline-block; min-width: 22px; padding: 2px 6px; border-radius: 6px; border: 1px solid rgb(255 255 255 / .42); background: rgb(11 11 13 / .55); font: 700 12px var(--mono); color: #fff8ef; text-align: center; text-shadow: none; }
+
+/* ── the view: it drifts, it follows the pointer by a few pixels, the light moves ── */
+.scene { position: fixed; inset: -3%; z-index: 0; overflow: hidden; translate: calc(var(--px, 0) * -14px) calc(var(--py, 0) * -9px); transition: translate .5s var(--ease-out), filter .6s, transform .9s var(--ease-out); }
+.backdrop { display: block; width: 100%; height: 100%; object-fit: cover; }
+html.js .backdrop { animation: drift 46s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: scale(1.02) translate(-.8%, .4%); } to { transform: scale(1.1) translate(1.2%, -.8%); } }
+.flare { position: absolute; left: 2%; top: -6%; width: 52vw; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 216 74 / .42), rgb(255 154 61 / .16) 45%, transparent 70%); mix-blend-mode: screen; }
+html.js .flare { animation: breathe 7s ease-in-out infinite alternate; } @keyframes breathe { to { opacity: .6; scale: 1.08; } }
+.sweep { position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgb(255 190 120 / .16) 46%, transparent 62%) 0 0 / 300% 100%; mix-blend-mode: screen; }
+html.js .sweep { animation: sweep 16s linear infinite; } @keyframes sweep { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+.shade { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgb(11 11 13 / .66) 0, transparent 24%, transparent 52%, rgb(11 11 13 / .84) 100%), radial-gradient(120% 90% at 50% 40%, transparent 55%, rgb(11 11 13 / .55)); }
+.shade::after { content: ""; position: absolute; inset: 0; background: linear-gradient(20deg, rgb(5 5 6 / .86), transparent 58%); opacity: 0; transition: opacity .8s; }
+.is-wheel .scene, .is-pause .scene, .is-done .scene { filter: saturate(.3) brightness(.5) blur(5px); transform: scale(1.03); }
+
+.bar { position: fixed; left: 0; right: 0; transition: opacity .4s; }
+.hud { position: fixed; z-index: 5; transition: opacity .45s, transform .7s var(--ease-out); }
+/* the interface lands after the view: opacity only, each state keeps its own transform */
+html.js .hud { animation: hud-in .9s var(--ease-out) calc(var(--t0) + .35s) backwards; } @keyframes hud-in { from { opacity: 0; } }
+.glass { border-radius: var(--r-3); border: 1px solid rgb(255 255 255 / .16); background: var(--glass); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); box-shadow: var(--shadow); }
+.is-wheel .hud, .is-pause .hud, .is-story .hud, .is-pause .bar, .is-story .bar { opacity: 0; pointer-events: none; }
+.is-wheel .bar { opacity: .35; }
+
+/* top left: one hint at a time, like a game prompt */
+.tip { left: var(--pad); top: 84px; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 16px 6px 8px; border-radius: 12px; font-size: 14.5px; font-weight: 600; color: var(--text); }
+.is-panel .tip { opacity: 0; }
+/* top right: four quiet pills */
+.env { right: var(--pad); top: 84px; display: flex; gap: 8px; }
+.env .chip { background: var(--glass); min-height: 40px; color: var(--text); cursor: pointer; }
+.env .chip .k { margin-left: 4px; }
+.eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; } .eq u { width: 3px; background: var(--acc); border-radius: 1px; height: 100%; transform-origin: 50% 100%; animation: eq 1s ease-in-out infinite alternate; } .eq u:nth-child(2) { animation-delay: -.4s; } .eq u:nth-child(3) { animation-delay: -.7s; }
+@keyframes eq { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+
+/* bottom left: the radar, and under it the story bar in nine notches */
+.radar { left: var(--pad); bottom: 28px; width: 248px; }
+.radar .map { position: relative; border-radius: 16px; overflow: hidden; border: 2px solid rgb(255 255 255 / .26); background: #101014; box-shadow: var(--shadow); cursor: pointer; }
+.radar svg { display: block; width: 100%; height: auto; }
+.route { stroke-dasharray: 5 6; } html.js .route { animation: march 1.2s linear infinite; } @keyframes march { to { stroke-dashoffset: -22; } }
+.ping { transform-origin: center; transform-box: fill-box; animation: ping 2s var(--ease-out) infinite; } @keyframes ping { from { transform: scale(.4); opacity: .9; } to { transform: scale(2.8); opacity: 0; } }
+.notches { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; margin-top: 7px; } .notches i { height: 7px; border-radius: 2px; background: rgb(11 11 13 / .7); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22); }
+.notches i.seen { background: #ecebe7; box-shadow: none; } .notches i.now { background: var(--sunset-x); box-shadow: none; }
+
+/* bottom right: where you are, set like the name of a district */
+.zone { right: var(--pad); bottom: 26px; max-width: 34vw; text-align: right; color: #fff8ef; text-shadow: 0 2px 18px rgb(0 0 0 / .85); }
+.zone .label { color: #fff8ef; opacity: .92; }
+.zone b { display: block; margin: 4px 0 6px; font-size: clamp(32px, 4.4vw, 64px); font-style: italic; font-weight: 800; letter-spacing: -.05em; line-height: .95; }
+.zone .meta { font: 12.5px var(--mono); } .zone .meta a { color: inherit; }
+html.js .zone b { animation: zone-in 1.1s var(--ease-out) calc(var(--t0) + .5s) backwards; } @keyframes zone-in { from { clip-path: inset(0 0 0 100%); translate: 30px 0; } to { clip-path: inset(0 -10% 0 -10%); } }
+
+/* bottom centre: the story, one button */
+.transport { left: 50%; bottom: 28px; translate: -50% 0; display: flex; align-items: center; gap: 14px; padding: 8px 20px 8px 8px; border-radius: var(--r-pill); }
+.transport button { width: 46px; height: 46px; flex: none; border-radius: 50%; border: 0; background: var(--acc); color: var(--on-acc); cursor: pointer; display: grid; place-items: center; }
+.transport button svg { width: 16px; height: 16px; }
+.transport b { font-size: 15px; white-space: nowrap; } .transport span { font: 12.5px var(--mono); color: var(--muted); white-space: nowrap; }
+
+/* right: the chapter, only once a place is chosen */
+.chapter { right: var(--pad); top: 140px; width: min(400px, calc(100vw - 2 * var(--pad))); padding: 22px 24px 20px; opacity: 0; pointer-events: none; transform: translateX(46px); }
+.is-panel .chapter { opacity: 1; pointer-events: auto; transform: none; }
+.chapter .label { color: var(--acc); padding-right: 34px; }
+.chapter h2 { margin: 8px 0 10px; font-size: 32px; font-style: italic; font-weight: 800; letter-spacing: -.04em; line-height: 1.02; }
+.chapter p.t { font-size: 15.5px; line-height: 1.55; color: var(--muted); } .chapter p.t:empty { display: none; }
+.chapter .chips { margin: 14px 0 16px; }
+.chapter .row { display: flex; gap: 8px; align-items: center; } .chapter .row .btn { flex: 1; }
+.x { position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 18px; }
+.is-panel .zone { opacity: 0; }
+
+/* ── overlays keep the night palette whatever the theme: they sit on a darkened view ── */
+.wheel, .passed, .pause, .card-title, .subs { --text: #ecebe7; --muted: #a3a1a9; --bg: #0b0b0d; --acc: #ffa95c; --on-acc: #170f05; color: #ecebe7; }
+
+/* ── CHAPTER WHEEL: hold Tab, the city slows down, nine slices ── */
+.wheel { position: fixed; z-index: 20; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.is-wheel .wheel { opacity: 1; pointer-events: auto; }
+.dial { position: relative; width: min(74vmin, 640px); aspect-ratio: 1; transform: scale(.84) rotate(-16deg); transition: transform .65s var(--ease-spring); }
+.is-wheel .dial { transform: none; }
+.dial svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 30px 60px rgb(0 0 0 / .65)); }
+.seg { cursor: pointer; outline: none; }
+.seg path { fill: rgb(16 16 19 / .84); stroke: rgb(255 255 255 / .2); stroke-width: 1; transition: fill .2s, transform .4s var(--ease-spring); }
+.seg text { fill: #ecebe7; text-anchor: middle; pointer-events: none; font-family: var(--sans); }
+.seg .n { font-size: 27px; font-weight: 800; font-style: italic; letter-spacing: -.04em; }
+.seg .t { font-size: 9.6px; font-family: var(--mono); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; fill: #b5b3bb; }
+.seg.seen .n { fill: #ffd84a; }
+.seg.is-sel path { fill: url(#wg); stroke: #fff8ef; stroke-width: 1.5; transform: scale(1.05); }
+.seg.is-sel text, .seg.is-sel.seen .n { fill: #170f05; }
+.seg:focus-visible path { stroke: #fff; stroke-width: 3; }
+.hub { position: absolute; left: 50%; top: 50%; width: 46%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; display: grid; place-content: center; justify-items: center; gap: 8px; padding: 7%; text-align: center; background: rgb(11 11 13 / .72); border: 1px solid rgb(255 255 255 / .14); }
+.hub .label { color: var(--acc); }
+.hub b { font-size: clamp(17px, 2.9vmin, 25px); font-style: italic; font-weight: 800; letter-spacing: -.035em; line-height: 1.06; text-wrap: balance; }
+.hub .chip { min-height: 30px; }
+.wheel-keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font: 12.5px var(--mono); color: #d8d6dc; }
+.wheel-cap { display: none; }
+
+/* ── STORY: film gate, title card, the chapter number as a watermark ── */
+.gate { position: fixed; z-index: 6; left: 0; right: 0; height: 11vh; background: #050506; transition: transform .9s var(--ease-in-out); }
+.gate.t { top: 0; transform: translateY(-100%); } .gate.b { bottom: 0; transform: translateY(100%); }
+.is-story .gate { transform: none; } .is-story .shade::after { opacity: 1; }
+.card-num { position: fixed; z-index: 6; right: var(--pad); top: 11vh; font-size: 46vh; font-style: italic; font-weight: 800; letter-spacing: -.08em; line-height: .86; color: transparent; -webkit-text-stroke: 2px rgb(255 248 239 / .34); opacity: 0; transform: translateX(60px); transition: opacity .8s, transform 1.4s var(--ease-out); pointer-events: none; }
+.card-title { position: fixed; z-index: 7; left: var(--pad); bottom: calc(11vh + 34px); color: #fff8ef; opacity: 0; transform: translateY(30px); transition: opacity .6s, transform 1s var(--ease-out); pointer-events: none; }
+.card-title .label { color: #fff8ef; opacity: .9; text-shadow: 0 1px 10px rgb(0 0 0 / .9); }
+.card-title b { display: block; margin-top: 8px; font-size: clamp(54px, 10vw, 150px); font-style: italic; font-weight: 800; letter-spacing: -.06em; line-height: .88; text-transform: uppercase; text-shadow: 0 6px 40px rgb(0 0 0 / .6); }
+.card-title p.s { margin-top: 14px; max-width: 30em; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.45; text-shadow: 0 1px 12px rgb(0 0 0 / .95); }
+.reel { position: fixed; z-index: 8; left: var(--pad); right: var(--pad); bottom: calc(11vh - 3px); display: none; grid-template-columns: repeat(9, 1fr); gap: 6px; } .reel i { height: 3px; border-radius: 2px; background: rgb(255 255 255 / .22); overflow: hidden; } .reel i.seen { background: #ecebe7; } .reel i.now { background: linear-gradient(90deg, #ffd84a, #ff4f8b) 0 0 / 45% 100% no-repeat, rgb(255 255 255 / .22); }
+.skipper { position: fixed; z-index: 8; right: var(--pad); bottom: calc(5.5vh - 22px); display: none; }
+.is-story .card-title, .is-story .card-num { opacity: 1; transform: none; transition-delay: .5s; }
+.is-story .skipper { display: inline-flex; } .is-story .reel { display: grid; }
+
+/* ── CHAPTER COMPLETE: the facts of the chapter, then the next one ── */
+.passed { position: fixed; z-index: 21; inset: 11vh 0; display: grid; place-content: center; justify-items: center; gap: 20px; padding: 0 var(--pad); text-align: center; opacity: 0; pointer-events: none; transform: scale(1.07); transition: opacity .4s, transform .9s var(--ease-out); }
+.is-done .passed { opacity: 1; pointer-events: auto; transform: none; }
+.is-done .card-title, .is-done .card-num { opacity: 0; transition-delay: 0s; } .is-done .skipper { display: none; }
+.passed h2 { font-size: clamp(42px, 9.4vw, 136px); font-style: italic; font-weight: 800; letter-spacing: -.06em; line-height: .9; text-transform: uppercase; }
+.passed h2 small { display: block; margin-bottom: .1em; font-size: .42em; font-style: italic; letter-spacing: -.04em; color: #fff8ef; }
+.facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.facts li { display: grid; gap: 2px; min-width: 180px; padding: 14px 20px; border-radius: 16px; border: 1px solid rgb(255 255 255 / .16); background: rgb(16 16 19 / .8); text-align: left; }
+.facts b { font-size: 24px; font-style: italic; font-weight: 800; letter-spacing: -.03em; } .facts b::before { content: "✓ "; color: #7fd0aa; font-style: normal; } .facts span { font: 12.5px var(--mono); color: #a3a1a9; }
+.passed .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+/* ── PAUSE MENU: map, stats, settings. Everything that crowded the view lives here ── */
+.pause { position: fixed; z-index: 30; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 18px; padding: 22px var(--pad) 20px; background: rgb(9 9 11 / .74); -webkit-backdrop-filter: blur(22px) saturate(1.2); backdrop-filter: blur(22px) saturate(1.2); opacity: 0; pointer-events: none; transform: scale(1.02); transition: opacity .3s, transform .5s var(--ease-out); }
+.is-pause .pause { opacity: 1; pointer-events: auto; transform: none; }
+.pause header { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; }
+.pause h2 { margin-right: auto; font-size: clamp(30px, 4.2vw, 54px); font-style: italic; font-weight: 800; letter-spacing: -.05em; line-height: 1; text-transform: uppercase; }
+.tabs, .segc { display: flex; gap: 4px; padding: 4px; border-radius: var(--r-pill); background: rgb(255 255 255 / .08); }
+.tabs button, .segc button { min-height: 44px; padding: 0 20px; border: 0; border-radius: var(--r-pill); background: none; color: #c9c7ce; font: 700 15px var(--sans); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: #ecebe7; color: #0b0b0d; } .segc button { padding: 0 14px; font-size: 14px; } .segc button[aria-pressed="true"] { background: var(--acc); color: var(--on-acc); }
+.pause .pill { background: rgb(255 255 255 / .08); color: #ecebe7; }
+.pane { display: none; min-height: 0; }
+.pause[data-now="map"] .pane.map, .pause[data-now="stats"] .pane.stats, .pause[data-now="settings"] .pane.settings { display: grid; }
+.pane.map { grid-template-columns: minmax(0, 1.3fr) minmax(280px, .9fr); gap: 20px; }
+.bigmap { position: relative; min-height: 0; aspect-ratio: 480 / 328; max-height: 100%; align-self: start; border-radius: var(--r-3); overflow: hidden; border: 1px solid rgb(255 255 255 / .16); background: #101014; }
+.bigmap svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bigmap text { font-family: var(--sans); font-weight: 800; }
+.places { display: grid; align-content: start; gap: 6px; margin: 0; padding: 0; list-style: none; overflow: auto; }
+.places button { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 8px 14px; border-radius: 16px; border: 1px solid transparent; background: rgb(255 255 255 / .06); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.places button:hover { background: rgb(255 255 255 / .11); }
+.places b { display: block; font-size: 16px; } .places span { display: block; font-size: 13.5px; color: #a3a1a9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .places em { font: 12px var(--mono); font-style: normal; color: #a3a1a9; }
+.places .here button { border-color: var(--acc); background: rgb(255 169 92 / .14); } .places .here em { color: var(--acc); }
+.places i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); display: inline-block; margin-right: 8px; }
+.pane.stats { padding-right: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 34px; align-content: start; overflow: auto; }
+.stat { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 8px 14px; padding: 16px 0; border-bottom: 1px solid rgb(255 255 255 / .12); }
+.stat span { font-size: 15.5px; color: #c9c7ce; } .stat b { white-space: nowrap; font-size: 27px; font-style: italic; font-weight: 800; letter-spacing: -.03em; }
+.stat .meter { grid-column: 1 / -1; height: 7px; border-radius: 4px; background: rgb(255 255 255 / .12); overflow: hidden; } .stat .meter u { display: block; height: 100%; background: var(--sunset-x); }
+.pane.settings { grid-template-columns: minmax(0, 760px); align-content: start; overflow: auto; }
+.opt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 0; border-bottom: 1px solid rgb(255 255 255 / .12); } .opt > span { font-size: 16px; font-weight: 600; } .opt small { display: block; font-size: 13.5px; font-weight: 400; color: #a3a1a9; }
+.pause footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; font: 12.5px var(--mono); color: #c9c7ce; } .pause footer a { color: inherit; margin-left: auto; } .pause footer a + a { margin-left: 0; }
+
+.tabbar { transition: opacity .4s, transform .6s var(--ease-out); } .is-story .tabbar, .is-wheel .tabbar, .is-pause .tabbar { opacity: 0; transform: translateY(120%); pointer-events: none; }
+.mock { position: fixed; z-index: 90; left: var(--pad); top: 136px; display: flex; flex-wrap: wrap; gap: 4px; padding: 5px; border-radius: 12px; background: rgb(20 20 23 / .92); font: 12px var(--mono); color: #cfcdd3; }
+.mock span { padding: 7px 8px; } .mock button { min-height: 30px; padding: 0 9px; border-radius: 8px; border: 1px solid rgb(255 255 255 / .2); background: none; color: inherit; font: inherit; cursor: pointer; } .mock button[aria-pressed="true"] { background: #ecebe7; color: #0b0b0d; }
+@media (max-width: 1200px) { .transport span { display: none; } }
+@media (max-width: 900px) {
+  body { padding-bottom: 0; }
+  .radar, .tip, .env .time, .env .radio { display: none; }
+  .env { top: 72px; right: 12px; } .env .chip .k { display: none; }
+  .zone .wide { display: none; } .zone { right: auto; left: 16px; top: 72px; bottom: auto; max-width: 56vw; text-align: left; } .zone b { font-size: 30px; } .zone .meta { display: none; }
+  .chapter { top: auto; right: 10px; left: 10px; bottom: 156px; width: auto; padding: 16px 18px; } .chapter h2 { font-size: 25px; } .chapter .chips { display: none; } .chapter p.t { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 12px; }
+  .transport { bottom: 88px; left: 10px; right: 10px; translate: none; } .transport b { flex: 1; }
+  .brand .full { display: none; } .brand .short { display: inline; }
+  .dial { width: 94vmin; } .seg .t { display: none; } .seg .n { font-size: 34px; } .hub .label, .hub .chip { display: none; } .hub { padding: 5%; } .hub b { font-size: 16px; }
+  .wheel-keys { display: none; } .wheel-cap { display: grid; justify-items: center; gap: 10px; padding: 0 20px; text-align: center; } .wheel-cap p { font-size: 15px; color: #d8d6dc; }
+  .card-title { bottom: calc(11vh + 20px); } .card-num { font-size: 30vh; opacity: 0 !important; }
+  .passed { gap: 14px; } .facts li { min-width: 0; flex: 1 1 100%; padding: 10px 16px; } .passed .row .btn { flex: 1 1 100%; }
+  .pause { padding: 14px 14px 12px; gap: 12px; } .pause h2 { font-size: 28px; } .tabs { order: 3; width: 100%; } .tabs button { flex: 1; padding: 0 8px; }
+  .pane.map { grid-template-columns: 1fr; } .bigmap { display: none; } .pane.stats { grid-template-columns: 1fr; } .stat { padding: 12px 0; } .stat b { font-size: 23px; }
+  .pause footer span { display: none; } .pause footer a { margin-left: 0; }
+  .mock { left: 8px; right: 8px; top: 118px; flex-wrap: nowrap; overflow-x: auto; }
+}
+</style>
+<div class="scene" aria-hidden="true"><img class="backdrop" src="https://aking221.github.io/og.jpg" alt="" /><div class="flare"></div><div class="sweep"></div></div>
+<div class="shade" aria-hidden="true"></div>
+<div class="gate t" aria-hidden="true"></div><div class="gate b" aria-hidden="true"></div>
+<main id="main">
+  <!-- FREE ROAM -->
+  <p class="hud tip glass"><span class="k">Tab</span>Hold to pick a chapter</p>
+  <div class="hud env">
+    <button class="chip time" type="button" aria-label="Time of day: golden hour. Change"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#ffd84a"/></svg>Golden hour</button>
+    <button class="chip radio" type="button" aria-label="Radio is on. Open the radio"><span class="eq" aria-hidden="true"><u></u><u></u><u></u></span>Radio · on</button>
+    <button class="chip" type="button" id="b-wheel">Chapters<span class="k" aria-hidden="true">Tab</span></button>
+    <button class="chip" type="button" id="b-menu">Menu<span class="k" aria-hidden="true">Esc</span></button>
+  </div>
+  <aside class="hud radar" aria-label="Radar">
+    <div class="map" id="b-map" role="button" tabindex="0" aria-label="Open the map"><svg viewBox="0 0 240 164" aria-hidden="true">
+      <rect width="240" height="164" fill="#101014"/><path d="M0 128 Q 70 104 130 128 T 240 120 V164 H0z" fill="#16273a"/>
+      <g stroke="#3a3a44" stroke-width="8" fill="none" stroke-linecap="round"><path d="M-10 50 H250"/><path d="M-10 96 H250"/><path d="M60 -10 V116"/><path d="M130 -10 V124"/><path d="M190 -10 V118"/></g>
+      <g stroke="#55555f" stroke-width="1" stroke-dasharray="5 5" fill="none"><path d="M-10 50 H250"/><path d="M-10 96 H250"/><path d="M60 -10 V116"/><path d="M130 -10 V124"/><path d="M190 -10 V118"/></g>
+      <path class="route" d="M130 96 H190 V50" fill="none" stroke="#ffd84a" stroke-width="3" stroke-linecap="round"/>
+      <g><circle cx="60" cy="50" r="5.5" fill="#6ea0ff"/><circle cx="60" cy="96" r="5.5" fill="#b99bff"/><circle cx="130" cy="22" r="5.5" fill="#ff9a6e"/><circle cx="28" cy="122" r="5.5" fill="#ff7d8e"/><circle cx="214" cy="110" r="5.5" fill="#7fd0aa"/><circle cx="130" cy="96" r="5.5" fill="#8fc0ff"/></g>
+      <circle class="ping" cx="190" cy="50" r="7" fill="none" stroke="#ffd84a" stroke-width="2"/><circle cx="190" cy="50" r="7" fill="#ffd84a"/>
+      <path d="M158 85 l8 18 -8 -5 -8 5z" fill="#fff" transform="rotate(90 158 96)"/>
+      <text x="224" y="18" fill="#fff" font-family="monospace" font-size="12" font-weight="700" text-anchor="middle">N</text>
+    </svg></div>
+    <div class="notches" role="img" aria-label="Story: chapter 1 of 9"><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </aside>
+  <div class="hud zone"><p class="label">District 4 of 7<span class="wide"> · competition</span></p><b>The Arena</b><p class="meta">golden hour · <a class="link" href="#">Credits · CC BY 4.0</a></p></div>
+  <div class="hud transport glass" role="group" aria-label="Story">
+    <button type="button" id="play" aria-label="Play the story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
+    <b>Watch my story</b><span>9 chapters · 2 min</span>
+  </div>
+  <article class="hud chapter glass" aria-live="polite">
+    <button class="x" type="button" id="x" aria-label="Close the chapter">✕</button>
+    <p class="label" id="c-when">The Arena · Fri 13 Nov 2026 · evening</p>
+    <h2 id="c-title">Byte for byte</h2>
+    <p class="t" id="c-text">The quantum decoding hackathon closes at midnight. Our decoder knows when it is unsure, and spends compute only where it can change the answer.</p>
+    <div class="chips"><span class="chip" id="c-fact">3rd of 92</span></div>
+    <div class="row"><a class="btn btn-go sm" href="replay.html" data-curtain="Replay">Replay it <span class="arrow">→</span></a><button class="btn btn-line sm" type="button" id="next">Next chapter</button></div>
+  </article>
+
+  <!-- CHAPTER WHEEL -->
+  <section class="wheel" aria-label="Chapter wheel">
+    <div class="dial">
+      <!--WHEEL-->
+      <div class="hub" aria-live="polite"><p class="label" id="w-when">Fri 13 Nov 2026</p><b id="w-title">Byte for byte</b><span class="chip" id="w-fact">3rd of 92</span></div>
+    </div>
+    <p class="wheel-keys"><span><span class="k">←</span> <span class="k">→</span> turn</span><span><span class="k">1</span>–<span class="k">9</span> jump</span><span><span class="k">↵</span> go there</span><span>release <span class="k">Tab</span> to close</span></p>
+    <div class="wheel-cap"><p id="w-cap">Fri 13 Nov 2026 · 3rd of 92</p><button class="btn btn-go sm" type="button" id="w-go">Go there <span class="arrow">→</span></button></div>
+  </section>
+
+  <!-- STORY -->
+  <div class="card-num" aria-hidden="true">01</div>
+  <div class="card-title" aria-hidden="true"><p class="label">Chapter one · Friday 13 Nov 2026 · evening</p><b>Byte<br />for byte</b><p class="s">The quantum decoding hackathon closes at midnight.</p></div>
+  <div class="reel" aria-hidden="true"><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <button class="pill skipper" type="button" id="stop">Leave the story <span class="k">esc</span></button>
+
+  <!-- CHAPTER COMPLETE -->
+  <section class="passed" aria-live="polite">
+    <p class="label">Chapter 1 of 9 · The Arena</p>
+    <h2><small>Byte for byte</small><span class="stripe-glow"><span class="stripe">Complete</span></span></h2>
+    <ul class="facts"><li><b>3rd of 92</b><span>quantum decoding hackathon</span></li><li><b>Same output</b><span>on 5, 16 or 48 threads</span></li></ul>
+    <div class="row"><a class="btn btn-go" href="replay.html" data-curtain="Replay">Replay it yourself <span class="arrow">→</span></a><button class="btn btn-line" type="button" id="after">Next · The common thread</button></div>
+  </section>
+
+  <!-- PAUSE MENU -->
+  <section class="pause" data-now="map" role="dialog" aria-modal="true" aria-label="Menu">
+    <header>
+      <h2>Paused</h2>
+      <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="map">Map</button><button type="button" role="tab" aria-selected="false" data-tab="stats">Stats</button><button type="button" role="tab" aria-selected="false" data-tab="settings">Settings</button></div>
+      <button class="pill" type="button" id="resume">Resume <span class="k">esc</span></button>
+    </header>
+    <div class="pane map">
+      <div class="bigmap"><svg viewBox="0 0 480 328" aria-hidden="true">
+        <rect width="480" height="328" fill="#101014"/><path d="M0 256 Q 140 208 260 256 T 480 240 V328 H0z" fill="#16273a"/>
+        <g stroke="#34343e" stroke-width="16" fill="none" stroke-linecap="round"><path d="M-20 100 H500"/><path d="M-20 192 H500"/><path d="M120 -20 V232"/><path d="M260 -20 V248"/><path d="M380 -20 V236"/></g>
+        <g stroke="#55555f" stroke-width="1.5" stroke-dasharray="8 8" fill="none"><path d="M-20 100 H500"/><path d="M-20 192 H500"/><path d="M120 -20 V232"/><path d="M260 -20 V248"/><path d="M380 -20 V236"/></g>
+        <path class="route" d="M260 192 H380 V100" fill="none" stroke="#ffd84a" stroke-width="4" stroke-linecap="round"/>
+        <g text-anchor="middle" font-size="15" fill="#0b0b0d">
+          <circle cx="260" cy="192" r="15" fill="#8fc0ff"/><text x="260" y="197">1</text>
+          <circle cx="120" cy="100" r="15" fill="#6ea0ff"/><text x="120" y="105">2</text>
+          <circle cx="120" cy="192" r="15" fill="#b99bff"/><text x="120" y="197">3</text>
+          <circle cx="380" cy="100" r="17" fill="#ffd84a" stroke="#fff8ef" stroke-width="3"/><text x="380" y="105">4</text>
+          <circle cx="260" cy="44" r="15" fill="#ff9a6e"/><text x="260" y="49">5</text>
+          <circle cx="56" cy="244" r="15" fill="#ff7d8e"/><text x="56" y="249">6</text>
+          <circle cx="428" cy="220" r="15" fill="#7fd0aa"/><text x="428" y="225">7</text>
+        </g>
+        <g font-size="14" fill="#ecebe7"><text x="402" y="88">The Arena</text><text x="282" y="32">Dakar → Rennes</text><text x="140" y="88">OVHcloud</text><text x="140" y="222">Projects</text><text x="282" y="222">Who I am</text><text x="76" y="272">Discipline</text><text x="366" y="262">Contact</text></g>
+        <path d="M318 176 l11 26 -11 -7 -11 7z" fill="#fff" transform="rotate(90 318 192)"/>
+        <text x="452" y="30" fill="#fff" font-family="monospace" font-size="16" text-anchor="middle">N</text>
+      </svg></div>
+      <ol class="places">
+        <li><button type="button" data-ch="2"><span class="k">1</span><span><b><i style="--c:#8fc0ff"></i>Who I am</b><span>If I can't replay it, I don't trust it</span></span><em></em></button></li>
+        <li><button type="button" data-ch="7"><span class="k">2</span><span><b><i style="--c:#6ea0ff"></i>OVHcloud</b><span>“What breaks if this vRack goes down?”</span></span><em></em></button></li>
+        <li><button type="button" data-ch="5"><span class="k">3</span><span><b><i style="--c:#b99bff"></i>Projects</b><span>Things I've built</span></span><em></em></button></li>
+        <li class="here"><button type="button" data-ch="1"><span class="k">4</span><span><b><i style="--c:#ffd84a"></i>The Arena</b><span>Two hackathons, two podiums</span></span><em>you are here</em></button></li>
+        <li><button type="button" data-ch="3"><span class="k">5</span><span><b><i style="--c:#ff9a6e"></i>Dakar → Rennes</b><span>From Dakar to Rennes</span></span><em></em></button></li>
+        <li><button type="button" data-ch="8"><span class="k">6</span><span><b><i style="--c:#ff7d8e"></i>Discipline</b><span>What keeps me consistent</span></span><em></em></button></li>
+        <li><button type="button" data-ch="9"><span class="k">7</span><span><b><i style="--c:#7fd0aa"></i>Contact</b><span>What's next, with you</span></span><em></em></button></li>
+      </ol>
+    </div>
+    <div class="pane stats">
+      <div class="stat"><span>Quantum decoding hackathon, rank</span><b>3rd of 92</b><div class="meter"><u class="fill" style="--v:.97"></u></div></div>
+      <div class="stat"><span>National hackathon, Élysée</span><b>3rd prize</b><div class="meter"><u class="fill" style="--v:1"></u></div></div>
+      <div class="stat"><span>Races finished, final test, rain included</span><b>540 / 540</b><div class="meter"><u class="fill" style="--v:1"></u></div></div>
+      <div class="stat"><span>Races finished in the dry, before the fix</span><b>116 / 120</b><div class="meter"><u class="fill" style="--v:.967"></u></div></div>
+      <div class="stat"><span>Candidates judged by a rule written first</span><b>6 tested, 6 rejected</b><div class="meter"><u class="fill" style="--v:1"></u></div></div>
+      <div class="stat"><span>Dakar to Rennes</span><b>≈ 4,000 km</b><div class="meter"><u class="fill" style="--v:1"></u></div></div>
+      <div class="stat"><span>Chapters seen in this visit</span><b>1 / 9</b><div class="meter"><u class="fill" style="--v:.111"></u></div></div>
+      <div class="stat"><span>Places visited in this visit</span><b>1 / 7</b><div class="meter"><u class="fill" style="--v:.143"></u></div></div>
+    </div>
+    <div class="pane settings">
+      <div class="opt"><span>Time of day</span><div class="segc"><button type="button" aria-pressed="false">Morning</button><button type="button" aria-pressed="false">Noon</button><button type="button" aria-pressed="true">Golden hour</button><button type="button" aria-pressed="false">Night</button></div></div>
+      <div class="opt"><span>Radio</span><div class="segc"><button type="button" aria-pressed="true">On</button><button type="button" aria-pressed="false">Off</button></div></div>
+      <div class="opt"><span>Picture quality<small>Auto measures your machine once the city is loaded</small></span><div class="segc"><button type="button" aria-pressed="true">Auto</button><button type="button" aria-pressed="false">High</button><button type="button" aria-pressed="false">Low</button></div></div>
+      <div class="opt"><span>Motion<small>Follows your system setting by default</small></span><div class="segc"><button type="button" aria-pressed="true">Full</button><button type="button" aria-pressed="false">Reduced</button></div></div>
+      <div class="opt"><span>Language</span><div class="segc"><button type="button" aria-pressed="true">English</button><button type="button" aria-pressed="false">Français</button></div></div>
+      <div class="opt"><span>Not in the mood for 3D?<small>Same content, as a page to read</small></span><a class="btn btn-line sm" href="story.html" data-curtain="Read">Read it instead <span class="arrow">→</span></a></div>
+    </div>
+    <footer><span><span class="k">1</span>–<span class="k">7</span> go to a place</span><span><span class="k">S</span> watch the story</span><span><span class="k">Tab</span> chapter wheel</span><a class="link" href="cv.html" data-curtain="CV">CV, one page</a><a class="link" href="#">Credits · 3D models CC BY 4.0, textures CC0</a></footer>
+  </section>
+</main>
+<div class="mock"><span>mockup</span><button type="button" data-state="roam" aria-pressed="true">roam</button><button type="button" data-state="wheel">wheel</button><button type="button" data-state="panel">chapter</button><button type="button" data-state="story">story</button><button type="button" data-state="done">complete</button><button type="button" data-state="pause">pause</button></div>
+<script>
+(function () {
+  var r = document.documentElement;
+  function id(x) { return document.getElementById(x); }
+  function all(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+  /* the nine scenes, in the words of api/me.json. Scene 7 keeps its title only. */
+  var CH = [
+    ['The Arena · Fri 13 Nov 2026 · evening', 'Byte for byte', 'The quantum decoding hackathon closes at midnight. Our decoder knows when it is unsure, and spends compute only where it can change the answer.', '3rd of 92'],
+    ['The common thread', "If I can't replay it, I don't trust it", "That's how I work, and it's what this city is about. Let's rewind.", 'the thesis'],
+    ['2022 · Dakar', 'First real code', 'A DST in Computer Science at the École Supérieure Polytechnique. Two internships. Already, real data to put straight.', 'two internships'],
+    ['2024 · Rennes', '4,000 km north', "The bet: Epitech Rennes' MSc in work-study, nine weeks in a company for one at school. New country, new codes.", '≈ 4,000 km'],
+    ['2026 · Crash & Learn', 'In the rain, my drivers fall apart', 'In the dry: 116 races finished out of 120. In the rain: 48. A median filter, an ensemble of three models, and the final test: 540 out of 540.', '540 / 540'],
+    ['2026 · method', 'The rule before the result', 'Every candidate is judged by a rule written and committed before the races. Six candidates tested, six rejected.', '6 tested, 6 rejected'],
+    ['2026 — 2027 · OVHcloud', '“What breaks if this vRack goes down?”', '', 'apprenticeship'],
+    ['every week', 'Same loop, different field', 'Gym, running, football. Measure, adjust, go again.', 'gym · running · football'],
+    ['09 · 2027', "What's next, with you", "MSc in hand in September 2027, I'm looking for a full-time software engineering role in AI.", 'open to work']
+  ];
+  var CLS = { roam: [], wheel: ['is-wheel'], panel: ['is-panel'], story: ['is-story'], done: ['is-story', 'is-done'], pause: ['is-pause'] };
+  var state = 'roam', sel = 0, segs = all('.seg'), pause = document.querySelector('.pause');
+  Object.keys(CLS).forEach(function (k) { if (CLS[k].length && CLS[k].every(function (c) { return r.classList.contains(c); })) state = k; });
+  /* "Watch my story" on the home page lands here with #story: the story starts as the view arrives */
+  if (location.hash === '#story') setTimeout(function () { set('story'); }, 900);
+  function set(next) {
+    if (!CLS[next]) return;
+    state = next;
+    ['is-wheel', 'is-panel', 'is-story', 'is-done', 'is-pause'].forEach(function (c) { r.classList.remove(c); });
+    CLS[next].forEach(function (c) { r.classList.add(c); });
+    all('.mock button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-state') === next)); });
+  }
+  function pick(i) {
+    sel = ((i % 9) + 9) % 9 || 0;                       /* stays a valid index whatever comes in */
+    segs.forEach(function (g, n) { g.classList.toggle('is-sel', n === sel); g.setAttribute('aria-selected', String(n === sel)); });
+    var c = CH[sel];
+    id('w-when').textContent = c[0].split(' · ').slice(-2).join(' · '); id('w-title').textContent = c[1]; id('w-fact').textContent = c[3];
+    id('w-cap').textContent = c[0] + ' · ' + c[3];
+  }
+  function open(i) {
+    pick(i); var c = CH[sel];
+    id('c-when').textContent = c[0]; id('c-title').textContent = c[1]; id('c-text').textContent = c[2]; id('c-fact').textContent = c[3];
+    set('panel');
+  }
+  segs.forEach(function (g, n) {
+    g.addEventListener('pointerenter', function () { pick(n); });
+    g.addEventListener('click', function () { open(n); });
+  });
+  all('.mock button').forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-state')); }); });
+  all('.places button').forEach(function (b) { b.addEventListener('click', function () { open(parseInt(b.getAttribute('data-ch'), 10) - 1); }); });
+  all('.tabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      pause.setAttribute('data-now', b.getAttribute('data-tab'));
+      all('.tabs button').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+    });
+  });
+  all('.segc').forEach(function (g) {
+    var bs = Array.prototype.slice.call(g.querySelectorAll('button'));
+    bs.forEach(function (b) { b.addEventListener('click', function () { bs.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); }); });
+  });
+  id('b-wheel').addEventListener('click', function () { set('wheel'); });
+  id('b-menu').addEventListener('click', function () { set('pause'); });
+  id('b-map').addEventListener('click', function () { set('pause'); });
+  id('resume').addEventListener('click', function () { set('roam'); });
+  id('play').addEventListener('click', function () { set('story'); });
+  id('stop').addEventListener('click', function () { set('roam'); });
+  id('x').addEventListener('click', function () { set('roam'); });
+  id('next').addEventListener('click', function () { open(sel + 1); });
+  id('after').addEventListener('click', function () { open(1); });
+  id('w-go').addEventListener('click', function () { open(sel); });
+  addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'Tab' && (state === 'roam' || state === 'panel')) { e.preventDefault(); set('wheel'); return; }
+    if (state === 'wheel') {
+      if (k === 'Tab') e.preventDefault();
+      else if (k === 'ArrowRight' || k === 'ArrowDown') pick(sel + 1);
+      else if (k === 'ArrowLeft' || k === 'ArrowUp') pick(sel - 1);
+      else if (k >= '1' && k <= '9') pick(parseInt(k, 10) - 1);
+      else if (k === 'Enter') open(sel);
+      else if (k === 'Escape') set('roam');
+      return;
+    }
+    if (k === 'Escape') set(state === 'roam' ? 'pause' : 'roam');
+    else if ((k === 's' || k === 'S') && state === 'roam') set('story');
+  });
+  /* the wheel is a hold: releasing Tab goes to the chosen chapter, as a weapon wheel does */
+  addEventListener('keyup', function (e) { if (e.key === 'Tab' && state === 'wheel') open(sel); });
+  /* the view answers the pointer by a few pixels */
+  var scene = document.querySelector('.scene'), busy = false;
+  if (scene && !r.classList.contains('static') && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    addEventListener('pointermove', function (e) {
+      if (busy) return; busy = true;
+      requestAnimationFrame(function () { busy = false; scene.style.setProperty('--px', (e.clientX / innerWidth - .5).toFixed(3)); scene.style.setProperty('--py', (e.clientY / innerHeight - .5).toFixed(3)); });
+    }, { passive: true });
+  }
+})();
+</script>

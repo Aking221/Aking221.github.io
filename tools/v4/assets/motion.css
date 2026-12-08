@@ -1,0 +1,128 @@
+/* ════════════════════════════════════════════════════════════════════
+   GOLDEN HOUR · motion v2
+   Eighteen patterns, one grammar:
+     · things ARRIVE with --ease-out, CROSS with --ease-in-out, POP with --ease-spring
+     · only transform, opacity, clip-path, mask: never width, height, top, left
+     · text moves once, before you read it, then it stays still
+     · every hidden start state is gated by html.js: without JavaScript all is visible
+     · prefers-reduced-motion and html.static switch everything to its end state
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Curtain: the page change. Eight bands of sunset close, the next page opens them ── */
+.curtain { position: fixed; inset: 0; z-index: 100; pointer-events: none; display: grid; grid-template-rows: repeat(8, 1fr); }
+.curtain i { margin-bottom: -1px; transform: scaleX(0); transform-origin: 0 50%; transition: transform .44s var(--ease-in-out); transition-delay: calc(var(--n) * 34ms); will-change: transform; }
+.curtain i:nth-child(even) { transform-origin: 100% 50%; }
+.curtain i:nth-child(1) { --n: 0; background: #ffd84a; } .curtain i:nth-child(2) { --n: 1; background: #ffbd44; }
+.curtain i:nth-child(3) { --n: 2; background: #ff9a3d; } .curtain i:nth-child(4) { --n: 3; background: #ff7860; }
+.curtain i:nth-child(5) { --n: 4; background: #ff4f8b; } .curtain i:nth-child(6) { --n: 5; background: #ea4eb0; }
+.curtain i:nth-child(7) { --n: 6; background: #cf4dd8; } .curtain i:nth-child(8) { --n: 7; background: #b14cff; }
+.curtain b { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 6vw; text-align: center; font-weight: 800; font-style: italic; font-size: clamp(56px, 15vw, 240px); line-height: .9; letter-spacing: -.06em; text-transform: uppercase; color: #170f05; opacity: 0; translate: 0 24px; transition: opacity .25s, translate .5s var(--ease-out); }
+html.leaving .curtain { pointer-events: auto; }
+html.leaving .curtain i { transform: scaleX(1); }
+html.leaving .curtain b { opacity: 1; translate: 0 0; transition-delay: .2s; }
+/* arrival is a CSS animation on purpose: if the script fails, the page still opens */
+html.arriving .curtain i { transform: scaleX(1); transform-origin: 100% 50%; animation: curtain-open .62s var(--ease-in-out) calc(var(--n) * 38ms + 140ms) forwards; }
+html.arriving .curtain i:nth-child(even) { transform-origin: 0 50%; }
+html.arriving .curtain b { opacity: 1; translate: 0 0; animation: curtain-label .3s ease-in 80ms forwards; }
+@keyframes curtain-open { to { transform: scaleX(0); } }
+@keyframes curtain-label { to { opacity: 0; translate: 0 -20px; } }
+
+/* ── 2. Arrival choreography: add .rise and an order --d: 0, 1, 2… ── */
+html { --t0: 120ms; } html.arriving { --t0: 640ms; }
+html.js .rise { opacity: 0; animation: rise .9s var(--ease-out) calc(var(--t0) + var(--d, 0) * 75ms) forwards; }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+/* display lines come up from under a slight skew, like a title card */
+html.js .display .l.rise { animation-name: rise-title; animation-duration: 1.1s; transform-origin: 0 100%; }
+@keyframes rise-title { from { opacity: 0; transform: translateY(.5em) skewY(4deg); } to { opacity: 1; transform: none; } }
+/* 3. the stripes climb into the letters after the word has landed */
+html.js .stripe { animation: stripes-in 1.2s var(--ease-out) calc(var(--t0) + var(--d, 2) * 75ms + 380ms) backwards; }
+@keyframes stripes-in { from { -webkit-mask-size: 100% 300%; mask-size: 100% 300%; } to { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; } }
+/* 4. the sun rises once, then its bands drift for ever, very slowly */
+html.js .sun { animation: sun-up 1.8s var(--ease-out) var(--t0) backwards, sun-drift 7s linear infinite; }
+@keyframes sun-up { from { transform: translateY(46%); opacity: 0; } }
+@keyframes sun-drift { to { -webkit-mask-position: 0 var(--band); mask-position: 0 var(--band); } }
+html.js .palm { animation: sway 7s ease-in-out infinite alternate; } html.js .palm.b { animation-duration: 9s; animation-delay: -3s; }
+@keyframes sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.8deg); } }
+/* 5. the framed city tilts in, then answers the pointer (see 11) */
+html.js .frame.rise { animation-name: frame-in; animation-duration: 1.3s; }
+@keyframes frame-in { from { opacity: 0; transform: perspective(1200px) translateY(40px) rotateX(10deg) rotateY(-12deg) scale(.94); } to { opacity: 1; transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); } }
+
+/* ── 6. Scroll reveal: data-reveal on the element, data-stagger on the parent ── */
+html.js [data-reveal] { opacity: 0; transform: translateY(34px); transition: opacity .8s var(--ease-out), transform .95s var(--ease-out), clip-path 1s var(--ease-in-out); transition-delay: calc(var(--i, 0) * 80ms); }
+html.js [data-reveal="left"] { transform: translateX(-40px); }
+html.js [data-reveal="right"] { transform: translateX(40px); }
+html.js [data-reveal="zoom"] { transform: scale(.92); }
+html.js [data-reveal="wipe"] { opacity: 1; transform: none; clip-path: inset(0 100% 0 0); }
+html.js [data-reveal="blinds"] { --b: 0%; opacity: 1; transform: none; -webkit-mask: repeating-linear-gradient(180deg, #000 0 var(--b), transparent var(--b) 12.5%); mask: repeating-linear-gradient(180deg, #000 0 var(--b), transparent var(--b) 12.5%); transition: --b 1s var(--ease-in-out); }
+html.js [data-reveal].in { opacity: 1; transform: none; clip-path: inset(0); --b: 12.6%; }
+@property --b { syntax: "<percentage>"; inherits: false; initial-value: 12.6%; }
+/* 7. scroll progress, a sunset hairline under the bar */
+.progress { position: fixed; z-index: 70; left: 0; right: 0; top: 0; height: 3px; background: var(--sunset-x); transform-origin: 0 50%; transform: scaleX(var(--sp, 0)); }
+@supports (animation-timeline: scroll()) { .progress { animation: grow-x linear both; animation-timeline: scroll(root); } @keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } } }
+/* 8. parallax driven by scroll: --sy is the scroll position in px (motion.js) */
+.sky .sun, .sky .palm { translate: var(--tx, -50%) calc(var(--sy, 0) * var(--k, -.06px)); }
+.sky .palm { --tx: 0; --k: -.03px; }
+
+/* ── 9. Ticker ── */
+html.js .ticker .track { animation: ticker 46s linear infinite; }
+.ticker:hover .track { animation-play-state: paused; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+/* ── 10. Sliding pill of the navigation ── */
+.nav-ind { transition: translate .5s var(--ease-out), width .5s var(--ease-out); }
+
+/* ── 11. Tilt and glare: data-tilt. --rx --ry --gx --gy come from motion.js ── */
+[data-tilt] { transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform .5s var(--ease-out); }
+[data-tilt].is-tilting { transition-duration: .08s; }
+/* a card can be revealed AND tilted: once revealed, the tilt owns its transform again */
+html.js [data-reveal][data-tilt].in { transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+html.js [data-tilt].is-tilting { transition-duration: .08s; transition-delay: 0s; }
+[data-tilt]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 0%), rgb(255 255 255 / .16), transparent 60%); opacity: 0; transition: opacity .4s; }
+[data-tilt].is-tilting::after { opacity: 1; }
+
+/* ── 12. Small living things ── */
+.tag i, .chip i { animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .45; scale: .8; } }
+.btn-go .play { transition: translate .3s var(--ease-spring); } .btn-go:hover .play { translate: 3px 0; }
+.arrow { display: inline-block; transition: translate .35s var(--ease-spring); } a:hover > .arrow, button:hover > .arrow { translate: 5px 0; }
+/* 13. numbers that count: data-count. Tabular figures so nothing jumps */
+[data-count] { font-variant-numeric: tabular-nums; }
+/* 14. lines that draw: add .draw to an SVG path, set pathLength="1" */
+html.js .draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s var(--ease-in-out); transition-delay: calc(var(--i, 0) * 90ms + 200ms); }
+html.js .in .draw, html.js .draw.in { stroke-dashoffset: 0; }
+/* 15. bars that fill: .fill with --v from 0 to 1 */
+.fill { transform-origin: 0 50%; transform: scaleX(var(--v, 1)); }
+html.js .fill { transform: scaleX(0); transition: transform 1.2s var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms + 150ms); }
+html.js .in .fill, html.js .fill.in { transform: scaleX(var(--v, 1)); }
+/* 17. magnetic main button: it leans a few pixels toward the pointer (motion.js). Uses translate, so the hover transform stays free */
+.btn-go, [data-magnet] { translate: var(--mgx, 0px) var(--mgy, 0px); transition: transform .3s var(--ease-out), box-shadow .3s, border-color .2s, translate .5s var(--ease-spring); }
+.btn-go.is-pulled, [data-magnet].is-pulled { transition-duration: .3s, .3s, .2s, .12s; }
+/* 18. the hero leaves with the scroll: data-exit. Wide screens only, and only where the browser can tie an animation to the scroll */
+@supports (animation-timeline: view()) { @media (min-width: 901px) {
+  html.js [data-exit] { animation: hero-out linear both; animation-timeline: view(); animation-range: exit 5% exit 95%; }
+  @keyframes hero-out { to { opacity: 0; transform: translateY(-7vh) scale(.965); } }
+} }
+/* 16. theme change: the new theme opens as a circle from the button (View Transitions API, motion.js) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* ── Off switch ── */
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-exit], .btn-go, [data-magnet], html.js .rise, html.js [data-reveal], html.js .draw, html.js .fill, html.js .stripe, html.js .sun, html.js .palm, html.js .ticker .track, .tag i, .chip i, .curtain i, .curtain b { animation: none !important; transition: none !important; }
+  html.js .rise, html.js [data-reveal] { opacity: 1 !important; transform: none !important; clip-path: none !important; -webkit-mask: none !important; mask: none !important; }
+  html.js .draw { stroke-dashoffset: 0 !important; } html.js .fill { transform: scaleX(var(--v, 1)) !important; }
+  html { scroll-behavior: auto; } [data-tilt], html.js [data-reveal][data-tilt].in { transform: none !important; } html.js [data-exit] { opacity: 1 !important; transform: none !important; } .btn-go, [data-magnet] { translate: none !important; }
+}
+html.static *, html.static *::before, html.static *::after { animation: none !important; transition: none !important; }
+html.static .rise, html.static [data-reveal], html.static [data-reveal][data-tilt].in { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+html.static [data-reveal="blinds"] { -webkit-mask: none !important; mask: none !important; }
+html.static .draw { stroke-dashoffset: 0 !important; } html.static .fill { transform: scaleX(var(--v, 1)) !important; }
+html.static .mock { display: none !important; }
+html.static[data-page="read"] .hero { min-height: 780px !important; } /* previews are rendered in a very tall frame */
+
+/* ── Print: paper has no scroll. Everything that waits for a reveal is shown, nothing moves ── */
+@media print {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html.js .rise, html.js [data-reveal], html.js [data-exit] { opacity: 1 !important; transform: none !important; clip-path: none !important; -webkit-mask: none !important; mask: none !important; }
+  html.js .draw { stroke-dashoffset: 0 !important; } html.js .fill { transform: scaleX(var(--v, 1)) !important; }
+  .progress, .ticker { display: none !important; }
+}

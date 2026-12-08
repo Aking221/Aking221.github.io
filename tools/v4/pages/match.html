@@ -1,0 +1,98 @@
+<style>
+/* MATCH · paste an offer, get evidence. The page is a machine you can watch working:
+   a scan line reads the offer, then each requirement draws a line to its proof. */
+.brand .short { display: none; }
+.sky { --sun-x: 14%; --sun-w: 30vw; --sun-b: -17vw; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(24px, 5vw, 64px) clamp(40px, 6vw, 80px); }
+.hero .display { font-size: clamp(42px, 5.6vw, 88px); margin: 16px 0 18px; }
+.form { padding: 20px; }
+.form-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.form-top .chip { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, transparent); }
+.field { position: relative; margin-top: 12px; border-radius: var(--r-2); overflow: hidden; border: 1px solid var(--line-2); background: var(--bg); transition: border-color .3s, box-shadow .3s; }
+.field:focus-within { border-color: var(--acc); box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 18%, transparent); }
+.field textarea { display: block; width: 100%; min-height: 190px; padding: 16px; border: 0; background: none; color: var(--text); font: 15.5px/1.6 var(--sans); resize: vertical; outline: none; }
+/* the scan line: one pass, top to bottom, while the offer is read */
+.field::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 72px; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--acc) 30%, transparent) 85%, var(--acc) 100%); transform: translateY(-100%); pointer-events: none; }
+.is-scanning .field::after { animation: scan .9s var(--ease-in-out); } @keyframes scan { to { transform: translateY(330px); } }
+.try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 16px; font-size: var(--fs-small); color: var(--muted); }
+.form .btn { width: 100%; } .form kbd { font: 12px var(--mono); opacity: .7; }
+.fine { margin-top: 12px; font-size: 13.5px; line-height: 1.5; color: var(--faint); }
+/* result */
+.score { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 32px; align-items: end; }
+.score .n { font-size: clamp(72px, 11vw, 160px); font-weight: 800; font-style: italic; letter-spacing: -.07em; line-height: .8; } .score .n small { font-size: .32em; font-style: normal; letter-spacing: -.02em; color: var(--muted); }
+.meterbar { display: flex; gap: 4px; height: 14px; margin: 14px 0 12px; } .meterbar i { flex: var(--f); border-radius: 4px; background: var(--c); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font: var(--fs-label) var(--mono); color: var(--muted); } .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; background: var(--c); }
+.rows { margin-top: clamp(24px, 4vw, 44px); border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 200px 90px minmax(0, 1fr); gap: 0 18px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); transition: background .3s; }
+.row:hover { background: color-mix(in srgb, var(--bg-2) 80%, transparent); }
+.row .req { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.02em; font-size: 18px; } .row .req i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 20%, transparent); }
+.row .wire { height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 20%, transparent)); }
+.row p { color: var(--muted); font-size: 15.5px; line-height: 1.5; } .row p b { color: var(--text); font-weight: 600; }
+.row.no p { font-style: italic; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.how { --cols: 3; counter-reset: h; } .how .card { counter-increment: h; } .how .card::after { content: "0" counter(h); position: absolute; right: 20px; top: 12px; font-size: 54px; font-weight: 800; font-style: italic; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1px var(--line-2); }
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .score { grid-template-columns: 1fr; } .row { grid-template-columns: 1fr; gap: 6px; } .row .wire { width: 60px; } }
+@media (max-width: 560px) { .brand .full { display: none; } .brand .short { display: inline; } .acts .btn { flex: 1 1 100%; } }
+</style>
+<main id="main" class="wrap">
+  <header class="hero">
+    <div>
+      <p class="eyebrow rise" style="--d:0">for recruiters and hiring managers</p>
+      <h1 class="display"><span class="l rise" style="--d:1">Does my profile</span><span class="l rise" style="--d:2"><span class="stripe-glow"><span class="stripe">match your role?</span></span></span></h1>
+      <p class="lede rise" style="--d:4">Paste your job offer. Every requirement is checked against real evidence from my work, <b>including what I don't have yet.</b></p>
+    </div>
+    <form class="card form rise" style="--d:3" id="form" onsubmit="return false">
+      <div class="form-top"><label class="label" for="offer">job offer</label><span class="chip"><i></i>stays in your browser</span></div>
+      <div class="field"><textarea id="offer" placeholder="Paste the text of the offer here…">Backend engineer (Python). You will design REST APIs with FastAPI on PostgreSQL, run asynchronous jobs with Celery and Redis, ship with Docker and CI/CD. pandas and PyTorch are a plus. Go or Rust would be appreciated.</textarea></div>
+      <div class="try"><span>or try:</span><button class="chip" type="button" aria-pressed="true">Backend Python</button><button class="chip" type="button" aria-pressed="false">SRE / Platform</button><button class="chip" type="button" aria-pressed="false">Data engineer</button></div>
+      <button class="btn btn-go" type="submit" id="check">Check the match <kbd>Ctrl ↵</kbd></button>
+      <p class="fine">No AI, no server, no tracking: a lexicon of 49 skills I can prove and 39 common technologies I can't yet, read from <a class="link" href="#">api/me.json</a>.</p>
+    </form>
+  </header>
+  <section class="sec" id="result" style="--ok-c:var(--ok)">
+    <div class="sec-head"><p class="eyebrow" data-reveal>requirements → evidence</p></div>
+    <div class="score" data-reveal>
+      <p class="n"><span data-count="10">10</span><small> of 12 covered</small></p>
+      <div><div class="meterbar" aria-hidden="true"><i class="fill" style="--f:8;--c:var(--ok);--i:0"></i><i class="fill" style="--f:2;--c:var(--warn);--i:2"></i><i class="fill" style="--f:2;--c:var(--no);--i:4"></i></div>
+        <p class="legend"><span><i style="--c:var(--ok)"></i>8 proven</span><span><i style="--c:var(--warn)"></i>2 explored</span><span><i style="--c:var(--no)"></i>2 not yet</span></p></div>
+    </div>
+    <div class="rows" data-stagger>
+      <div class="row" style="--c:var(--ok)" data-reveal><span class="req"><i></i>Python</span><span class="wire fill"></span><p><b>My main language:</b> CMDB services at OVHcloud, the ImpactCV API, the QEC decoder (3rd of 92).</p></div>
+      <div class="row" style="--c:var(--ok)" data-reveal><span class="req"><i></i>FastAPI</span><span class="wire fill"></span><p><b>ImpactCV:</b> the API of the career assistant.</p></div>
+      <div class="row" style="--c:var(--ok)" data-reveal><span class="req"><i></i>PostgreSQL</span><span class="wire fill"></span><p><b>ImpactCV</b> and the CMDB design at OVHcloud.</p></div>
+      <div class="row" style="--c:var(--ok)" data-reveal><span class="req"><i></i>Celery · Redis</span><span class="wire fill"></span><p><b>ImpactCV:</b> asynchronous jobs behind the API.</p></div>
+      <div class="row" style="--c:var(--ok)" data-reveal><span class="req"><i></i>Docker</span><span class="wire fill"></span><p><b>ImpactCV, Crash &amp; Learn, Time Manager.</b></p></div>
+      <div class="row" style="--c:var(--ok)" data-reveal><span class="req"><i></i>REST APIs · CI/CD</span><span class="wire fill"></span><p><b>ImpactCV, Time Manager,</b> continuous integration on Crash &amp; Learn.</p></div>
+      <div class="row" style="--c:var(--warn)" data-reveal><span class="req"><i></i>pandas</span><span class="wire fill"></span><p><b>Explored:</b> the data pipeline of the Élysée hackathon (3rd prize).</p></div>
+      <div class="row" style="--c:var(--warn)" data-reveal><span class="req"><i></i>PyTorch</span><span class="wire fill"></span><p><b>Explored:</b> the reinforcement-learning driver of Crash &amp; Learn.</p></div>
+      <div class="row no" style="--c:var(--no)" data-reveal><span class="req"><i></i>Go</span><span class="wire fill"></span><p>Not yet. The closest things I have: Python, Java.</p></div>
+      <div class="row no" style="--c:var(--no)" data-reveal><span class="req"><i></i>Rust</span><span class="wire fill"></span><p>Not yet. The closest things I have: C, Python.</p></div>
+    </div>
+    <div class="acts" data-reveal><a class="btn btn-go" href="cv.html#tailored" data-curtain="Your CV">Get a CV tailored to this offer <span class="arrow">→</span></a><a class="btn btn-line" href="#">Email me about this role</a><button class="btn btn-line" type="button">Copy a summary for your notes</button></div>
+  </section>
+  <section class="sec">
+    <div class="sec-head"><p class="eyebrow" data-reveal>how it works</p><h2 class="h2" data-reveal>No magic, <em>three steps</em></h2></div>
+    <div class="grid how" data-stagger>
+      <article class="card" data-reveal><h3 class="h3">One source of truth</h3><p>Every skill, job, project and award lives in one file, with links between them.</p></article>
+      <article class="card" data-reveal><h3 class="h3">Read the offer</h3><p>The text is normalised, then matched against aliases (k8s → Kubernetes), with word boundaries so “Go” or “C” don't fire on every sentence.</p></article>
+      <article class="card" data-reveal><h3 class="h3">Show the evidence, and the gaps</h3><p>Each requirement points to where I used it. What I haven't used yet is said plainly, with the closest thing I have.</p></article>
+    </div>
+  </section>
+</main>
+<script>
+/* mock of the sequence: scan the offer, then scroll to the result and replay its entrance */
+(function () {
+  var r = document.documentElement, res = document.getElementById('result');
+  document.getElementById('form').addEventListener('submit', function () {
+    r.classList.add('is-scanning');
+    setTimeout(function () {
+      r.classList.remove('is-scanning');
+      var els = [].slice.call(res.querySelectorAll('[data-reveal], .fill, [data-count]'));
+      els.forEach(function (el) { el.classList.remove('in'); });
+      res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(function () { els.forEach(function (el) { window.GoldenHour.seen(el); }); }, 450);
+    }, 900);
+  });
+  document.querySelectorAll('.try .chip').forEach(function (c) { c.addEventListener('click', function () { document.querySelectorAll('.try .chip').forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); }); }); });
+})();
+</script>

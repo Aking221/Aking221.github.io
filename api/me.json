@@ -95,6 +95,82 @@
       "fr": "Diplômé du MSc d'Epitech en septembre 2027. Je cherche un CDI d'ingénieur logiciel en IA."
     }
   },
+  "home": {
+    "proofs": [
+      {
+        "ref": "competitions.qec",
+        "value": {
+          "en": "3rd",
+          "fr": "3e"
+        },
+        "unit": {
+          "en": "/ 92",
+          "fr": "/ 92"
+        },
+        "label": {
+          "en": "quantum decoding hackathon",
+          "fr": "hackathon de décodage quantique"
+        }
+      },
+      {
+        "ref": "competitions.elysee",
+        "value": {
+          "en": "3rd",
+          "fr": "3e"
+        },
+        "unit": {
+          "en": "prize",
+          "fr": "prix"
+        },
+        "label": {
+          "en": "national hackathon, Élysée",
+          "fr": "hackathon national, Élysée"
+        }
+      },
+      {
+        "ref": "projects.crash",
+        "value": {
+          "en": "540",
+          "fr": "540"
+        },
+        "count": 540,
+        "unit": {
+          "en": "/ 540",
+          "fr": "/ 540"
+        },
+        "label": {
+          "en": "races finished, rain included",
+          "fr": "courses finies, pluie comprise"
+        }
+      }
+    ],
+    "ticker": [
+      {
+        "en": "Byte for byte",
+        "fr": "Octet pour octet"
+      },
+      {
+        "en": "3rd of 92",
+        "fr": "3e sur 92"
+      },
+      {
+        "en": "Dakar → Rennes",
+        "fr": "Dakar → Rennes"
+      },
+      {
+        "en": "540 / 540",
+        "fr": "540 / 540"
+      },
+      {
+        "en": "The rule before the result",
+        "fr": "La règle avant le résultat"
+      },
+      {
+        "en": "Open to work 09 / 2027",
+        "fr": "Dispo en CDI 09 / 2027"
+      }
+    ]
+  },
   "experience": [
     {
       "id": "ovh",
