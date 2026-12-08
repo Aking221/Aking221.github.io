@@ -1,7 +1,7 @@
 """Builds the Golden Hour pages (design kit v4) from tools/v4/pages and api/me.json.
 
-    python tools/v4/build.py            # preview: writes v4/, every page noindex, logic read from the site root
-    python tools/v4/build.py --root     # the switch: writes the pages at the site root
+    python tools/v4/build.py            # the site: writes the pages at the root
+    python tools/v4/build.py --preview  # a preview in v4/, every page noindex
 
 Page sources are the kit's _src files. Facts come from api/me.json through {{ ... }} expressions,
 evaluated here at build time; interface words are written in both languages with L('en', 'fr').
@@ -18,7 +18,7 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[2]
 HERE = SITE / 'tools' / 'v4'
-AT_ROOT = '--root' in sys.argv
+AT_ROOT = '--preview' not in sys.argv   # the site itself; --preview writes v4/ instead
 OUT = SITE if AT_ROOT else SITE / 'v4'
 ROOT = '' if AT_ROOT else '../'          # from a page to the site root
 me = json.loads((SITE / 'api' / 'me.json').read_text(encoding='utf-8'))
@@ -119,7 +119,7 @@ def fill(src):
 
 def href(page):
     """Where a link to a kit page goes today."""
-    if page == 'world': return ROOT + 'index.html' if 'world' not in PORTED else 'world.html'
+    if page == 'world': return 'world.html' if AT_ROOT or 'world' in PORTED else ROOT + 'index.html'   # at the root, world.html holds the 3D city until its kit interface is ported
     return page + '.html' if page in PORTED else ROOT + page + '.html'
 
 
@@ -198,6 +198,10 @@ def footer():
             + '<a class="link" href="%s" rel="noopener">GitHub</a><a class="link" href="%s" rel="noopener">LinkedIn</a><a class="link" href="mailto:%s">%s</a></div></footer>' % (esc(c['github']), esc(c['linkedin']), esc(c['email']), L('Email', 'E-mail')))
 
 
+DESC = ('From Dakar to Rennes. Software Engineer specialising in AI. Apprentice at OVHcloud, MSc student at Epitech Rennes. Open to a full-time role from September 2027.',
+        'Portfolio · OVHcloud · Epitech Rennes · from Dakar to Rennes')
+
+
 def cur(key, k): return ' aria-current="page"' if key == k else ''
 
 
@@ -211,6 +215,9 @@ def page(name):
     h = ['<!DOCTYPE html>', '<html lang="en" data-theme="%s" data-page="%s"%s>' % (theme, dp, lock + (' data-boot' if name == 'index' else '')), '<head>', '<meta charset="utf-8" />',
          '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />']
     if not AT_ROOT: h.append('<meta name="robots" content="noindex" />')
+    else:
+        h += ['<meta name="description" content="%s" />' % esc(DESC[0]), '<meta property="og:title" content="%s" />' % esc(title[0]),
+              '<meta property="og:description" content="%s" />' % esc(DESC[1]), '<meta property="og:image" content="https://aking221.github.io/og.jpg" />']
     h.append(FAVICON)
     h += ['<title>%s</title>' % esc(title[0]), '<script>window.__titles=%s</script>' % json.dumps({'en': title[0], 'fr': title[1]}, ensure_ascii=False), HEAD_JS, LANG_CSS,
           '<link rel="stylesheet" href="assets/system.css" />', '<link rel="stylesheet" href="assets/motion.css" />', '<link rel="stylesheet" href="assets/wow.css" />',

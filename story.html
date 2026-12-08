@@ -1,409 +1,198 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="en" data-theme="neon" data-page="read">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Abdou Aziz Daback Ba · Software Engineer, AI</title>
-  <meta name="description" content="From Dakar to Rennes. Software Engineer specialising in AI. Apprentice at OVHcloud, MSc student at Epitech Rennes. Open to a full-time role from September 2027." />
-  <meta property="og:title" content="Abdou Aziz Daback Ba · Software Engineer, AI" />
-  <meta property="og:description" content="A portfolio told in particles · OVHcloud · Epitech Rennes · from Dakar to Rennes" />
-  <meta property="og:image" content="https://aking221.github.io/og.jpg" />
-  <meta name="theme-color" content="#0b0b0d" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2305060b'/><path d='M50 14 84 34v32L50 86 16 66V34z' fill='none' stroke='%2322e1ff' stroke-width='7'/><circle cx='50' cy='50' r='9' fill='%23b6ff3b'/></svg>" />
-  <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin />
-  <script>
-    (function () {
-      var d = document.documentElement, l = localStorage.getItem('lang');
-      if (!l) l = (navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en';
-      d.dataset.lang = l; d.lang = l;
-    })();
-  </script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Abdou Aziz Daback Ba", "givenName": "Abdou Aziz Daback", "familyName": "Ba", "jobTitle": "Software Engineer · AI", "url": "https://aking221.github.io/", "email": "mailto:abdou-aziz-daback.ba@epitech.eu", "image": "https://aking221.github.io/og.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Rennes", "addressCountry": "FR"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Epitech Rennes"}, {"@type": "CollegeOrUniversity", "name": "École Supérieure Polytechnique · Dakar"}], "worksFor": {"@type": "Organization", "name": "OVHcloud"}, "knowsLanguage": ["fr", "en"], "knowsAbout": ["Python", "PostgreSQL", "Temporal", "Docker", "Kubernetes", "FastAPI", "Git", "Linux", "Celery", "Redis", "CDS", "GitHub Actions", "vSphere", "Nest.js", "Node.js", "Next.js", "TypeScript", "JavaScript", "React", "Flutter", "MySQL", "MongoDB", "Nginx", "WebRTC", "Bash", "REST APIs", "CI/CD", "Data modelling", "Data pipelines", "Architecture docs (ADR)", "Cloud", "LLM engineering", "GDPR"], "award": ["3rd prize · national hackathon, Élysée", "3rd of 92 · quantum decoding hackathon"], "sameAs": ["https://linkedin.com/in/abdou-aziz-dabackba", "https://github.com/Aking221"]}</script>
-  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
-  <link rel="stylesheet" href="story.css" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="From Dakar to Rennes. Software Engineer specialising in AI. Apprentice at OVHcloud, MSc student at Epitech Rennes. Open to a full-time role from September 2027." />
+<meta property="og:title" content="Read · Abdou Aziz Daback Ba" />
+<meta property="og:description" content="Portfolio · OVHcloud · Epitech Rennes · from Dakar to Rennes" />
+<meta property="og:image" content="https://aking221.github.io/og.jpg" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2305060b'/><path d='M50 14 84 34v32L50 86 16 66V34z' fill='none' stroke='%2322e1ff' stroke-width='7'/><circle cx='50' cy='50' r='9' fill='%23b6ff3b'/></svg>" />
+<title>Read · Abdou Aziz Daback Ba</title>
+<script>window.__titles={"en": "Read · Abdou Aziz Daback Ba", "fr": "Lire · Abdou Aziz Daback Ba"}</script>
+<script>(function(r){r.classList.add('js');try{var l=localStorage.getItem('lang');if(!l)l=(navigator.language||'en').toLowerCase().indexOf('fr')===0?'fr':'en';r.lang=l;r.setAttribute('data-lang',l);var t=localStorage.getItem('theme');if(t&&!r.hasAttribute('data-theme-lock'))r.setAttribute('data-theme',t);var f=sessionStorage.getItem('fx');if(f){r.classList.add('arriving');r.setAttribute('data-fx',f.split('|')[0])}else if(r.hasAttribute('data-boot')&&!sessionStorage.getItem('booted'))r.classList.add('boot')}catch(e){}})(document.documentElement)</script>
+<style>[data-lang="en"] [lang="fr"], [data-lang="fr"] [lang="en"] { display: none !important; } main { overflow-x: clip; }</style>
+<link rel="stylesheet" href="assets/system.css" />
+<link rel="stylesheet" href="assets/motion.css" />
+<link rel="stylesheet" href="assets/wow.css" />
+<style>
+/* READ · the same story as the city, as a page. One long evening walk along the Corniche:
+   a rail on the left shows where you are, each chapter enters with its own gesture. */
+.brand .short { display: none; }
+.sky { --sun-x: 78%; --sun-w: 40vw; --sun-b: -22vw; }
+.hero { min-height: calc(100svh - 68px); display: grid; align-content: center; gap: 22px; padding-block: 24px 60px; }
+.hero .display { font-size: clamp(54px, 10.5vw, 168px); }
+.hero .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 6px; }
+.scrollcue { display: inline-flex; align-items: center; gap: 12px; margin-top: 18px; font: var(--fs-label) var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+.scrollcue i { width: 1px; height: 44px; background: linear-gradient(var(--acc), transparent); transform-origin: 50% 0; } html.js .scrollcue i { animation: cue 2s var(--ease-in-out) infinite; } @keyframes cue { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+/* layout with the chapter rail */
+.book { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); }
+.rail { position: sticky; top: 96px; align-self: start; padding: 6px 0 6px 18px; border-left: 1px solid var(--line); font: 12.5px var(--mono); }
+.rail a { position: relative; display: block; padding: 7px 0; color: var(--faint); text-decoration: none; letter-spacing: .04em; transition: color .3s, translate .4s var(--ease-out); }
+.rail a::before { content: ""; position: absolute; left: -23px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--faint); transition: background .3s, border-color .3s, scale .4s var(--ease-spring); }
+.rail a:hover { color: var(--text); }
+.rail a.is-here { color: var(--text); font-weight: 700; translate: 4px 0; }
+.rail a.is-here::before { background: var(--acc); border-color: var(--acc); scale: 1.35; box-shadow: 0 0 0 5px color-mix(in srgb, var(--acc) 22%, transparent); }
+.sec { padding: clamp(48px, 8vw, 110px) 0; border-top: 1px solid var(--line); }
+.sec:first-child { border-top: 0; padding-top: 10px; }
+/* 01 who I am */
+.quote { font-size: clamp(30px, 4.6vw, 66px); font-weight: 800; font-style: italic; letter-spacing: -.045em; line-height: 1; text-wrap: balance; }
+.quote em { color: var(--acc); }
+.about { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); margin-top: 28px; align-items: start; }
+.facts { border-top: 1px solid var(--line); } .facts li { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15px; } .facts li span:first-child { font: var(--fs-label) var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); padding-top: 3px; } .facts li span:last-child { text-align: right; font-weight: 600; }
+.sec .tiles { --cols: 4; margin-top: 28px; }
+/* 02 the road: a line that draws itself as you walk, stops on both sides */
+.road { position: relative; display: grid; gap: 18px; padding-left: 34px; }
+.road::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 3px; border-radius: 2px; background: var(--sunset); opacity: .9; }
+.stop { position: relative; }
+.stop::before { content: ""; position: absolute; left: -34px; top: 22px; width: 17px; height: 17px; border-radius: 50%; background: var(--bg); border: 3px solid var(--acc); }
+.stop .card { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 20px; }
+.stop .card > * + * { margin-top: 0; }
+.stop .yr { grid-row: span 3; font-size: 34px; font-weight: 800; font-style: italic; letter-spacing: -.05em; line-height: 1; color: var(--acc); }
+.stop.next .card { border-style: dashed; }
+/* 03 decisions, written like ADRs */
+.adr { display: grid; gap: 12px; }
+.adr .card { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 26px; }
+.adr .card > * + * { margin-top: 0; }
+.adr .id { font: 700 var(--fs-label) var(--mono); letter-spacing: .1em; color: var(--faint); } .adr .id b { display: inline-block; margin-top: 8px; padding: 2px 9px; border-radius: 6px; background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }
+.adr dl { margin: 10px 0 0; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 6px 14px; font-size: 15.5px; } .adr dt { font: var(--fs-label) var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); padding-top: 3px; } .adr dd { margin: 0; color: var(--muted); }
+/* 04 the question in very large type */
+.big-q { font-size: clamp(34px, 6vw, 92px); font-weight: 800; letter-spacing: -.055em; line-height: .95; text-wrap: balance; }
+.steps { --cols: 4; margin-top: 32px; counter-reset: s; } .steps li { counter-increment: s; padding-top: 14px; border-top: 2px solid var(--line); font-weight: 800; letter-spacing: -.02em; font-size: 19px; } .steps li::before { content: "0" counter(s); display: block; margin-bottom: 6px; font: 700 var(--fs-label) var(--mono); color: var(--acc); letter-spacing: .1em; }
+/* 05 projects */
+.proj .card { display: flex; flex-direction: column; min-height: 230px; } .proj .chips { margin-top: auto; padding-top: 14px; } .proj .chip { min-height: 26px; padding: 0 9px; font-size: 12px; }
+.proj .card.wide { grid-column: span 2; }
+/* 06 podiums */
+.podium { --cols: 2; } .podium .card .rank { color: var(--acc); } .podium .rank { font-size: clamp(64px, 9vw, 132px); font-weight: 800; font-style: italic; letter-spacing: -.06em; line-height: .85; } .podium .rank small { font-size: .3em; font-style: normal; letter-spacing: -.02em; color: var(--muted); margin-left: .25em; }
+/* 07 discipline */
+.loop { --cols: 3; } .loop b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.03em; }
+/* 08 contact: the sun comes up behind the last question */
+.contact { position: relative; overflow: hidden; margin: 0 calc(var(--pad) * -1); padding: clamp(60px, 10vw, 140px) var(--pad); border-top: 1px solid var(--line); text-align: center; }
+.contact .h2 { max-width: 15em; margin: 14px auto 26px; } .contact .cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+@media (max-width: 1000px) { .book { grid-template-columns: 1fr; } .rail { display: none; } .about { grid-template-columns: 1fr; } .sec .tiles { --cols: 2; } .tiles li:nth-child(3) { border-left: 0; } .tiles li:nth-child(n+3) { border-top: 1px solid var(--line); } .adr .card, .stop .card { grid-template-columns: 1fr; } .proj .card.wide { grid-column: auto; } }
+@media (max-width: 560px) { .brand .full { display: none; } .brand .short { display: inline; } .adr dl { grid-template-columns: 1fr; gap: 2px; } .adr dd { margin-bottom: 8px; } .hero .cta .btn { flex: 1 1 100%; } .tiles li:nth-child(n) { border-left: 0; } .steps, .loop, .podium { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3.5 4M16 6h3a3 3 0 0 1-3.5 4"/><path d="M12 13v4M8.5 21h7M10 17h4v4h-4z"/></g></symbol>
-      <symbol id="i-medal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l4 7M17 3l-4 7"/><circle cx="12" cy="15.5" r="5.5"/><path d="M11 13.5l1.5-1v6"/></g></symbol>
-      <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/></g></symbol>
-      <symbol id="i-ball" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l3.8 2.8-1.4 4.4H9.6L8.2 10.3z"/><path d="M12 3v4.5M20.6 9.6l-4.8.7M3.4 9.6l4.8.7M7 19.5l2.6-4.8M17 19.5l-2.6-4.8"/></g></symbol>
-      <symbol id="i-dumbbell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></g></symbol>
-      <symbol id="i-run" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4.5" r="2"/><path d="M5 11l3-3 4.5.5 2.5 3.5 3.5 1"/><path d="M12.5 8.5L10 14l4 3v4M10 14l-2.5 3.5H4"/></g></symbol>
-      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
-      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></symbol>
-      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M2 12h4l2-5 4 11 3-8 2 2h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    </defs>
-  </svg>
-  <a class="skip" href="#me"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
-  <canvas id="scene" aria-hidden="true"></canvas>
-  <div class="veil" aria-hidden="true"></div>
-
-  <header class="top">
-    <a class="brand" href="#top" aria-label="Back to top"><b>Abdou Aziz Daback Ba</b><small class="mono"><span lang="en">software engineer · AI</span><span lang="fr">ingénieur logiciel · IA</span></small></a>
-    <div class="top-r" id="top-menu">
-      <span class="avail mono"><i></i><span lang="en">open to work · 09/2027</span><span lang="fr">dispo en CDI · 09/2027</span></span>
-      <div class="modes mono" role="group" aria-label="View">
-        <a href="index.html" class="mode-link" data-mode="world"><span lang="en">3D<span class="m-hide"> world</span></span><span lang="fr"><span class="m-hide">monde </span>3D</span></a>
-        <span class="mode-on"><span lang="en">read</span><span lang="fr">lecture</span></span>
-        <a href="match.html" class="mode-link">match</a>
-        <a href="replay.html" class="mode-link"><span lang="en">replay</span><span lang="fr">rejouer</span></a>
-      </div>
-      <button class="tbtn mono" type="button" data-cmdk aria-label="Search (Ctrl K)">⌘K<span class="ml"><span lang="en">Search</span><span lang="fr">Rechercher</span></span></button>
-      <button class="tbtn mono" id="lang-toggle" type="button" aria-label="Switch language"><span lang="en">FR</span><span lang="fr">EN</span><span class="ml"><span lang="en">Français</span><span lang="fr">English</span></span></button>
-    </div>
-    <button class="tbtn burger" type="button" data-menu aria-controls="top-menu" aria-expanded="false" aria-label="Menu"><span class="bg-ic" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+<div class="fx" aria-hidden="true"><div class="fx-bands"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fx-dots"></div><div class="fx-scan"></div><div class="fx-sheet"></div><div class="fx-iris"></div><div class="fx-route"></div><div class="fx-rain"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fx-shutter"></div><b class="fx-label"></b></div>
+<div class="progress" aria-hidden="true"></div>
+<div class="sky" aria-hidden="true"><div class="sun"></div></div>
+<div class="grain" aria-hidden="true"></div>
+<header class="bar">
+  <a class="brand" href="index.html" data-curtain="The city" data-fr-data-curtain="La ville" data-fx="iris"><svg viewBox="0 0 100 100" width="30" height="30" aria-hidden="true"><path d="M50 10 87 31v38L50 90 13 69V31z" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="50" cy="50" r="10" fill="#ff9a3d"/></svg><span><b><span class="full">Abdou Aziz Daback Ba</span><span class="short">A. A. Daback Ba</span></b><small><span lang="en">software engineer · AI</span><span lang="fr">ingénieur logiciel · IA</span></small></span></a>
+  <nav class="nav" aria-label="Site"><a href="index.html" data-curtain="The city" data-fr-data-curtain="La ville" data-fx="iris"><span lang="en">3D story</span><span lang="fr">Histoire 3D</span></a><a href="story.html" data-curtain="Read" data-fr-data-curtain="Lire" aria-current="page" data-fx="bands"><span lang="en">Read</span><span lang="fr">Lire</span></a><a href="match.html" data-curtain="Match" data-fr-data-curtain="Match" data-fx="scan"><span lang="en">Test your job offer</span><span lang="fr">Tester votre offre</span></a><a href="replay.html" data-curtain="Replay" data-fr-data-curtain="Décodeur" data-fx="dots"><span lang="en">Run my decoder</span><span lang="fr">Lancer mon décodeur</span></a></nav>
+  <a class="pill cv" href="cv.html" data-curtain="CV" data-fx="sheet">CV</a>
+  <button class="pill icon" type="button" data-theme-toggle aria-label="Switch between night and day theme" data-fr-aria-label="Passer du thème nuit au thème jour"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
+  <button class="pill" type="button" data-lang-toggle aria-label="Passer en français" data-fr-aria-label="Switch to English"><span lang="en">FR</span><span lang="fr">EN</span></button>
+</header>
+<main id="main">
+  <header class="hero wrap" data-exit>
+    <p class="eyebrow rise" style="--d:0"><span lang="en">Software Engineer · AI</span><span lang="fr">Ingénieur logiciel · spécialité IA</span></p>
+    <h1 class="display"><span class="l rise" style="--d:1">Abdou Aziz</span><span class="l rise" style="--d:2"><span class="stripe-glow"><span class="stripe">Daback Ba</span></span></span></h1>
+    <p class="lede rise" style="--d:4"><b><span lang="en">If I can&#x27;t replay it, I don&#x27;t trust it.</span><span lang="fr">Je ne crois que ce que je peux rejouer.</span></b> <span lang="en">From Dakar to OVHcloud, I build systems that give the same answer every time, and I prove it before I claim it.</span><span lang="fr">De Dakar à OVHcloud, je construis des systèmes qui donnent la même réponse à chaque fois, et je le prouve avant de l&#x27;affirmer.</span></p>
+    <div class="cta rise" style="--d:5"><a class="btn btn-go" href="match.html" data-curtain="Match" data-fx="scan"><span lang="en">Hiring? Test your job offer</span><span lang="fr">Vous recrutez ? Testez votre offre</span> <span class="arrow">→</span></a><a class="btn btn-line" href="cv.html" data-curtain="CV" data-fx="sheet"><span lang="en">CV, one page</span><span lang="fr">CV, une page</span></a><a class="link" href="index.html" data-curtain="The city" data-fr-data-curtain="La ville" data-fx="iris"><span lang="en">or watch it in 3D</span><span lang="fr">ou regardez-le en 3D</span> <span class="arrow">→</span></a></div>
+    <p class="scrollcue rise" style="--d:7"><i></i><span lang="en">eight chapters · six minutes</span><span lang="fr">huit chapitres · six minutes</span></p>
   </header>
-
-  <nav class="rail mono" aria-label="Chapters">
-      <a href="#me" data-for="me"><i></i><span lang="en">About</span><span lang="fr">Qui je suis</span></a>
-      <a href="#journey" data-for="journey"><i></i><span lang="en">Dakar → Rennes</span><span lang="fr">Dakar → Rennes</span></a>
-      <a href="#decisions" data-for="decisions"><i></i><span lang="en">Decisions</span><span lang="fr">Décisions</span></a>
-      <a href="#ovh" data-for="ovh"><i></i><span lang="en">OVHcloud</span><span lang="fr">OVHcloud</span></a>
-      <a href="#quests" data-for="quests"><i></i><span lang="en">Projects</span><span lang="fr">Projets</span></a>
-      <a href="#arena" data-for="arena"><i></i><span lang="en">Hackathons</span><span lang="fr">Hackathons</span></a>
-      <a href="#offduty" data-for="offduty"><i></i><span lang="en">Discipline</span><span lang="fr">Discipline</span></a>
-      <a href="#contact" data-for="contact"><i></i><span lang="en">Contact</span><span lang="fr">Contact</span></a>
-  </nav>
-
-  <main id="top">
-    <section class="hero" data-shape="portrait">
-      <p class="eyebrow mono"><span lang="en">Software Engineer · AI</span><span lang="fr">Ingénieur logiciel · spécialité IA</span></p>
-      <h1>Abdou Aziz<br /><span class="acc">Daback Ba</span></h1>
-      <p class="hero-line"><span lang="en"><b>If I can't replay it, I don't trust it.</b> From Dakar to OVHcloud, I build systems that give the same answer every time, and I prove it before I claim it.</span><span lang="fr"><b>Je ne crois que ce que je peux rejouer.</b> De Dakar à OVHcloud, je construis des systèmes qui donnent la même réponse à chaque fois, et je le prouve avant de le dire.</span></p>
-      <div class="hero-meta mono">
-        <span>OVHcloud · Exchange</span><span>Epitech Rennes · MSc '27</span><span><span lang="en">2 hackathon podiums</span><span lang="fr">2 podiums en hackathon</span></span>
-      </div>
-      <div class="hero-cta">
-        <a class="btn primary" href="match.html"><span lang="en">Hiring? Test your job offer</span><span lang="fr">Recruteur ? Testez votre offre</span> →</a>
-        <a class="btn" href="cv.html"><span lang="en">CV (PDF)</span><span lang="fr">CV (PDF)</span></a>
-      </div>
-      <a class="scroll-cue mono" href="#me"><span lang="en">or scroll to read the story</span><span lang="fr">ou faites défiler pour lire l'histoire</span> <i></i></a>
-    </section>
-
-    <section class="chap" data-shape="portrait" id="me" style="--c:#4f8fd8">
-      <p class="kicker mono">01 · <span lang="en">who I am</span><span lang="fr">qui je suis</span></p>
-      <div class="me-top">
-        <div>
-          <h2>Abdou Aziz Daback Ba</h2>
-          <p class="mono role"><span class="c">▸</span> <span id="typed" data-en="Software Engineer|AI specialty|building a CMDB @ OVHcloud|from Dakar to Rennes|gym · running · football" data-fr="Ingénieur logiciel|spécialité IA|je construis une CMDB chez OVHcloud|de Dakar à Rennes|muscu · course · foot">Software Engineer</span><span class="caret">▍</span></p>
+  <div class="ticker" aria-hidden="true"><div class="track"><span><span lang="en">Who I am</span><span lang="fr">Qui je suis</span></span><span><span lang="en">Dakar → Rennes</span><span lang="fr">Dakar → Rennes</span></span><span><span lang="en">Decisions</span><span lang="fr">Décisions</span></span><span><span lang="en">OVHcloud</span><span lang="fr">OVHcloud</span></span><span><span lang="en">Projects</span><span lang="fr">Projets</span></span><span><span lang="en">Hackathons</span><span lang="fr">Hackathons</span></span><span><span lang="en">Discipline</span><span lang="fr">Discipline</span></span><span><span lang="en">Contact</span><span lang="fr">Contact</span></span><span><span lang="en">Who I am</span><span lang="fr">Qui je suis</span></span><span><span lang="en">Dakar → Rennes</span><span lang="fr">Dakar → Rennes</span></span><span><span lang="en">Decisions</span><span lang="fr">Décisions</span></span><span><span lang="en">OVHcloud</span><span lang="fr">OVHcloud</span></span><span><span lang="en">Projects</span><span lang="fr">Projets</span></span><span><span lang="en">Hackathons</span><span lang="fr">Hackathons</span></span><span><span lang="en">Discipline</span><span lang="fr">Discipline</span></span><span><span lang="en">Contact</span><span lang="fr">Contact</span></span></div></div>
+  <div class="wrap book" style="margin-top:clamp(40px,6vw,80px)">
+    <nav class="rail" aria-label="Chapters" data-fr-aria-label="Chapitres"><a href="#me" class="is-here">01 <span lang="en">Who I am</span><span lang="fr">Qui je suis</span></a><a href="#journey">02 <span lang="en">Dakar → Rennes</span><span lang="fr">Dakar → Rennes</span></a><a href="#decisions">03 <span lang="en">Decisions</span><span lang="fr">Décisions</span></a><a href="#ovh">04 <span lang="en">OVHcloud</span><span lang="fr">OVHcloud</span></a><a href="#projects">05 <span lang="en">Projects</span><span lang="fr">Projets</span></a><a href="#arena">06 <span lang="en">Hackathons</span><span lang="fr">Hackathons</span></a><a href="#offduty">07 <span lang="en">Discipline</span><span lang="fr">Discipline</span></a><a href="#contact">08 <span lang="en">Contact</span><span lang="fr">Contact</span></a></nav>
+    <div>
+      <section class="sec" id="me" data-tone="1">
+        <div class="sec-head"><p class="eyebrow" data-reveal>01 · <span lang="en">who I am</span><span lang="fr">qui je suis</span></p><h2 class="quote" data-read><span lang="en">“If I can&#x27;t replay it, <em>I don&#x27;t trust it</em>”</span><span lang="fr">« Je ne crois que <em>ce que je peux rejouer</em> »</span></h2></div>
+        <div class="about">
+          <p class="prose" data-reveal><span lang="en">If I can&#x27;t replay it, I don&#x27;t trust it: a quantum decoder that gives the same answer byte for byte on 5 or 48 threads, self-driving agents judged by a rule written before the races, a CMDB chosen on a benchmark. I started coding in Dakar; today I build infrastructure at OVHcloud while finishing my MSc at Epitech Rennes.</span><span lang="fr">Je ne crois que ce que je peux rejouer : un décodeur quantique qui rend la même réponse octet pour octet sur 5 ou 48 threads, des pilotes autonomes jugés par une règle écrite avant les courses, une CMDB choisie sur un benchmark. J&#x27;ai commencé à coder à Dakar ; aujourd&#x27;hui je construis de l&#x27;infrastructure chez OVHcloud en finissant mon MSc à Epitech Rennes.</span></p>
+          <ul class="facts" data-reveal="right"><li><span><span lang="en">role</span><span lang="fr">rôle</span></span><span><span lang="en">Software Engineer · AI</span><span lang="fr">Ingénieur logiciel · spécialité IA</span></span></li><li><span><span lang="en">team</span><span lang="fr">équipe</span></span><span>OVHcloud · Exchange</span></li><li><span><span lang="en">school</span><span lang="fr">école</span></span><span>Epitech Rennes · MSc &#x27;27</span></li><li><span><span lang="en">languages</span><span lang="fr">langues</span></span><span><span lang="en">French native · English fluent</span><span lang="fr">Français natif · Anglais courant</span></span></li></ul>
         </div>
-      </div>
-      <p class="thesis"><span lang="en">“If I can't replay it, I don't trust it.”</span><span lang="fr">« Je ne crois que ce que je peux rejouer. »</span></p>
-      <p class="lead"><span lang="en">A quantum decoder that gives the same answer, byte for byte, on 5 or 48 threads. Self-driving agents judged by a rule written before the races. A CMDB chosen on a benchmark, not a hunch. I started coding in Dakar; today I build infrastructure at <b>OVHcloud</b> while finishing my MSc at <b>Epitech Rennes</b>.</span><span lang="fr">Un décodeur quantique qui rend la même réponse, octet pour octet, sur 5 ou 48 threads. Des pilotes autonomes jugés par une règle écrite avant les courses. Une CMDB choisie sur un benchmark plutôt que sur une intuition. J'ai commencé à coder à Dakar ; aujourd'hui je construis de l'infrastructure chez <b>OVHcloud</b> en finissant mon MSc à <b>Epitech Rennes</b>.</span></p>
-      <div class="stats">
-        <div><b><svg class="ic" aria-hidden="true"><use href="#i-medal"/></svg> <span data-count="3">3</span><small><span lang="en">rd</span><span lang="fr">e</span></small>/92</b><span lang="en">quantum decoder hackathon</span><span lang="fr">hackathon de décodage quantique</span></div>
-        <div><b><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <span data-count="3">3</span><small><span lang="en">rd prize</span><span lang="fr">e prix</span></small></b><span lang="en">national hackathon, Élysée</span><span lang="fr">hackathon national, Élysée</span></div>
-        <div><b>≈<span data-count="4000">4000</span> km</b><span lang="en">from Dakar to Rennes</span><span lang="fr">de Dakar à Rennes</span></div>
-        <div><b><span data-count="540">540</span><small>/540</small></b><span lang="en">races finished, rain included (final test)</span><span lang="fr">courses finies, pluie comprise (épreuve finale)</span></div>
-      </div>
-      <dl class="sheet mono">
-        <div><dt><span lang="en">role</span><span lang="fr">rôle</span></dt><dd><span lang="en">Software Eng. · AI</span><span lang="fr">Ing. logiciel · IA</span></dd></div>
-        <div><dt><span lang="en">team</span><span lang="fr">équipe</span></dt><dd>OVHcloud · Exchange</dd></div>
-        <div><dt><span lang="en">school</span><span lang="fr">école</span></dt><dd>Epitech Rennes · MSc '27</dd></div>
-        <div><dt><span lang="en">languages</span><span lang="fr">langues</span></dt><dd><span lang="en">French native · English fluent</span><span lang="fr">français natif · anglais courant</span></dd></div>
-        <div><dt>status</dt><dd class="ok"><span lang="en">looking for a team · 09/2027</span><span lang="fr">cherche une équipe · 09/2027</span></dd></div>
-      </dl>
-      <h3 class="sub-h mono"><span lang="en">stack</span><span lang="fr">stack</span></h3>
-      <div class="tiers" id="stack">
-        <div class="tier"><span class="t-badge mono"><span lang="en">daily</span><span lang="fr">quotidien</span></span><ul class="chips"><li>Python</li><li>PostgreSQL</li><li>Temporal</li><li>Docker</li><li>Kubernetes</li><li>FastAPI</li><li>Git</li><li>Linux</li></ul></div>
-        <div class="tier"><span class="t-badge mono"><span lang="en">solid</span><span lang="fr">solide</span></span><ul class="chips"><li>Celery</li><li>Redis</li><li>CDS</li><li>GitHub Actions</li><li>vSphere</li><li>Nest.js</li><li>Next.js</li><li>TypeScript</li><li>React</li><li>Flutter</li><li>MySQL</li><li>MongoDB</li><li>Nginx</li><li>WebRTC</li></ul></div>
-        <div class="tier"><span class="t-badge mono"><span lang="en">explored</span><span lang="fr">exploré</span></span><ul class="chips"><li>Ollama</li><li>LoRA</li><li>PyTorch</li><li>ONNX</li><li>scikit-learn</li><li>XGBoost</li><li>pandas</li><li>NumPy</li><li>Numba</li><li>Java</li><li>Spring Boot</li><li>PHP</li></ul></div>
-      </div>
-      <h3 class="sub-h mono"><span lang="en">how I work</span><span lang="fr">ma façon de travailler</span></h3>
-      <ul class="traits">
-        <li><b><span lang="en">Autonomy</span><span lang="fr">Autonomie</span></b><span lang="en">searches before asking</span><span lang="fr">cherche avant de demander</span></li>
-        <li><b>Docs</b><span lang="en">writes it down, every time</span><span lang="fr">documente, à chaque fois</span></li>
-        <li><b><span lang="en">Fast learner</span><span lang="fr">Apprend vite</span></b><span lang="en">curious by default</span><span lang="fr">curieux par défaut</span></li>
-        <li><b><span lang="en">Bilingual</span><span lang="fr">Bilingue</span></b><span lang="en">at ease presenting in French and English</span><span lang="fr">à l'aise à l'oral en français et en anglais</span></li>
-      </ul>
-    </section>
-
-    <section class="chap" data-shape="globe" id="journey" style="--c:#d9734e">
-      <p class="kicker mono">02 · <span lang="en">the path · ≈ 4,000 km north</span><span lang="fr">le parcours · ≈ 4 000 km au nord</span></p>
-      <h2><span lang="en">From Dakar to Rennes</span><span lang="fr">De Dakar à Rennes</span></h2>
-      <ol class="timeline">
-        <li class="now"><span class="mono when">09 · 2027</span><div><h3><span lang="en">Next chapter</span><span lang="fr">Prochain chapitre</span></h3><p lang="en">MSc in hand, looking for a full-time software engineering role in AI.</p><p lang="fr">MSc en poche, je cherche un CDI d'ingénieur logiciel en IA.</p></div></li>
-        <li><span class="mono when">Nov. 2026</span><div><h3><span lang="en">3rd of 92 · QEC hackathon</span><span lang="fr">3e sur 92 · hackathon QEC</span></h3></div></li>
-        <li><span class="mono when">2026 — 27</span><div><h3>OVHcloud · Software Engineer</h3><p lang="en">Apprenticeship in the Exchange team: the CMDB.</p><p lang="fr">Alternance dans l'équipe Exchange : la CMDB.</p></div></li>
-        <li><span class="mono when"><span lang="en">Dec. 2025</span><span lang="fr">Déc. 2025</span></span><div><h3><span lang="en">3rd prize · national hackathon, Élysée</span><span lang="fr">3e prix · hackathon national, Élysée</span></h3></div></li>
-        <li><span class="mono when">2025</span><div><h3>Etayage · <span lang="en">Full-stack Developer</span><span lang="fr">Développeur fullstack</span></h3><p lang="en">Nest.js and Flutter apps, API integration, Bash automation, Docker.</p><p lang="fr">Applis Nest.js et Flutter, intégration d'API, automatisation Bash, Docker.</p></div></li>
-        <li class="big"><span class="mono when">2024 · Rennes</span><div><h3><span lang="en">New city, new start</span><span lang="fr">Nouvelle ville, nouveau départ</span></h3><p lang="en">Moved to France for the MSc at Epitech Rennes, in work-study: 9 weeks in company, 1 week at school.</p><p lang="fr">Arrivée en France pour le MSc d'Epitech Rennes, en alternance : 9 semaines en entreprise, 1 semaine à l'école.</p></div></li>
-        <li><span class="mono when">2024</span><div><h3>CSE · <span lang="en">internship</span><span lang="fr">stage</span></h3><p lang="en">A full-stack web app to manage topography equipment.</p><p lang="fr">Une application web fullstack de gestion du matériel topographique.</p></div></li>
-        <li><span class="mono when">2023</span><div><h3>KTY Consulting · <span lang="en">internship</span><span lang="fr">stage</span></h3><p lang="en">A billing database to maintain and improve, data work to automate.</p><p lang="fr">Une base de facturation à maintenir et améliorer, des traitements de données à automatiser.</p></div></li>
-        <li class="big"><span class="mono when">2022 — 24 · Dakar</span><div><h3><span lang="en">Where it started</span><span lang="fr">Là où tout commence</span></h3><p lang="en">DST in Computer Science at the École Supérieure Polytechnique. First real code, first real projects.</p><p lang="fr">DST Informatique à l'École Supérieure Polytechnique. Premier vrai code, premiers vrais projets.</p></div></li>
-      </ol>
-    </section>
-
-    <section class="chap" id="decisions" data-shape="fork">
-      <p class="kicker mono">03 · <span lang="en">decision records</span><span lang="fr">journal de décisions</span></p>
-      <h2><span lang="en">Three forks in the road, written down like ADRs</span><span lang="fr">Trois bifurcations, écrites comme des ADR</span></h2>
-      <p class="lead"><span lang="en">At OVHcloud I write architecture decisions down so someone else can pick them up. I do the same with my own: context, decision, consequences.</span><span lang="fr">Chez OVHcloud, j'écris les décisions d'architecture pour qu'un autre puisse les reprendre. Je fais pareil avec les miennes : contexte, décision, conséquences.</span></p>
-      <div class="adrs">
-        <article class="adr">
-          <header><span class="mono adr-id">ADR-001 · 2024</span><span class="mono adr-st"><span lang="en">accepted</span><span lang="fr">acceptée</span></span></header>
-          <h3><span lang="en">Leave Dakar for Rennes, in work-study</span><span lang="fr">Quitter Dakar pour Rennes, en alternance</span></h3>
-          <dl>
-            <dt class="mono"><span lang="en">context</span><span lang="fr">contexte</span></dt><dd><span lang="en">Two years of DST in Computer Science at ESP Dakar, two internships (KTY Consulting, CSE).</span><span lang="fr">Deux ans de DST Informatique à l&#x27;ESP de Dakar, deux stages (KTY Consulting, CSE).</span></dd>
-            <dt class="mono"><span lang="en">decision</span><span lang="fr">décision</span></dt><dd><span lang="en">Join Epitech Rennes&#x27; MSc, in work-study: 9 weeks in company, 1 week at school.</span><span lang="fr">Rejoindre le MSc d&#x27;Epitech Rennes, en alternance : 9 semaines en entreprise, 1 semaine à l&#x27;école.</span></dd>
-            <dt class="mono"><span lang="en">consequences</span><span lang="fr">conséquences</span></dt><dd><span lang="en">About 4,000 km from home. Learning in companies as much as at school: Etayage, then OVHcloud.</span><span lang="fr">Environ 4 000 km de la maison. Apprendre en entreprise autant qu&#x27;à l&#x27;école : Etayage, puis OVHcloud.</span></dd>
-          </dl>
-        </article>
-        <article class="adr">
-          <header><span class="mono adr-id">ADR-002 · 2026</span><span class="mono adr-st"><span lang="en">accepted</span><span lang="fr">acceptée</span></span></header>
-          <h3><span lang="en">Specialise in AI</span><span lang="fr">Me spécialiser en IA</span></h3>
-          <dl>
-            <dt class="mono"><span lang="en">context</span><span lang="fr">contexte</span></dt><dd><span lang="en">Full-stack work at Etayage and web apps at Epitech; my best results came from models: reinforcement learning in Crash &amp; Learn, an XGBoost model built as a team at the Élysée hackathon, LLMs in ImpactCV.</span><span lang="fr">Du fullstack chez Etayage et des applis web à Epitech ; mes meilleurs résultats sont venus des modèles : l&#x27;apprentissage par renforcement dans Crash &amp; Learn, un modèle XGBoost construit en équipe au hackathon de l&#x27;Élysée, des LLM dans ImpactCV.</span></dd>
-            <dt class="mono"><span lang="en">decision</span><span lang="fr">décision</span></dt><dd><span lang="en">Go deep on the layers underneath: data, services, infrastructure.</span><span lang="fr">Aller en profondeur dans les couches du dessous : données, services, infrastructure.</span></dd>
-            <dt class="mono"><span lang="en">consequences</span><span lang="fr">conséquences</span></dt><dd><span lang="en">Models I can defend with numbers: 3rd prize as a team at the Élysée hackathon, 540/540 races in the final test, decision rules written before the results.</span><span lang="fr">Des modèles que je défends avec des chiffres : 3e prix en équipe au hackathon de l&#x27;Élysée, 540 courses sur 540 à l&#x27;épreuve finale, des règles de décision écrites avant les résultats.</span></dd>
-          </dl>
-        </article>
-        <article class="adr">
-          <header><span class="mono adr-id">ADR-003 · 2026</span><span class="mono adr-st"><span lang="en">accepted</span><span lang="fr">acceptée</span></span></header>
-          <h3><span lang="en">Choose the CMDB design on evidence</span><span lang="fr">Choisir la conception de la CMDB sur des faits</span></h3>
-          <dl>
-            <dt class="mono"><span lang="en">context</span><span lang="fr">contexte</span></dt><dd><span lang="en">The Exchange team needed one source of truth for its infrastructure: adopt an open-source CMDB, or build one?</span><span lang="fr">L&#x27;équipe Exchange avait besoin d&#x27;une source de vérité pour son infrastructure : adopter une CMDB open source, ou la construire ?</span></dd>
-            <dt class="mono"><span lang="en">decision</span><span lang="fr">décision</span></dt><dd><span lang="en">Benchmark open-source CMDB tools against a PostgreSQL + Temporal design, then prove it with a POC and a demo on real data.</span><span lang="fr">Comparer des CMDB open source à une conception PostgreSQL + Temporal, puis la prouver avec un POC et une démo sur données réelles.</span></dd>
-            <dt class="mono"><span lang="en">consequences</span><span lang="fr">conséquences</span></dt><dd><span lang="en">An architecture documented in ADRs that the SRE team can own and run.</span><span lang="fr">Une architecture documentée en ADR, que l&#x27;équipe SRE peut reprendre et exploiter.</span></dd>
-          </dl>
-        </article>
-      </div>
-      <p class="mono tip"><span lang="en">source:</span><span lang="fr">source :</span> <a href="api/me.json">api/me.json</a> → decisions</p>
-    </section>
-
-    <section class="chap" data-shape="graph" id="ovh" style="--c:#3f74c9">
-      <p class="kicker mono">04 · <span lang="en">now · 2026 — 2027</span><span lang="fr">aujourd'hui · 2026 — 2027</span></p>
-      <h2><span lang="en">“What breaks if this vRack goes down?”</span><span lang="fr">« Qu'est-ce qui tombe si ce vRack tombe ? »</span></h2>
-      <p class="lead" lang="en">A CMDB exists so that this question has an answer. OVHcloud is Europe's leading cloud provider, and that means a lot of machines. As a Software Engineer apprentice in the Exchange team, I'm building <b>one place that knows every asset and how it connects</b>: servers, IPs, networks, VMs, load balancers, domains and the services they carry.</p>
-      <p class="lead" lang="fr">Une CMDB existe pour que cette question ait une réponse. OVHcloud est le premier cloud européen : ça fait beaucoup de machines. Software Engineer en alternance dans l'équipe Exchange, je construis <b>un seul endroit qui connaît chaque ressource et ses liens</b> : serveurs, IP, réseaux, VM, load balancers, domaines et les services qu'ils portent.</p>
-
-      <figure class="cmdb box" aria-label="CMDB graph">
-        <div class="box-head mono"><span class="lights"><i></i><i></i><i></i></span>cmdb · asset graph <span class="live">● sync</span></div>
-        <svg viewBox="0 0 460 420" id="cmdb" role="img">
-          <g class="c-edges">
-            <line data-a="svc" data-b="vm" x1="230" y1="70" x2="110" y2="170"/>
-            <line data-a="svc" data-b="lb" x1="230" y1="70" x2="350" y2="170"/>
-            <line data-a="svc" data-b="dom" x1="230" y1="70" x2="230" y2="160"/>
-            <line data-a="lb" data-b="ip" x1="350" y1="170" x2="360" y2="290"/>
-            <line data-a="dom" data-b="ip" x1="230" y1="160" x2="360" y2="290"/>
-            <line data-a="vm" data-b="srv" x1="110" y1="170" x2="100" y2="300"/>
-            <line data-a="lb" data-b="srv" x1="350" y1="170" x2="100" y2="300"/>
-            <line data-a="srv" data-b="vrack" x1="100" y1="300" x2="230" y2="360"/>
-            <line data-a="ip" data-b="vrack" x1="360" y1="290" x2="230" y2="360"/>
-            <line data-a="srv" data-b="ip" x1="100" y1="300" x2="360" y2="290"/>
-          </g>
-          <g class="c-packets" id="cmdb-packets"></g>
-          <g class="c-nodes mono">
-            <g data-id="svc" class="core"><circle cx="230" cy="70" r="38"/><text x="230" y="68">Exchange</text><text x="230" y="82" class="s">service</text></g>
-            <g data-id="vm"><circle cx="110" cy="170" r="26"/><text x="110" y="174">VM</text></g>
-            <g data-id="lb"><circle cx="350" cy="170" r="26"/><text x="350" y="174">LB</text></g>
-            <g data-id="dom"><circle cx="230" cy="160" r="26"/><text x="230" y="164">DNS</text></g>
-            <g data-id="srv"><circle cx="100" cy="300" r="38"/><text x="100" y="298">dedicated</text><text x="100" y="312" class="s">server</text></g>
-            <g data-id="ip"><circle cx="360" cy="290" r="26"/><text x="360" y="294">IP</text></g>
-            <g data-id="vrack"><circle cx="230" cy="360" r="30"/><text x="230" y="364">vRack</text></g>
-          </g>
-        </svg>
-        <figcaption class="mono"><span lang="en">hover an asset: everything that depends on it lights up</span><span lang="fr">survole une ressource : tout ce qui en dépend s'allume</span></figcaption>
-      </figure>
-
-      <ol class="steps">
-        <li><span class="mono n">01</span><div><h3 lang="en">Model the infrastructure</h3><h3 lang="fr">Modéliser l'infrastructure</h3><p lang="en">Asset types and their relations, designed so that <i>“what breaks if this vRack goes down?”</i> has an answer.</p><p lang="fr">Les types de ressources et leurs relations, pensés pour que <i>« qu'est-ce qui tombe si ce vRack tombe ? »</i> ait une réponse.</p></div></li>
-        <li><span class="mono n">02</span><div><h3 lang="en">Choose with evidence</h3><h3 lang="fr">Choisir sur des faits</h3><p lang="en">Benchmarked open-source CMDB tools against a PostgreSQL + Temporal design, then built a proof of concept and a demo on real data.</p><p lang="fr">Benchmark d'outils CMDB open source face à une conception PostgreSQL + Temporal, puis un POC et une démo sur données réelles.</p></div></li>
-        <li><span class="mono n">03</span><div><h3 lang="en">Keep it in sync</h3><h3 lang="fr">La tenir à jour</h3><p lang="en">Temporal workflows pull from the OVHcloud API, then vSphere, into Python services backed by PostgreSQL, deployed on Kubernetes through CI/CD on CDS.</p><p lang="fr">Des workflows Temporal lisent l'API OVHcloud, puis vSphere, et alimentent des services Python adossés à PostgreSQL, déployés sur Kubernetes via la CI/CD CDS.</p></div></li>
-        <li><span class="mono n">04</span><div><h3 lang="en">Hand it over</h3><h3 lang="fr">La transmettre</h3><p lang="en">Architecture documented in ADRs so the SRE team can own and run it.</p><p lang="fr">Architecture documentée en ADR pour que l'équipe SRE puisse la reprendre et l'exploiter.</p></div></li>
-      </ol>
-
-      <div class="pipeline mono" aria-label="Data pipeline">
-        <div class="pl"><span>source</span>OVHcloud API</div><i class="arrow"></i>
-        <div class="pl"><span>source</span>vSphere</div><i class="arrow"></i>
-        <div class="pl hl"><span>orchestrate</span>Temporal</div><i class="arrow"></i>
-        <div class="pl"><span>services</span>Python</div><i class="arrow"></i>
-        <div class="pl hl2"><span>store</span>PostgreSQL</div><i class="arrow"></i>
-        <div class="pl"><span>run</span>Kubernetes · CDS</div><i class="arrow"></i>
-        <div class="pl ok"><span>owner</span>SRE team</div>
-      </div>
-    </section>
-
-    <section class="chap" data-shape="layers" id="quests" style="--c:#8a6cc0">
-      <p class="kicker mono">05 · <span lang="en">what I build</span><span lang="fr">ce que je construis</span></p>
-      <h2><span lang="en">Things I've built</span><span lang="fr">Ce que j'ai construit</span></h2>
-
-      <section class="proj feature" data-tech="FastAPI PostgreSQL Celery Redis Next.js TypeScript WebRTC Ollama Docker">
-        <p class="tag mono"><span lang="en">team project · 2026</span><span lang="fr">projet d'équipe · 2026</span></p>
-        <h3>ImpactCV</h3>
-        <p class="sub"><span lang="en">AI career assistant</span><span lang="fr">Assistant de carrière IA</span></p>
-        <p lang="en">Reads a candidate's CV, finds matching job offers, writes tailored applications and trains the candidate with a real-time voice interview.</p>
-        <p lang="fr">Lit le CV d'un candidat, trouve les offres qui lui correspondent, rédige des candidatures sur mesure et l'entraîne avec un entretien vocal en temps réel.</p>
-        <p class="mine" lang="en">At its core is <b>Alice</b>, an agent you hand a mission to rather than ask questions. My part: the live voice interview, the CV studio and GDPR compliance.</p>
-        <p class="mine" lang="fr">Au cœur, <b>Alice</b> : un agent à qui l'on confie une mission plutôt qu'on ne lui pose des questions. Ma part : l'entretien vocal en direct, le studio CV et la conformité RGPD.</p>
-        <figure class="box diagram" aria-label="ImpactCV architecture">
-          <div class="box-head mono"><span class="lights"><i></i><i></i><i></i></span>architecture <span class="live">● live</span></div>
-          <svg viewBox="0 0 420 350" role="img" id="arch">
-            <g class="edges">
-              <path id="e1" d="M110 60 H160"/><path id="e2" d="M260 60 H310"/><path id="e3" d="M210 82 V128"/>
-              <path id="e4" d="M190 172 L110 218"/><path id="e5" d="M210 172 V218"/><path id="e6" d="M230 172 L310 218"/>
-              <path id="e7" d="M210 262 V296"/><path id="e8" d="M75 262 C75 300 120 318 150 318"/>
-            </g>
-            <g class="packets" id="packets"></g>
-            <g class="nodes mono">
-              <g data-node="web"><rect x="10" y="38" width="100" height="44" rx="10"/><text x="60" y="65">Next.js</text></g>
-              <g data-node="api" class="hl"><rect x="160" y="38" width="100" height="44" rx="10"/><text x="210" y="65">FastAPI</text></g>
-              <g data-node="voice"><rect x="310" y="38" width="100" height="44" rx="10"/><text x="360" y="65">Voice · RTC</text></g>
-              <g data-node="agents"><rect x="150" y="128" width="120" height="44" rx="10"/><text x="210" y="155">Agents</text></g>
-              <g data-node="llm"><rect x="20" y="218" width="110" height="44" rx="10"/><text x="75" y="245">LLM router</text></g>
-              <g data-node="jobs"><rect x="155" y="218" width="110" height="44" rx="10"/><text x="210" y="245">Celery</text></g>
-              <g data-node="pdf"><rect x="290" y="218" width="110" height="44" rx="10"/><text x="345" y="245">Typst · PDF</text></g>
-              <g data-node="db" class="db"><rect x="150" y="296" width="120" height="44" rx="10"/><text x="210" y="323">PostgreSQL</text></g>
-            </g>
-          </svg>
-        </figure>
-        <ul class="bullets">
-          <li lang="en"><b>CV studio</b> · import PDF or Word, edit right on a live preview, rendered with Typst</li>
-          <li lang="fr"><b>Studio CV</b> · import PDF ou Word, édition directement sur l'aperçu, rendu avec Typst</li>
-          <li lang="en"><b>Voice interview</b> · real-time conversation over WebRTC, resumable, with a debrief</li>
-          <li lang="fr"><b>Entretien vocal</b> · conversation temps réel en WebRTC, reprise possible, avec un bilan</li>
-          <li lang="en"><b>Resilient AI</b> · multi-provider LLMs with fallbacks and a fine-tuned local model</li>
-          <li lang="fr"><b>IA résiliente</b> · plusieurs fournisseurs LLM avec replis, et un modèle local affiné</li>
-          <li lang="en"><b>Privacy by design</b> · data export, account deletion, automatic purge (GDPR)</li>
-          <li lang="fr"><b>RGPD dès la conception</b> · export, suppression du compte, purge automatique</li>
+        <ul class="tiles" data-reveal>
+          <li><b><span lang="en">3rd</span><span lang="fr">3e</span><span class="u"><span lang="en">/ 92</span><span lang="fr">/ 92</span></span></b><small><span lang="en">quantum decoding hackathon</span><span lang="fr">hackathon de décodage quantique</span></small></li>
+          <li><b><span lang="en">3rd</span><span lang="fr">3e</span><span class="u"><span lang="en">prize</span><span lang="fr">prix</span></span></b><small><span lang="en">national hackathon, Élysée</span><span lang="fr">hackathon national, Élysée</span></small></li>
+          <li><b>≈ <span class="sr">4000</span><span class="odo" aria-hidden="true"><span class="od" style="--to:4;--n:0"><i><u>0</u><u>1</u><u>2</u><u>3</u><u>4</u><u>5</u><u>6</u><u>7</u><u>8</u><u>9</u></i></span><span class="od" style="--to:0;--n:1"><i><u>0</u><u>1</u><u>2</u><u>3</u><u>4</u><u>5</u><u>6</u><u>7</u><u>8</u><u>9</u></i></span><span class="od" style="--to:0;--n:2"><i><u>0</u><u>1</u><u>2</u><u>3</u><u>4</u><u>5</u><u>6</u><u>7</u><u>8</u><u>9</u></i></span><span class="od" style="--to:0;--n:3"><i><u>0</u><u>1</u><u>2</u><u>3</u><u>4</u><u>5</u><u>6</u><u>7</u><u>8</u><u>9</u></i></span></span><span class="u">km</span></b><small><span lang="en">from Dakar to Rennes</span><span lang="fr">de Dakar à Rennes</span></small></li>
+          <li><b><span class="sr">540</span><span class="odo" aria-hidden="true"><span class="od" style="--to:5;--n:0"><i><u>0</u><u>1</u><u>2</u><u>3</u><u>4</u><u>5</u><u>6</u><u>7</u><u>8</u><u>9</u></i></span><span class="od" style="--to:4;--n:1"><i><u>0</u><u>1</u><u>2</u><u>3</u><u>4</u><u>5</u><u>6</u><u>7</u><u>8</u><u>9</u></i></span><span class="od" style="--to:0;--n:2"><i><u>0</u><u>1</u><u>2</u><u>3</u><u>4</u><u>5</u><u>6</u><u>7</u><u>8</u><u>9</u></i></span></span><span class="u"><span lang="en">/ 540</span><span lang="fr">/ 540</span></span></b><small><span lang="en">races finished, rain included</span><span lang="fr">courses finies, pluie comprise</span></small></li>
         </ul>
-        <ul class="chips"><li>FastAPI</li><li>PostgreSQL</li><li>Celery</li><li>Redis</li><li>Next.js</li><li>TypeScript</li><li>WebRTC</li><li>Ollama</li><li>Docker</li></ul>
       </section>
-
-      <section class="proj feature crash" data-tech="PyTorch ONNX Docker">
-        <p class="tag mono"><span lang="en">Epitech · 4 people, one driver each · mine is driver 1</span><span lang="fr">Epitech · 4 personnes, un pilote chacun · le mien, c'est le pilote 1</span></p>
-        <h3>Crash &amp; Learn</h3>
-        <p class="sub"><span lang="en">In the rain, my drivers fell apart</span><span lang="fr">Sous la pluie, mes pilotes s'effondraient</span></p>
-        <p lang="en">In an F1TENTH simulator, I train a self-driving racer with reinforcement learning. In the dry it finished 116 races out of 120. Then I simulated the rain the brief announced: <b>48</b>. An ablation named the culprit: corrupted LiDAR rays that show an opening where there is a wall. A median filter over three neighbouring rays, an ensemble of three models, and the final test: <b>540 races out of 540</b>, in all three weathers.</p>
-        <p lang="fr">Dans un simulateur F1TENTH, j'entraîne un pilote autonome par apprentissage par renforcement. Au sec, il finissait 116 courses sur 120. Puis j'ai simulé la pluie annoncée par le sujet : <b>48</b>. Une ablation a désigné le coupable : des rayons LiDAR corrompus, qui montrent un passage là où se trouve un mur. Un filtre médian sur trois rayons voisins, un ensemble de trois modèles, et l'épreuve finale : <b>540 courses sur 540</b>, dans les trois météos.</p>
-        <figure class="box rain" aria-label="Races finished">
-          <div class="box-head mono"><span class="lights"><i></i><i></i><i></i></span><span lang="en">driver 1 · races finished</span><span lang="fr">pilote 1 · courses finies</span></div>
-          <div class="rain-rows mono">
-            <div><span lang="en">dry</span><span lang="fr">sec</span><i style="--v:.967"></i><b>116/120</b></div>
-            <div><span lang="en">light rain</span><span lang="fr">pluie légère</span><i style="--v:.75"></i><b>90/120</b></div>
-            <div class="bad"><span lang="en">heavy rain</span><span lang="fr">pluie forte</span><i style="--v:.4"></i><b>48/120</b></div>
-            <div class="ok sep"><span lang="en">after the fix · final test</span><span lang="fr">après correction · épreuve finale</span><i style="--v:1"></i><b>540/540</b></div>
-          </div>
-          <figcaption><span lang="en">final test: 6 held-out tracks × 30 new seeds × 3 weathers</span><span lang="fr">épreuve finale : 6 pistes réservées × 30 seeds neuves × 3 météos</span></figcaption>
-        </figure>
-        <ul class="bullets">
-          <li lang="en"><b>The rule before the result</b> · every candidate is judged by a decision rule committed before the races. Since release 6, six candidates tested, six rejected.</li>
-          <li lang="fr"><b>La règle avant le résultat</b> · chaque candidat est jugé par une règle de décision commitée avant les courses. Depuis le rendu 6 : six candidats testés, six rejetés.</li>
-          <li lang="en"><b>A simulator bug, proven</b> · <code>reset(seed)</code> did not reset the LiDAR noise, so a race depended on the one before it. Documented with evidence and reported.</li>
-          <li lang="fr"><b>Un bug du simulateur, prouvé</b> · <code>reset(seed)</code> ne remettait pas à zéro le bruit du LiDAR : une course dépendait de celle d'avant. Documenté preuves à l'appui, et remonté.</li>
-          <li lang="en"><b>Tournament-exact</b> · policies exported to ONNX, checked exactly as the tournament loads them, contracts tested in CI against the real simulator.</li>
-          <li lang="fr"><b>Comme au tournoi</b> · politiques exportées en ONNX, vérifiées exactement comme le tournoi les charge, contrats testés en CI contre le vrai simulateur.</li>
-        </ul>
-        <ul class="chips"><li>PyTorch</li><li>SAC · CrossQ</li><li>ONNX</li><li>Docker</li><li>CI</li></ul>
+      <section class="sec" id="journey" data-tone="1">
+        <div class="sec-head"><p class="eyebrow" data-reveal>02 · <span lang="en">the road</span><span lang="fr">la route</span></p><h2 class="h2" data-reveal="bar"><span lang="en">From Dakar <em>to Rennes</em></span><span lang="fr">De Dakar <em>à Rennes</em></span></h2><a class="link" href="journey.html" data-curtain="The trip" data-fr-data-curtain="Le trajet" data-reveal data-fx="route"><span lang="en">Travel the whole trip</span><span lang="fr">Faire tout le trajet</span> <span class="arrow">→</span></a></div>
+        <div class="road" data-stagger>
+          <div class="stop next" data-reveal="left"><div class="card"><span class="yr">2027</span><p class="label"><span lang="en">next chapter</span><span lang="fr">prochain chapitre</span></p><h3 class="h3"><span lang="en">MSc in hand, full-time from September</span><span lang="fr">MSc en poche, en CDI dès septembre</span></h3><p><span lang="en">Looking for a software engineering role in AI.</span><span lang="fr">Je cherche un poste d&#x27;ingénieur logiciel en IA.</span></p></div></div>
+          <div class="stop" data-reveal="left"><div class="card"><span class="yr">2026</span><p class="label"><span lang="en">Kaggle · Niels Bohr Institute</span><span lang="fr">Kaggle · Niels Bohr Institute</span></p><h3 class="h3"><span lang="en">3rd of 92 · QEC hackathon</span><span lang="fr">3e sur 92 · hackathon QEC</span></h3><p><span lang="en">A decoder written from scratch that gives the same answer on every machine.</span><span lang="fr">Un décodeur écrit de zéro, qui rend la même réponse sur toutes les machines.</span></p></div></div>
+          <div class="stop" data-reveal="left"><div class="card"><span class="yr">2026</span><p class="label"><span lang="en">apprenticeship</span><span lang="fr">alternance</span></p><h3 class="h3"><span lang="en">OVHcloud · Software Engineer</span><span lang="fr">OVHcloud · Software Engineer</span></h3><p><span lang="en">A CMDB for the Exchange infrastructure.</span><span lang="fr">Une CMDB pour l&#x27;infrastructure Exchange.</span></p></div></div>
+          <div class="stop" data-reveal="left"><div class="card"><span class="yr">2025</span><p class="label"><span lang="en">Palais de l&#x27;Alma</span><span lang="fr">Palais de l&#x27;Alma</span></p><h3 class="h3"><span lang="en">3rd prize · national hackathon, Élysée</span><span lang="fr">3e prix · hackathon national, Élysée</span></h3><p><span lang="en">850 students, 15 campuses, public data for the flu vaccination strategy.</span><span lang="fr">850 étudiants, 15 campus, des données publiques pour la stratégie de vaccination contre la grippe.</span></p></div></div>
+          <div class="stop" data-reveal="left"><div class="card"><span class="yr">2024</span><p class="label"><span lang="en">4,000 km north</span><span lang="fr">4 000 km au nord</span></p><h3 class="h3"><span lang="en">New city, new start</span><span lang="fr">Nouvelle ville, nouveau départ</span></h3><p><span lang="en">Epitech Rennes&#x27; MSc in work-study: nine weeks in a company for one at school.</span><span lang="fr">Le MSc d&#x27;Epitech Rennes en alternance : neuf semaines en entreprise pour une à l&#x27;école.</span></p></div></div>
+          <div class="stop" data-reveal="left"><div class="card"><span class="yr">2022</span><p class="label"><span lang="en">ESP Dakar</span><span lang="fr">ESP Dakar</span></p><h3 class="h3"><span lang="en">Where it started</span><span lang="fr">Là où tout a commencé</span></h3><p><span lang="en">A DST in Computer Science, two internships, first real code.</span><span lang="fr">Un DST Informatique, deux stages, le premier vrai code.</span></p></div></div>
+        </div>
       </section>
-
-      <div class="grid2">
-        <section class="proj" data-tech="Python Ollama">
-          <p class="tag mono"><span lang="en">personal</span><span lang="fr">perso</span></p>
-          <h3>Gateway</h3>
-          <p class="sub"><span lang="en">Privacy-first LLM gateway</span><span lang="fr">Passerelle LLM qui protège les données</span></p>
-          <p lang="en">A local proxy between my tools and LLM providers. It scans the whole context for sensitive data before anything leaves the machine, classifies each request with a local model, applies a policy and routes it. It logs metadata, never content.</p>
-          <p lang="fr">Un proxy local entre mes outils et les fournisseurs de LLM. Il cherche les données sensibles dans tout le contexte avant que rien ne quitte la machine, classe chaque requête avec un modèle local, applique une politique et l'oriente. Il journalise des métadonnées, jamais le contenu.</p>
-          <div class="flow mono" aria-hidden="true"><span>request</span>→<span>scan</span>→<span>classify</span>→<span>policy</span>→<span class="ok">route</span></div>
-          <ul class="chips"><li>Python</li><li>Ollama</li><li>OpenAI API</li><li>Anthropic API</li></ul>
-        </section>
-        <section class="proj" data-tech="Python">
-          <p class="tag mono"><span lang="en">personal</span><span lang="fr">perso</span></p>
-          <h3>Carnet</h3>
-          <p class="sub"><span lang="en">Notes from LLM conversations</span><span lang="fr">Des notes tirées des conversations LLM</span></p>
-          <p lang="en">Turns explanations from LLM conversations into short, linked Markdown notes, one concept per note, with spaced-repetition review. Relevant notes are added to new prompts instead of resending the whole history.</p>
-          <p lang="fr">Transforme les explications reçues dans les conversations avec des LLM en notes Markdown courtes et liées, une notion par note, avec révision espacée. Les notes utiles sont ajoutées aux nouveaux prompts au lieu de renvoyer tout l'historique.</p>
-          <div class="flow mono" aria-hidden="true"><span>[[graph]]</span><span>[[topological-sort]]</span><span>[[kahn]]</span></div>
-          <ul class="chips"><li>Python</li><li>Markdown</li><li><span lang="en">Spaced repetition</span><span lang="fr">Révision espacée</span></li></ul>
-        </section>
-        <section class="proj" data-tech="Next.js Spring Boot Nginx Docker">
-          <p class="tag mono">Epitech</p>
-          <h3>Time Manager</h3>
-          <p class="sub"><span lang="en">Work-time tracking for teams</span><span lang="fr">Suivi du temps de travail en équipe</span></p>
-          <p lang="en">Clock-in and clock-out, employee and manager dashboards, team and role management, JWT authentication, behind an Nginx reverse proxy.</p>
-          <p lang="fr">Pointage, tableaux de bord employé et manager, gestion des équipes et des rôles, authentification JWT, derrière un reverse proxy Nginx.</p>
-          <ul class="chips"><li>Next.js</li><li>Spring Boot</li><li>Nginx</li><li>JWT</li><li>Docker</li></ul>
-        </section>
-      </div>
-      <p class="more mono">+ <span lang="en">chest X-ray classifier (CNN, ResNet, ViT) · IRC server &amp; client · contact manager in Java and C · Trello-like app in Flutter ·</span><span lang="fr">classifieur de radiographies (CNN, ResNet, ViT) · serveur et client IRC · gestionnaire de contacts en Java et en C · appli type Trello en Flutter ·</span> <a href="https://github.com/Aking221/Job_Board_Project" target="_blank" rel="noopener">job-board ↗</a></p>
-    </section>
-
-    <section class="chap" data-shape="podium" id="arena" style="--c:#d6a23e">
-      <p class="kicker mono">06 · <span lang="en">competition</span><span lang="fr">compétition</span></p>
-      <h2><span lang="en">Two hackathons, two podiums</span><span lang="fr">Deux hackathons, deux podiums</span></h2>
-      <section class="proj fight" data-tech="Python NumPy Numba">
-        <div class="medal"><svg class="ic big" aria-hidden="true"><use href="#i-medal"/></svg><b>3<sup><span lang="en">rd</span><span lang="fr">e</span></sup></b><small>/ 92</small></div>
-        <p class="tag mono">Kaggle · Niels Bohr Institute · <span lang="en">Nov. 2026</span><span lang="fr">nov. 2026</span></p>
-        <h3><span lang="en">QEC decoder for the <code>[[18,4,4]]</code> quantum code</span><span lang="fr">Décodeur QEC pour le code quantique <code>[[18,4,4]]</code></span></h3>
-        <p lang="en"><b>Friday 13 November, evening. Submissions close at midnight.</b> Team FRode's decoder, a beam maximum-likelihood search written from scratch with NumPy and Numba, knows when it is unsure. So it cascades: a fast pass for every shot, a deeper one for the 17% in doubt, the deepest for the last 3.6%. Compute goes only where it can change the answer. Before submitting, one check: the same output, byte for byte, on 5, 16 or 48 threads, three runs in a row. It was. The next day: <b>3rd of 92</b>.</p>
-        <p lang="fr"><b>Vendredi 13 novembre, le soir. Clôture à minuit.</b> Le décodeur de l'équipe FRode, une recherche par faisceau du maximum de vraisemblance écrite de zéro avec NumPy et Numba, sait quand il doute. Alors il travaille en cascade : une passe rapide pour tous les tirages, une plus fine pour les 17 % douteux, la plus fine pour les derniers 3,6 %. Le calcul va là où il peut changer la réponse. Avant de soumettre, un contrôle : la même sortie, octet pour octet, sur 5, 16 ou 48 threads, trois fois de suite. C'était le cas. Le lendemain : <b>3e sur 92</b>.</p>
-        <ul class="chips"><li>Python</li><li>NumPy</li><li>Numba</li><li>Stim</li></ul>
-        <p class="replay-cta"><a class="btn primary" href="replay.html"><span lang="en">Replay it in your browser</span><span lang="fr">Le rejouer dans votre navigateur</span> →</a>
-        <a class="ext mono" href="https://github.com/GeranLeDev/QEC_Decoder_Hakathon_2026" target="_blank" rel="noopener"><span lang="en">source code ↗</span><span lang="fr">code source ↗</span></a></p>
+      <section class="sec" id="decisions" data-tone="2">
+        <div class="sec-head"><p class="eyebrow" data-reveal>03 · <span lang="en">decisions</span><span lang="fr">décisions</span></p><h2 class="h2" data-reveal="bar"><span lang="en">Three forks in the road, <em>written down like ADRs</em></span><span lang="fr">Trois bifurcations, <em>écrites comme des ADR</em></span></h2></div>
+        <div class="adr" data-stagger>
+          <article class="card" data-reveal><p class="id">ADR-001 · 2024<br /><b><span lang="en">accepted</span><span lang="fr">acceptée</span></b></p><div><h3 class="h3"><span lang="en">Leave Dakar for Rennes, in work-study</span><span lang="fr">Quitter Dakar pour Rennes, en alternance</span></h3><dl><dt><span lang="en">context</span><span lang="fr">contexte</span></dt><dd><span lang="en">Two years of DST in Computer Science at ESP Dakar, two internships (KTY Consulting, CSE).</span><span lang="fr">Deux ans de DST Informatique à l&#x27;ESP de Dakar, deux stages (KTY Consulting, CSE).</span></dd><dt><span lang="en">decision</span><span lang="fr">décision</span></dt><dd><span lang="en">Join Epitech Rennes&#x27; MSc, in work-study: 9 weeks in company, 1 week at school.</span><span lang="fr">Rejoindre le MSc d&#x27;Epitech Rennes, en alternance : 9 semaines en entreprise, 1 semaine à l&#x27;école.</span></dd><dt><span lang="en">result</span><span lang="fr">résultat</span></dt><dd><span lang="en">About 4,000 km from home. Learning in companies as much as at school: Etayage, then OVHcloud.</span><span lang="fr">Environ 4 000 km de la maison. Apprendre en entreprise autant qu&#x27;à l&#x27;école : Etayage, puis OVHcloud.</span></dd></dl></div></article>
+          <article class="card" data-reveal><p class="id">ADR-002 · 2026<br /><b><span lang="en">accepted</span><span lang="fr">acceptée</span></b></p><div><h3 class="h3"><span lang="en">Specialise in AI</span><span lang="fr">Me spécialiser en IA</span></h3><dl><dt><span lang="en">context</span><span lang="fr">contexte</span></dt><dd><span lang="en">Full-stack work at Etayage and web apps at Epitech; my best results came from models: reinforcement learning in Crash &amp; Learn, an XGBoost model built as a team at the Élysée hackathon, LLMs in ImpactCV.</span><span lang="fr">Du fullstack chez Etayage et des applis web à Epitech ; mes meilleurs résultats sont venus des modèles : l&#x27;apprentissage par renforcement dans Crash &amp; Learn, un modèle XGBoost construit en équipe au hackathon de l&#x27;Élysée, des LLM dans ImpactCV.</span></dd><dt><span lang="en">decision</span><span lang="fr">décision</span></dt><dd><span lang="en">Go deep on the layers underneath: data, services, infrastructure.</span><span lang="fr">Aller en profondeur dans les couches du dessous : données, services, infrastructure.</span></dd><dt><span lang="en">result</span><span lang="fr">résultat</span></dt><dd><span lang="en">Models I can defend with numbers: 3rd prize as a team at the Élysée hackathon, 540/540 races in the final test, decision rules written before the results.</span><span lang="fr">Des modèles que je défends avec des chiffres : 3e prix en équipe au hackathon de l&#x27;Élysée, 540 courses sur 540 à l&#x27;épreuve finale, des règles de décision écrites avant les résultats.</span></dd></dl></div></article>
+          <article class="card" data-reveal><p class="id">ADR-003 · 2026<br /><b><span lang="en">accepted</span><span lang="fr">acceptée</span></b></p><div><h3 class="h3"><span lang="en">Choose the CMDB design on evidence</span><span lang="fr">Choisir la conception de la CMDB sur des faits</span></h3><dl><dt><span lang="en">context</span><span lang="fr">contexte</span></dt><dd><span lang="en">The Exchange team needed one source of truth for its infrastructure: adopt an open-source CMDB, or build one?</span><span lang="fr">L&#x27;équipe Exchange avait besoin d&#x27;une source de vérité pour son infrastructure : adopter une CMDB open source, ou la construire ?</span></dd><dt><span lang="en">decision</span><span lang="fr">décision</span></dt><dd><span lang="en">Benchmark open-source CMDB tools against a PostgreSQL + Temporal design, then prove it with a POC and a demo on real data.</span><span lang="fr">Comparer des CMDB open source à une conception PostgreSQL + Temporal, puis la prouver avec un POC et une démo sur données réelles.</span></dd><dt><span lang="en">result</span><span lang="fr">résultat</span></dt><dd><span lang="en">An architecture documented in ADRs that the SRE team can own and run.</span><span lang="fr">Une architecture documentée en ADR, que l&#x27;équipe SRE peut reprendre et exploiter.</span></dd></dl></div></article>
+        </div>
       </section>
-      <section class="proj fight win" data-tech="Python pandas scikit-learn XGBoost">
-        <div class="medal"><svg class="ic big" aria-hidden="true"><use href="#i-trophy"/></svg><b>3<sup><span lang="en">rd</span><span lang="fr">e</span></sup></b><small><span lang="en">prize</span><span lang="fr">prix</span></small></div>
-        <p class="tag mono">Élysée · DataLab × Epitech · <span lang="en">Dec. 2025</span><span lang="fr">déc. 2025</span></p>
-        <h3><span lang="en">Hospitalisation prediction</span><span lang="fr">Prédiction des hospitalisations</span></h3>
-        <p lang="en">National hackathon « Données publiques au service de l'intérêt général », run by the Présidence de la République's DataLab with Epitech: put public data to work for the flu vaccination strategy. 850 students from 15 campuses, final at the Palais de l'Alma. Our Epitech Rennes team took <b>3rd prize</b> with a complete preprocessing and analysis pipeline and a hybrid XGBoost + Random Forest model.</p>
-        <p lang="fr">Hackathon national « Données publiques au service de l'intérêt général », organisé par le DataLab de la Présidence de la République avec Epitech : mettre les données publiques au service de la stratégie de vaccination contre la grippe. 850 étudiants de 15 campus, finale au Palais de l'Alma. Notre équipe d'Epitech Rennes y a décroché le <b>3e prix</b>, avec un pipeline complet de prétraitement et d'analyse et un modèle hybride XGBoost + Random Forest.</p>
-        <ul class="chips"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>XGBoost</li></ul>
-        <a class="ext mono" href="https://www.elysee.fr/emmanuel-macron/2025/12/02/hackathon-national-donnees-publiques-au-service-de-linteret-general" target="_blank" rel="noopener"><span lang="en">results on elysee.fr ↗</span><span lang="fr">le palmarès sur elysee.fr ↗</span></a>
+      <section class="sec" id="ovh" data-tone="2">
+        <div class="sec-head"><p class="eyebrow" data-reveal>04 · <span lang="en">OVHcloud</span><span lang="fr">OVHcloud</span></p><h2 class="big-q" data-reveal="blinds"><span lang="en">“What breaks if this vRack goes down?”</span><span lang="fr">« Qu&#x27;est-ce qui tombe si ce vRack tombe ? »</span></h2></div>
+        <ul class="grid steps" data-stagger><li data-reveal><span lang="en">Model the infrastructure</span><span lang="fr">Modéliser l&#x27;infrastructure</span></li><li data-reveal><span lang="en">Choose with evidence</span><span lang="fr">Choisir sur preuves</span></li><li data-reveal><span lang="en">Keep it in sync</span><span lang="fr">Garder tout synchronisé</span></li><li data-reveal><span lang="en">Hand it over</span><span lang="fr">Transmettre</span></li></ul>
       </section>
-    </section>
-
-    <section class="chap" data-shape="bars" id="offduty" style="--c:#d65f5a">
-      <p class="kicker mono">07 · discipline</p>
-      <h2><span lang="en">What keeps me consistent</span><span lang="fr">Ce qui me tient</span></h2>
-      <p class="lead"><span lang="en">Measure, adjust, go again: it's the loop I run on my drivers, and I learned it here before I learned to code.</span><span lang="fr">Mesurer, ajuster, recommencer : c'est la boucle que je fais tourner sur mes pilotes, et je l'ai apprise ici avant le code.</span></p>
-      <ul class="hobbies disc">
-        <li><span class="h-ico"><svg class="ic" aria-hidden="true"><use href="#i-dumbbell"/></svg></span><b><span lang="en">Gym</span><span lang="fr">Muscu</span></b><span lang="en">progressive overload: small increments, tracked, every week. Same as a good refactor.</span><span lang="fr">la surcharge progressive : de petits paliers, notés, chaque semaine. Comme un bon refactor.</span></li>
-        <li><span class="h-ico"><svg class="ic" aria-hidden="true"><use href="#i-run"/></svg></span><b><span lang="en">Running</span><span lang="fr">Course à pied</span></b><span lang="en">endurance and a clear head. It's where the best debugging ideas show up.</span><span lang="fr">l'endurance et la tête claire. C'est là qu'arrivent les meilleures idées de debug.</span></li>
-        <li><span class="h-ico"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg></span><b>Football</b><span lang="en">team play: knowing your role, covering for others, winning together.</span><span lang="fr">le jeu collectif : tenir son poste, couvrir les autres, gagner ensemble.</span></li>
-      </ul>
-      <p class="unwind mono"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg> <span lang="en">to unwind: music that tells my story, from Youssou N'Dour to Tiakola, from +221 to +33 (it's the city's radio); anime, manga and video games for the long story arcs.</span><span lang="fr">pour décompresser : la musique qui raconte mon parcours, de Youssou N'Dour à Tiakola, de +221 à +33 (c'est la radio de la ville) ; anime, manga et jeux vidéo pour les longs arcs narratifs.</span></p>
-    </section>
-
-    <section class="chap" data-shape="ring" id="contact" style="--c:#3f9f78">
-      <p class="kicker mono">08 · <span lang="en">next chapter</span><span lang="fr">prochain chapitre</span></p>
-      <h2><span lang="en">Looking for a software engineer in AI from September 2027?</span><span lang="fr">Vous cherchez un ingénieur logiciel en IA pour septembre 2027 ?</span></h2>
-      <p class="lead"><span lang="en">If your team builds systems where “works on my machine” isn't enough, let's talk.</span><span lang="fr">Si votre équipe construit des systèmes où « ça marche sur ma machine » ne suffit pas, parlons-en.</span></p>
-      <div class="email-row">
-        <a class="email mono" href="mailto:abdou-aziz-daback.ba@epitech.eu">abdou-aziz-daback.ba@epitech.eu</a>
-        <button class="hbtn mono" id="copy-email" type="button"><span class="copy-label"><span lang="en">copy</span><span lang="fr">copier</span></span><span class="copied-label">✓</span></button>
-      </div>
-      <div class="actions">
-        <a class="btn primary" href="mailto:abdou-aziz-daback.ba@epitech.eu"><span lang="en">Send an email</span><span lang="fr">Envoyer un e-mail</span> →</a>
-        <a class="btn" href="https://linkedin.com/in/abdou-aziz-dabackba" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="btn" href="https://github.com/Aking221" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-      <figure class="box api-box">
-        <div class="box-head mono"><span class="dots"><i></i><i></i><i></i></span><span lang="en">this site is also an API</span><span lang="fr">ce site est aussi une API</span></div>
-        <pre class="mono" id="api-out"><span class="p">$</span> curl -s aking221.github.io/api/me.json | jq .availability
-{
-  &quot;status&quot;: &quot;open&quot;,
-  &quot;from&quot;: &quot;2027-09&quot;,
-  &quot;contract&quot;: &quot;CDI&quot;,
-  &quot;roles&quot;: [
-    &quot;software engineering&quot;,
-    &quot;AI&quot;
-  ],
-  &quot;based&quot;: &quot;Rennes, France&quot;
-}</pre>
-        <figcaption class="mono"><a href="api/me.json">me.json</a> · <a href="api/resume.json">resume.json</a> <span lang="en">(JSON Resume)</span><span lang="fr">(JSON Resume)</span> · <a href="abdou.vcf">vCard</a> · <a href="cv.html"><span lang="en">printable CV</span><span lang="fr">CV imprimable</span></a> · <a href="match.html">match</a></figcaption>
-      </figure>
-      <p class="mono tip"><span lang="en">tip: press</span><span lang="fr">astuce :</span> <kbd>Ctrl</kbd> <kbd>K</kbd> <span lang="en">to search everything</span><span lang="fr">pour tout chercher</span></p>
-    </section>
-
-    <footer class="foot mono">© 2026 Abdou Aziz Daback Ba · <span lang="en">every dot is drawn live with three.js</span><span lang="fr">chaque point est dessiné en direct avec three.js</span> · <a href="index.html" data-mode="world"><span lang="en">3D world</span><span lang="fr">monde 3D</span></a> · <a href="match.html">match</a> · <a href="replay.html"><span lang="en">replay</span><span lang="fr">rejouer</span></a> · <a href="cv.html">CV</a> · <a href="api/me.json">API</a> · <a href="mailto:abdou-aziz-daback.ba@epitech.eu">e-mail</a> · <a href="https://github.com/Aking221/Aking221.github.io" target="_blank" rel="noopener"><span lang="en">source</span><span lang="fr">code source</span> ↗</a></footer>
-  </main>
-
-  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
-  <script src="story.js" defer></script>
-  <script src="cmdk.js" defer></script>
-  <script src="menu.js" defer></script>
-  <script type="module" src="scene.js"></script>
+      <section class="sec" id="projects" data-tone="3">
+        <div class="sec-head"><p class="eyebrow" data-reveal>05 · <span lang="en">projects</span><span lang="fr">projets</span></p><h2 class="h2" data-reveal="bar"><span lang="en">Things <em>I've built</em></span><span lang="fr">Ce que <em>j'ai construit</em></span></h2></div>
+        <div class="grid proj" style="--cols:3" data-stagger>
+          <article class="card wide" data-reveal="zoom"><p class="label">2026 · <span lang="en">team project</span><span lang="fr">projet d&#x27;équipe</span></p><h3 class="h3">ImpactCV</h3><p><span lang="en">AI career assistant: reads a CV, finds matching offers, writes tailored applications and trains the candidate with a real-time voice interview.</span><span lang="fr">Assistant de carrière IA : lit un CV, trouve les offres qui correspondent, rédige des candidatures sur mesure et entraîne le candidat avec un entretien vocal en temps réel.</span></p><div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">Celery</span></div></article>
+          <article class="card" data-reveal="zoom"><p class="label">2026 · <span lang="en">personal</span><span lang="fr">perso</span></p><h3 class="h3">Gateway</h3><p><span lang="en">Privacy-first LLM gateway: scans the whole context for sensitive data before anything leaves the machine, classifies each request with a local model, applies a policy and routes it. Logs metadata, never content.</span><span lang="fr">Passerelle LLM qui protège les données : cherche les données sensibles dans tout le contexte avant que rien ne quitte la machine, classe chaque requête avec un modèle local, applique une politique et l&#x27;oriente. Journalise des métadonnées, jamais le contenu.</span></p><div class="chips"><span class="chip">Python</span><span class="chip">Ollama</span></div></article>
+          <article class="card" data-reveal="zoom"><p class="label">2026 · <span lang="en">personal</span><span lang="fr">perso</span></p><h3 class="h3">Carnet</h3><p><span lang="en">Turns explanations from LLM conversations into short, linked Markdown notes with spaced-repetition review; relevant notes are added to new prompts instead of resending the whole history.</span><span lang="fr">Transforme les explications des conversations LLM en notes Markdown courtes et liées, avec révision espacée ; les notes utiles sont ajoutées aux nouveaux prompts au lieu de renvoyer tout l&#x27;historique.</span></p><div class="chips"><span class="chip">Python</span><span class="chip">LLM engineering</span></div></article>
+          <article class="card" data-reveal="zoom"><p class="label">2026 · <span lang="en">Epitech</span><span lang="fr">Epitech</span></p><h3 class="h3">Crash &amp; Learn</h3><p><span lang="en">Reinforcement learning for autonomous racing in an F1TENTH simulator. My driver finished 116 races out of 120 in the dry and 48 in heavy rain; a median filter on the LiDAR and an ensemble of three models brought it to 540 out of 540 in the final test, in all three weathers.</span><span lang="fr">Apprentissage par renforcement pour la course autonome dans un simulateur F1TENTH. Mon pilote finissait 116 courses sur 120 au sec et 48 sous pluie forte ; un filtre médian sur le LiDAR et un ensemble de trois modèles l&#x27;ont amené à 540 sur 540 à l&#x27;épreuve finale, dans les trois météos.</span></p><div class="chips"><span class="chip">Python</span><span class="chip">PyTorch</span></div><a class="link" href="case.html" data-curtain="In the rain" data-fr-data-curtain="Sous la pluie" data-fx="rain"><span lang="en">Read the case study</span><span lang="fr">Lire l'étude de cas</span> <span class="arrow">→</span></a></article>
+          <article class="card" data-reveal="zoom"><p class="label">2025 · <span lang="en">Epitech</span><span lang="fr">Epitech</span></p><h3 class="h3">Time Manager</h3><p><span lang="en">Work-time tracking for teams: dashboards, team and role management, JWT authentication, behind an Nginx reverse proxy.</span><span lang="fr">Suivi du temps de travail en équipe : tableaux de bord, gestion des équipes et des rôles, authentification JWT, derrière un reverse proxy Nginx.</span></p><div class="chips"><span class="chip">Next.js</span><span class="chip">React</span></div></article>
+        </div>
+      </section>
+      <section class="sec" id="arena" data-tone="3">
+        <div class="sec-head"><p class="eyebrow" data-reveal>06 · <span lang="en">hackathons</span><span lang="fr">hackathons</span></p><h2 class="h2" data-reveal="bar"><span lang="en">Two hackathons, <em>two podiums</em></span><span lang="fr">Deux hackathons, <em>deux podiums</em></span></h2></div>
+        <div class="grid podium" data-stagger>
+          <article class="card" data-reveal><p class="rank">3<small><span lang="en">rd of 92</span><span lang="fr">e sur 92</span></small></p><h3 class="h3"><span lang="en">QEC decoder hackathon</span><span lang="fr">Hackathon de décodage QEC</span></h3><p><span lang="en">Team FRode. A beam maximum-likelihood decoder for the [[18,4,4]] qLDPC code, written from scratch with NumPy and Numba, that cascades by confidence: a fast pass for every shot, deeper passes for the 17% then 3.6% in doubt. Deterministic: the same output byte for byte on 5, 16 or 48 threads.</span><span lang="fr">Équipe FRode. Un décodeur par faisceau du maximum de vraisemblance pour le code qLDPC [[18,4,4]], écrit de zéro avec NumPy et Numba, en cascade par confiance : une passe rapide pour tous les tirages, des passes plus fines pour les 17 % puis 3,6 % douteux. Déterministe : la même sortie octet pour octet sur 5, 16 ou 48 threads.</span></p><p><a class="link" href="replay.html" data-curtain="Replay" data-fr-data-curtain="Décodeur" data-fx="dots"><span lang="en">Replay it in your browser, byte for byte</span><span lang="fr">Rejouez-le dans votre navigateur, octet pour octet</span> <span class="arrow">→</span></a></p></article>
+          <article class="card" data-reveal><p class="rank">3<small><span lang="en">rd prize</span><span lang="fr">e prix</span></small></p><h3 class="h3"><span lang="en">National hackathon « Données publiques au service de l&#x27;intérêt général »</span><span lang="fr">Hackathon national « Données publiques au service de l&#x27;intérêt général »</span></h3><p><span lang="en">Public data for the flu vaccination strategy. 850 students from 15 Epitech campuses, final at the Palais de l&#x27;Alma. Our Epitech Rennes team took 3rd prize with a preprocessing and analysis pipeline and a hybrid XGBoost + Random Forest model to predict hospitalisations.</span><span lang="fr">Les données publiques au service de la stratégie de vaccination contre la grippe. 850 étudiants de 15 campus Epitech, finale au Palais de l&#x27;Alma. Notre équipe d&#x27;Epitech Rennes a obtenu le 3e prix avec un pipeline de prétraitement et d&#x27;analyse et un modèle hybride XGBoost + Random Forest pour prédire les hospitalisations.</span></p><p><a class="link" href="https://www.elysee.fr/emmanuel-macron/2025/12/02/hackathon-national-donnees-publiques-au-service-de-linteret-general" rel="noopener"><span lang="en">Read the Élysée announcement</span><span lang="fr">Lire l'annonce de l'Élysée</span> <span class="arrow">↗</span></a></p></article>
+        </div>
+      </section>
+      <section class="sec" id="offduty" data-tone="4">
+        <div class="sec-head"><p class="eyebrow" data-reveal>07 · <span lang="en">discipline</span><span lang="fr">discipline</span></p><h2 class="h2" data-reveal="bar"><span lang="en">What keeps me <em>consistent</em></span><span lang="fr">Ce qui me rend <em>régulier</em></span></h2></div>
+        <ul class="grid loop" data-stagger><li class="card" data-reveal><b><span lang="en">Gym</span><span lang="fr">Muscu</span></b><p><span lang="en">Progressive overload: small increments, tracked, every week.</span><span lang="fr">La surcharge progressive : de petits paliers, notés, chaque semaine.</span></p></li><li class="card" data-reveal><b><span lang="en">Running</span><span lang="fr">Course à pied</span></b><p><span lang="en">Endurance and a clear head.</span><span lang="fr">L&#x27;endurance et la tête claire.</span></p></li><li class="card" data-reveal><b><span lang="en">Football</span><span lang="fr">Football</span></b><p><span lang="en">Team play: knowing your role, covering for others.</span><span lang="fr">Le jeu collectif : tenir son poste, couvrir les autres.</span></p></li></ul>
+      </section>
+      <section class="contact" id="contact" data-tone="4">
+        <p class="eyebrow" data-reveal>08 · <span lang="en">what&#x27;s next, with you</span><span lang="fr">la suite, avec vous</span></p>
+        <h2 class="h2" data-reveal="blinds"><span lang="en">Looking for a software engineer in AI <em>from September 2027?</em></span><span lang="fr">Vous cherchez un ingénieur logiciel en IA <em>pour septembre 2027 ?</em></span></h2>
+        <div class="cta" data-reveal><a class="btn btn-go" href="mailto:abdou-aziz-daback.ba@epitech.eu"><span lang="en">Write to me</span><span lang="fr">Écrivez-moi</span> <span class="arrow">→</span></a><a class="btn btn-line" href="match.html" data-curtain="Match" data-fx="scan"><span lang="en">Test your job offer</span><span lang="fr">Tester votre offre</span></a><a class="btn btn-line" href="cv.html" data-curtain="CV" data-fx="sheet"><span lang="en">CV, one page</span><span lang="fr">CV, une page</span></a></div>
+      </section>
+    </div>
+  </div>
+</main>
+<a class="bigword next" id="next" href="journey.html" data-curtain="The trip" data-fr-data-curtain="Le trajet" data-reveal="zoom" style="font-size:min(17.4vw, 13.6vw)" data-fx="route"><small><span lang="en">Next stop</span><span lang="fr">Prochain arrêt</span></small><span class="stripe-glow"><span class="stripe"><span lang="en">The trip</span><span lang="fr">Le trajet</span></span></span><span class="arrow" aria-hidden="true"> →</span></a><footer class="foot"><div class="wrap"><span><span lang="en">Built by hand: no framework, no tracker. The data lives in one file,</span><span lang="fr">Fait à la main : pas de framework, pas de traceur. Les données tiennent dans un seul fichier,</span> <a class="link" href="api/me.json">api/me.json</a>.</span><a class="link" href="journey.html" data-curtain="The trip" data-fr-data-curtain="Le trajet" data-fx="route"><span lang="en">The trip</span><span lang="fr">Le trajet</span></a><a class="link" href="case.html" data-curtain="In the rain" data-fr-data-curtain="Sous la pluie" data-fx="rain"><span lang="en">Case study</span><span lang="fr">Étude de cas</span></a><a class="link" href="proof.html" data-curtain="Proof" data-fr-data-curtain="Preuves" data-fx="shutter"><span lang="en">Check every claim</span><span lang="fr">Vérifier chaque affirmation</span></a><a class="link" href="proof.html#credits" data-curtain="Proof" data-fr-data-curtain="Preuves" data-fx="shutter"><span lang="en">Credits: 3D models CC BY 4.0, textures CC0</span><span lang="fr">Crédits : modèles 3D CC BY 4.0, textures CC0</span></a><a class="link" href="https://github.com/Aking221" rel="noopener">GitHub</a><a class="link" href="https://linkedin.com/in/abdou-aziz-dabackba" rel="noopener">LinkedIn</a><a class="link" href="mailto:abdou-aziz-daback.ba@epitech.eu"><span lang="en">Email</span><span lang="fr">E-mail</span></a></div></footer>
+<nav class="tabbar" aria-label="Site"><a href="index.html" data-curtain="The city" data-fr-data-curtain="La ville" data-fx="iris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l5-3v15M8 21V3l8 4v14M16 21v-9l5 2v7M2 21h20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span lang="en">City</span><span lang="fr">Ville</span></a><a href="story.html" data-curtain="Read" data-fr-data-curtain="Lire" aria-current="page" data-fx="bands"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 10h14M5 15h9M5 20h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span lang="en">Read</span><span lang="fr">Lire</span></a><a href="match.html" data-curtain="Match" data-fr-data-curtain="Match" data-fx="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8 12.5 2.8 2.8L16.2 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Match</span><span lang="fr">Offre</span></a><a href="replay.html" data-curtain="Replay" data-fr-data-curtain="Décodeur" data-fx="dots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 9v6l5-3z" fill="currentColor"/></svg><span lang="en">Replay</span><span lang="fr">Décodeur</span></a></nav>
+<script src="assets/motion.js"></script>
+<script src="assets/wow.js"></script>
+<script>
+(function () {
+  var r = document.documentElement, ATTR = ['aria-label', 'alt', 'title', 'data-curtain'];
+  function apply(l) {
+    r.lang = l; r.setAttribute('data-lang', l);
+    ATTR.forEach(function (a) {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-fr-' + a + ']'), function (el) {
+        if (!el.hasAttribute('data-en-' + a)) el.setAttribute('data-en-' + a, el.getAttribute(a) || '');
+        el.setAttribute(a, el.getAttribute('data-' + l + '-' + a));
+      });
+    });
+    if (window.__titles) document.title = window.__titles[l];
+  }
+  apply(r.getAttribute('data-lang') || 'en');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lang-toggle]'), function (b) {
+    b.addEventListener('click', function () { var l = r.lang === 'fr' ? 'en' : 'fr'; try { localStorage.setItem('lang', l); } catch (e) {} apply(l); });
+  });
+})();
+</script>
+<script>
+/* the rail follows the chapter in view */
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.rail a')); if (!links.length || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('is-here', a.getAttribute('href') === '#' + e.target.id); }); }); }, { rootMargin: '-35% 0px -60% 0px' });
+  links.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
+})();
+</script>
 </body>
 </html>
