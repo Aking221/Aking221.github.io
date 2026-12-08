@@ -171,7 +171,7 @@ html.static .car, html.static .sees b, html.static .sees .lie::after, html.stati
   <div class="wrap">
     <p class="jump" data-reveal="zoom"><span class="from"><span data-count="{{total('before','heavy')}}">{{total('before','heavy')}}</span></span><span class="to">→</span><span class="stripe-glow"><span class="stripe">{{total('final')}}</span></span><small>{{L('Races finished: %d out of 120 in heavy rain with release 3, then %d out of 540 in the final test with release 6, in all three weathers.' % (total('before','heavy'), total('final')), 'Courses terminées : %d sur 120 sous forte pluie avec le rendu 3, puis %d sur 540 à l’épreuve finale avec le rendu 6, dans les trois météos.' % (total('before','heavy'), total('final')))}}</small></p>
 
-    <section class="act">
+    <section class="act" id="broke">
       <div class="n"><b aria-hidden="true">01</b><p class="eyebrow">{{L('what broke','ce qui cassait')}}</p></div>
       <div class="body">
         <h2 class="h2" data-reveal>{{L('A wall that looks like <em>an opening</em>','Un mur qui ressemble à <em>un passage</em>')}}</h2>
@@ -187,7 +187,7 @@ html.static .car, html.static .sees b, html.static .sees .lie::after, html.stati
       </div>
     </section>
 
-    <section class="act">
+    <section class="act" id="rule">
       <div class="n"><b aria-hidden="true">02</b><p class="eyebrow">{{L('the method','la méthode')}}</p></div>
       <div class="body">
         <h2 class="h2" data-reveal>{{L('The rule <em>before the result</em>','La règle <em>avant le résultat</em>')}}</h2>
@@ -199,7 +199,7 @@ html.static .car, html.static .sees b, html.static .sees .lie::after, html.stati
       </div>
     </section>
 
-    <section class="act">
+    <section class="act" id="fix">
       <div class="n"><b aria-hidden="true">03</b><p class="eyebrow">{{L('the fix','la correction')}}</p></div>
       <div class="body">
         <h2 class="h2" data-reveal>{{L('Three changes, <em>540 out of 540</em>','Trois changements, <em>540 sur 540</em>')}}</h2>
@@ -212,7 +212,7 @@ html.static .car, html.static .sees b, html.static .sees .lie::after, html.stati
       </div>
     </section>
 
-    <section class="act">
+    <section class="act" id="bug">
       <div class="n"><b aria-hidden="true">04</b><p class="eyebrow">{{L('the bug I proved','le bug que j’ai prouvé')}}</p></div>
       <div class="body">
         <h2 class="h2" data-reveal>{{L('A race that depended on <em>the one before</em>','Une course qui dépendait <em>de la précédente</em>')}}</h2>
@@ -230,7 +230,7 @@ html.static .car, html.static .sees b, html.static .sees .lie::after, html.stati
       </div>
     </section>
 
-    <section class="act">
+    <section class="act" id="shipped">
       <div class="n"><b aria-hidden="true">05</b><p class="eyebrow">{{L('shipped as it runs','livré tel qu’il tourne')}}</p></div>
       <div class="body">
         <h2 class="h2" data-reveal>{{L('Checked the way <em>the tournament loads it</em>','Vérifié comme <em>le tournoi le charge</em>')}}</h2>

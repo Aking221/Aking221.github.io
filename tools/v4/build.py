@@ -24,7 +24,7 @@ ROOT = '' if AT_ROOT else '../'          # from a page to the site root
 me = json.loads((SITE / 'api' / 'me.json').read_text(encoding='utf-8'))
 
 # Pages already ported. A link to a page that is not yet ported goes to the current site.
-PORTED = ['index', 'story', 'case']
+PORTED = ['index', 'story', 'case', 'world', '404', 'proof', 'cv', 'journey', 'match', 'replay']
 
 PAGES = {  # page: (data-page, theme, title, nav key, progress bar, palms, footer)
     'index':   ('home',   'neon',  ('Abdou Aziz Daback Ba · Software Engineer, AI', 'Abdou Aziz Daback Ba · Ingénieur logiciel, IA'), 'home', False, True, False),
@@ -101,7 +101,7 @@ def manifest():
     return json.dumps(out)
 
 
-ENV = dict(find=find, me=me, esc=esc, L=L, bi=bi, A=A, month_en=month_en, month_fr=month_fr, nwords=nwords, exp=exp, edu=edu,
+ENV = dict(MONTHS=MONTHS, find=find, me=me, esc=esc, L=L, bi=bi, A=A, month_en=month_en, month_fr=month_fr, nwords=nwords, exp=exp, edu=edu,
            tiles=tiles, ticker=ticker, len=len, ROOT=ROOT, HERE=HERE)
 
 
@@ -135,13 +135,13 @@ def links(html):
 
 FAVICON = '<link rel="icon" href="data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><rect width=\'100\' height=\'100\' rx=\'22\' fill=\'%2305060b\'/><path d=\'M50 14 84 34v32L50 86 16 66V34z\' fill=\'none\' stroke=\'%2322e1ff\' stroke-width=\'7\'/><circle cx=\'50\' cy=\'50\' r=\'9\' fill=\'%23b6ff3b\'/></svg>" />'
 HEAD_JS = ("<script>(function(r){r.classList.add('js');try{var l=localStorage.getItem('lang');if(!l)l=(navigator.language||'en').toLowerCase().indexOf('fr')===0?'fr':'en';r.lang=l;r.setAttribute('data-lang',l);"
-           "var t=localStorage.getItem('theme');if(t&&!r.hasAttribute('data-theme-lock'))r.setAttribute('data-theme',t);var f=sessionStorage.getItem('fx');if(f){r.classList.add('arriving');r.setAttribute('data-fx',f.split('|')[0])}"
+           "if(localStorage.getItem('motion')==='reduced')r.classList.add('static');var t=localStorage.getItem('theme');if(t&&!r.hasAttribute('data-theme-lock'))r.setAttribute('data-theme',t);var f=sessionStorage.getItem('fx');if(f){r.classList.add('arriving');r.setAttribute('data-fx',f.split('|')[0])}"
            "else if(r.hasAttribute('data-boot')&&!sessionStorage.getItem('booted'))r.classList.add('boot')}catch(e){}})(document.documentElement)</script>")
 LANG_CSS = '<style>[data-lang="en"] [lang="fr"], [data-lang="fr"] [lang="en"] { display: none !important; } main { overflow-x: clip; }</style>'  # clip: an element waiting to slide in from the right must not widen the page
 # Language: the same key as the current site. Attributes carry their French copy in data-fr-<name>.
 LANG_JS = """<script>
 (function () {
-  var r = document.documentElement, ATTR = ['aria-label', 'alt', 'title', 'data-curtain'];
+  var r = document.documentElement, ATTR = ['aria-label', 'alt', 'title', 'data-curtain', 'data-at', 'placeholder'];
   function apply(l) {
     r.lang = l; r.setAttribute('data-lang', l);
     ATTR.forEach(function (a) {
@@ -194,7 +194,7 @@ def footer():
             + '<a class="link" href="journey.html" %s>%s</a>' % (A('data-curtain', 'The trip', 'Le trajet'), L('The trip', 'Le trajet'))
             + '<a class="link" href="case.html" %s>%s</a>' % (A('data-curtain', 'In the rain', 'Sous la pluie'), L('Case study', 'Étude de cas'))
             + '<a class="link" href="proof.html" %s>%s</a>' % (A('data-curtain', 'Proof', 'Preuves'), L('Check every claim', 'Vérifier chaque affirmation'))
-            + '<a class="link" href="proof.html#credits" %s>%s</a>' % (A('data-curtain', 'Proof', 'Preuves'), L('Credits: 3D models CC BY 4.0, textures CC0', 'Crédits : modèles 3D CC BY 4.0, textures CC0'))
+            + '<a class="link" href="proof.html#credits" %s>%s</a>' % (A('data-curtain', 'Proof', 'Preuves'), L('Credits: map © OpenStreetMap (ODbL), 3D models CC BY 4.0 and CC0', 'Crédits : carte © OpenStreetMap (ODbL), modèles 3D CC BY 4.0 et CC0'))
             + '<a class="link" href="%s" rel="noopener">GitHub</a><a class="link" href="%s" rel="noopener">LinkedIn</a><a class="link" href="mailto:%s">%s</a></div></footer>' % (esc(c['github']), esc(c['linkedin']), esc(c['email']), L('Email', 'E-mail')))
 
 
@@ -212,7 +212,7 @@ def page(name):
     script = ''
     if '<script>' in body: body, script = body.split('<script>', 1); script = '<script>' + script
     lock = ' data-theme-lock' if name == 'cv' else ''
-    h = ['<!DOCTYPE html>', '<html lang="en" data-theme="%s" data-page="%s"%s>' % (theme, dp, lock + (' data-boot' if name == 'index' else '')), '<head>', '<meta charset="utf-8" />',
+    h = ['<!DOCTYPE html>', '<html lang="en" data-theme="%s" data-page="%s"%s>' % (theme, dp, lock + (' data-boot' if name == 'index' else '')), '<head>', '<meta charset="utf-8" />', ('<base href="/" />' if name == '404' and AT_ROOT else ''),
          '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />']
     if not AT_ROOT: h.append('<meta name="robots" content="noindex" />')
     else:

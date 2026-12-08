@@ -29,6 +29,9 @@
 .row .wire { height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 20%, transparent)); }
 .row p { color: var(--muted); font-size: 15.5px; line-height: 1.5; } .row p b { color: var(--text); font-weight: 600; }
 .row.no p { font-style: italic; }
+.row .ev { color: var(--faint); } .row .ev::before { content: "→ "; }
+.v-sub { margin-top: 10px; color: var(--muted); }
+.try .chip { cursor: pointer; }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .how { --cols: 3; counter-reset: h; } .how .card { counter-increment: h; } .how .card::after { content: "0" counter(h); position: absolute; right: 20px; top: 12px; font-size: 54px; font-weight: 800; font-style: italic; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1px var(--line-2); }
 @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .score { grid-template-columns: 1fr; } .row { grid-template-columns: 1fr; gap: 6px; } .row .wire { width: 60px; } }
@@ -37,62 +40,36 @@
 <main id="main" class="wrap">
   <header class="hero">
     <div>
-      <p class="eyebrow rise" style="--d:0">for recruiters and hiring managers</p>
-      <h1 class="display"><span class="l rise" style="--d:1">Does my profile</span><span class="l rise" style="--d:2"><span class="stripe-glow"><span class="stripe">match your role?</span></span></span></h1>
-      <p class="lede rise" style="--d:4">Paste your job offer. Every requirement is checked against real evidence from my work, <b>including what I don't have yet.</b></p>
+      <p class="eyebrow rise" style="--d:0">{{L('for recruiters and hiring managers', 'pour les recruteurs et les managers')}}</p>
+      <h1 class="display"><span class="l rise" style="--d:1">{{L('Does my profile', 'Mon profil')}}</span><span class="l rise" style="--d:2"><span class="stripe-glow"><span class="stripe">{{L('match your role?', 'colle à votre poste ?')}}</span></span></span></h1>
+      <p class="lede rise" style="--d:4">{{L("Paste your job offer. Every requirement is checked against real evidence from my work, <b>including what I don't have yet.</b>", "Collez votre offre. Chaque exigence est confrontée aux preuves de mon travail, <b>y compris ce que je n’ai pas encore.</b>")}}</p>
     </div>
-    <form class="card form rise" style="--d:3" id="form" onsubmit="return false">
-      <div class="form-top"><label class="label" for="offer">job offer</label><span class="chip"><i></i>stays in your browser</span></div>
-      <div class="field"><textarea id="offer" placeholder="Paste the text of the offer here…">Backend engineer (Python). You will design REST APIs with FastAPI on PostgreSQL, run asynchronous jobs with Celery and Redis, ship with Docker and CI/CD. pandas and PyTorch are a plus. Go or Rust would be appreciated.</textarea></div>
-      <div class="try"><span>or try:</span><button class="chip" type="button" aria-pressed="true">Backend Python</button><button class="chip" type="button" aria-pressed="false">SRE / Platform</button><button class="chip" type="button" aria-pressed="false">Data engineer</button></div>
-      <button class="btn btn-go" type="submit" id="check">Check the match <kbd>Ctrl ↵</kbd></button>
-      <p class="fine">No AI, no server, no tracking: a lexicon of 49 skills I can prove and 39 common technologies I can't yet, read from <a class="link" href="#">api/me.json</a>.</p>
+    <form class="card form rise" style="--d:3" id="form">
+      <div class="form-top"><label class="label" for="offer">{{L('job offer', 'offre d’emploi')}}</label><span class="chip"><i></i>{{L('stays in your browser', 'reste dans votre navigateur')}}</span></div>
+      <div class="field"><textarea id="offer" {{A('placeholder', 'Paste the text of the offer here…', 'Collez le texte de l’offre ici…')}}></textarea></div>
+      <div class="try"><span>{{L('or try:', 'ou essayez :')}}</span><button class="chip" type="button" data-sample="ai" aria-pressed="false">{{L('AI engineer', 'Ingénieur IA')}}</button><button class="chip" type="button" data-sample="sre" aria-pressed="false">SRE / Platform</button><button class="chip" type="button" data-sample="data" aria-pressed="false">Data engineer</button></div>
+      <button class="btn btn-go" type="submit" id="check" disabled>{{L('Check the match', 'Vérifier la correspondance')}} <kbd>Ctrl ↵</kbd></button>
+      <p class="fine" id="hint" aria-live="polite"></p>
+      <p class="fine">{{L('No AI, no server, no tracking: a lexicon of <b class="lex-n">%d</b> skills I can prove and <b class="mkt-n">%d</b> common technologies I can’t yet, read from' % (len(me['skills']), len(me['market'])), 'Pas d’IA, pas de serveur, pas de traceur : un lexique de <b class="lex-n">%d</b> compétences que je peux prouver et <b class="mkt-n">%d</b> technologies courantes que je n’ai pas encore, lu dans' % (len(me['skills']), len(me['market'])))}} <a class="link" href="api/me.json">api/me.json</a>.</p>
     </form>
   </header>
-  <section class="sec" id="result" style="--ok-c:var(--ok)">
-    <div class="sec-head"><p class="eyebrow" data-reveal>requirements → evidence</p></div>
+  <section class="sec" id="result" hidden>
+    <div class="sec-head"><p class="eyebrow">{{L('requirements → evidence', 'exigences → preuves')}}</p><h2 class="h2" id="v-head" aria-live="polite"></h2></div>
     <div class="score" data-reveal>
-      <p class="n"><span data-count="10">10</span><small> of 12 covered</small></p>
-      <div><div class="meterbar" aria-hidden="true"><i class="fill" style="--f:8;--c:var(--ok);--i:0"></i><i class="fill" style="--f:2;--c:var(--warn);--i:2"></i><i class="fill" style="--f:2;--c:var(--no);--i:4"></i></div>
-        <p class="legend"><span><i style="--c:var(--ok)"></i>8 proven</span><span><i style="--c:var(--warn)"></i>2 explored</span><span><i style="--c:var(--no)"></i>2 not yet</span></p></div>
+      <p class="n" id="score"></p>
+      <div><div class="meterbar" id="bar" aria-hidden="true"></div><p class="legend" id="legend"></p></div>
     </div>
-    <div class="rows" data-stagger>
-      <div class="row" style="--c:var(--ok)" data-reveal><span class="req"><i></i>Python</span><span class="wire fill"></span><p><b>My main language:</b> CMDB services at OVHcloud, the ImpactCV API, the QEC decoder (3rd of 92).</p></div>
-      <div class="row" style="--c:var(--ok)" data-reveal><span class="req"><i></i>FastAPI</span><span class="wire fill"></span><p><b>ImpactCV:</b> the API of the career assistant.</p></div>
-      <div class="row" style="--c:var(--ok)" data-reveal><span class="req"><i></i>PostgreSQL</span><span class="wire fill"></span><p><b>ImpactCV</b> and the CMDB design at OVHcloud.</p></div>
-      <div class="row" style="--c:var(--ok)" data-reveal><span class="req"><i></i>Celery · Redis</span><span class="wire fill"></span><p><b>ImpactCV:</b> asynchronous jobs behind the API.</p></div>
-      <div class="row" style="--c:var(--ok)" data-reveal><span class="req"><i></i>Docker</span><span class="wire fill"></span><p><b>ImpactCV, Crash &amp; Learn, Time Manager.</b></p></div>
-      <div class="row" style="--c:var(--ok)" data-reveal><span class="req"><i></i>REST APIs · CI/CD</span><span class="wire fill"></span><p><b>ImpactCV, Time Manager,</b> continuous integration on Crash &amp; Learn.</p></div>
-      <div class="row" style="--c:var(--warn)" data-reveal><span class="req"><i></i>pandas</span><span class="wire fill"></span><p><b>Explored:</b> the data pipeline of the Élysée hackathon (3rd prize).</p></div>
-      <div class="row" style="--c:var(--warn)" data-reveal><span class="req"><i></i>PyTorch</span><span class="wire fill"></span><p><b>Explored:</b> the reinforcement-learning driver of Crash &amp; Learn.</p></div>
-      <div class="row no" style="--c:var(--no)" data-reveal><span class="req"><i></i>Go</span><span class="wire fill"></span><p>Not yet. The closest things I have: Python, Java.</p></div>
-      <div class="row no" style="--c:var(--no)" data-reveal><span class="req"><i></i>Rust</span><span class="wire fill"></span><p>Not yet. The closest things I have: C, Python.</p></div>
-    </div>
-    <div class="acts" data-reveal><a class="btn btn-go" href="cv.html#tailored" data-curtain="Your CV">Get a CV tailored to this offer <span class="arrow">→</span></a><a class="btn btn-line" href="#">Email me about this role</a><button class="btn btn-line" type="button">Copy a summary for your notes</button></div>
+    <p class="v-sub" id="v-sub"></p>
+    <div class="rows" id="rows"></div>
+    <div class="acts" data-reveal><a class="btn btn-go" href="cv.html#tailored" {{A('data-curtain', 'Your CV', 'Votre CV')}}>{{L('Get a CV tailored to this offer', 'Obtenir un CV ciblé sur cette offre')}} <span class="arrow">→</span></a><a class="btn btn-line" id="mail" href="{{mail()}}">{{L('Email me about this role', 'M’écrire à propos de ce poste')}}</a><button class="btn btn-line" type="button" id="copy">{{L('Copy a summary for your notes', 'Copier un résumé pour vos notes')}}</button></div>
   </section>
   <section class="sec">
-    <div class="sec-head"><p class="eyebrow" data-reveal>how it works</p><h2 class="h2" data-reveal>No magic, <em>three steps</em></h2></div>
+    <div class="sec-head"><p class="eyebrow" data-reveal>{{L('how it works', 'comment ça marche')}}</p><h2 class="h2" data-reveal>{{L('No magic, <em>three steps</em>', 'Pas de magie, <em>trois étapes</em>')}}</h2></div>
     <div class="grid how" data-stagger>
-      <article class="card" data-reveal><h3 class="h3">One source of truth</h3><p>Every skill, job, project and award lives in one file, with links between them.</p></article>
-      <article class="card" data-reveal><h3 class="h3">Read the offer</h3><p>The text is normalised, then matched against aliases (k8s → Kubernetes), with word boundaries so “Go” or “C” don't fire on every sentence.</p></article>
-      <article class="card" data-reveal><h3 class="h3">Show the evidence, and the gaps</h3><p>Each requirement points to where I used it. What I haven't used yet is said plainly, with the closest thing I have.</p></article>
+      <article class="card" data-reveal><h3 class="h3">{{L('One source of truth', 'Une seule source')}}</h3><p>{{L('Every skill, job, project and award lives in one file, with links between them.', 'Chaque compétence, poste, projet et prix vit dans un seul fichier, avec les liens entre eux.')}}</p></article>
+      <article class="card" data-reveal><h3 class="h3">{{L('Read the offer', 'Lire l’offre')}}</h3><p>{{L('The text is normalised, then matched against aliases (k8s → Kubernetes), with word boundaries so “Go” or “C” don’t fire on every sentence.', 'Le texte est normalisé, puis comparé à des alias (k8s → Kubernetes), avec des limites de mots pour que « Go » ou « C » ne se déclenchent pas à chaque phrase.')}}</p></article>
+      <article class="card" data-reveal><h3 class="h3">{{L('Show the evidence, and the gaps', 'Montrer les preuves, et les manques')}}</h3><p>{{L("Each requirement points to where I used it. What I haven't used yet is said plainly, with the closest thing I have.", 'Chaque exigence pointe vers l’endroit où je l’ai utilisée. Ce que je n’ai pas encore utilisé est dit simplement, avec le plus proche que j’ai.')}}</p></article>
     </div>
   </section>
 </main>
-<script>
-/* mock of the sequence: scan the offer, then scroll to the result and replay its entrance */
-(function () {
-  var r = document.documentElement, res = document.getElementById('result');
-  document.getElementById('form').addEventListener('submit', function () {
-    r.classList.add('is-scanning');
-    setTimeout(function () {
-      r.classList.remove('is-scanning');
-      var els = [].slice.call(res.querySelectorAll('[data-reveal], .fill, [data-count]'));
-      els.forEach(function (el) { el.classList.remove('in'); });
-      res.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setTimeout(function () { els.forEach(function (el) { window.GoldenHour.seen(el); }); }, 450);
-    }, 900);
-  });
-  document.querySelectorAll('.try .chip').forEach(function (c) { c.addEventListener('click', function () { document.querySelectorAll('.try .chip').forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); }); }); });
-})();
-</script>
+<script src="match.js" defer></script>

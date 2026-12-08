@@ -26,9 +26,9 @@ html.js .boat { animation: bob 4.5s ease-in-out infinite alternate; transform-or
       <svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 20q25-16 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0" fill="none" stroke="#ff4f8b" stroke-width="2"/></svg>
       <svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 20q30-12 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0" fill="none" stroke="#ff9a3d" stroke-width="2"/></svg>
     </div>
-    <p class="eyebrow rise" style="--d:3">lost at sea, off Dakar</p>
-    <h1 class="rise" style="--d:4">This street does not exist, not even on the Corniche.</h1>
-    <p class="rise" style="--d:5">Head back to the city, or straight to what you came for.</p>
-    <div class="go rise" style="--d:6"><a class="btn btn-go" href="index.html" data-curtain="The city">Back to the city <span class="arrow">→</span></a><a class="btn btn-line" href="story.html" data-curtain="Read">Read</a><a class="btn btn-line" href="match.html" data-curtain="Match">Match</a><a class="btn btn-line" href="cv.html" data-curtain="CV">CV</a></div>
+    <p class="eyebrow rise" style="--d:3">{{L('lost at sea, off Dakar', 'perdu en mer, au large de Dakar')}}</p>
+    <h1 class="rise" style="--d:4">{{L('This street does not exist, not even on the Corniche.', "Cette rue n’existe pas, même pas sur la Corniche.")}}</h1>
+    <p class="rise" style="--d:5">{{L('Head back to the city, or straight to what you came for.', 'Revenez à la ville, ou allez droit à ce que vous cherchiez.')}}</p>
+    <div class="go rise" style="--d:6"><a class="btn btn-go" href="index.html" {{A('data-curtain', 'The city', 'La ville')}}>{{L('Back to the city', 'Retour à la ville')}} <span class="arrow">→</span></a><a class="btn btn-line" href="story.html" {{A('data-curtain', 'Read', 'Lire')}}>{{L('Read', 'Lire')}}</a><a class="btn btn-line" href="match.html" data-curtain="Match">Match</a><a class="btn btn-line" href="cv.html" data-curtain="CV">CV</a></div>
   </div>
 </main>

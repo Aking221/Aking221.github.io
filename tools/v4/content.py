@@ -1,5 +1,6 @@
 """Page parts built from api/me.json, for the {{ ... }} expressions of tools/v4/pages. Loaded by build.py."""
 import math
+import re
 
 
 def km():
@@ -243,3 +244,295 @@ def bug_fig():
     return ('<svg viewBox="0 0 400 320" role="img" %s><use class="wall" href="data/tracks/montreal.svg#centre" style="stroke-width:%.1f"/><use class="road" href="data/tracks/montreal.svg#centre" style="stroke-width:%.1f"/>'
             % (A('aria-label', 'Montreal, seed 102, the same model twice: played after two other Montreal races it stops after 51 m; played after Spa it finishes.', 'Montréal, graine 102, le même modèle deux fois : jouée après deux autres courses de Montréal, elle s’arrête à 51 m ; jouée après Spa, elle termine.'), b['road_px'] * 2.4 + 4, b['road_px'] * 2.4)
             + '<path class="run ok" d="%s"/><path class="run no" d="%s"/>%s%s</svg>' % (R['bug/after_spa']['d'], R['bug/alone']['d'], end('bug/alone', 'stop'), end('bug/after_spa', 'fin')))
+
+
+# ───────── the city (world.html): the kit's game interface over the live canvas of world.js ─────────
+DISTRICTS = [  # world.js PLACES, same order and colours; names from its title cards
+    ('me', '#e07b2e', ('The Monument', 'Le Monument'), ('who I am', 'qui je suis')),
+    ('ovh', '#4f8fd8', ('OVHcloud', 'OVHcloud'), ('apprenticeship', 'alternance')),
+    ('quests', '#8a6cc0', ('The Workshop', "L'Atelier"), ('Rennes · what I build', 'Rennes · ce que je construis')),
+    ('arena', '#d6a23e', ('The Arena', "L'Arène"), ('two podiums', 'deux podiums')),
+    ('journey', '#d9734e', ('The Lighthouse', 'Le Phare'), ('Dakar → Rennes', 'Dakar → Rennes')),
+    ('offduty', '#d65f5a', ('The Beach', 'La Plage'), ('gym · running · football', 'muscu · course · foot')),
+    ('contact', '#3f9f78', ('The Corniche', 'La Corniche'), ('open to work', 'ouvert au CDI')),
+]
+WHEEL_TAGS = [('Arena', 'Arène'), ('Thread', 'Fil'), ('Dakar', 'Dakar'), ('Rennes', 'Rennes'), ('Rain', 'Pluie'), ('Rule', 'Règle'), ('OVHcloud', 'OVHcloud'), ('Off duty', 'Hors piste'), ('Next', 'La suite')]
+
+
+def chapter_facts():
+    """What each of the nine chapters proves, with where to check it. Numbers come from me.json and from case.json."""
+    kmr = '{:,}'.format(int(round(km(), -2)))
+    return [
+        ([('3rd of 92', '3e sur 92', 'quantum decoding hackathon', 'hackathon de décodage quantique'), ('Same output', 'Même sortie', 'on 5, 16 or 48 threads', 'sur 5, 16 ou 48 threads')], 'replay.html', ('Run the decoder', 'Lancer le décodeur')),
+        ([('Replayable', 'Rejouable', 'every number on this site has a source', 'chaque chiffre du site a sa source')], 'proof.html', ('Check every claim', 'Vérifier chaque affirmation')),
+        ([('2 internships', '2 stages', 'DST in Computer Science, ESP Dakar', 'DST Informatique, ESP Dakar')], 'journey.html', ('The trip', 'Le trajet')),
+        ([('≈ %s km' % kmr, '≈ %s km' % kmr.replace(',', ' '), 'Dakar → Rennes', 'Dakar → Rennes'), ('MSc', 'MSc', 'Epitech Rennes, work-study', 'Epitech Rennes, en alternance')], 'journey.html', ('The trip', 'Le trajet')),
+        ([('%d / 540' % total('final'), '%d / 540' % total('final'), 'races finished, final test', 'courses terminées, épreuve finale'), ('%d → %d' % (total('before', 'heavy'), total('after_same', 'heavy')), '%d → %d' % (total('before', 'heavy'), total('after_same', 'heavy')), 'heavy rain, same 120 races, after the fix', 'forte pluie, mêmes 120 courses, après la correction')], 'case.html', ('The case study', 'L’étude de cas')),
+        ([('6 tested, 6 rejected', '6 testés, 6 rejetés', 'each by a rule committed first', 'chacun par une règle commitée avant')], 'case.html#rule', ('The six candidates', 'Les six candidats')),
+        ([('2026 — 2027', '2026 — 2027', 'apprenticeship', 'alternance')], 'story.html#ovh', ('Read the chapter', 'Lire le chapitre')),
+        ([('Every week', 'Chaque semaine', 'gym · running · football', 'muscu · course · foot')], 'story.html#offduty', ('Read the chapter', 'Lire le chapitre')),
+        ([('09 / 2027', '09 / 2027', 'full-time, software engineering in AI', 'CDI, ingénieur logiciel en IA')], 'mailto:' + me['person']['contact']['email'], ('Write to me', "M'écrire")),
+    ]
+
+
+def world_data():
+    """The nine chapters and seven districts, for the script of world.html. Chapter 7 (OVHcloud) keeps its title only."""
+    F = chapter_facts(); ch = []
+    for i, c in enumerate(me['story']):
+        facts, href, cta = F[i]
+        ch.append({'place': c['place'], 'sound': c.get('sound'), 'camera': c.get('camera') or {}, 'when': c['when'], 'title': c['title'],
+                   'text': {'en': '', 'fr': ''} if c['place'] == 'ovh' else c['text'], 'tag': {'en': WHEEL_TAGS[i][0], 'fr': WHEEL_TAGS[i][1]},
+                   'facts': [{'en': [a, c2], 'fr': [b, d]} for a, b, c2, d in facts], 'href': href, 'cta': {'en': cta[0], 'fr': cta[1]}})
+    d = [{'id': k, 'color': col, 'name': {'en': n[0], 'fr': n[1]}, 'sub': {'en': s[0], 'fr': s[1]}} for k, col, n, s in DISTRICTS]
+    return _json.dumps({'chapters': ch, 'districts': d}, ensure_ascii=False).replace('</', '<\\/')
+
+
+def world_wheel():
+    """Nine slices of a ring, slice 1 at the top, clockwise (kit, build_v4.py). Static SVG: the wheel is complete without the script."""
+    R2, R1, GAP, N = 190.0, 100.0, 2.4, 9
+    o = ['<svg viewBox="-200 -200 400 400" role="listbox" %s>' % A('aria-label', 'Chapters', 'Chapitres'),
+         '<defs><linearGradient id="wg" gradientUnits="userSpaceOnUse" x1="0" y1="-190" x2="0" y2="190"><stop offset="0" stop-color="#ffd84a"/><stop offset=".34" stop-color="#ff9a3d"/><stop offset=".66" stop-color="#ff4f8b"/><stop offset="1" stop-color="#b14cff"/></linearGradient></defs>']
+    for i in range(N):
+        mid = -90 + i * 360.0 / N
+        a0, a1 = math.radians(mid - 180.0 / N + GAP), math.radians(mid + 180.0 / N - GAP)
+        b0, b1 = math.radians(mid - 180.0 / N + GAP * R2 / R1), math.radians(mid + 180.0 / N - GAP * R2 / R1)
+        pt = lambda r, a: '%.1f %.1f' % (r * math.cos(a), r * math.sin(a))
+        d = 'M%s A%d %d 0 0 1 %s L%s A%d %d 0 0 0 %s Z' % (pt(R2, a0), R2, R2, pt(R2, a1), pt(R1, b1), R1, R1, pt(R1, b0))
+        lx, ly = 146 * math.cos(math.radians(mid)), 146 * math.sin(math.radians(mid))
+        t = me['story'][i]['title']
+        o.append('<g class="seg%s" role="option" tabindex="%d" aria-selected="%s" %s style="transform-origin:0 0"><path d="%s"/><text class="n" x="%.1f" y="%.1f">%d</text><text class="t" x="%.1f" y="%.1f">%s</text></g>'
+                 % (' is-sel' if i == 0 else '', 0 if i == 0 else -1, 'true' if i == 0 else 'false', A('aria-label', 'Chapter %d, %s' % (i + 1, t['en']), 'Chapitre %d, %s' % (i + 1, t['fr'])),
+                    d, lx, ly + 4, i + 1, lx, ly + 19, '<tspan lang="en">%s</tspan><tspan lang="fr">%s</tspan>' % WHEEL_TAGS[i]))
+    o.append('</svg>')
+    return ''.join(o)
+
+
+def world_places():
+    return ''.join('<li><button type="button" data-place="%s"><span class="k">%d</span><span><b><i style="--c:%s"></i>%s</b><span>%s</span></span><em></em></button></li>'
+                   % (k, i + 1, col, L(*n), L(*s)) for i, (k, col, n, s) in enumerate(DISTRICTS))
+
+
+def world_stats():
+    q = (('Quantum decoding hackathon, teams ranked below us', 'Hackathon de décodage quantique, équipes classées derrière nous'), '3rd of 92', '3e sur 92', 89 / 91.0)
+    rows = [q,
+            (('National hackathon, Élysée (team)', 'Hackathon national, Élysée (en équipe)'), '3rd prize', '3e prix', None),
+            (('Races finished, final test, rain included', 'Courses terminées, épreuve finale, pluie comprise'), '%d / 540' % total('final'), '%d / 540' % total('final'), total('final') / 540.0),
+            (('Heavy rain, before the fix', 'Forte pluie, avant la correction'), '%d / 120' % total('before', 'heavy'), '%d / 120' % total('before', 'heavy'), total('before', 'heavy') / 120.0),
+            (('Candidates judged by a rule written first', 'Candidats jugés par une règle écrite avant'), '6 tested, 6 rejected', '6 testés, 6 rejetés', 1.0),
+            (('Dakar to Rennes', 'De Dakar à Rennes'), '≈ {:,} km'.format(int(round(km(), -2))), '≈ {:,} km'.format(int(round(km(), -2))).replace(',', ' '), None)]
+    out = ''.join('<div class="stat"><span>%s</span><b>%s</b>%s</div>' % (L(*k), L(en, fr), '' if v is None else '<div class="meter"><u class="fill" style="--v:%.3f"></u></div>' % v) for k, en, fr, v in rows)
+    out += '<div class="stat"><span>%s</span><b id="s-ch">0 / 9</b><div class="meter"><u class="fill" id="s-chm" style="--v:0"></u></div></div>' % L('Chapters seen in this visit', 'Chapitres vus pendant cette visite')
+    out += '<div class="stat"><span>%s</span><b id="s-pl">0 / 7</b><div class="meter"><u class="fill" id="s-plm" style="--v:0"></u></div></div>' % L('Districts visited in this visit', 'Quartiers visités pendant cette visite')
+    return out
+
+
+def world_plan():
+    """The pause map: the plan of the 3D city drawn from its own data (data/dakar/city.json: land, Rennes, the seam, the main streets)
+    and the seven places at the positions world.js gives them. One unit = one metre; x east, z south."""
+    src = (HERE.parents[1] / 'world.js').read_text(encoding='utf-8')
+    pos = {m.group(1): (float(m.group(2)), float(m.group(3))) for m in re.finditer(r"\{ id: '(\w+)', color: '#[0-9a-f]+', pos: \[(-?[\d.]+), (-?[\d.]+)\]", src)}
+    city = _json.loads((HERE.parents[1] / 'data' / 'dakar' / 'city.json').read_text(encoding='utf-8'))
+    X0, X1, Z0, Z1 = city['box']
+    k = 480.0 / (X1 - X0); Hh = round((Z1 - Z0) * k)
+    P = lambda x, z: '%.1f %.1f' % ((x - X0) * k, (z - Z0) * k)
+    def unpack(f, i, q):
+        x, z = f[i] / q, f[i + 1] / q; pts = [(x, z)]
+        for j in range(i + 2, len(f) - 1, 2): x += f[j] / q; z += f[j + 1] / q; pts.append((x, z))
+        return pts
+    def path(pts, close, eps=6.0):
+        keep = [pts[0]]                                  # drop points closer than eps metres to the last one kept
+        for q in pts[1:]:
+            if abs(q[0] - keep[-1][0]) + abs(q[1] - keep[-1][1]) > eps: keep.append(q)
+        if len(keep) < 2: return ''
+        return 'M' + 'L'.join(P(*q) for q in keep) + ('Z' if close else '')
+    o = ['<svg viewBox="0 0 480 %d" aria-hidden="true" style="overflow:hidden">' % Hh, '<rect width="480" height="%d" fill="#16273a"/>' % Hh]
+    o.append('<path fill="#2a2620" d="%s"/>' % ''.join(path(unpack(f, 0, 1), True) for f in city['land'] if len(f) > 6))
+    rg = city.get('regions')
+    if rg:
+        x0r, x1r = rg['rennes']['x']; z0r, z1r = rg['rennes']['z']; sx0, sx1 = rg['seam']['x']
+        o.append('<rect x="%.1f" y="0" width="%.1f" height="%d" fill="#25252b" opacity=".55"/>' % ((x0r - X0) * k, (x1r - x0r) * k, Hh))
+        o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#0b0b0d"/>' % ((sx0 - X0) * k, (z0r - Z0) * k, (sx1 - sx0) * k, (z1r - z0r) * k))
+        mx = ((sx0 + sx1) / 2 - X0) * k
+        o.append('<path d="M%.1f %.1fV%.1f" stroke="#efe7d6" stroke-width="1" stroke-dasharray="3 3"/>' % (mx, (z0r - Z0) * k, (z1r - Z0) * k))
+        o.append('<text x="%.1f" y="%.1f" fill="#efe7d6" font-size="9" font-family="monospace" text-anchor="middle"><tspan lang="en">4,000 km removed</tspan><tspan lang="fr">4 000 km retirés</tspan></text>' % (mx, (z1r - Z0) * k + 12))
+        for (x, nm) in (((X0 + sx0) / 2, 'DAKAR'), ((x0r + x1r) / 2, 'RENNES')):
+            o.append('<text x="%.1f" y="14" fill="#8a857c" font-size="10" font-family="monospace" text-anchor="middle" letter-spacing="2">%s</text>' % ((x - X0) * k, nm))
+    major = {i for i, c in enumerate(city['road_classes']) if c in ('motorway', 'trunk', 'primary', 'secondary', 'tertiary')}
+    o.append('<path fill="none" stroke="#45454f" stroke-width=".8" stroke-linecap="round" d="%s"/>' % ''.join(path(unpack(r, 3, 4), False) for r in city['roads'] if r[0] in major))
+    o.append('<path class="route" id="plan-route" d="M0 0" fill="none" stroke="#ffd84a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>')   # the route world.js computed, drawn by the page
+    o.append('<g text-anchor="middle" font-size="9">')
+    for i, (key, col, n, _) in enumerate(DISTRICTS):
+        x, z = pos[key]; px, py = (x - X0) * k, (z - Z0) * k
+        lx = px + (10 if px < 400 else -10); anchor = 'start' if px < 400 else 'end'
+        o.append('<g class="pt" data-place="%s"><circle cx="%.1f" cy="%.1f" r="7" fill="%s"/><text x="%.1f" y="%.1f" fill="#0b0b0d" font-size="8">%d</text>'
+                 '<text x="%.1f" y="%.1f" fill="#ecebe7" font-size="9" text-anchor="%s"><tspan lang="en">%s</tspan><tspan lang="fr">%s</tspan></text></g>'
+                 % (key, px, py, col, px, py + 3, i + 1, lx, py + 3, anchor, esc(n[0]), esc(n[1])))
+    o.append('</g><text x="470" y="14" fill="#fff" font-family="monospace" font-size="10" text-anchor="middle">N</text></svg>')
+    return ''.join(o), _json.dumps({'x0': X0, 'z0': Z0, 'k': round(k, 5)})
+
+
+def story_minutes():
+    """The length of the story as world.html plays it: each chapter as long as its text, then its facts for 6 s."""
+    ms = sum(max(8000, min(17000, len(c['text']['en']) * 52)) + 6000 for c in me['story'])
+    return int(round(ms / 60000.0))
+
+
+# ───────── proof.html: every claim of the site, with the way to check it (statuses confirmed by the owner, 2026-12-08) ─────────
+STAMP = {
+    'now': '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    'ask': '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11v7h-11zM2.5 4.5 8 9l5.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+    'later': '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.8V8l2.2 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+}
+
+
+def claims():
+    q, e = find('competitions', 'qec'), find('competitions', 'elysee')
+    ep, es = find('education', 'epitech'), find('education', 'esp')
+    X = {x['id']: x for x in me['experience']}
+    jb = find('projects', 'jobboard'); c = me['person']['contact']
+    ymd = lambda d, lang: ('%s %s %s' % (('1er' if lang == 'fr' and int(d[8:]) == 1 else str(int(d[8:]))), MONTHS[lang][int(d[5:7]) - 1], d[:4])) if len(d) == 10 else '%s %s' % (MONTHS[lang][int(d[5:7]) - 1], d[:4])
+    return [
+        ('now', ('replay it', 'rejouable'), ('My decoder gives the same output, byte for byte, on 5, 16 or 48 threads.', 'Mon décodeur rend la même sortie, octet pour octet, sur 5, 16 ou 48 threads.'),
+         ('%s · team FRode' % q['name']['en'], '%s · équipe FRode' % q['name']['fr']),
+         ('Run it in your browser and compare the result with the one I publish.', 'Lancez-le dans votre navigateur et comparez le résultat avec celui que je publie.'),
+         ('replay.html', ('Replay it', 'Le rejouer'), '→')),
+        ('now', ('public', 'public'), ('%s at the quantum decoding hackathon.' % q['rank'], '%s au hackathon de décodage quantique.' % q['short']['fr'].split(' · ')[0]),
+         ('%s · %s' % (q['by'], ymd(q['date'], 'en')), '%s · %s' % (q['by'], ymd(q['date'], 'fr'))),
+         ('The team repository holds the decoder, written from scratch with NumPy and Numba.', "Le dépôt de l'équipe contient le décodeur, écrit de zéro avec NumPy et Numba."),
+         (q['link'], ('Team repository', "Dépôt de l'équipe"), '↗')),
+        ('now', ('public', 'public'), ('3rd prize at the national hackathon of the Élysée DataLab and Epitech, in a team.', "3e prix au hackathon national du DataLab de l'Élysée et d'Epitech, en équipe."),
+         ('%s · 850 students · 15 campuses' % ymd(e['date'], 'en'), '%s · 850 étudiants · 15 campus' % ymd(e['date'], 'fr')),
+         ('The announcement is on the website of the French presidency.', "L'annonce est sur le site de la présidence de la République."),
+         (e['link'], ('Read it on elysee.fr', 'Le lire sur elysee.fr'), '↗')),
+        ('now', ('public', 'public'), ('This site is built by hand: no framework, no tracker.', 'Ce site est fait à la main : pas de framework, pas de traceur.'),
+         ('The 3D city, the story, the match tool', "La ville 3D, l'histoire, l'outil Match"),
+         ('The whole source is one public repository. Search it for an analytics script: there is none.', "Toute la source est dans un dépôt public. Cherchez-y un script de mesure d'audience : il n'y en a pas."),
+         ('https://github.com/Aking221/Aking221.github.io', ('Read the source', 'Lire la source'), '↗')),
+        ('now', ('public', 'public'), ('Every fact on this site lives in one file.', 'Chaque fait de ce site vit dans un seul fichier.'),
+         ('The CV, the match tool and the vCard all read it', "Le CV, l'outil Match et la vCard le lisent tous"),
+         ('Open the file. What the pages say and what it says are the same thing.', 'Ouvrez le fichier. Ce que disent les pages et ce qu’il dit sont la même chose.'),
+         (me['meta']['canonical'], ('Open api/me.json', 'Ouvrir api/me.json'), '↗')),
+        ('now', ('public', 'public'), ('%s, a school project.' % jb['name'], '%s, un projet d’école.' % jb['name']), ('Epitech · %s' % jb['when'], 'Epitech · %s' % jb['when']),
+         ('The code is on GitHub, with its history.', 'Le code est sur GitHub, avec son historique.'),
+         (jb['link'], ('Open the repository', 'Ouvrir le dépôt'), '↗')),
+        ('ask', ('on request', 'sur demande'), ('%s, %s. %s in progress, %s.' % (es['degree']['en'], es['org'].split(' · ')[-1].join(['ESP ', '']), 'MSc', ep['org']),
+                                               '%s, %s. %s en cours, %s.' % (es['degree']['fr'], es['org'].split(' · ')[-1].join(['ESP ', '']), 'MSc', ep['org'])),
+         ('%s to %s · %s to %s' % (es['start'], es['end'], ep['start'], ep['end']), '%s à %s · %s à %s' % (es['start'], es['end'], ep['start'], ep['end'])),
+         ('Diploma and enrolment certificate, by email.', "Diplôme et certificat de scolarité, par e-mail."),
+         ('mailto:' + c['email'], ('Ask by email', 'Demander par e-mail'), '')),
+        ('ask', ('on request', 'sur demande'), ('Four roles since %s: two internships (%s, %s), a full-stack developer job (%s), then the apprenticeship at %s (%s–%s).' % (X['kty']['start'], X['kty']['start'], X['cse']['start'], X['etayage']['start'], X['ovh']['org'], X['ovh']['start'], X['ovh']['end'][2:]),
+                                               'Quatre postes depuis %s : deux stages (%s, %s), un poste de développeur fullstack (%s), puis l’alternance chez %s (%s–%s).' % (X['kty']['start'], X['kty']['start'], X['cse']['start'], X['etayage']['start'], X['ovh']['org'], X['ovh']['start'], X['ovh']['end'][2:])),
+         ('The dates are on the CV', 'Les dates sont sur le CV'), ('Work certificates, by email.', 'Attestations de travail, par e-mail.'),
+         ('cv.html', ('See the CV', 'Voir le CV'), '')),
+        ('later', ('code not public', 'code non public'), ('Crash &amp; Learn: from %d of 120 races finished in heavy rain to %d of 540 on the final test.' % (total('before', 'heavy'), total('final')),
+                                                         'Crash &amp; Learn : de %d courses sur 120 terminées sous forte pluie à %d sur 540 à l’épreuve finale.' % (total('before', 'heavy'), total('final'))),
+         ('Epitech · 2026', 'Epitech · 2026'), ('The repository is not public. The case study tells the method, the rule and the bug.', "Le dépôt n'est pas public. L'étude de cas raconte la méthode, la règle et le bug."),
+         ('case.html', ('Read the case study', "Lire l'étude de cas"), '')),
+        ('later', ('code not public', 'code non public'), ('ImpactCV, a team project: about 475 automated tests, run by its CI on every push.', 'ImpactCV, un projet d’équipe : environ 475 tests automatiques, lancés par sa CI à chaque push.'),
+         ('Team project · 2026', "Projet d'équipe · 2026"), ('The code is not public. Ask me how the tests are organised: I answer with the design, not with adjectives.', "Le code n'est pas public. Demandez-moi comment les tests sont organisés : je réponds par la conception, pas par des adjectifs."),
+         ('story.html#quests', ('Read the project', 'Lire le projet'), '')),
+    ]
+
+
+GROUPS = {'now': (('Check it <em>now</em>', 'Vérifiez <em>maintenant</em>'), ('One click each. Nothing to install, no account.', 'Un clic chacune. Rien à installer, pas de compte.')),
+          'ask': (('Ask, <em>and I send it</em>', 'Demandez, <em>je l’envoie</em>'), ("Documents that carry personal data don't sit on a public page.", 'Les documents qui portent des données personnelles ne sont pas sur une page publique.')),
+          'later': (('Not public <em>yet</em>', 'Pas encore <em>public</em>'), ('Said plainly: today you have my word for these two, and a way to question it.', 'Dit simplement : pour ces deux-là, vous avez ma parole, et un moyen de la questionner.'))}
+
+
+def proof_tally():
+    C = claims(); n = {k: sum(1 for x in C if x[0] == k) for k in ('now', 'ask', 'later')}
+    lab = [('all', len(C), ('claims on this site', 'affirmations sur ce site')), ('now', n['now'], ('you can check right now', 'à vérifier tout de suite')),
+           ('ask', n['ask'], ('sent on request', 'envoyées sur demande')), ('later', n['later'], ('not public yet', 'pas encore publiques'))]
+    aria = A('aria-label', '%d claims: %d you can check now, %d on request, %d not public yet' % (len(C), n['now'], n['ask'], n['later']),
+             '%d affirmations : %d à vérifier maintenant, %d sur demande, %d pas encore publiques' % (len(C), n['now'], n['ask'], n['later']))
+    return aria, ''.join('<li><button type="button" data-f="%s" aria-pressed="false"><b><span data-count="%d">%d</span></b><span>%s</span></button></li>' % (f, v, v, L(*t)) for f, v, t in lab)
+
+
+def proof_groups():
+    C = claims(); out = []; start = 0
+    for g in ('now', 'ask', 'later'):
+        rows = [x for x in C if x[0] == g]
+        h, sub = GROUPS[g]
+        li = []
+        for st, stamp, what, small, how, (url, go, arrow) in rows:
+            ext = url.startswith('http') or url.startswith('mailto')
+            a = '<a class="btn btn-line go" href="%s"%s>%s%s</a>' % (esc(url), ' rel="noopener"' if url.startswith('http') else '', L(*go), (' <span class="arrow">%s</span>' % arrow) if arrow else '')
+            li.append('<li class="claim" data-s="%s" data-reveal="wipe"><div class="what"><span class="stamp %s">%s%s</span><b>%s</b><small>%s</small></div><p class="how">%s</p>%s</li>'
+                      % (st, st, STAMP[st], L(*stamp), L(*what), L(esc(small[0]), esc(small[1])), L(*how), a))
+        out.append('<section class="group" aria-labelledby="g-%s"><div class="group-head"><h2 class="h2" id="g-%s" data-reveal>%s</h2><p data-reveal>%s</p></div><ol class="ledger"%s>%s</ol></section>'
+                   % (g, g, L(*h), L(*sub), ' style="--from:%d"' % start if start else '', ''.join(li)))
+        start += len(rows)
+    return '\n'.join(out)
+
+
+def credits():
+    """Who made what the site shows, with its licence; then what in the 3D city is drawn or staged rather than measured."""
+    rows = []
+    for c in me['credits']:
+        ch = c.get('changes')
+        rows.append('<li><div><b>%s</b><small>%s · %s</small></div><p>%s%s</p><span class="lic">%s</span></li>'
+                    % (bi(c['what']), '<a class="link" href="%s" rel="noopener">%s</a>' % (esc(c['url']), bi(c['title']) if isinstance(c['title'], dict) else esc(c['title'])), esc(c['by']),
+                       bi(ch) if ch else '', '', esc(c['license'])))
+    drawn = ''.join('<li>%s</li>' % bi(d) for d in me['world']['drawn'])
+    return ('<ul class="credits">%s</ul><h3 class="h3 drawn-h" data-reveal>%s</h3><ul class="drawn">%s</ul>'
+            % (''.join(rows), L('In the 3D city: what is drawn, not measured', 'Dans la ville 3D : ce qui est dessiné, pas mesuré'), drawn))
+
+
+# ───────── cv.html: the printable sheet, every line from api/me.json; skills carry their id so the tailored mode can light them ─────────
+def _tags(ids):
+    names = {k['id']: k['name'] for k in me['skills']}
+    return '<div class="tagrow">%s</div>' % ''.join('<span data-id="%s">%s</span>' % (esc(i), _nm(names[i])) for i in ids if i in names) if ids else ''
+
+
+def _nm(n): return bi(n) if isinstance(n, dict) else esc(n)
+
+
+def _span(a, b): return a if a == b else '%s — %s' % (a, b)
+
+
+def cv_experience():
+    out = []
+    for e in me['experience']:
+        org = e['org'] + (' · ' + e['team'] if e.get('team') else '')
+        out.append('<div class="item"><h3>%s <span class="d">%s</span></h3><p class="r">%s</p><p>%s</p>%s</div>'
+                   % (esc(org), _span(e['start'], e['end']), bi(e['role']), bi(e['summary']), _tags(e.get('skills', [])[:8])))
+    return ''.join(out)
+
+
+def cv_competitions():
+    out = []
+    for c in sorted(me['competitions'], key=lambda c: c['date'], reverse=True):
+        out.append('<div class="item"><h3>%s <span class="d">%s</span></h3><p class="r">%s</p><p>%s</p>%s</div>'
+                   % (bi(c['short']), c['date'][:4], esc(c['by']) + (L(' · in a team', ' · en équipe') if c['id'] == 'elysee' else ''), bi(c['cv']), _tags(c.get('skills', []))))
+    return ''.join(out)
+
+
+CV_PROJECTS = ['impactcv', 'crash', 'gateway']
+
+
+def cv_projects():
+    out = []
+    for pid in CV_PROJECTS:
+        p = find('projects', pid)
+        if pid == 'impactcv':   # owner's rule: for ImpactCV, only the test count and the CI
+            body, tags = L('Team project: about 475 automated tests, run by its CI on every push.', 'Projet d’équipe : environ 475 tests automatiques, lancés par sa CI à chaque push.'), ''
+        else:
+            body, tags = bi(p['cv']), _tags(p.get('skills', [])[:8])
+        out.append('<div class="item"><h3>%s <span class="d">%s · %s</span></h3><p>%s</p>%s</div>' % (esc(p['name']), p['when'], bi(p['kind']), body, tags))
+    return ''.join(out)
+
+
+def cv_skills(level):
+    return '<div class="tagrow">%s</div>' % ''.join('<span data-id="%s">%s</span>' % (esc(k['id']), _nm(k['name'])) for k in me['skills'] if k['level'] == level)
+
+
+def cv_education():
+    return ''.join('<div class="item"><h3>%s <span class="d">%s</span></h3><p class="r">%s</p></div>' % (esc(e['org'].replace('École Supérieure Polytechnique · Dakar', 'ESP Dakar')), _span(e['start'], e['end']), bi(e['degree'])) for e in me['education'])
+
+
+def cv_languages():
+    return ' · '.join('%s, %s' % (bi(l['name']), bi(l['level'])) for l in me['person']['languages'])
+
+
+def cv_offduty():
+    return ', '.join(bi(d['name']) if i == 0 else L(esc(d['name']['en'].lower()), esc(d['name']['fr'].lower())) for i, d in enumerate(me['discipline']))

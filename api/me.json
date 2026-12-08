@@ -3653,6 +3653,54 @@
   "credits": [
     {
       "what": {
+        "en": "Streets, buildings, coastline, parks and the Vilaine of Dakar and Rennes",
+        "fr": "Rues, bâtiments, côte, parcs et la Vilaine de Dakar et de Rennes"
+      },
+      "title": {
+        "en": "OpenStreetMap, extracts of 8 December 2026",
+        "fr": "OpenStreetMap, extraits du 8 décembre 2026"
+      },
+      "by": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "changes": {
+        "en": "simplified; names kept only for public landmarks; heights estimated where OSM has none",
+        "fr": "simplifié ; noms gardés seulement pour les lieux publics ; hauteurs estimées là où OSM n’en donne pas"
+      }
+    },
+    {
+      "what": {
+        "en": "Passers-by: bodies and animations",
+        "fr": "Passants : corps et animations"
+      },
+      "title": "Universal Base Characters, Universal Animation Library",
+      "by": "Quaternius",
+      "url": "https://quaternius.com",
+      "license": "CC0",
+      "changes": {
+        "en": "simplified, animations baked into textures, clothes recoloured",
+        "fr": "allégés, animations précalculées dans des textures, vêtements recolorés"
+      }
+    },
+    {
+      "what": {
+        "en": "Phare des Mamelles, Mosquée de la Divinité, facades, trees, vehicles and street furniture",
+        "fr": "Phare des Mamelles, mosquée de la Divinité, façades, arbres, véhicules et mobilier urbain"
+      },
+      "title": {
+        "en": "Modelled in Blender for this site",
+        "fr": "Modélisés dans Blender pour ce site"
+      },
+      "by": "Abdou Aziz Daback Ba",
+      "url": "https://github.com/Aking221/Aking221.github.io/tree/main/tools/blender",
+      "license": "CC BY 4.0",
+      "changes": {
+        "en": "the two landmarks drawn from photographs on Wikimedia Commons (references only, not reproduced)",
+        "fr": "les deux monuments dessinés d’après des photos de Wikimedia Commons (références seulement, non reproduites)"
+      }
+    },
+    {
+      "what": {
         "en": "African Renaissance Monument 3D model",
         "fr": "Modèle 3D du monument de la Renaissance africaine"
       },
@@ -3709,84 +3757,17 @@
     },
     {
       "what": {
-        "en": "Building 3D model",
-        "fr": "Modèle 3D d'immeuble"
-      },
-      "title": "Hi rise apartment building",
-      "by": "aitortilla01",
-      "url": "https://sketchfab.com/3d-models/none-f8c0a550cd1e441f85b46caeba6632f3",
-      "license": "CC BY 4.0",
-      "changes": {
-        "en": "simplified and compressed",
-        "fr": "simplifié et compressé"
-      }
-    },
-    {
-      "what": {
-        "en": "Building 3D model",
-        "fr": "Modèle 3D d'immeuble"
-      },
-      "title": "Miami style condominium",
-      "by": "aitortilla01",
-      "url": "https://sketchfab.com/3d-models/none-b3e16399830045a7b67ec8e02447fd27",
-      "license": "CC BY 4.0",
-      "changes": {
-        "en": "simplified and compressed",
-        "fr": "simplifié et compressé"
-      }
-    },
-    {
-      "what": {
-        "en": "Building 3D model",
-        "fr": "Modèle 3D d'immeuble"
-      },
-      "title": "Modular modernist mediterranean buildings kit",
-      "by": "ChristosRami.studio",
-      "url": "https://sketchfab.com/3d-models/none-77d55a1a3d144af2975b22b4b439d854",
-      "license": "CC BY 4.0",
-      "changes": {
-        "en": "simplified and compressed",
-        "fr": "simplifié et compressé"
-      }
-    },
-    {
-      "what": {
-        "en": "Building 3D model",
-        "fr": "Modèle 3D d'immeuble"
-      },
-      "title": "Modular modernist eclectic building",
-      "by": "ChristosRami.studio",
-      "url": "https://sketchfab.com/3d-models/none-7003371cd8ba430c819ebd78eb0594cf",
-      "license": "CC BY 4.0",
-      "changes": {
-        "en": "simplified and compressed",
-        "fr": "simplifié et compressé"
-      }
-    },
-    {
-      "what": {
-        "en": "Building 3D model",
-        "fr": "Modèle 3D d'immeuble"
-      },
-      "title": "Stylized Urban Building – Tier I",
-      "by": "Mrigua Mohamed",
-      "url": "https://sketchfab.com/3d-models/none-b121c0122a0348bca2630b95dedf8767",
-      "license": "CC BY 4.0",
-      "changes": {
-        "en": "simplified and compressed",
-        "fr": "simplifié et compressé"
-      }
-    },
-    {
-      "what": {
-        "en": "Photo materials (stucco, concrete, asphalt, sand, rock, paving)",
-        "fr": "Matières photo (stuc, béton, asphalte, sable, roche, pavés)"
+        "en": "Sunset sky and photo materials (stucco, plaster, wall, concrete, asphalt, sand, rock, paving)",
+        "fr": "Ciel du couchant et matières photo (stuc, enduit, mur, béton, asphalte, sable, roche, pavés)"
       },
       "title": "Poly Haven",
       "by": "Poly Haven",
       "url": "https://polyhaven.com",
       "license": "CC0",
-      "changes": null
+      "changes": {
+        "en": "sky: \"Belfast Sunset (Pure Sky)\", Greg Zaal, Dimitrios Savva, Jarod Guest; cropped and compressed",
+        "fr": "ciel : « Belfast Sunset (Pure Sky) », Greg Zaal, Dimitrios Savva, Jarod Guest ; recadré et compressé"
+      }
     },
     {
       "what": {
@@ -3799,5 +3780,33 @@
       "license": "MIT",
       "changes": null
     }
-  ]
+  ],
+  "world": {
+    "drawn": [
+      {
+        "en": "Rennes sits 200 m east of Dakar: the two cities are cut out of their maps and sewn edge to edge. The seam and the « 4,000 km removed » are drawn.",
+        "fr": "Rennes est à 200 m à l’est de Dakar : les deux villes sont découpées dans leur carte et cousues bord à bord. La couture et les « 4 000 km retirés » sont dessinés."
+      },
+      {
+        "en": "Relief: the two Mamelles are modelled from their summits; Rennes is drawn flat above its river. No elevation model was used.",
+        "fr": "Relief : les deux Mamelles sont modelées d’après leurs sommets ; Rennes est dessinée à plat au-dessus de sa rivière. Aucun modèle d’altitude n’a servi."
+      },
+      {
+        "en": "Heights: from OSM where tagged; elsewhere estimated per building, with a seed fixed by its OSM id.",
+        "fr": "Hauteurs : celles d’OSM quand elles existent ; ailleurs estimées bâtiment par bâtiment, avec une graine fixée par son identifiant OSM."
+      },
+      {
+        "en": "In Dakar, where OSM has the streets but not yet the buildings, low houses are estimated along the real streets.",
+        "fr": "À Dakar, là où OSM a les rues mais pas encore les bâtiments, des maisons basses sont estimées le long des vraies rues."
+      },
+      {
+        "en": "Trees: OSM maps almost none in Dakar, so they are placed at random in free ground; in Rennes, one every 9 m along the mapped rows.",
+        "fr": "Arbres : OSM n’en recense presque pas à Dakar, ils sont posés au hasard sur le sol libre ; à Rennes, un tous les 9 m le long des alignements cartographiés."
+      },
+      {
+        "en": "Staged, not data: house colours, window and shop details, roof shapes, traffic, passers-by and their clothes, parked cars, carts, sheep, stalls and dishes.",
+        "fr": "Mise en scène, pas des données : couleurs des maisons, détails des fenêtres et boutiques, forme des toits, circulation, passants et leurs tenues, voitures garées, charrettes, moutons, étals et paraboles."
+      }
+    ]
+  }
 }

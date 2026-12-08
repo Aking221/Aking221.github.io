@@ -1,106 +1,132 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="en" data-theme="neon" data-page="match">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Match · Abdou Aziz Daback Ba</title>
-  <meta name="description" content="Paste a job offer and see, with evidence, how Abdou Aziz Daback Ba matches it. Runs in your browser; nothing is sent." />
-  <meta property="og:title" content="Does my profile match your role? · Abdou Aziz Daback Ba" />
-  <meta property="og:description" content="Paste a job offer: every requirement is checked against real evidence. Nothing leaves your browser." />
-  <meta property="og:image" content="https://aking221.github.io/og.jpg" />
-  <meta name="theme-color" content="#0b0b0d" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0b0d'/><circle cx='50' cy='50' r='16' fill='%23ffa95c'/></svg>" />
-  <link rel="preload" href="fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin />
-  <script>
-    (function () {
-      var d = document.documentElement, l = localStorage.getItem('lang');
-      if (!l) l = (navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en';
-      d.dataset.lang = l; d.lang = l;
-    })();
-  </script>
-  <link rel="stylesheet" href="story.css" />
-  <link rel="stylesheet" href="match.css" />
+<meta charset="utf-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="From Dakar to Rennes. Software Engineer specialising in AI. Apprentice at OVHcloud, MSc student at Epitech Rennes. Open to a full-time role from September 2027." />
+<meta property="og:title" content="Match · Abdou Aziz Daback Ba" />
+<meta property="og:description" content="Portfolio · OVHcloud · Epitech Rennes · from Dakar to Rennes" />
+<meta property="og:image" content="https://aking221.github.io/og.jpg" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2305060b'/><path d='M50 14 84 34v32L50 86 16 66V34z' fill='none' stroke='%2322e1ff' stroke-width='7'/><circle cx='50' cy='50' r='9' fill='%23b6ff3b'/></svg>" />
+<title>Match · Abdou Aziz Daback Ba</title>
+<script>window.__titles={"en": "Match · Abdou Aziz Daback Ba", "fr": "Match · Abdou Aziz Daback Ba"}</script>
+<script>(function(r){r.classList.add('js');try{var l=localStorage.getItem('lang');if(!l)l=(navigator.language||'en').toLowerCase().indexOf('fr')===0?'fr':'en';r.lang=l;r.setAttribute('data-lang',l);if(localStorage.getItem('motion')==='reduced')r.classList.add('static');var t=localStorage.getItem('theme');if(t&&!r.hasAttribute('data-theme-lock'))r.setAttribute('data-theme',t);var f=sessionStorage.getItem('fx');if(f){r.classList.add('arriving');r.setAttribute('data-fx',f.split('|')[0])}else if(r.hasAttribute('data-boot')&&!sessionStorage.getItem('booted'))r.classList.add('boot')}catch(e){}})(document.documentElement)</script>
+<style>[data-lang="en"] [lang="fr"], [data-lang="fr"] [lang="en"] { display: none !important; } main { overflow-x: clip; }</style>
+<link rel="stylesheet" href="assets/system.css" />
+<link rel="stylesheet" href="assets/motion.css" />
+<link rel="stylesheet" href="assets/wow.css" />
+<style>
+/* MATCH · paste an offer, get evidence. The page is a machine you can watch working:
+   a scan line reads the offer, then each requirement draws a line to its proof. */
+.brand .short { display: none; }
+.sky { --sun-x: 14%; --sun-w: 30vw; --sun-b: -17vw; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(24px, 5vw, 64px) clamp(40px, 6vw, 80px); }
+.hero .display { font-size: clamp(42px, 5.6vw, 88px); margin: 16px 0 18px; }
+.form { padding: 20px; }
+.form-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.form-top .chip { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, transparent); }
+.field { position: relative; margin-top: 12px; border-radius: var(--r-2); overflow: hidden; border: 1px solid var(--line-2); background: var(--bg); transition: border-color .3s, box-shadow .3s; }
+.field:focus-within { border-color: var(--acc); box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 18%, transparent); }
+.field textarea { display: block; width: 100%; min-height: 190px; padding: 16px; border: 0; background: none; color: var(--text); font: 15.5px/1.6 var(--sans); resize: vertical; outline: none; }
+/* the scan line: one pass, top to bottom, while the offer is read */
+.field::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 72px; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--acc) 30%, transparent) 85%, var(--acc) 100%); transform: translateY(-100%); pointer-events: none; }
+.is-scanning .field::after { animation: scan .9s var(--ease-in-out); } @keyframes scan { to { transform: translateY(330px); } }
+.try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 16px; font-size: var(--fs-small); color: var(--muted); }
+.form .btn { width: 100%; } .form kbd { font: 12px var(--mono); opacity: .7; }
+.fine { margin-top: 12px; font-size: 13.5px; line-height: 1.5; color: var(--faint); }
+/* result */
+.score { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 32px; align-items: end; }
+.score .n { font-size: clamp(72px, 11vw, 160px); font-weight: 800; font-style: italic; letter-spacing: -.07em; line-height: .8; } .score .n small { font-size: .32em; font-style: normal; letter-spacing: -.02em; color: var(--muted); }
+.meterbar { display: flex; gap: 4px; height: 14px; margin: 14px 0 12px; } .meterbar i { flex: var(--f); border-radius: 4px; background: var(--c); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font: var(--fs-label) var(--mono); color: var(--muted); } .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; background: var(--c); }
+.rows { margin-top: clamp(24px, 4vw, 44px); border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 200px 90px minmax(0, 1fr); gap: 0 18px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); transition: background .3s; }
+.row:hover { background: color-mix(in srgb, var(--bg-2) 80%, transparent); }
+.row .req { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.02em; font-size: 18px; } .row .req i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 20%, transparent); }
+.row .wire { height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 20%, transparent)); }
+.row p { color: var(--muted); font-size: 15.5px; line-height: 1.5; } .row p b { color: var(--text); font-weight: 600; }
+.row.no p { font-style: italic; }
+.row .ev { color: var(--faint); } .row .ev::before { content: "→ "; }
+.v-sub { margin-top: 10px; color: var(--muted); }
+.try .chip { cursor: pointer; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.how { --cols: 3; counter-reset: h; } .how .card { counter-increment: h; } .how .card::after { content: "0" counter(h); position: absolute; right: 20px; top: 12px; font-size: 54px; font-weight: 800; font-style: italic; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1px var(--line-2); }
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .score { grid-template-columns: 1fr; } .row { grid-template-columns: 1fr; gap: 6px; } .row .wire { width: 60px; } }
+@media (max-width: 560px) { .brand .full { display: none; } .brand .short { display: inline; } .acts .btn { flex: 1 1 100%; } }
+</style>
 </head>
-<body class="page-match">
-  <a class="skip" href="#jd"><span lang="en">Skip to the form</span><span lang="fr">Aller au formulaire</span></a>
-  <header class="top">
-    <a class="brand" href="story.html"><b>Abdou Aziz Daback Ba</b><small class="mono">software engineer · AI</small></a>
-    <div class="top-r" id="top-menu">
-      <span class="avail mono"><i></i><span lang="en">open to work · 09/2027</span><span lang="fr">dispo en CDI · 09/2027</span></span>
-      <nav class="modes mono" aria-label="Views">
-        <a href="index.html"><span lang="en">3D<span class="m-hide"> world</span></span><span lang="fr"><span class="m-hide">monde </span>3D</span></a>
-        <a href="story.html"><span lang="en">read</span><span lang="fr">lecture</span></a>
-        <span class="mode-on">match</span>
-        <a href="replay.html"><span lang="en">replay</span><span lang="fr">rejouer</span></a>
-      </nav>
-      <button class="tbtn mono" type="button" data-cmdk aria-label="Command palette">⌘K<span class="ml"><span lang="en">Search</span><span lang="fr">Rechercher</span></span></button>
-      <button class="tbtn mono" id="lang-toggle" type="button" aria-label="Switch language"><span lang="en">FR</span><span lang="fr">EN</span><span class="ml"><span lang="en">Français</span><span lang="fr">English</span></span></button>
+<body>
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+<div class="fx" aria-hidden="true"><div class="fx-bands"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fx-dots"></div><div class="fx-scan"></div><div class="fx-sheet"></div><div class="fx-iris"></div><div class="fx-route"></div><div class="fx-rain"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fx-shutter"></div><b class="fx-label"></b></div>
+<div class="progress" aria-hidden="true"></div>
+<div class="sky" aria-hidden="true"><div class="sun"></div></div>
+<div class="grain" aria-hidden="true"></div>
+<header class="bar">
+  <a class="brand" href="index.html" data-curtain="The city" data-fr-data-curtain="La ville" data-fx="iris"><svg viewBox="0 0 100 100" width="30" height="30" aria-hidden="true"><path d="M50 10 87 31v38L50 90 13 69V31z" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="50" cy="50" r="10" fill="#ff9a3d"/></svg><span><b><span class="full">Abdou Aziz Daback Ba</span><span class="short">A. A. Daback Ba</span></b><small><span lang="en">software engineer · AI</span><span lang="fr">ingénieur logiciel · IA</span></small></span></a>
+  <nav class="nav" aria-label="Site"><a href="index.html" data-curtain="The city" data-fr-data-curtain="La ville" data-fx="iris"><span lang="en">3D story</span><span lang="fr">Histoire 3D</span></a><a href="story.html" data-curtain="Read" data-fr-data-curtain="Lire" data-fx="bands"><span lang="en">Read</span><span lang="fr">Lire</span></a><a href="match.html" data-curtain="Match" data-fr-data-curtain="Match" aria-current="page" data-fx="scan"><span lang="en">Test your job offer</span><span lang="fr">Tester votre offre</span></a><a href="replay.html" data-curtain="Replay" data-fr-data-curtain="Décodeur" data-fx="dots"><span lang="en">Run my decoder</span><span lang="fr">Lancer mon décodeur</span></a></nav>
+  <a class="pill cv" href="cv.html" data-curtain="CV" data-fx="sheet">CV</a>
+  <button class="pill icon" type="button" data-theme-toggle aria-label="Switch between night and day theme" data-fr-aria-label="Passer du thème nuit au thème jour"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
+  <button class="pill" type="button" data-lang-toggle aria-label="Passer en français" data-fr-aria-label="Switch to English"><span lang="en">FR</span><span lang="fr">EN</span></button>
+</header>
+<main id="main" class="wrap">
+  <header class="hero">
+    <div>
+      <p class="eyebrow rise" style="--d:0"><span lang="en">for recruiters and hiring managers</span><span lang="fr">pour les recruteurs et les managers</span></p>
+      <h1 class="display"><span class="l rise" style="--d:1"><span lang="en">Does my profile</span><span lang="fr">Mon profil</span></span><span class="l rise" style="--d:2"><span class="stripe-glow"><span class="stripe"><span lang="en">match your role?</span><span lang="fr">colle à votre poste ?</span></span></span></span></h1>
+      <p class="lede rise" style="--d:4"><span lang="en">Paste your job offer. Every requirement is checked against real evidence from my work, <b>including what I don't have yet.</b></span><span lang="fr">Collez votre offre. Chaque exigence est confrontée aux preuves de mon travail, <b>y compris ce que je n’ai pas encore.</b></span></p>
     </div>
-    <button class="tbtn burger" type="button" data-menu aria-controls="top-menu" aria-expanded="false" aria-label="Menu"><span class="bg-ic" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <form class="card form rise" style="--d:3" id="form">
+      <div class="form-top"><label class="label" for="offer"><span lang="en">job offer</span><span lang="fr">offre d’emploi</span></label><span class="chip"><i></i><span lang="en">stays in your browser</span><span lang="fr">reste dans votre navigateur</span></span></div>
+      <div class="field"><textarea id="offer" placeholder="Paste the text of the offer here…" data-fr-placeholder="Collez le texte de l’offre ici…"></textarea></div>
+      <div class="try"><span><span lang="en">or try:</span><span lang="fr">ou essayez :</span></span><button class="chip" type="button" data-sample="ai" aria-pressed="false"><span lang="en">AI engineer</span><span lang="fr">Ingénieur IA</span></button><button class="chip" type="button" data-sample="sre" aria-pressed="false">SRE / Platform</button><button class="chip" type="button" data-sample="data" aria-pressed="false">Data engineer</button></div>
+      <button class="btn btn-go" type="submit" id="check" disabled><span lang="en">Check the match</span><span lang="fr">Vérifier la correspondance</span> <kbd>Ctrl ↵</kbd></button>
+      <p class="fine" id="hint" aria-live="polite"></p>
+      <p class="fine"><span lang="en">No AI, no server, no tracking: a lexicon of <b class="lex-n">49</b> skills I can prove and <b class="mkt-n">39</b> common technologies I can’t yet, read from</span><span lang="fr">Pas d’IA, pas de serveur, pas de traceur : un lexique de <b class="lex-n">49</b> compétences que je peux prouver et <b class="mkt-n">39</b> technologies courantes que je n’ai pas encore, lu dans</span> <a class="link" href="api/me.json">api/me.json</a>.</p>
+    </form>
   </header>
-
-  <main class="m-wrap">
-    <section class="m-hero">
-      <p class="eyebrow mono"><span lang="en">for recruiters and hiring managers</span><span lang="fr">pour les recruteurs et les managers</span></p>
-      <h1><span lang="en">Does my profile <span class="acc">match your role?</span></span><span lang="fr">Mon profil <span class="acc">correspond-il à votre poste ?</span></span></h1>
-      <p class="hero-line"><span lang="en">Paste your job offer. Every requirement is checked against real evidence from my work, including what I don't have yet.</span><span lang="fr">Collez votre offre. Chaque exigence est confrontée à des preuves tirées de mon travail, y compris ce que je n'ai pas encore.</span></p>
-
-      <div class="jd box">
-        <div class="box-head mono"><span class="lights"><i></i><i></i><i></i></span><span lang="en">job offer</span><span lang="fr">offre d'emploi</span><span class="live"><span lang="en">● stays in your browser</span><span lang="fr">● reste dans votre navigateur</span></span></div>
-        <label class="sr" for="jd"><span lang="en">Job offer text</span><span lang="fr">Texte de l'offre</span></label>
-        <textarea id="jd" rows="9" spellcheck="false" data-en="Paste the job title and description here: stack, requirements, contract, location…" data-fr="Collez ici l'intitulé et la description du poste : stack, exigences, contrat, lieu…"></textarea>
-        <div class="jd-foot">
-          <div class="samples mono"><span lang="en">or try:</span><span lang="fr">ou essayez :</span>
-            <button type="button" data-sample="ai">AI Engineer</button>
-            <button type="button" data-sample="sre">SRE / Platform</button>
-            <button type="button" data-sample="data">Data engineer</button>
-          </div>
-          <button class="btn primary" id="go" type="button" disabled><span lang="en">Check the match</span><span lang="fr">Vérifier la correspondance</span> <kbd class="mono">Ctrl ↵</kbd></button>
-        </div>
-      </div>
-      <p class="privacy mono"><span lang="en">No AI, no server, no tracking: a lexicon of <b class="lex-n">49</b> skills I can prove and <b class="mkt-n">39</b> common technologies I can't yet, read from</span><span lang="fr">Ni IA, ni serveur, ni pistage : un lexique de <b class="lex-n">49</b> compétences que je peux prouver et de <b class="mkt-n">39</b> technologies courantes que je n'ai pas encore, lu depuis</span> <a href="api/me.json">api/me.json</a>.</p>
-    </section>
-
-    <section id="result" class="m-result" hidden aria-live="polite">
-      <div class="verdict">
-        <p class="mono v-title" id="v-title"></p>
-        <h2 id="v-head"></h2>
-        <p id="v-sub" class="v-sub"></p>
-        <div class="v-bar" id="v-bar" aria-hidden="true"></div>
-        <ul class="legend mono" aria-hidden="true"><li class="proved"><span lang="en">proven</span><span lang="fr">prouvé</span></li><li class="explored"><span lang="en">explored</span><span lang="fr">exploré</span></li><li class="near"><span lang="en">not yet</span><span lang="fr">pas encore</span></li></ul>
-      </div>
-      <ul class="ctx" id="ctx"></ul>
-
-      <figure class="box wire-box">
-        <div class="box-head mono"><span class="lights"><i></i><i></i><i></i></span><span lang="en">requirements → evidence</span><span lang="fr">exigences → preuves</span><span class="live" id="wire-more"></span></div>
-        <svg id="wire" role="img" aria-label="Requirements linked to evidence"></svg>
-        <figcaption class="mono"><span lang="en">hover a requirement or a piece of evidence</span><span lang="fr">survolez une exigence ou une preuve</span></figcaption>
-      </figure>
-
-      <div id="cards"></div>
-
-      <div class="m-actions">
-        <a class="btn primary" href="cv.html?for=match"><span lang="en">Get a CV tailored to this offer</span><span lang="fr">Obtenir un CV ciblé sur cette offre</span> →</a>
-        <a class="btn" id="mail" href="#"><span lang="en">Email me about this role</span><span lang="fr">M'écrire à propos de ce poste</span></a>
-        <button class="btn" id="copy" type="button"><span lang="en">Copy a summary for your notes</span><span lang="fr">Copier un résumé pour vos notes</span></button>
-      </div>
-    </section>
-
-    <section class="how">
-      <h2 class="sub-h mono"><span lang="en">how it works</span><span lang="fr">comment ça marche</span></h2>
-      <ol class="steps">
-        <li><span class="mono n">01</span><div><h3><span lang="en">One source of truth</span><span lang="fr">Une source de vérité</span></h3><p><span lang="en">Every skill, job, project and award lives in one file, with links between them. The same idea as the CMDB I build at OVHcloud.</span><span lang="fr">Chaque compétence, poste, projet et prix vit dans un seul fichier, avec leurs liens. La même idée que la CMDB que je construis chez OVHcloud.</span></p></div></li>
-        <li><span class="mono n">02</span><div><h3><span lang="en">Read the offer</span><span lang="fr">Lire l'offre</span></h3><p><span lang="en">The text is normalised, then matched against aliases (k8s → Kubernetes, Postgres → PostgreSQL), with word boundaries so "Go" or "C" don't fire on every sentence.</span><span lang="fr">Le texte est normalisé, puis comparé à des alias (k8s → Kubernetes, Postgres → PostgreSQL), avec des frontières de mots pour que « Go » ou « C » ne se déclenchent pas partout.</span></p></div></li>
-        <li><span class="mono n">03</span><div><h3><span lang="en">Show the evidence, and the gaps</span><span lang="fr">Montrer les preuves, et les manques</span></h3><p><span lang="en">Each requirement points to where I used it. What I haven't used yet is said plainly, with the closest thing I have.</span><span lang="fr">Chaque exigence renvoie à l'endroit où je l'ai utilisée. Ce que je n'ai pas encore utilisé est dit clairement, avec ce qui s'en rapproche le plus.</span></p></div></li>
-      </ol>
-      <p class="more mono"><a href="https://github.com/Aking221/Aking221.github.io/blob/main/match.js" target="_blank" rel="noopener"><span lang="en">read the code ↗</span><span lang="fr">lire le code ↗</span></a> · <a href="api/me.json">me.json</a> · <a href="api/resume.json">resume.json</a> · <a href="abdou.vcf">vCard</a></p>
-    </section>
-    <footer class="foot mono">© 2026 Abdou Aziz Daback Ba · <a href="index.html"><span lang="en">3D world</span><span lang="fr">monde 3D</span></a> · <a href="story.html"><span lang="en">read</span><span lang="fr">lecture</span></a> · <a href="match.html">match</a> · <a href="replay.html"><span lang="en">replay</span><span lang="fr">rejouer</span></a> · <a href="cv.html">CV</a> · <a href="api/me.json">API</a> · <a href="mailto:abdou-aziz-daback.ba@epitech.eu">e-mail</a> · <a href="https://github.com/Aking221/Aking221.github.io" target="_blank" rel="noopener"><span lang="en">source</span><span lang="fr">code source</span> ↗</a></footer>
-  </main>
-
-  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
-  <script src="match.js" defer></script>
-  <script src="cmdk.js" defer></script>
-  <script src="menu.js" defer></script>
+  <section class="sec" id="result" hidden>
+    <div class="sec-head"><p class="eyebrow"><span lang="en">requirements → evidence</span><span lang="fr">exigences → preuves</span></p><h2 class="h2" id="v-head" aria-live="polite"></h2></div>
+    <div class="score" data-reveal>
+      <p class="n" id="score"></p>
+      <div><div class="meterbar" id="bar" aria-hidden="true"></div><p class="legend" id="legend"></p></div>
+    </div>
+    <p class="v-sub" id="v-sub"></p>
+    <div class="rows" id="rows"></div>
+    <div class="acts" data-reveal><a class="btn btn-go" href="cv.html#tailored" data-curtain="Your CV" data-fr-data-curtain="Votre CV" data-fx="sheet"><span lang="en">Get a CV tailored to this offer</span><span lang="fr">Obtenir un CV ciblé sur cette offre</span> <span class="arrow">→</span></a><a class="btn btn-line" id="mail" href="mailto:abdou-aziz-daback.ba@epitech.eu"><span lang="en">Email me about this role</span><span lang="fr">M’écrire à propos de ce poste</span></a><button class="btn btn-line" type="button" id="copy"><span lang="en">Copy a summary for your notes</span><span lang="fr">Copier un résumé pour vos notes</span></button></div>
+  </section>
+  <section class="sec">
+    <div class="sec-head"><p class="eyebrow" data-reveal><span lang="en">how it works</span><span lang="fr">comment ça marche</span></p><h2 class="h2" data-reveal="bar"><span lang="en">No magic, <em>three steps</em></span><span lang="fr">Pas de magie, <em>trois étapes</em></span></h2></div>
+    <div class="grid how" data-stagger>
+      <article class="card" data-reveal><h3 class="h3"><span lang="en">One source of truth</span><span lang="fr">Une seule source</span></h3><p><span lang="en">Every skill, job, project and award lives in one file, with links between them.</span><span lang="fr">Chaque compétence, poste, projet et prix vit dans un seul fichier, avec les liens entre eux.</span></p></article>
+      <article class="card" data-reveal><h3 class="h3"><span lang="en">Read the offer</span><span lang="fr">Lire l’offre</span></h3><p><span lang="en">The text is normalised, then matched against aliases (k8s → Kubernetes), with word boundaries so “Go” or “C” don’t fire on every sentence.</span><span lang="fr">Le texte est normalisé, puis comparé à des alias (k8s → Kubernetes), avec des limites de mots pour que « Go » ou « C » ne se déclenchent pas à chaque phrase.</span></p></article>
+      <article class="card" data-reveal><h3 class="h3"><span lang="en">Show the evidence, and the gaps</span><span lang="fr">Montrer les preuves, et les manques</span></h3><p><span lang="en">Each requirement points to where I used it. What I haven't used yet is said plainly, with the closest thing I have.</span><span lang="fr">Chaque exigence pointe vers l’endroit où je l’ai utilisée. Ce que je n’ai pas encore utilisé est dit simplement, avec le plus proche que j’ai.</span></p></article>
+    </div>
+  </section>
+</main>
+<script src="match.js" defer></script>
+<a class="bigword next" id="next" href="cv.html" data-curtain="CV" data-fr-data-curtain="CV" data-reveal="zoom" style="font-size:min(17.4vw, 37.5vw)" data-fx="sheet"><small><span lang="en">Next stop</span><span lang="fr">Prochain arrêt</span></small><span class="stripe-glow"><span class="stripe"><span lang="en">CV</span><span lang="fr">CV</span></span></span><span class="arrow" aria-hidden="true"> →</span></a><footer class="foot"><div class="wrap"><span><span lang="en">Built by hand: no framework, no tracker. The data lives in one file,</span><span lang="fr">Fait à la main : pas de framework, pas de traceur. Les données tiennent dans un seul fichier,</span> <a class="link" href="api/me.json">api/me.json</a>.</span><a class="link" href="journey.html" data-curtain="The trip" data-fr-data-curtain="Le trajet" data-fx="route"><span lang="en">The trip</span><span lang="fr">Le trajet</span></a><a class="link" href="case.html" data-curtain="In the rain" data-fr-data-curtain="Sous la pluie" data-fx="rain"><span lang="en">Case study</span><span lang="fr">Étude de cas</span></a><a class="link" href="proof.html" data-curtain="Proof" data-fr-data-curtain="Preuves" data-fx="shutter"><span lang="en">Check every claim</span><span lang="fr">Vérifier chaque affirmation</span></a><a class="link" href="proof.html#credits" data-curtain="Proof" data-fr-data-curtain="Preuves" data-fx="shutter"><span lang="en">Credits: map © OpenStreetMap (ODbL), 3D models CC BY 4.0 and CC0</span><span lang="fr">Crédits : carte © OpenStreetMap (ODbL), modèles 3D CC BY 4.0 et CC0</span></a><a class="link" href="https://github.com/Aking221" rel="noopener">GitHub</a><a class="link" href="https://linkedin.com/in/abdou-aziz-dabackba" rel="noopener">LinkedIn</a><a class="link" href="mailto:abdou-aziz-daback.ba@epitech.eu"><span lang="en">Email</span><span lang="fr">E-mail</span></a></div></footer>
+<nav class="tabbar" aria-label="Site"><a href="index.html" data-curtain="The city" data-fr-data-curtain="La ville" data-fx="iris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l5-3v15M8 21V3l8 4v14M16 21v-9l5 2v7M2 21h20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span lang="en">City</span><span lang="fr">Ville</span></a><a href="story.html" data-curtain="Read" data-fr-data-curtain="Lire" data-fx="bands"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 10h14M5 15h9M5 20h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span lang="en">Read</span><span lang="fr">Lire</span></a><a href="match.html" data-curtain="Match" data-fr-data-curtain="Match" aria-current="page" data-fx="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8 12.5 2.8 2.8L16.2 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Match</span><span lang="fr">Offre</span></a><a href="replay.html" data-curtain="Replay" data-fr-data-curtain="Décodeur" data-fx="dots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 9v6l5-3z" fill="currentColor"/></svg><span lang="en">Replay</span><span lang="fr">Décodeur</span></a></nav>
+<script src="assets/motion.js"></script>
+<script src="assets/wow.js"></script>
+<script>
+(function () {
+  var r = document.documentElement, ATTR = ['aria-label', 'alt', 'title', 'data-curtain', 'data-at', 'placeholder'];
+  function apply(l) {
+    r.lang = l; r.setAttribute('data-lang', l);
+    ATTR.forEach(function (a) {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-fr-' + a + ']'), function (el) {
+        if (!el.hasAttribute('data-en-' + a)) el.setAttribute('data-en-' + a, el.getAttribute(a) || '');
+        el.setAttribute(a, el.getAttribute('data-' + l + '-' + a));
+      });
+    });
+    if (window.__titles) document.title = window.__titles[l];
+  }
+  apply(r.getAttribute('data-lang') || 'en');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lang-toggle]'), function (b) {
+    b.addEventListener('click', function () { var l = r.lang === 'fr' ? 'en' : 'fr'; try { localStorage.setItem('lang', l); } catch (e) {} apply(l); });
+  });
+})();
+</script>
 </body>
 </html>

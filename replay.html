@@ -1,131 +1,253 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="en" data-theme="neon" data-page="replay">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Replay it · Abdou Aziz Daback Ba</title>
-  <meta name="description" content="My team's quantum error-correction decoder (3rd of 92), ported to JavaScript, runs in your browser and gives the same answers, byte for byte, as the Python + Numba original." />
-  <meta property="og:title" content="I only trust what I can replay. Replay it. · Abdou Aziz Daback Ba" />
-  <meta property="og:description" content="A quantum decoder that runs in your browser and proves, with a SHA-256 fingerprint, that it gives the same answers on any machine." />
-  <meta property="og:image" content="https://aking221.github.io/og.jpg" />
-  <meta name="theme-color" content="#0b0b0d" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0b0d'/><circle cx='50' cy='50' r='16' fill='%23ffa95c'/></svg>" />
-  <link rel="preload" href="fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="modulepreload" href="qec/decoder.js" />
-  <link rel="preload" href="qec/model.json" as="fetch" crossorigin />
-  <script>
-    (function () {
-      var d = document.documentElement, l = localStorage.getItem('lang');
-      if (!l) l = (navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en';
-      d.dataset.lang = l; d.lang = l;
-    })();
-  </script>
-  <link rel="stylesheet" href="story.css" />
-  <link rel="stylesheet" href="match.css" />
-  <link rel="stylesheet" href="replay.css" />
+<meta charset="utf-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="From Dakar to Rennes. Software Engineer specialising in AI. Apprentice at OVHcloud, MSc student at Epitech Rennes. Open to a full-time role from September 2027." />
+<meta property="og:title" content="Replay it · Abdou Aziz Daback Ba" />
+<meta property="og:description" content="Portfolio · OVHcloud · Epitech Rennes · from Dakar to Rennes" />
+<meta property="og:image" content="https://aking221.github.io/og.jpg" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2305060b'/><path d='M50 14 84 34v32L50 86 16 66V34z' fill='none' stroke='%2322e1ff' stroke-width='7'/><circle cx='50' cy='50' r='9' fill='%23b6ff3b'/></svg>" />
+<title>Replay it · Abdou Aziz Daback Ba</title>
+<script>window.__titles={"en": "Replay it · Abdou Aziz Daback Ba", "fr": "Rejouez-le · Abdou Aziz Daback Ba"}</script>
+<script>(function(r){r.classList.add('js');try{var l=localStorage.getItem('lang');if(!l)l=(navigator.language||'en').toLowerCase().indexOf('fr')===0?'fr':'en';r.lang=l;r.setAttribute('data-lang',l);if(localStorage.getItem('motion')==='reduced')r.classList.add('static');var t=localStorage.getItem('theme');if(t&&!r.hasAttribute('data-theme-lock'))r.setAttribute('data-theme',t);var f=sessionStorage.getItem('fx');if(f){r.classList.add('arriving');r.setAttribute('data-fx',f.split('|')[0])}else if(r.hasAttribute('data-boot')&&!sessionStorage.getItem('booted'))r.classList.add('boot')}catch(e){}})(document.documentElement)</script>
+<style>[data-lang="en"] [lang="fr"], [data-lang="fr"] [lang="en"] { display: none !important; } main { overflow-x: clip; }</style>
+<link rel="stylesheet" href="assets/system.css" />
+<link rel="stylesheet" href="assets/motion.css" />
+<link rel="stylesheet" href="assets/wow.css" />
+<style>
+/* REPLAY · the decoder runs in the browser. The page is its control room:
+   a lattice of detectors that lights up, counters that run, a fingerprint that settles, a verdict that lands. */
+.brand .short { display: none; }
+.sky { --sun-x: 88%; --sun-w: 30vw; --sun-b: -18vw; }
+.hero { padding-block: clamp(24px, 5vw, 64px) clamp(28px, 4vw, 48px); display: grid; gap: 18px; }
+.hero h1 .pre { display: block; font-size: clamp(24px, 3.4vw, 50px); font-weight: 800; letter-spacing: -.04em; line-height: 1.05; }
+.hero h1 .big { display: block; font-size: clamp(64px, 13vw, 210px); font-weight: 800; letter-spacing: -.065em; line-height: .9; }
+.room { padding: 0; overflow: hidden; }
+.room-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+.room-top .chip { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, transparent); }
+.ctl { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 28px; padding: 18px 20px; border-bottom: 1px solid var(--line); margin: 0; }
+.ctl > div { display: grid; gap: 8px; } .ctl .btn { margin-left: auto; min-width: 150px; }
+.step { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: var(--r-pill); } .step button { width: 36px; height: 36px; border: 0; background: none; cursor: pointer; font-size: 18px; } .step b { min-width: 28px; text-align: center; font: 700 14px var(--mono); }
+.stats { --cols: 4; border: 0; border-radius: 0; border-bottom: 1px solid var(--line); background: none; }
+.stats li { padding: 16px 20px; } .stats b { font-size: clamp(26px, 3vw, 40px); } .stats .label { display: block; margin-bottom: 6px; }
+.bar-s { height: 4px; margin-top: 10px; border-radius: 2px; background: var(--line); overflow: hidden; } .bar-s i { display: block; height: 100%; background: var(--sunset-x); transform-origin: 0 50%; transform: scaleX(var(--p, 1)); transition: transform .2s linear; }
+.print { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 24px; align-items: center; padding: 18px 20px 20px; }
+.print > div { min-width: 0; } .hash { display: block; overflow: hidden; margin-top: 6px; font: 700 clamp(13px, 1.5vw, 19px)/1.5 var(--mono); letter-spacing: .04em; word-break: break-all; color: var(--text); }
+.verdict { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); font-weight: 800; white-space: nowrap; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ok) 50%, transparent); }
+html.js .verdict { transition: scale .6s var(--ease-spring), opacity .3s; } .is-running .verdict, .is-idle .verdict { scale: .7; opacity: 0; }
+.runs { width: 100%; border-collapse: collapse; font: 13.5px var(--mono); margin-top: 22px; } .runs th { text-align: left; padding: 8px 12px; font-weight: 700; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); border-bottom: 1px solid var(--line); } .runs td { padding: 11px 12px; border-bottom: 1px solid var(--line); color: var(--muted); } .runs td.same { color: var(--ok); font-weight: 700; }
+.tablewrap { overflow-x: auto; }
+.explain { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); align-items: start; }
+.flow { display: grid; gap: 10px; counter-reset: f; } .flow li { counter-increment: f; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px 16px; border-radius: var(--r-2); border: 1px solid var(--line); background: color-mix(in srgb, var(--bg-2) 78%, transparent); font-size: 15.5px; color: var(--muted); } .flow li::before { content: counter(f); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--acc); color: var(--on-acc); font-weight: 800; } .flow b { display: block; color: var(--text); font-weight: 800; letter-spacing: -.02em; font-size: 17px; }
+@media (max-width: 900px) { .stats { --cols: 2; } .stats li:nth-child(3) { border-left: 0; } .stats li:nth-child(n+3) { border-top: 1px solid var(--line); } .print, .explain { grid-template-columns: 1fr; } .lattice { grid-template-columns: repeat(14, 1fr); } .lattice i:nth-child(n+197) { display: none; } .lattice::after { width: calc((100% - 40px) / 14); } @keyframes sweep { to { transform: translateX(1300%); } } .ctl .btn { margin-left: 0; flex: 1 1 100%; } }
+@media (max-width: 560px) { .brand .full { display: none; } .brand .short { display: inline; } .stats { grid-template-columns: 1fr 1fr; } .stats li { display: block; padding: 12px 14px; } .stats li + li { border-left: 1px solid var(--line); border-top: 0; } .stats li:nth-child(odd) { border-left: 0; } .stats li:nth-child(n+3) { border-top: 1px solid var(--line); } .stats b { font-size: 24px; min-width: 0; } }
+/* Rejouer : même système que lecture et match. Le banc d'essai, puis un tirage au ralenti. */
+
+/* ── Banc d'essai ── */
+.fld { display: grid; gap: 8px; }
+.seed-row { display: flex; align-items: center; gap: 8px; }
+#seed { width: 128px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line-2); background: color-mix(in srgb, var(--text) 4%, transparent); color: var(--text); font-size: 14px; outline: 0; }
+#seed:focus { border-color: var(--acc); }
+.chips, .seg { display: inline-flex; gap: 4px; }
+.chips button, .seg button { font: inherit; font-size: 12px; padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line-2); background: none; color: var(--muted); cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+.chips button:hover, .seg button:hover { color: var(--text); border-color: var(--text); }
+.chips button.on, .seg button.on { color: var(--on-acc, #06201b); background: var(--acc); border-color: var(--acc); font-weight: 700; }
+.running .seg button, .running .chips button { cursor: wait; }
+#run[disabled] { opacity: .55; cursor: wait; transform: none; }
+
+
+.pool { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; }
+.pool:empty { display: none; }
+.pool i { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px; }
+.pool i span { font-size: 10.5px; color: var(--muted); }
+.pool i em { position: relative; height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--text) 8%, transparent); overflow: hidden; }
+.pool i b { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 45%, transparent), var(--acc)); transition: width .12s linear; }
+
+.casc { display: grid; gap: 7px; }
+.c-row { display: grid; grid-template-columns: 170px 1fr 64px; align-items: center; gap: 12px; }
+.c-bar { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.c-bar b { display: block; height: 100%; background: var(--acc); border-radius: 99px; transition: width .5s var(--ease); }
+.c-row:nth-child(2) .c-bar b { background: color-mix(in srgb, var(--acc) 70%, transparent); }
+.c-row:nth-child(3) .c-bar b { background: color-mix(in srgb, var(--acc) 45%, transparent); }
+.c-row .v { text-align: right; font-size: 12px; color: var(--text); font-variant-numeric: tabular-nums; }
+.c-note { margin: 2px 0 0; font-size: 11px; color: var(--faint); }
+
+
+@keyframes rowin { from { background: var(--acc-soft); } }
+
+/* ── Un tirage au ralenti ── */
+.slow-intro { max-width: 760px; margin: 0 0 24px; }
+.slow-intro h3 { font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -.035em; line-height: 1.1; margin: 0 0 12px; }
+.slow-intro p { color: var(--muted); font-size: 16px; line-height: 1.65; margin: 0; }
+.sl-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 26px 30px; padding: 22px 20px 6px; }
+.sl-grid { grid-column: 1 / -1; max-width: 920px; }
+.sl-grid svg, .sl-beam svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cap { margin: 8px 0 0; font-size: 11px; color: var(--faint); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.cap .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; vertical-align: -1px; }
+.cap .dot.on { background: var(--acc); }
+.cap .dot.done { border: 1.5px solid var(--acc); }
+
+.sl-frame { fill: color-mix(in srgb, var(--text) 2%, transparent); stroke: var(--line); }
+.sl-t { fill: var(--faint); font: 10.5px var(--mono); text-anchor: middle; }
+.sl-q { fill: color-mix(in srgb, var(--text) 12%, transparent); }
+.sl-d { fill: var(--bg); stroke: color-mix(in srgb, var(--text) 30%, transparent); stroke-width: 1.2; transition: r .2s; }
+.sl-d.on { fill: var(--acc); stroke: var(--acc); }
+.sl-d.done { fill: color-mix(in srgb, var(--acc) 12%, transparent); stroke: var(--acc); stroke-width: 1.6; }
+.sl-d.cur { stroke: var(--text); stroke-width: 2.2; }
+
+.sl-gl { stroke: var(--line); }
+.sl-ax { fill: var(--faint); font: 11px var(--mono); text-anchor: end; }
+.sl-tick { stroke: var(--acc); stroke-width: 1.4; opacity: .45; }
+.sl-tick.done { opacity: 1; }
+.sl-line { fill: none; stroke-width: 1.6; stroke-linejoin: round; stroke: color-mix(in srgb, var(--text) 30%, transparent); }
+.sl-line.last { stroke: var(--acc); stroke-width: 2; }
+.sl-lab { font: 11.5px var(--mono); text-anchor: start; fill: var(--muted); }
+.sl-lab.t2, .sl-lab.t3 { fill: var(--acc); }
+.sl-cur { stroke: var(--text); stroke-dasharray: 2 3; opacity: .6; }
+
+.classes { display: grid; grid-template-columns: repeat(16, 1fr); gap: 3px; align-items: end; height: 120px; padding-top: 6px; }
+.classes i { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+.classes b { display: block; width: 100%; background: color-mix(in srgb, var(--text) 24%, transparent); border-radius: 3px 3px 0 0; transition: height .8s var(--ease); }
+.classes i.truth b { background: var(--acc); }
+.classes span { font: 7.5px var(--mono); color: var(--faint); text-align: center; margin-top: 4px; writing-mode: vertical-rl; transform: rotate(180deg); height: 30px; }
+.qubits { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 6px; font-size: 11.5px; }
+.qubits li { display: grid; grid-template-columns: 1.3fr 1fr .8fr .9fr; gap: 8px; padding: 7px 10px; border-radius: 8px; background: color-mix(in srgb, var(--text) 4%, transparent); color: var(--muted); opacity: 0; transform: translateY(6px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+.qubits li.in { opacity: 1; transform: none; }
+.qubits li.hd { background: none; padding-top: 0; padding-bottom: 2px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+.qubits li:nth-child(2) { transition-delay: .08s; } .qubits li:nth-child(3) { transition-delay: .16s; } .qubits li:nth-child(4) { transition-delay: .24s; }
+.qubits li.ok span:last-child { color: var(--ok); }
+.qubits li.bad span:last-child { color: var(--no); }
+.sl-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 16px 20px 18px; border-top: 1px solid var(--line); margin-top: 18px; }
+.sl-foot .seg { margin-left: auto; }
+
+.credit { color: var(--muted); font-size: 14px; line-height: 1.6; max-width: 760px; margin: 0 0 6px; }
+
+@media (max-width: 860px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sl-body { grid-template-columns: 1fr; }
+  .lab-ctl .btn { margin-left: 0; width: 100%; justify-content: center; }
+}
+@media (max-width: 560px) {
+  .c-row { grid-template-columns: 116px 1fr 52px; gap: 8px; }
+  .c-row .k { font-size: 9.5px; letter-spacing: .06em; }
+  .qubits li { grid-template-columns: 1.1fr 1fr .8fr .9fr; gap: 4px; padding: 6px 8px; }
+  .lab-live, .lab-ctl { padding-left: 14px; padding-right: 14px; }
+  .sl-foot .seg { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .classes b, .c-bar b, .qubits li { transition: none; } }
+
+/* the real decoder's parts, in the kit's control room */
+.seed-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#seed { width: 128px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--bg); color: var(--text); font: 14px var(--mono); }
+.chips button, .seg button { font: 12.5px var(--mono); }
+.live-x { display: grid; gap: 18px; padding: 18px 20px; border-bottom: 1px solid var(--line); } .live-x:has(.pool:empty):has(.casc:empty) { display: none; }
+.print { grid-template-columns: 1fr; gap: 8px; }
+#fp { cursor: copy; color: var(--muted); } #fp.done { color: var(--acc); }
+.verdict { display: block; min-height: 0; padding: 0; border-radius: 0; background: none; color: var(--muted); font: 13px/1.6 var(--mono); scale: 1 !important; opacity: 1 !important; }
+.verdict.ok { color: var(--ok); } .verdict.bad { color: var(--no); }
+.runs td.m.ok { color: var(--ok); } .runs td.m.bad { color: var(--no); }
+.slow-intro { max-width: 760px; margin-bottom: 24px; }
+.slow-box { padding: 0; overflow: hidden; } .slow-box #sl-tier { color: var(--acc); }
+.how { --cols: 3; } .credit { margin-top: 28px; max-width: 760px; color: var(--muted); } .more { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 12px; }
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 60; translate: -50% 20px; opacity: 0; padding: 10px 18px; border-radius: 999px; background: var(--text); color: var(--bg); font: 700 13px var(--mono); pointer-events: none; transition: opacity .3s, translate .3s; }
+.toast.show { opacity: 1; translate: -50% 0; }
+</style>
 </head>
-<body class="page-match page-replay">
-  <a class="skip" href="#lab"><span lang="en">Skip to the decoder</span><span lang="fr">Aller au décodeur</span></a>
-  <header class="top">
-    <a class="brand" href="story.html"><b>Abdou Aziz Daback Ba</b><small class="mono">software engineer · AI</small></a>
-    <div class="top-r" id="top-menu">
-      <span class="avail mono"><i></i><span lang="en">open to work · 09/2027</span><span lang="fr">dispo en CDI · 09/2027</span></span>
-      <nav class="modes mono" aria-label="Views">
-        <a href="index.html"><span lang="en">3D<span class="m-hide"> world</span></span><span lang="fr"><span class="m-hide">monde </span>3D</span></a>
-        <a href="story.html"><span lang="en">read</span><span lang="fr">lecture</span></a>
-        <a href="match.html">match</a>
-        <span class="mode-on"><span lang="en">replay</span><span lang="fr">rejouer</span></span>
-      </nav>
-      <button class="tbtn mono" type="button" data-cmdk aria-label="Command palette">⌘K<span class="ml"><span lang="en">Search</span><span lang="fr">Rechercher</span></span></button>
-      <button class="tbtn mono" id="lang-toggle" type="button" aria-label="Switch language"><span lang="en">FR</span><span lang="fr">EN</span><span class="ml"><span lang="en">Français</span><span lang="fr">English</span></span></button>
-    </div>
-    <button class="tbtn burger" type="button" data-menu aria-controls="top-menu" aria-expanded="false" aria-label="Menu"><span class="bg-ic" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<body>
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+<div class="fx" aria-hidden="true"><div class="fx-bands"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fx-dots"></div><div class="fx-scan"></div><div class="fx-sheet"></div><div class="fx-iris"></div><div class="fx-route"></div><div class="fx-rain"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fx-shutter"></div><b class="fx-label"></b></div>
+<div class="progress" aria-hidden="true"></div>
+<div class="sky" aria-hidden="true"><div class="sun"></div></div>
+<div class="grain" aria-hidden="true"></div>
+<header class="bar">
+  <a class="brand" href="index.html" data-curtain="The city" data-fr-data-curtain="La ville" data-fx="iris"><svg viewBox="0 0 100 100" width="30" height="30" aria-hidden="true"><path d="M50 10 87 31v38L50 90 13 69V31z" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="50" cy="50" r="10" fill="#ff9a3d"/></svg><span><b><span class="full">Abdou Aziz Daback Ba</span><span class="short">A. A. Daback Ba</span></b><small><span lang="en">software engineer · AI</span><span lang="fr">ingénieur logiciel · IA</span></small></span></a>
+  <nav class="nav" aria-label="Site"><a href="index.html" data-curtain="The city" data-fr-data-curtain="La ville" data-fx="iris"><span lang="en">3D story</span><span lang="fr">Histoire 3D</span></a><a href="story.html" data-curtain="Read" data-fr-data-curtain="Lire" data-fx="bands"><span lang="en">Read</span><span lang="fr">Lire</span></a><a href="match.html" data-curtain="Match" data-fr-data-curtain="Match" data-fx="scan"><span lang="en">Test your job offer</span><span lang="fr">Tester votre offre</span></a><a href="replay.html" data-curtain="Replay" data-fr-data-curtain="Décodeur" aria-current="page" data-fx="dots"><span lang="en">Run my decoder</span><span lang="fr">Lancer mon décodeur</span></a></nav>
+  <a class="pill cv" href="cv.html" data-curtain="CV" data-fx="sheet">CV</a>
+  <button class="pill icon" type="button" data-theme-toggle aria-label="Switch between night and day theme" data-fr-aria-label="Passer du thème nuit au thème jour"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
+  <button class="pill" type="button" data-lang-toggle aria-label="Passer en français" data-fr-aria-label="Switch to English"><span lang="en">FR</span><span lang="fr">EN</span></button>
+</header>
+<main id="main" class="wrap">
+  <header class="hero" data-exit>
+    <p class="eyebrow rise" style="--d:0"><span lang="en">QEC hackathon · Niels Bohr Institute · 3rd of 92</span><span lang="fr">hackathon QEC · Niels Bohr Institute · 3e sur 92</span></p>
+    <h1><span class="pre rise" style="--d:1"><span lang="en">I only trust what I can replay.</span><span lang="fr">Je ne crois que ce que je peux rejouer.</span></span><span class="big rise" style="--d:2"><span class="stripe-glow"><span class="stripe"><span lang="en">Replay it.</span><span lang="fr">Rejouez-le.</span></span></span></span></h1>
+    <p class="lede rise" style="--d:4"><span lang="en">My team's quantum decoder, ported to JavaScript, runs right here in your browser. <b>Same seed, same fingerprint:</b> on 1 or 8 workers, on your machine or mine, and the same as the Python + Numba version that placed 3rd.</span><span lang="fr">Le décodeur quantique de mon équipe, porté en JavaScript, tourne ici, dans votre navigateur. <b>Même graine, même empreinte :</b> sur 1 ou 8 workers, sur votre machine ou la mienne, et la même que la version Python + Numba classée 3e.</span></p>
   </header>
-
-  <main class="m-wrap">
-    <section class="m-hero">
-      <p class="eyebrow mono"><span lang="en">QEC hackathon · Niels Bohr Institute · 3rd of 92</span><span lang="fr">hackathon QEC · Niels Bohr Institute · 3e sur 92</span></p>
-      <h1><span lang="en">I only trust what I can replay. <span class="acc">Replay it.</span></span><span lang="fr">Je ne crois que ce que je peux rejouer. <span class="acc">Rejouez-le.</span></span></h1>
-      <p class="hero-line"><span lang="en">My team's quantum decoder, ported to JavaScript, runs right here in your browser. It simulates thousands of error-correction experiments, decodes them and fingerprints its answers. Same seed, same fingerprint: on 1 or 8 workers, on your machine or mine, and the same as the Python + Numba version that placed 3rd.</span><span lang="fr">Le décodeur quantique de mon équipe, porté en JavaScript, tourne ici, dans votre navigateur. Il simule des milliers d'expériences de correction d'erreurs, les décode, puis calcule une empreinte de ses réponses. Même graine, même empreinte : sur 1 ou 8 workers, sur votre machine ou la mienne, et la même que la version Python + Numba classée 3e.</span></p>
-
-      <div class="lab box" id="lab">
-        <div class="box-head mono"><span class="lights"><i></i><i></i><i></i></span><span lang="en">FRode decoder · JavaScript</span><span lang="fr">décodeur FRode · JavaScript</span><span class="live" id="lab-state"><span lang="en">● runs in your browser</span><span lang="fr">● tourne dans votre navigateur</span></span></div>
-        <div class="lab-ctl">
-          <label class="fld"><span class="mono k"><span lang="en">seed</span><span lang="fr">graine</span></span>
-            <span class="seed-row"><input id="seed" class="mono" type="number" min="0" max="4294967295" step="1" value="13" inputmode="numeric" />
-              <span class="chips mono" id="seed-chips"><button type="button" data-seed="13">13</button><button type="button" data-seed="92">92</button><button type="button" data-seed="2026">2026</button></span></span>
-          </label>
-          <div class="fld"><span class="mono k"><span lang="en">shots per basis (X, then Z)</span><span lang="fr">tirages par base (X, puis Z)</span></span>
-            <span class="seg mono" id="shots" role="radiogroup"><button type="button" data-v="1000">1 000</button><button type="button" data-v="2000" class="on">2 000</button><button type="button" data-v="10000">10 000</button></span>
-          </div>
-          <div class="fld"><span class="mono k">workers</span>
-            <span class="seg mono" id="workers" role="radiogroup"></span>
-          </div>
-          <button class="btn primary" id="run" type="button" disabled><span lang="en">Run</span><span lang="fr">Lancer</span> →</button>
-        </div>
-
-        <div class="lab-live" id="live">
-          <div class="stats">
-            <div><span class="mono k"><span lang="en">shots decoded</span><span lang="fr">tirages décodés</span></span><b class="mono" id="st-n">0</b><small class="mono" id="st-of">/ 4 000</small></div>
-            <div><span class="mono k"><span lang="en">wrong bits</span><span lang="fr">bits faux</span></span><b class="mono" id="st-w">–</b><small class="mono" id="st-wb"></small></div>
-            <div><span class="mono k"><span lang="en">logical error rate</span><span lang="fr">taux d'erreur logique</span></span><b class="mono" id="st-ler">–</b><small class="mono"><span lang="en">≈ 0.034 at the hackathon</span><span lang="fr">≈ 0,034 au hackathon</span></small></div>
-            <div><span class="mono k"><span lang="en">time</span><span lang="fr">durée</span></span><b class="mono" id="st-t">–</b><small class="mono" id="st-rate"></small></div>
-          </div>
-          <div class="pool" id="pool" aria-hidden="true"></div>
-          <div class="casc" id="casc" aria-label="Cascade"></div>
-          <div class="fp">
-            <span class="mono k"><span lang="en">SHA-256 of the answers</span><span lang="fr">empreinte SHA-256 des réponses</span></span>
-            <code class="mono" id="fp">················································································</code>
-            <p class="verdict mono" id="verdict"><span lang="en">Press Run. Seeds 13, 92 and 2026 have a fingerprint computed with the original Python decoder.</span><span lang="fr">Appuyez sur Lancer. Les graines 13, 92 et 2026 ont une empreinte calculée avec le décodeur Python d'origine.</span></p>
-          </div>
-        </div>
-        <div class="log" id="log" hidden>
-          <table class="mono"><thead><tr><th>#</th><th><span lang="en">seed</span><span lang="fr">graine</span></th><th><span lang="en">shots</span><span lang="fr">tirages</span></th><th>workers</th><th><span lang="en">time</span><span lang="fr">durée</span></th><th><span lang="en">fingerprint</span><span lang="fr">empreinte</span></th><th></th></tr></thead><tbody id="log-rows"></tbody></table>
-        </div>
-      </div>
-    </section>
-
-    <section class="slow" id="slow">
-      <h2 class="sub-h mono"><span lang="en">one shot, in slow motion</span><span lang="fr">un tirage au ralenti</span></h2>
-      <div class="slow-intro">
-        <h3><span lang="en">What the decoder sees, and what it makes of it</span><span lang="fr">Ce que le décodeur voit, et ce qu'il en déduit</span></h3>
-        <p><span lang="en">The [[18,4,4]] code protects 4 logical qubits with 18 data qubits and 14 measurement qubits. Each round, the 14 measurements are compared with the previous round: a detector lights up when something changed. The decoder only sees those detectors. It sweeps them in time order, keeps the K most likely explanations, and adds up all those that lead to the same logical effect.</span><span lang="fr">Le code [[18,4,4]] protège 4 qubits logiques avec 18 qubits de données et 14 qubits de mesure. À chaque tour, les 14 mesures sont comparées au tour précédent : un détecteur s'allume quand quelque chose a changé. Le décodeur ne voit que ces détecteurs. Il les balaie dans l'ordre du temps, garde les K explications les plus probables, et additionne toutes celles qui mènent au même effet logique.</span></p>
-      </div>
-      <figure class="box slow-box">
-        <div class="box-head mono"><span class="lights"><i></i><i></i><i></i></span><span id="sl-title"></span><span class="live" id="sl-tier"></span></div>
-        <div class="sl-body">
-          <div class="sl-grid"><svg id="sl-grid" role="img" aria-label="Detectors"></svg><p class="cap mono"><span lang="en">the 14 measurement qubits at t = 0 … 5 · <i class="dot on"></i> lit detector · <i class="dot done"></i> explained</span><span lang="fr">les 14 qubits de mesure à t = 0 … 5 · <i class="dot on"></i> détecteur allumé · <i class="dot done"></i> expliqué</span></p></div>
-          <div class="sl-beam"><svg id="sl-beam" role="img" aria-label="Beam"></svg><p class="cap mono"><span lang="en">explanations kept in the beam, detector after detector</span><span lang="fr">explications gardées dans le faisceau, détecteur après détecteur</span></p></div>
+  <section class="card room rise" style="--d:5" aria-label="Decoder" data-fr-aria-label="Décodeur">
+    <div class="room-top"><span class="label"><span lang="en">FRode decoder · JavaScript</span><span lang="fr">décodeur FRode · JavaScript</span></span><span class="chip" id="lab-state"><span lang="en">● runs in your browser</span><span lang="fr">● tourne dans votre navigateur</span></span></div>
+    <div class="ctl">
+      <div><label class="label" for="seed"><span lang="en">seed</span><span lang="fr">graine</span></label><span class="seed-row"><input id="seed" type="number" min="0" max="4294967295" step="1" value="13" inputmode="numeric" /><span class="chips" id="seed-chips"><button type="button" data-seed="13">13</button><button type="button" data-seed="92">92</button><button type="button" data-seed="2026">2026</button></span></span></div>
+      <div><span class="label"><span lang="en">shots per basis (X, then Z)</span><span lang="fr">tirages par base (X, puis Z)</span></span><span class="seg" id="shots" role="radiogroup"><button type="button" data-v="1000">1 000</button><button type="button" data-v="2000" class="on">2 000</button><button type="button" data-v="10000">10 000</button></span></div>
+      <div><span class="label">workers</span><span class="seg" id="workers" role="radiogroup"></span></div>
+      <button class="btn btn-go" type="button" id="run" disabled><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span lang="en">Run</span><span lang="fr">Lancer</span></button>
+    </div>
+    <ul class="tiles stats">
+      <li><span class="label"><span lang="en">shots decoded</span><span lang="fr">tirages décodés</span></span><b id="st-n">0</b><small id="st-of">/ 4 000</small></li>
+      <li><span class="label"><span lang="en">wrong bits</span><span lang="fr">bits faux</span></span><b id="st-w">–</b><small id="st-wb"></small></li>
+      <li><span class="label"><span lang="en">logical error rate</span><span lang="fr">taux d’erreur logique</span></span><b id="st-ler">–</b><small><span lang="en">≈ 0.034 at the hackathon</span><span lang="fr">≈ 0,034 au hackathon</span></small></li>
+      <li><span class="label"><span lang="en">time</span><span lang="fr">durée</span></span><b id="st-t">–</b><small id="st-rate"></small></li>
+    </ul>
+    <div class="live-x"><div class="pool" id="pool" aria-hidden="true"></div><div class="casc" id="casc" aria-label="Cascade" data-fr-aria-label="Cascade"></div></div>
+    <div class="print">
+      <span class="label"><span lang="en">SHA-256 of the answers</span><span lang="fr">empreinte SHA-256 des réponses</span></span>
+      <code class="hash" id="fp" title="Click to copy" data-fr-title="Cliquer pour copier">················································································</code>
+      <p class="verdict" id="verdict" role="status"><span lang="en">Press Run. Seeds 13, 92 and 2026 have a fingerprint computed with the original Python decoder.</span><span lang="fr">Appuyez sur Lancer. Les graines 13, 92 et 2026 ont une empreinte calculée avec le décodeur Python d’origine.</span></p>
+    </div>
+    <div class="log tablewrap" id="log" hidden><table class="runs"><thead><tr><th>#</th><th><span lang="en">seed</span><span lang="fr">graine</span></th><th><span lang="en">shots</span><span lang="fr">tirages</span></th><th>workers</th><th><span lang="en">time</span><span lang="fr">durée</span></th><th><span lang="en">fingerprint</span><span lang="fr">empreinte</span></th><th></th></tr></thead><tbody id="log-rows"></tbody></table></div>
+  </section>
+  <section class="sec slow" id="slow">
+    <div class="sec-head"><p class="eyebrow" data-reveal><span lang="en">one shot, in slow motion</span><span lang="fr">un tirage au ralenti</span></p><h2 class="h2" data-reveal="bar"><span lang="en">What the decoder sees, <em>and what it makes of it</em></span><span lang="fr">Ce que le décodeur voit, <em>et ce qu’il en déduit</em></span></h2></div>
+    <p class="prose slow-intro" data-reveal><span lang="en">The [[18,4,4]] code protects 4 logical qubits with 18 data qubits and 14 measurement qubits. Each round, the 14 measurements are compared with the previous round: a detector lights up when something changed. The decoder only sees those detectors. It sweeps them in time order, keeps the K most likely explanations, and adds up all those that lead to the same logical effect.</span><span lang="fr">Le code [[18,4,4]] protège 4 qubits logiques avec 18 qubits de données et 14 qubits de mesure. À chaque tour, les 14 mesures sont comparées au tour précédent : un détecteur s'allume quand quelque chose a changé. Le décodeur ne voit que ces détecteurs. Il les balaie dans l'ordre du temps, garde les K explications les plus probables, et additionne toutes celles qui mènent au même effet logique.</span></p>
+    <figure class="card slow-box">
+      <div class="room-top"><span class="label" id="sl-title"></span><span class="chip" id="sl-tier"></span></div>
+      <div class="sl-body">
+          <div class="sl-grid"><svg id="sl-grid" role="img" aria-label="Detectors"></svg><p class="cap"><span lang="en">the 14 measurement qubits at t = 0 … 5 · <i class="dot on"></i> lit detector · <i class="dot done"></i> explained</span><span lang="fr">les 14 qubits de mesure à t = 0 … 5 · <i class="dot on"></i> détecteur allumé · <i class="dot done"></i> expliqué</span></p></div>
+          <div class="sl-beam"><svg id="sl-beam" role="img" aria-label="Beam"></svg><p class="cap"><span lang="en">explanations kept in the beam, detector after detector</span><span lang="fr">explications gardées dans le faisceau, détecteur après détecteur</span></p></div>
           <div class="sl-out">
             <div class="classes" id="sl-classes" aria-hidden="true"></div>
-            <p class="cap mono"><span lang="en">probability of each logical effect (16 classes)</span><span lang="fr">probabilité de chaque effet logique (16 classes)</span></p>
-            <ul class="qubits mono" id="sl-qubits"></ul>
+            <p class="cap"><span lang="en">probability of each logical effect (16 classes)</span><span lang="fr">probabilité de chaque effet logique (16 classes)</span></p>
+            <ul class="qubits" id="sl-qubits"></ul>
           </div>
         </div>
         <div class="sl-foot">
-          <button class="btn" id="sl-play" type="button">▶ <span lang="en">Replay</span><span lang="fr">Rejouer</span></button>
-          <button class="btn" id="sl-next" type="button"><span lang="en">Next shot</span><span lang="fr">Tirage suivant</span> →</button>
-          <span class="seg mono" id="sl-basis"><button type="button" data-v="X" class="on">X</button><button type="button" data-v="Z">Z</button></span>
+          <button class="btn btn-line sm" id="sl-play" type="button">▶ <span lang="en">Replay</span><span lang="fr">Rejouer</span></button>
+          <button class="btn btn-line sm" id="sl-next" type="button"><span lang="en">Next shot</span><span lang="fr">Tirage suivant</span> →</button>
+          <span class="seg" id="sl-basis"><button type="button" data-v="X" class="on">X</button><button type="button" data-v="Z">Z</button></span>
         </div>
       </figure>
-    </section>
-
-    <section class="how">
-      <h2 class="sub-h mono"><span lang="en">how it works</span><span lang="fr">comment ça marche</span></h2>
-      <ol class="steps">
-        <li><span class="mono n">01</span><div><h3><span lang="en">An error model</span><span lang="fr">Un modèle d'erreurs</span></h3><p><span lang="en">The official circuits (32 qubits, 5 rounds, SI1000 noise at p = 0.002) give about 2,470 error mechanisms: their probability, the detectors they light up and the logical qubits they flip. tools/qec_export.py writes them to qec/model.json.</span><span lang="fr">Les circuits officiels (32 qubits, 5 tours, bruit SI1000 à p = 0,002) donnent environ 2 470 mécanismes d'erreur : leur probabilité, les détecteurs qu'ils allument et les qubits logiques qu'ils retournent. tools/qec_export.py les écrit dans qec/model.json.</span></p></div></li>
-        <li><span class="mono n">02</span><div><h3><span lang="en">A beam, in a cascade</span><span lang="fr">Un faisceau, en cascade</span></h3><p><span lang="en">For each shot, sum the probability of every set of errors that explains the detectors, grouped by logical effect. A fast pass (K = 200) for every shot; if the decoder is unsure, K = 1,000 (about 17% of shots), then K = 2,000 (about 3.6%). The compute goes where it can change the answer.</span><span lang="fr">Pour chaque tirage, on somme la probabilité de tous les ensembles d'erreurs qui expliquent les détecteurs, regroupés par effet logique. Une passe rapide (K = 200) pour tous ; si le décodeur hésite, K = 1 000 (environ 17 % des tirages), puis K = 2 000 (environ 3,6 %). Le calcul va là où il peut changer la réponse.</span></p></div></li>
-        <li><span class="mono n">03</span><div><h3><span lang="en">A fingerprint, not a promise</span><span lang="fr">Une empreinte, pas une promesse</span></h3><p><span lang="en">JavaScript and Python are two different programs. If they give the same fingerprint on 20,000 shots, every addition happens in the same order, and nothing depends on the machine or the number of threads. tools/qec_reference.py produced qec/reference.json with the decoder we handed in on 13 November.</span><span lang="fr">Le JavaScript et le Python sont deux programmes différents. S'ils donnent la même empreinte sur 20 000 tirages, c'est que chaque addition se fait dans le même ordre, et que rien ne dépend de la machine ni du nombre de threads. tools/qec_reference.py a produit qec/reference.json avec le décodeur remis le 13 novembre.</span></p></div></li>
-      </ol>
-      <p class="credit"><span lang="en">The decoder is team FRode's (its code is public). The JavaScript port, this page and the cross-check are mine. The circuits come from the hackathon tools (University of Copenhagen, MIT licence).</span><span lang="fr">Le décodeur est celui de l'équipe FRode (son code est public). Le portage JavaScript, cette page et la vérification croisée sont de moi. Les circuits viennent des outils du hackathon (Université de Copenhague, licence MIT).</span></p>
-      <p class="more mono"><a href="https://github.com/Aking221/Aking221.github.io/blob/main/qec/decoder.js" target="_blank" rel="noopener"><span lang="en">read the port ↗</span><span lang="fr">lire le portage ↗</span></a> · <a href="https://github.com/GeranLeDev/QEC_Decoder_Hakathon_2026" target="_blank" rel="noopener"><span lang="en">the team's code ↗</span><span lang="fr">le code de l'équipe ↗</span></a> · <a href="qec/model.json">model.json</a> · <a href="qec/reference.json">reference.json</a></p>
-    </section>
-    <footer class="foot mono">© 2026 Abdou Aziz Daback Ba · <a href="index.html"><span lang="en">3D world</span><span lang="fr">monde 3D</span></a> · <a href="story.html"><span lang="en">read</span><span lang="fr">lecture</span></a> · <a href="match.html">match</a> · <a href="replay.html"><span lang="en">replay</span><span lang="fr">rejouer</span></a> · <a href="cv.html">CV</a> · <a href="api/me.json">API</a> · <a href="mailto:abdou-aziz-daback.ba@epitech.eu">e-mail</a> · <a href="https://github.com/Aking221/Aking221.github.io" target="_blank" rel="noopener"><span lang="en">source</span><span lang="fr">code source</span> ↗</a></footer>
-  </main>
-
-  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="replay.js"></script>
-  <script src="cmdk.js" defer></script>
-  <script src="menu.js" defer></script>
+  </section>
+  <section class="sec">
+    <div class="sec-head"><p class="eyebrow" data-reveal><span lang="en">how it works</span><span lang="fr">comment ça marche</span></p><h2 class="h2" data-reveal="bar"><span lang="en">Three pieces, <em>all public</em></span><span lang="fr">Trois pièces, <em>toutes publiques</em></span></h2></div>
+    <div class="grid how" data-stagger><article class="card" data-reveal><h3 class="h3"><span lang="en">An error model</span><span lang="fr">Un modèle d'erreurs</span></h3><p><span lang="en">The official circuits (32 qubits, 5 rounds, SI1000 noise at p = 0.002) give about 2,470 error mechanisms: their probability, the detectors they light up and the logical qubits they flip. tools/qec_export.py writes them to qec/model.json.</span><span lang="fr">Les circuits officiels (32 qubits, 5 tours, bruit SI1000 à p = 0,002) donnent environ 2 470 mécanismes d'erreur : leur probabilité, les détecteurs qu'ils allument et les qubits logiques qu'ils retournent. tools/qec_export.py les écrit dans qec/model.json.</span></p></article><article class="card" data-reveal><h3 class="h3"><span lang="en">A beam, in a cascade</span><span lang="fr">Un faisceau, en cascade</span></h3><p><span lang="en">For each shot, sum the probability of every set of errors that explains the detectors, grouped by logical effect. A fast pass (K = 200) for every shot; if the decoder is unsure, K = 1,000 (about 17% of shots), then K = 2,000 (about 3.6%). The compute goes where it can change the answer.</span><span lang="fr">Pour chaque tirage, on somme la probabilité de tous les ensembles d'erreurs qui expliquent les détecteurs, regroupés par effet logique. Une passe rapide (K = 200) pour tous ; si le décodeur hésite, K = 1 000 (environ 17 % des tirages), puis K = 2 000 (environ 3,6 %). Le calcul va là où il peut changer la réponse.</span></p></article><article class="card" data-reveal><h3 class="h3"><span lang="en">A fingerprint, not a promise</span><span lang="fr">Une empreinte, pas une promesse</span></h3><p><span lang="en">JavaScript and Python are two different programs. If they give the same fingerprint on 20,000 shots, every addition happens in the same order, and nothing depends on the machine or the number of threads. tools/qec_reference.py produced qec/reference.json with the decoder we handed in on 13 November.</span><span lang="fr">Le JavaScript et le Python sont deux programmes différents. S'ils donnent la même empreinte sur 20 000 tirages, c'est que chaque addition se fait dans le même ordre, et que rien ne dépend de la machine ni du nombre de threads. tools/qec_reference.py a produit qec/reference.json avec le décodeur remis le 13 novembre.</span></p></article></div>
+    <p class="credit" data-reveal><span lang="en">The decoder is team FRode's (its code is public). The JavaScript port, this page and the cross-check are mine. The circuits come from the hackathon tools (University of Copenhagen, MIT licence).</span><span lang="fr">Le décodeur est celui de l'équipe FRode (son code est public). Le portage JavaScript, cette page et la vérification croisée sont de moi. Les circuits viennent des outils du hackathon (Université de Copenhague, licence MIT).</span></p>
+    <p class="more" data-reveal><a class="link" href="https://github.com/Aking221/Aking221.github.io/blob/main/qec/decoder.js" rel="noopener"><span lang="en">Read the port</span><span lang="fr">Lire le portage</span> ↗</a><a class="link" href="https://github.com/GeranLeDev/QEC_Decoder_Hakathon_2026" rel="noopener"><span lang="en">The team's code</span><span lang="fr">Le code de l’équipe</span> ↗</a><a class="link" href="qec/model.json">model.json</a><a class="link" href="qec/reference.json">reference.json</a></p>
+  </section>
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+</main>
+<script type="module" src="replay.js"></script>
+<a class="bigword next" id="next" href="match.html" data-curtain="Match" data-fr-data-curtain="Match" data-reveal="zoom" style="font-size:min(17.4vw, 21.4vw)" data-fx="scan"><small><span lang="en">Next stop</span><span lang="fr">Prochain arrêt</span></small><span class="stripe-glow"><span class="stripe"><span lang="en">Match</span><span lang="fr">Match</span></span></span><span class="arrow" aria-hidden="true"> →</span></a><footer class="foot"><div class="wrap"><span><span lang="en">Built by hand: no framework, no tracker. The data lives in one file,</span><span lang="fr">Fait à la main : pas de framework, pas de traceur. Les données tiennent dans un seul fichier,</span> <a class="link" href="api/me.json">api/me.json</a>.</span><a class="link" href="journey.html" data-curtain="The trip" data-fr-data-curtain="Le trajet" data-fx="route"><span lang="en">The trip</span><span lang="fr">Le trajet</span></a><a class="link" href="case.html" data-curtain="In the rain" data-fr-data-curtain="Sous la pluie" data-fx="rain"><span lang="en">Case study</span><span lang="fr">Étude de cas</span></a><a class="link" href="proof.html" data-curtain="Proof" data-fr-data-curtain="Preuves" data-fx="shutter"><span lang="en">Check every claim</span><span lang="fr">Vérifier chaque affirmation</span></a><a class="link" href="proof.html#credits" data-curtain="Proof" data-fr-data-curtain="Preuves" data-fx="shutter"><span lang="en">Credits: map © OpenStreetMap (ODbL), 3D models CC BY 4.0 and CC0</span><span lang="fr">Crédits : carte © OpenStreetMap (ODbL), modèles 3D CC BY 4.0 et CC0</span></a><a class="link" href="https://github.com/Aking221" rel="noopener">GitHub</a><a class="link" href="https://linkedin.com/in/abdou-aziz-dabackba" rel="noopener">LinkedIn</a><a class="link" href="mailto:abdou-aziz-daback.ba@epitech.eu"><span lang="en">Email</span><span lang="fr">E-mail</span></a></div></footer>
+<nav class="tabbar" aria-label="Site"><a href="index.html" data-curtain="The city" data-fr-data-curtain="La ville" data-fx="iris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l5-3v15M8 21V3l8 4v14M16 21v-9l5 2v7M2 21h20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span lang="en">City</span><span lang="fr">Ville</span></a><a href="story.html" data-curtain="Read" data-fr-data-curtain="Lire" data-fx="bands"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 10h14M5 15h9M5 20h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span lang="en">Read</span><span lang="fr">Lire</span></a><a href="match.html" data-curtain="Match" data-fr-data-curtain="Match" data-fx="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8 12.5 2.8 2.8L16.2 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Match</span><span lang="fr">Offre</span></a><a href="replay.html" data-curtain="Replay" data-fr-data-curtain="Décodeur" aria-current="page" data-fx="dots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 9v6l5-3z" fill="currentColor"/></svg><span lang="en">Replay</span><span lang="fr">Décodeur</span></a></nav>
+<script src="assets/motion.js"></script>
+<script src="assets/wow.js"></script>
+<script>
+(function () {
+  var r = document.documentElement, ATTR = ['aria-label', 'alt', 'title', 'data-curtain', 'data-at', 'placeholder'];
+  function apply(l) {
+    r.lang = l; r.setAttribute('data-lang', l);
+    ATTR.forEach(function (a) {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-fr-' + a + ']'), function (el) {
+        if (!el.hasAttribute('data-en-' + a)) el.setAttribute('data-en-' + a, el.getAttribute(a) || '');
+        el.setAttribute(a, el.getAttribute('data-' + l + '-' + a));
+      });
+    });
+    if (window.__titles) document.title = window.__titles[l];
+  }
+  apply(r.getAttribute('data-lang') || 'en');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lang-toggle]'), function (b) {
+    b.addEventListener('click', function () { var l = r.lang === 'fr' ? 'en' : 'fr'; try { localStorage.setItem('lang', l); } catch (e) {} apply(l); });
+  });
+})();
+</script>
 </body>
 </html>

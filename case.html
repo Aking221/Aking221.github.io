@@ -2,6 +2,7 @@
 <html lang="en" data-theme="neon" data-page="replay">
 <head>
 <meta charset="utf-8" />
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="description" content="From Dakar to Rennes. Software Engineer specialising in AI. Apprentice at OVHcloud, MSc student at Epitech Rennes. Open to a full-time role from September 2027." />
 <meta property="og:title" content="In the rain · Abdou Aziz Daback Ba" />
@@ -10,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2305060b'/><path d='M50 14 84 34v32L50 86 16 66V34z' fill='none' stroke='%2322e1ff' stroke-width='7'/><circle cx='50' cy='50' r='9' fill='%23b6ff3b'/></svg>" />
 <title>In the rain · Abdou Aziz Daback Ba</title>
 <script>window.__titles={"en": "In the rain · Abdou Aziz Daback Ba", "fr": "Sous la pluie · Abdou Aziz Daback Ba"}</script>
-<script>(function(r){r.classList.add('js');try{var l=localStorage.getItem('lang');if(!l)l=(navigator.language||'en').toLowerCase().indexOf('fr')===0?'fr':'en';r.lang=l;r.setAttribute('data-lang',l);var t=localStorage.getItem('theme');if(t&&!r.hasAttribute('data-theme-lock'))r.setAttribute('data-theme',t);var f=sessionStorage.getItem('fx');if(f){r.classList.add('arriving');r.setAttribute('data-fx',f.split('|')[0])}else if(r.hasAttribute('data-boot')&&!sessionStorage.getItem('booted'))r.classList.add('boot')}catch(e){}})(document.documentElement)</script>
+<script>(function(r){r.classList.add('js');try{var l=localStorage.getItem('lang');if(!l)l=(navigator.language||'en').toLowerCase().indexOf('fr')===0?'fr':'en';r.lang=l;r.setAttribute('data-lang',l);if(localStorage.getItem('motion')==='reduced')r.classList.add('static');var t=localStorage.getItem('theme');if(t&&!r.hasAttribute('data-theme-lock'))r.setAttribute('data-theme',t);var f=sessionStorage.getItem('fx');if(f){r.classList.add('arriving');r.setAttribute('data-fx',f.split('|')[0])}else if(r.hasAttribute('data-boot')&&!sessionStorage.getItem('booted'))r.classList.add('boot')}catch(e){}})(document.documentElement)</script>
 <style>[data-lang="en"] [lang="fr"], [data-lang="fr"] [lang="en"] { display: none !important; } main { overflow-x: clip; }</style>
 <link rel="stylesheet" href="assets/system.css" />
 <link rel="stylesheet" href="assets/motion.css" />
@@ -247,7 +248,7 @@ html.static .car, html.static .sees b, html.static .sees .lie::after, html.stati
   <div class="wrap">
     <p class="jump" data-reveal="zoom"><span class="from"><span data-count="48">48</span></span><span class="to">→</span><span class="stripe-glow"><span class="stripe">540</span></span><small><span lang="en">Races finished: 48 out of 120 in heavy rain with release 3, then 540 out of 540 in the final test with release 6, in all three weathers.</span><span lang="fr">Courses terminées : 48 sur 120 sous forte pluie avec le rendu 3, puis 540 sur 540 à l’épreuve finale avec le rendu 6, dans les trois météos.</span></small></p>
 
-    <section class="act">
+    <section class="act" id="broke">
       <div class="n"><b aria-hidden="true">01</b><p class="eyebrow"><span lang="en">what broke</span><span lang="fr">ce qui cassait</span></p></div>
       <div class="body">
         <h2 class="h2" data-reveal="bar"><span lang="en">A wall that looks like <em>an opening</em></span><span lang="fr">Un mur qui ressemble à <em>un passage</em></span></h2>
@@ -263,7 +264,7 @@ html.static .car, html.static .sees b, html.static .sees .lie::after, html.stati
       </div>
     </section>
 
-    <section class="act">
+    <section class="act" id="rule">
       <div class="n"><b aria-hidden="true">02</b><p class="eyebrow"><span lang="en">the method</span><span lang="fr">la méthode</span></p></div>
       <div class="body">
         <h2 class="h2" data-reveal="bar"><span lang="en">The rule <em>before the result</em></span><span lang="fr">La règle <em>avant le résultat</em></span></h2>
@@ -275,7 +276,7 @@ html.static .car, html.static .sees b, html.static .sees .lie::after, html.stati
       </div>
     </section>
 
-    <section class="act">
+    <section class="act" id="fix">
       <div class="n"><b aria-hidden="true">03</b><p class="eyebrow"><span lang="en">the fix</span><span lang="fr">la correction</span></p></div>
       <div class="body">
         <h2 class="h2" data-reveal="bar"><span lang="en">Three changes, <em>540 out of 540</em></span><span lang="fr">Trois changements, <em>540 sur 540</em></span></h2>
@@ -288,7 +289,7 @@ html.static .car, html.static .sees b, html.static .sees .lie::after, html.stati
       </div>
     </section>
 
-    <section class="act">
+    <section class="act" id="bug">
       <div class="n"><b aria-hidden="true">04</b><p class="eyebrow"><span lang="en">the bug I proved</span><span lang="fr">le bug que j’ai prouvé</span></p></div>
       <div class="body">
         <h2 class="h2" data-reveal="bar"><span lang="en">A race that depended on <em>the one before</em></span><span lang="fr">Une course qui dépendait <em>de la précédente</em></span></h2>
@@ -306,7 +307,7 @@ html.static .car, html.static .sees b, html.static .sees .lie::after, html.stati
       </div>
     </section>
 
-    <section class="act">
+    <section class="act" id="shipped">
       <div class="n"><b aria-hidden="true">05</b><p class="eyebrow"><span lang="en">shipped as it runs</span><span lang="fr">livré tel qu’il tourne</span></p></div>
       <div class="body">
         <h2 class="h2" data-reveal="bar"><span lang="en">Checked the way <em>the tournament loads it</em></span><span lang="fr">Vérifié comme <em>le tournoi le charge</em></span></h2>
@@ -322,13 +323,13 @@ html.static .car, html.static .sees b, html.static .sees .lie::after, html.stati
     </section>
   </div>
 </main>
-<a class="bigword next" id="next" href="proof.html" data-curtain="Proof" data-fr-data-curtain="Preuves" data-reveal="zoom" style="font-size:min(17.4vw, 16.7vw)" data-fx="shutter"><small><span lang="en">Next stop</span><span lang="fr">Prochain arrêt</span></small><span class="stripe-glow"><span class="stripe"><span lang="en">Proof</span><span lang="fr">Preuves</span></span></span><span class="arrow" aria-hidden="true"> →</span></a><footer class="foot"><div class="wrap"><span><span lang="en">Built by hand: no framework, no tracker. The data lives in one file,</span><span lang="fr">Fait à la main : pas de framework, pas de traceur. Les données tiennent dans un seul fichier,</span> <a class="link" href="api/me.json">api/me.json</a>.</span><a class="link" href="journey.html" data-curtain="The trip" data-fr-data-curtain="Le trajet" data-fx="route"><span lang="en">The trip</span><span lang="fr">Le trajet</span></a><a class="link" href="case.html" data-curtain="In the rain" data-fr-data-curtain="Sous la pluie" data-fx="rain"><span lang="en">Case study</span><span lang="fr">Étude de cas</span></a><a class="link" href="proof.html" data-curtain="Proof" data-fr-data-curtain="Preuves" data-fx="shutter"><span lang="en">Check every claim</span><span lang="fr">Vérifier chaque affirmation</span></a><a class="link" href="proof.html#credits" data-curtain="Proof" data-fr-data-curtain="Preuves" data-fx="shutter"><span lang="en">Credits: 3D models CC BY 4.0, textures CC0</span><span lang="fr">Crédits : modèles 3D CC BY 4.0, textures CC0</span></a><a class="link" href="https://github.com/Aking221" rel="noopener">GitHub</a><a class="link" href="https://linkedin.com/in/abdou-aziz-dabackba" rel="noopener">LinkedIn</a><a class="link" href="mailto:abdou-aziz-daback.ba@epitech.eu"><span lang="en">Email</span><span lang="fr">E-mail</span></a></div></footer>
+<a class="bigword next" id="next" href="proof.html" data-curtain="Proof" data-fr-data-curtain="Preuves" data-reveal="zoom" style="font-size:min(17.4vw, 16.7vw)" data-fx="shutter"><small><span lang="en">Next stop</span><span lang="fr">Prochain arrêt</span></small><span class="stripe-glow"><span class="stripe"><span lang="en">Proof</span><span lang="fr">Preuves</span></span></span><span class="arrow" aria-hidden="true"> →</span></a><footer class="foot"><div class="wrap"><span><span lang="en">Built by hand: no framework, no tracker. The data lives in one file,</span><span lang="fr">Fait à la main : pas de framework, pas de traceur. Les données tiennent dans un seul fichier,</span> <a class="link" href="api/me.json">api/me.json</a>.</span><a class="link" href="journey.html" data-curtain="The trip" data-fr-data-curtain="Le trajet" data-fx="route"><span lang="en">The trip</span><span lang="fr">Le trajet</span></a><a class="link" href="case.html" data-curtain="In the rain" data-fr-data-curtain="Sous la pluie" data-fx="rain"><span lang="en">Case study</span><span lang="fr">Étude de cas</span></a><a class="link" href="proof.html" data-curtain="Proof" data-fr-data-curtain="Preuves" data-fx="shutter"><span lang="en">Check every claim</span><span lang="fr">Vérifier chaque affirmation</span></a><a class="link" href="proof.html#credits" data-curtain="Proof" data-fr-data-curtain="Preuves" data-fx="shutter"><span lang="en">Credits: map © OpenStreetMap (ODbL), 3D models CC BY 4.0 and CC0</span><span lang="fr">Crédits : carte © OpenStreetMap (ODbL), modèles 3D CC BY 4.0 et CC0</span></a><a class="link" href="https://github.com/Aking221" rel="noopener">GitHub</a><a class="link" href="https://linkedin.com/in/abdou-aziz-dabackba" rel="noopener">LinkedIn</a><a class="link" href="mailto:abdou-aziz-daback.ba@epitech.eu"><span lang="en">Email</span><span lang="fr">E-mail</span></a></div></footer>
 <nav class="tabbar" aria-label="Site"><a href="index.html" data-curtain="The city" data-fr-data-curtain="La ville" data-fx="iris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l5-3v15M8 21V3l8 4v14M16 21v-9l5 2v7M2 21h20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span lang="en">City</span><span lang="fr">Ville</span></a><a href="story.html" data-curtain="Read" data-fr-data-curtain="Lire" data-fx="bands"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 10h14M5 15h9M5 20h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span lang="en">Read</span><span lang="fr">Lire</span></a><a href="match.html" data-curtain="Match" data-fr-data-curtain="Match" data-fx="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8 12.5 2.8 2.8L16.2 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Match</span><span lang="fr">Offre</span></a><a href="replay.html" data-curtain="Replay" data-fr-data-curtain="Décodeur" data-fx="dots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 9v6l5-3z" fill="currentColor"/></svg><span lang="en">Replay</span><span lang="fr">Décodeur</span></a></nav>
 <script src="assets/motion.js"></script>
 <script src="assets/wow.js"></script>
 <script>
 (function () {
-  var r = document.documentElement, ATTR = ['aria-label', 'alt', 'title', 'data-curtain'];
+  var r = document.documentElement, ATTR = ['aria-label', 'alt', 'title', 'data-curtain', 'data-at', 'placeholder'];
   function apply(l) {
     r.lang = l; r.setAttribute('data-lang', l);
     ATTR.forEach(function (a) {

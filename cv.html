@@ -1,35 +1,129 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="en" data-theme="paper" data-page="cv" data-theme-lock>
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CV · Abdou Aziz Daback Ba</title>
-  <meta name="description" content="CV of Abdou Aziz Daback Ba, Software Engineer · AI. Generated from the site's single source of truth." />
-  <meta name="theme-color" content="#0b0b0d" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0b0d'/><circle cx='50' cy='50' r='16' fill='%23ffa95c'/></svg>" />
-  <script>
-    (function () {
-      var d = document.documentElement, q = new URLSearchParams(location.search).get('lang'), l = q || localStorage.getItem('lang');
-      if (!l) l = (navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en';
-      d.dataset.lang = l; d.lang = l;
-    })();
-  </script>
-  <link rel="stylesheet" href="cv.css" />
+<meta charset="utf-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="From Dakar to Rennes. Software Engineer specialising in AI. Apprentice at OVHcloud, MSc student at Epitech Rennes. Open to a full-time role from September 2027." />
+<meta property="og:title" content="CV · Abdou Aziz Daback Ba" />
+<meta property="og:description" content="Portfolio · OVHcloud · Epitech Rennes · from Dakar to Rennes" />
+<meta property="og:image" content="https://aking221.github.io/og.jpg" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2305060b'/><path d='M50 14 84 34v32L50 86 16 66V34z' fill='none' stroke='%2322e1ff' stroke-width='7'/><circle cx='50' cy='50' r='9' fill='%23b6ff3b'/></svg>" />
+<title>CV · Abdou Aziz Daback Ba</title>
+<script>window.__titles={"en": "CV · Abdou Aziz Daback Ba", "fr": "CV · Abdou Aziz Daback Ba"}</script>
+<script>(function(r){r.classList.add('js');try{var l=localStorage.getItem('lang');if(!l)l=(navigator.language||'en').toLowerCase().indexOf('fr')===0?'fr':'en';r.lang=l;r.setAttribute('data-lang',l);if(localStorage.getItem('motion')==='reduced')r.classList.add('static');var t=localStorage.getItem('theme');if(t&&!r.hasAttribute('data-theme-lock'))r.setAttribute('data-theme',t);var f=sessionStorage.getItem('fx');if(f){r.classList.add('arriving');r.setAttribute('data-fx',f.split('|')[0])}else if(r.hasAttribute('data-boot')&&!sessionStorage.getItem('booted'))r.classList.add('boot')}catch(e){}})(document.documentElement)</script>
+<style>[data-lang="en"] [lang="fr"], [data-lang="fr"] [lang="en"] { display: none !important; } main { overflow-x: clip; }</style>
+<link rel="stylesheet" href="assets/system.css" />
+<link rel="stylesheet" href="assets/motion.css" />
+<link rel="stylesheet" href="assets/wow.css" />
+<style>
+/* CV · always paper, always printable. On screen it is a sheet on a desk; on paper it is just the sheet. */
+.sky { --sun-x: 12%; --sun-w: 26vw; --sun-b: -15vw; }
+.tools { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px var(--pad); background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+.tools .back { margin-right: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; text-decoration: none; }
+.seg { display: inline-flex; padding: 4px; border-radius: var(--r-pill); border: 1px solid var(--line); }
+.seg button { min-height: 36px; padding: 0 16px; border: 0; border-radius: var(--r-pill); background: none; font: 600 13.5px var(--sans); color: var(--muted); cursor: pointer; transition: background .3s, color .3s; }
+.seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.desk { position: relative; z-index: 1; padding: clamp(16px, 4vw, 48px) var(--pad) 80px; }
+.sheet { position: relative; max-width: 860px; margin: 0 auto; padding: clamp(22px, 5vw, 54px); background: #fffdf9; border-radius: 6px; box-shadow: 0 1px 0 rgb(28 25 34 / .08), 0 40px 80px -40px rgb(60 30 10 / .5); font-size: 14.5px; line-height: 1.5; }
+.sheet::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; border-radius: 6px 6px 0 0; background: var(--sunset-x); }
+.cv-head { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; align-items: end; padding-bottom: 18px; border-bottom: 2px solid var(--text); }
+.cv-head h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; letter-spacing: -.05em; line-height: .95; }
+.cv-head h1 em { font-style: italic; color: var(--acc); }
+.cv-head .t { margin-top: 8px; font: 700 12.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.cv-head ul { text-align: right; font: 12.5px/1.7 var(--mono); color: var(--muted); }
+.cv-head .ok { color: var(--ok); font-weight: 700; }
+.cols { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 0 34px; margin-top: 20px; }
+.cv-sec { margin-bottom: 20px; }
+.cv-sec > h2 { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font: 700 12.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--acc); }
+.cv-sec > h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.item { margin-bottom: 12px; break-inside: avoid; }
+.item h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font-size: 15.5px; font-weight: 800; letter-spacing: -.015em; }
+.item h3 .d { font: 12.5px var(--mono); font-weight: 400; color: var(--faint); }
+.item .r { font-size: 13.5px; font-weight: 600; color: var(--muted); }
+.item p { color: var(--muted); }
+.tagrow { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.tagrow > span { padding: 1px 8px; border-radius: 5px; border: 1px solid var(--line); font: 12px/1.6 var(--mono); color: var(--muted); transition: background .5s, color .5s, border-color .5s; }
+/* tailored mode: what the offer asked for lights up, nothing else changes place */
+.is-tailored .tagrow > .hit { background: var(--text); border-color: var(--text); color: #fffdf9; font-weight: 700; }
+.banner { display: none; margin: 0 auto 14px; max-width: 860px; padding: 12px 16px; border-radius: var(--r-2); border: 1px solid var(--line); background: var(--bg-2); font-size: 14.5px; }
+.is-tailored .banner:not(.none) { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+.banner b { font-weight: 800; }
+.no-offer.is-tailored .banner:not(.none) { display: none; } .no-offer .banner.none { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.sheet a.link { color: inherit; }
+@media (max-width: 700px) { .seg { order: 3; flex: 1 1 100%; } .seg button { flex: 1; } .cols { grid-template-columns: 1fr; } .cv-head { grid-template-columns: 1fr; } .cv-head ul { text-align: left; } }
+@media print { .tools, .banner { display: none !important; } .desk { padding: 0; } .sheet { box-shadow: none; max-width: none; padding: 0; } .sheet::before { display: none; } @page { size: A4; margin: 14mm; } }
+</style>
 </head>
 <body>
-  <div class="bar" role="toolbar" aria-label="CV">
-    <a class="b" href="story.html" aria-label="Back to the portfolio">←<span class="m-hide"> <span lang="en">portfolio</span><span lang="fr">portfolio</span></span></a>
-    <span class="grow"></span>
-    <span class="seg" id="mode" hidden>
-      <button type="button" data-mode="general"><span lang="en">general</span><span lang="fr">générale</span></button>
-      <button type="button" data-mode="match"><span lang="en">tailored</span><span lang="fr">ciblée</span></button>
-    </span>
-    <button class="b" id="lang-toggle" type="button"><span lang="en">FR</span><span lang="fr">EN</span></button>
-    <button class="b" type="button" data-cmdk>⌘K</button>
-    <button class="b main" id="print" type="button"><span lang="en">Print<span class="m-hide"> / save as PDF</span></span><span lang="fr">PDF</span></button>
-  </div>
-  <div class="stage"><article class="sheet" id="sheet" aria-live="polite"></article></div>
-  <script src="cv.js" defer></script>
-  <script src="cmdk.js" defer></script>
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+<div class="fx" aria-hidden="true"><div class="fx-bands"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fx-dots"></div><div class="fx-scan"></div><div class="fx-sheet"></div><div class="fx-iris"></div><div class="fx-route"></div><div class="fx-rain"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fx-shutter"></div><b class="fx-label"></b></div>
+<div class="sky" aria-hidden="true"><div class="sun"></div></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="tools">
+  <a class="back link" href="index.html" data-curtain="The city" data-fr-data-curtain="La ville" data-fx="iris"><span aria-hidden="true">←</span> Portfolio</a>
+  <div class="seg" role="group" aria-label="Version"><button type="button" aria-pressed="true" id="g"><span lang="en">General</span><span lang="fr">Générale</span></button><button type="button" aria-pressed="false" id="t"><span lang="en">Tailored to an offer</span><span lang="fr">Ciblée sur une offre</span></button></div>
+  <button class="pill" type="button" data-lang-toggle aria-label="Passer en français" data-fr-aria-label="Switch to English"><span lang="en">FR</span><span lang="fr">EN</span></button>
+  <button class="btn btn-go sm" type="button" onclick="print()"><span lang="en">Print or save as PDF</span><span lang="fr">Imprimer ou enregistrer en PDF</span></button>
+</div>
+<main class="desk" id="main">
+  <p class="banner"><b><span lang="en">Tailored to:</span><span lang="fr">Ciblé sur :</span> <span id="offer"></span></b><span><span lang="en">The skills the offer asks for are highlighted. Nothing is added, nothing is hidden.</span><span lang="fr">Les compétences que l’offre demande sont surlignées. Rien n’est ajouté, rien n’est caché.</span></span><a class="link" href="match.html" data-curtain="Match" data-fx="scan"><span lang="en">Change the offer</span><span lang="fr">Changer d’offre</span> →</a></p>
+  <p class="banner none"><span><span lang="en">No offer yet: paste one in the match tool, then come back.</span><span lang="fr">Pas encore d’offre : collez-en une dans l’outil Match, puis revenez.</span></span><a class="link" href="match.html" data-curtain="Match" data-fx="scan"><span lang="en">Open the match tool</span><span lang="fr">Ouvrir l’outil Match</span> →</a></p>
+  <article class="sheet rise" style="--d:1">
+    <header class="cv-head">
+      <div><h1>Abdou Aziz <em>Daback Ba</em></h1><p class="t"><span lang="en">Software Engineer · AI</span><span lang="fr">Ingénieur logiciel · spécialité IA</span></p></div>
+      <ul><li>Rennes, France</li><li><a class="link" href="mailto:abdou-aziz-daback.ba@epitech.eu">abdou-aziz-daback.ba@epitech.eu</a></li><li><a class="link" href="https://linkedin.com/in/abdou-aziz-dabackba" rel="noopener">LinkedIn</a> · <a class="link" href="https://github.com/Aking221" rel="noopener">GitHub</a></li><li class="ok"><span lang="en">Open to work · full-time · </span><span lang="fr">Disponible · CDI · </span>09/2027</li></ul>
+    </header>
+    <div class="cols">
+      <div>
+        <section class="cv-sec" data-reveal><h2><span lang="en">Experience</span><span lang="fr">Expérience</span></h2><div class="item"><h3>OVHcloud · Exchange <span class="d">2026 — 2027</span></h3><p class="r"><span lang="en">Software Engineer · apprenticeship</span><span lang="fr">Software Engineer · alternance</span></p><p><span lang="en">Building a CMDB for the Exchange infrastructure: one place that knows every asset and how it connects (servers, IPs, networks, VMs, load balancers, domains, services).</span><span lang="fr">Je construis une CMDB pour l&#x27;infrastructure Exchange : un seul endroit qui connaît chaque ressource et ses liens (serveurs, IP, réseaux, VM, load balancers, domaines, services).</span></p><div class="tagrow"><span data-id="python">Python</span><span data-id="postgresql">PostgreSQL</span><span data-id="temporal">Temporal</span><span data-id="kubernetes">Kubernetes</span><span data-id="docker">Docker</span><span data-id="cds">CDS</span><span data-id="vsphere">vSphere</span><span data-id="ci">CI/CD</span></div></div><div class="item"><h3>Etayage <span class="d">2025</span></h3><p class="r"><span lang="en">Full-stack Developer</span><span lang="fr">Développeur fullstack</span></p><p><span lang="en">Nest.js and Flutter apps, API integration, Bash automation, Docker.</span><span lang="fr">Applis Nest.js et Flutter, intégration d&#x27;API, automatisation Bash, Docker.</span></p><div class="tagrow"><span data-id="nestjs">Nest.js</span><span data-id="flutter">Flutter</span><span data-id="rest">REST APIs</span><span data-id="bash">Bash</span><span data-id="docker">Docker</span><span data-id="typescript">TypeScript</span><span data-id="nodejs">Node.js</span></div></div><div class="item"><h3>CSE <span class="d">2024</span></h3><p class="r"><span lang="en">Intern</span><span lang="fr">Stagiaire</span></p><p><span lang="en">A full-stack web app to manage topography equipment.</span><span lang="fr">Une application web fullstack de gestion du matériel topographique.</span></p><div class="tagrow"><span data-id="php">PHP</span></div></div><div class="item"><h3>KTY Consulting <span class="d">2023</span></h3><p class="r"><span lang="en">Intern</span><span lang="fr">Stagiaire</span></p><p><span lang="en">A billing database to maintain and improve, data work to automate.</span><span lang="fr">Une base de facturation à maintenir et améliorer, des traitements de données à automatiser.</span></p></div></section>
+        <section class="cv-sec" data-reveal><h2><span lang="en">Competitions</span><span lang="fr">Compétitions</span></h2><div class="item"><h3><span lang="en">3rd of 92 · quantum decoding hackathon</span><span lang="fr">3e sur 92 · hackathon de décodage quantique</span> <span class="d">2026</span></h3><p class="r">Kaggle · Niels Bohr Institute</p><p><span lang="en">Team FRode: beam maximum-likelihood decoder for the [[18,4,4]] qLDPC code in NumPy + Numba, bit-identical across platforms.</span><span lang="fr">Équipe FRode : décodeur par faisceau du maximum de vraisemblance pour le code qLDPC [[18,4,4]] en NumPy + Numba, identique au bit près d&#x27;une plateforme à l&#x27;autre.</span></p><div class="tagrow"><span data-id="python">Python</span><span data-id="numpy">NumPy</span><span data-id="numba">Numba</span><span data-id="linux">Linux</span></div></div><div class="item"><h3><span lang="en">3rd prize · national hackathon, Élysée</span><span lang="fr">3e prix · hackathon national, Élysée</span> <span class="d">2025</span></h3><p class="r">Présidence de la République (DataLab) × Epitech<span lang="en"> · in a team</span><span lang="fr"> · en équipe</span></p><p><span lang="en">Public data and the flu vaccination strategy: a hybrid XGBoost + Random Forest model to predict hospitalisations. 850 students, 15 campuses.</span><span lang="fr">Données publiques et vaccination contre la grippe : un modèle hybride XGBoost + Random Forest pour prédire les hospitalisations. 850 étudiants, 15 campus.</span></p><div class="tagrow"><span data-id="python">Python</span><span data-id="pandas">pandas</span><span data-id="sklearn">scikit-learn</span><span data-id="xgboost">XGBoost</span><span data-id="ml">Machine learning</span><span data-id="pipelines"><span lang="en">Data pipelines</span><span lang="fr">Pipelines de données</span></span></div></div></section>
+        <section class="cv-sec" data-reveal><h2><span lang="en">Projects</span><span lang="fr">Projets</span></h2><div class="item"><h3>ImpactCV <span class="d">2026 · <span lang="en">team project</span><span lang="fr">projet d&#x27;équipe</span></span></h3><p><span lang="en">Team project: about 475 automated tests, run by its CI on every push.</span><span lang="fr">Projet d’équipe : environ 475 tests automatiques, lancés par sa CI à chaque push.</span></p></div><div class="item"><h3>Crash &amp; Learn <span class="d">2026 · <span lang="en">Epitech</span><span lang="fr">Epitech</span></span></h3><p><span lang="en">Reinforcement learning for autonomous racing (F1TENTH): from 48/120 races in heavy rain to 540/540 in the final test; decision rules committed before each evaluation.</span><span lang="fr">Apprentissage par renforcement pour la course autonome (F1TENTH) : de 48/120 courses sous pluie forte à 540/540 à l&#x27;épreuve finale ; règles de décision commitées avant chaque évaluation.</span></p><div class="tagrow"><span data-id="python">Python</span><span data-id="pytorch">PyTorch</span><span data-id="onnx">ONNX</span><span data-id="docker">Docker</span><span data-id="ci">CI/CD</span><span data-id="ml">Machine learning</span></div></div><div class="item"><h3>Gateway <span class="d">2026 · <span lang="en">personal</span><span lang="fr">perso</span></span></h3><p><span lang="en">Local LLM proxy: finds sensitive data before anything leaves the machine, classifies requests with a local model, routes them by policy.</span><span lang="fr">Proxy LLM local : repère les données sensibles avant que rien ne sorte, classe les requêtes avec un modèle local, les route selon une politique.</span></p><div class="tagrow"><span data-id="python">Python</span><span data-id="ollama">Ollama</span><span data-id="llm"><span lang="en">LLM engineering</span><span lang="fr">Ingénierie LLM</span></span><span data-id="security"><span lang="en">Security</span><span lang="fr">Sécurité</span></span></div></div></section>
+      </div>
+      <div>
+        <section class="cv-sec" data-reveal><h2><span lang="en">Every day</span><span lang="fr">Au quotidien</span></h2><div class="tagrow"><span data-id="python">Python</span><span data-id="postgresql">PostgreSQL</span><span data-id="temporal">Temporal</span><span data-id="docker">Docker</span><span data-id="kubernetes">Kubernetes</span><span data-id="fastapi">FastAPI</span><span data-id="git">Git</span><span data-id="linux">Linux</span><span data-id="rest">REST APIs</span><span data-id="datamodel"><span lang="en">Data modelling</span><span lang="fr">Modélisation de données</span></span><span data-id="adr"><span lang="en">Architecture docs (ADR)</span><span lang="fr">Documentation d&#x27;architecture (ADR)</span></span><span data-id="cloud">Cloud</span></div></section>
+        <section class="cv-sec" data-reveal><h2><span lang="en">Solid</span><span lang="fr">Solide</span></h2><div class="tagrow"><span data-id="celery">Celery</span><span data-id="redis">Redis</span><span data-id="cds">CDS</span><span data-id="ghactions">GitHub Actions</span><span data-id="vsphere">vSphere</span><span data-id="nestjs">Nest.js</span><span data-id="nodejs">Node.js</span><span data-id="nextjs">Next.js</span><span data-id="typescript">TypeScript</span><span data-id="javascript">JavaScript</span><span data-id="react">React</span><span data-id="flutter">Flutter</span><span data-id="mysql">MySQL</span><span data-id="mongodb">MongoDB</span><span data-id="nginx">Nginx</span><span data-id="webrtc">WebRTC</span><span data-id="bash">Bash</span><span data-id="ci">CI/CD</span><span data-id="pipelines"><span lang="en">Data pipelines</span><span lang="fr">Pipelines de données</span></span><span data-id="llm"><span lang="en">LLM engineering</span><span lang="fr">Ingénierie LLM</span></span><span data-id="gdpr"><span lang="en">GDPR</span><span lang="fr">RGPD</span></span></div></section>
+        <section class="cv-sec" data-reveal><h2><span lang="en">Explored</span><span lang="fr">Exploré</span></h2><div class="tagrow"><span data-id="ollama">Ollama</span><span data-id="lora">LoRA</span><span data-id="pytorch">PyTorch</span><span data-id="onnx">ONNX</span><span data-id="sklearn">scikit-learn</span><span data-id="xgboost">XGBoost</span><span data-id="pandas">pandas</span><span data-id="numpy">NumPy</span><span data-id="numba">Numba</span><span data-id="java">Java</span><span data-id="springboot">Spring Boot</span><span data-id="php">PHP</span><span data-id="c">C</span><span data-id="typst">Typst</span><span data-id="ml">Machine learning</span><span data-id="security"><span lang="en">Security</span><span lang="fr">Sécurité</span></span></div></section>
+        <section class="cv-sec" data-reveal><h2><span lang="en">Education</span><span lang="fr">Formation</span></h2><div class="item"><h3>Epitech Rennes <span class="d">2024 — 2027</span></h3><p class="r"><span lang="en">MSc · work-study</span><span lang="fr">MSc · en alternance</span></p></div><div class="item"><h3>ESP Dakar <span class="d">2022 — 2024</span></h3><p class="r"><span lang="en">DST in Computer Science</span><span lang="fr">DST Informatique</span></p></div></section>
+        <section class="cv-sec" data-reveal><h2><span lang="en">Languages</span><span lang="fr">Langues</span></h2><p><span lang="en">French</span><span lang="fr">Français</span>, <span lang="en">native</span><span lang="fr">natif</span> · <span lang="en">English</span><span lang="fr">Anglais</span>, <span lang="en">fluent</span><span lang="fr">courant</span></p></section>
+        <section class="cv-sec" data-reveal><h2><span lang="en">Off duty</span><span lang="fr">Hors du travail</span></h2><p><span lang="en">Gym</span><span lang="fr">Muscu</span>, <span lang="en">running</span><span lang="fr">course à pied</span>, <span lang="en">football</span><span lang="fr">football</span><span lang="en">: measure, adjust, go again.</span><span lang="fr"> : mesurer, ajuster, recommencer.</span></p></section>
+      </div>
+    </div>
+  </article>
+</main>
+<script src="assets/motion.js"></script>
+<script src="assets/wow.js"></script>
+<script>
+(function () {
+  var r = document.documentElement, ATTR = ['aria-label', 'alt', 'title', 'data-curtain', 'data-at', 'placeholder'];
+  function apply(l) {
+    r.lang = l; r.setAttribute('data-lang', l);
+    ATTR.forEach(function (a) {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-fr-' + a + ']'), function (el) {
+        if (!el.hasAttribute('data-en-' + a)) el.setAttribute('data-en-' + a, el.getAttribute(a) || '');
+        el.setAttribute(a, el.getAttribute('data-' + l + '-' + a));
+      });
+    });
+    if (window.__titles) document.title = window.__titles[l];
+  }
+  apply(r.getAttribute('data-lang') || 'en');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lang-toggle]'), function (b) {
+    b.addEventListener('click', function () { var l = r.lang === 'fr' ? 'en' : 'fr'; try { localStorage.setItem('lang', l); } catch (e) {} apply(l); });
+  });
+})();
+</script>
+<script>
+(function () {
+  /* tailored mode: the match tool leaves its last analysis in this tab (sessionStorage, match:v1); the sheet lights the skills it found. */
+  var r = document.documentElement, g = document.getElementById('g'), t = document.getElementById('t'), M = null;
+  try { M = JSON.parse(sessionStorage.getItem('match:v1') || 'null'); } catch (e) {}
+  var hit = {}; if (M && M.reqs) M.reqs.forEach(function (q) { if (q.status !== 'near') hit[q.id] = 1; });
+  [].forEach.call(document.querySelectorAll('.tagrow span[data-id]'), function (s) { if (hit[s.getAttribute('data-id')]) s.classList.add('hit'); });
+  if (M && M.title) document.getElementById('offer').textContent = M.title;
+  function set(on) { r.classList.toggle('is-tailored', on); r.classList.toggle('no-offer', on && !M); g.setAttribute('aria-pressed', String(!on)); t.setAttribute('aria-pressed', String(on)); }
+  g.addEventListener('click', function () { set(false); }); t.addEventListener('click', function () { set(true); });
+  if (location.hash === '#tailored') set(true);
+})();
+</script>
 </body>
 </html>

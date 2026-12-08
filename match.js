@@ -151,8 +151,9 @@
   }
   function cap(s) { return s.replace(/(^|\s)\S/g, function (c) { return c.toUpperCase(); }); }
 
-  /* ───────── Rendu ───────── */
-  var LEVEL = function (l) { return { daily: t('daily', 'au quotidien'), solid: t('solid', 'solide'), explored: t('explored', 'exploré') }[l] || ''; };
+  /* ───────── Rendu (page v4) : une ligne par exigence, reliée à sa preuve ───────── */
+  var LEVEL = function (l) { return { daily: t('every day', 'au quotidien'), solid: t('solid', 'solide'), explored: t('explored', 'exploré') }[l] || ''; };
+  var C = { proved: 'var(--ok)', explored: 'var(--warn)', near: 'var(--no)' };
   function verdict(a) {
     if (!a.total) return [t('Nothing technical detected', 'Rien de technique repéré'), t('Paste the full offer, with its stack and requirements.', 'Collez l\'offre complète, avec sa stack et ses exigences.')];
     var s = a.score;
@@ -161,112 +162,46 @@
       a.total + ' exigences repérées : ' + a.n.proved + ' prouvées, ' + a.n.explored + ' explorées, ' + a.n.near + ' pas encore.');
     return [head, sub];
   }
-  function render(a) {
+  function evLinks(ids) {
+    return ids.slice(0, 4).map(function (id) {
+      var e = IDX.ev[id]; if (!e) return '';
+      var ext = /^http/.test(e.link || '');
+      return e.link ? '<a class="link" href="' + esc(e.link) + '"' + (ext ? ' rel="noopener"' : '') + '>' + esc(L(e.title)) + '</a>' : esc(L(e.title));
+    }).filter(Boolean).join(', ');
+  }
+  function row(r) {
+    var body;
+    if (r.status === 'near') {
+      body = t('Not yet. The closest things I have: ', 'Pas encore. Le plus proche que j\'ai : ') + r.near.map(function (s) { return esc(L(s.name)) + ' (' + LEVEL(s.level) + ')'; }).join(', ') + '.';
+    } else {
+      var ev = evLinks(r.evidence);
+      body = (r.status === 'explored' ? '<b>' + t('Explored:', 'Exploré :') + '</b> ' : '<b>' + LEVEL(r.level) + ' ·</b> ') + esc(r.proof || '') + (ev ? ' <span class="ev">' + ev + '</span>' : '');
+    }
+    return '<div class="row' + (r.status === 'near' ? ' no' : '') + '" style="--c:' + C[r.status] + '" data-reveal><span class="req"><i></i>' + esc(r.name) + '</span><span class="wire fill"></span><p>' + body + '</p></div>';
+  }
+  function render(a, quiet) {
     last = a;
     var out = $('#result'); out.hidden = false;
-    var v = verdict(a);
-    $('#v-head').textContent = v[0];
+    var v = verdict(a), cov = a.n.proved + a.n.explored;
+    $('#v-head').textContent = v[0] + (a.title ? ' · « ' + a.title + ' »' : '');
+    $('#score').innerHTML = '<span>' + cov + '</span><small> ' + t('of', 'sur') + ' ' + a.total + ' ' + t('covered', 'couvertes') + '</small>';
+    $('#bar').innerHTML = ['proved', 'explored', 'near'].filter(function (k) { return a.n[k]; }).map(function (k, i) { return '<i class="fill" style="--f:' + a.n[k] + ';--c:' + C[k] + ';--i:' + i * 2 + '"></i>'; }).join('');
+    $('#legend').innerHTML = '<span><i style="--c:var(--ok)"></i>' + a.n.proved + ' ' + t('proven', 'prouvées') + '</span><span><i style="--c:var(--warn)"></i>' + a.n.explored + ' ' + t('explored', 'explorées') + '</span><span><i style="--c:var(--no)"></i>' + a.n.near + ' ' + t('not yet', 'pas encore') + '</span>';
     $('#v-sub').textContent = v[1];
-    $('#v-title').textContent = a.title ? '« ' + a.title + ' »' : '';
-    // Barre
-    var bar = $('#v-bar'); bar.innerHTML = '';
-    ['proved', 'explored', 'near'].forEach(function (k) { if (a.n[k]) { var i = document.createElement('i'); i.className = k; i.style.flexGrow = a.n[k]; bar.appendChild(i); } });
-    // Contexte
-    $('#ctx').innerHTML = a.ctx.map(function (c) {
-      return '<li class="' + c.s + '"><span class="mono k">' + esc(c.k) + '</span><span class="v">' + esc(c.v) + '</span></li>';
-    }).join('');
-    wiring(a);
-    // Cartes
-    var groups = { proved: [], explored: [], near: [] };
-    a.reqs.forEach(function (r) { groups[r.status].push(r); });
-    var H = { proved: t('Proven', 'Prouvé'), explored: t('Explored', 'Exploré'), near: t('Not yet', 'Pas encore') };
-    $('#cards').innerHTML = ['proved', 'explored', 'near'].filter(function (k) { return groups[k].length; }).map(function (k) {
-      return '<section class="grp ' + k + '"><h3 class="mono">' + H[k] + ' <span>' + groups[k].length + '</span></h3><div class="cardz">' + groups[k].map(card).join('') + '</div></section>';
-    }).join('');
-    $$('#cards .card').forEach(function (c) {
-      c.addEventListener('pointerenter', function () { focusReq(c.dataset.id); });
-      c.addEventListener('pointerleave', function () { focusReq(null); });
-    });
+    $('#rows').innerHTML = a.reqs.map(row).join('');
     try { sessionStorage.setItem('match:v1', JSON.stringify({ title: a.title, at: Date.now(), reqs: a.reqs.map(function (r) { return { id: r.id, name: r.name, status: r.status }; }) })); } catch (e) {}
     $('#mail').href = 'mailto:' + ME.person.contact.email + '?subject=' + encodeURIComponent((a.title || t('Your role', 'Votre offre')) + ' · ' + ME.person.name) +
       '&body=' + encodeURIComponent(t('Hello Abdou,\n\nI ran our offer through your match tool and would like to talk.\n\n', 'Bonjour Abdou,\n\nJ\'ai passé notre offre dans votre outil Match et j\'aimerais en parler.\n\n'));
+    var els = $$('[data-reveal], .fill', out);
+    if (quiet || !window.GoldenHour) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+    els.forEach(function (el) { el.classList.remove('in'); });
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) out.scrollIntoView(); else out.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-  function evLabel(id) { var e = IDX.ev[id]; return e ? L(e.title) : id; }
-  function card(r) {
-    var body = '';
-    if (r.status === 'near') {
-      body = '<p>' + t('Not in production yet. Closest in my work: ', 'Pas encore en production. Le plus proche dans mon parcours : ') +
-        r.near.map(function (s) { return '<b>' + esc(L(s.name)) + '</b> <span class="lv">' + LEVEL(s.level) + '</span>'; }).join(', ') + '.</p>';
-    } else {
-      body = r.proof ? '<p>' + esc(r.proof) + '</p>' : '';
-    }
-    var evs = r.evidence.slice(0, 4).map(function (id) {
-      var e = IDX.ev[id]; if (!e) return '';
-      return '<a class="ev mono" href="' + esc(e.link || '#') + '"' + (/^http/.test(e.link || '') ? ' target="_blank" rel="noopener"' : '') + '>' + esc(L(e.title)) + ' <span>' + esc(e.when) + '</span></a>';
-    }).join('');
-    return '<article class="card ' + r.status + '" data-id="' + esc(r.id) + '"><header><b>' + esc(r.name) + '</b>' + (r.level ? '<span class="lv mono">' + LEVEL(r.level) + '</span>' : '') + '</header>' + body + (evs ? '<div class="evs">' + evs + '</div>' : '') + '</article>';
-  }
-
-  // Le câblage : exigences à gauche, preuves à droite
-  function wiring(a) {
-    var svg = $('#wire'); svg.innerHTML = '';
-    var reqs = a.reqs.slice(0, 16);
-    var evIds = [];
-    reqs.forEach(function (r) { r.evidence.forEach(function (e) { if (evIds.indexOf(e) < 0) evIds.push(e); }); });
-    var order = { exp: 0, comp: 1, proj: 2 };
-    evIds.sort(function (x, y) { return order[IDX.ev[x].kind] - order[IDX.ev[y].kind]; });
-    var W = 760, row = 30, top = 24, H = Math.max(reqs.length, evIds.length) * row + top * 2;
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    var ly = function (i, n) { return top + (H - top * 2 - (n - 1) * row) / 2 + i * row; };
-    var X1 = 250, X2 = 510;
-    var gL = el('g', { class: 'links' }), gN = el('g', { class: 'labels' });
-    svg.appendChild(gL); svg.appendChild(gN);
-    var pos = {}; evIds.forEach(function (e, i) { pos[e] = ly(i, evIds.length); });
-    reqs.forEach(function (r, i) {
-      var y = ly(i, reqs.length);
-      r.evidence.forEach(function (e, k) {
-        if (pos[e] == null) return;
-        var p = el('path', { d: 'M' + X1 + ' ' + y + ' C' + (X1 + 120) + ' ' + y + ' ' + (X2 - 120) + ' ' + pos[e] + ' ' + X2 + ' ' + pos[e], class: 'ln ' + r.status, 'data-r': r.id, 'data-e': e });
-        p.style.animationDelay = (i * 40 + k * 25) + 'ms';
-        gL.appendChild(p);
-      });
-      var g = el('g', { class: 'rq ' + r.status, 'data-r': r.id });
-      g.appendChild(el('circle', { cx: X1, cy: y, r: 4.5 }));
-      var tx = el('text', { x: X1 - 14, y: y + 4, 'text-anchor': 'end' }); tx.textContent = r.name.length > 27 ? r.name.replace(/\s*\(.*\)$/, '').slice(0, 27) : r.name; g.appendChild(tx);
-      var st = el('text', { x: 12, y: y + 4, class: 'st' }); st.textContent = r.status === 'proved' ? '●' : r.status === 'explored' ? '◐' : '○'; g.appendChild(st);
-      gN.appendChild(g);
-      g.addEventListener('pointerenter', function () { focusReq(r.id); }); g.addEventListener('pointerleave', function () { focusReq(null); });
-    });
-    evIds.forEach(function (e) {
-      var g = el('g', { class: 'evn ' + IDX.ev[e].kind, 'data-e': e }), y = pos[e];
-      g.appendChild(el('circle', { cx: X2, cy: y, r: 5 }));
-      var tx = el('text', { x: X2 + 14, y: y + 4 }); var lb = L(IDX.ev[e].title); tx.textContent = lb.length > 34 ? lb.slice(0, 33) + '…' : lb; g.appendChild(tx);
-      gN.appendChild(g);
-      g.addEventListener('pointerenter', function () { focusEv(e); }); g.addEventListener('pointerleave', function () { focusReq(null); });
-    });
-    $('#wire-more').textContent = a.reqs.length > reqs.length ? t('+ ' + (a.reqs.length - reqs.length) + ' more below', '+ ' + (a.reqs.length - reqs.length) + ' autres plus bas') : '';
-  }
-  function el(n, at) { var e = document.createElementNS(NS, n); for (var k in at) e.setAttribute(k, at[k]); return e; }
-  function focusReq(id) {
-    var svg = $('#wire'); svg.classList.toggle('focus', !!id);
-    $$('.ln', svg).forEach(function (p) { p.classList.toggle('on', p.dataset.r === id); });
-    var evs = {}; $$('.ln.on', svg).forEach(function (p) { evs[p.dataset.e] = 1; });
-    $$('.rq', svg).forEach(function (g) { g.classList.toggle('on', g.dataset.r === id); });
-    $$('.evn', svg).forEach(function (g) { g.classList.toggle('on', !!evs[g.dataset.e]); });
-    $$('#cards .card').forEach(function (c) { c.classList.toggle('on', c.dataset.id === id); });
-  }
-  function focusEv(e) {
-    var svg = $('#wire'); svg.classList.add('focus');
-    var rs = {};
-    $$('.ln', svg).forEach(function (p) { var on = p.dataset.e === e; p.classList.toggle('on', on); if (on) rs[p.dataset.r] = 1; });
-    $$('.rq', svg).forEach(function (g) { g.classList.toggle('on', !!rs[g.dataset.r]); });
-    $$('.evn', svg).forEach(function (g) { g.classList.toggle('on', g.dataset.e === e); });
+    setTimeout(function () { els.forEach(function (el) { window.GoldenHour.seen(el); }); }, 450);
   }
 
   /* ───────── Résumé à copier ───────── */
   function summaryText(a) {
-    var lines = [ME.person.name + ' · ' + L(ME.person.title), t('Available: full-time (CDI) from September 2027, based in Rennes', 'Disponible : CDI dès septembre 2027, basé à Rennes'), ''];
+    var lines = [ME.person.name + ' · ' + L(ME.person.title), t('Available: full-time from September 2027, based in Rennes', 'Disponible : CDI dès septembre 2027, basé à Rennes'), ''];
     if (a.title) lines.push(t('Offer: ', 'Offre : ') + a.title);
     lines.push(verdict(a)[0] + ' · ' + verdict(a)[1], '');
     a.reqs.forEach(function (r) {
@@ -279,35 +214,36 @@
   }
 
   /* ───────── Page ───────── */
-  var toastEl = $('#toast'), toastTimer;
-  function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1900); }
-  function setLang(v) { root.dataset.lang = v; root.lang = v; localStorage.setItem('lang', v); if (last) render(analyse($('#jd').value)); $('#jd').placeholder = $('#jd').dataset[v]; }
-  $('#lang-toggle').addEventListener('click', function () { setLang(lang() === 'en' ? 'fr' : 'en'); });
-  $('#jd').placeholder = $('#jd').dataset[lang()];
-  addEventListener('scroll', function () { root.classList.toggle('scrolled', scrollY > 20); }, { passive: true });
-
+  var box = $('#offer'), form = $('#form');
   function run() {
-    var v = $('#jd').value.trim();
-    if (v.length < 20) { toast(t('Paste a job offer first', 'Collez d\'abord une offre')); $('#jd').focus(); return; }
-    render(analyse(v));
+    var v = box.value.trim();
+    if (v.length < 20) { $('#hint').textContent = t('Paste a job offer first.', 'Collez d\'abord une offre.'); box.focus(); return; }
+    $('#hint').textContent = '';
+    root.classList.add('is-scanning');
+    setTimeout(function () { root.classList.remove('is-scanning'); render(analyse(v)); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900);
   }
-  $('#go').addEventListener('click', run);
-  $('#jd').addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) run(); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  box.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); } });
   $$('[data-sample]').forEach(function (b) {
-    b.addEventListener('click', function () { $('#jd').value = SAMPLES[b.dataset.sample][lang()]; run(); });
+    b.addEventListener('click', function () {
+      $$('[data-sample]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      box.value = SAMPLES[b.dataset.sample][lang()]; run();
+    });
   });
   $('#copy').addEventListener('click', function () {
     if (!last) return;
-    var s = summaryText(last);
-    var ok = function () { toast(t('Summary copied ✓', 'Résumé copié ✓')); };
-    if (navigator.clipboard) navigator.clipboard.writeText(s).then(ok, function () { toast(t('Copy failed', 'Copie impossible')); }); else toast(t('Copy failed', 'Copie impossible'));
+    var b = this, was = b.innerHTML, done = function (msg) { b.textContent = msg; setTimeout(function () { b.innerHTML = was; }, 1900); };
+    if (navigator.clipboard) navigator.clipboard.writeText(summaryText(last)).then(function () { done(t('Summary copied ✓', 'Résumé copié ✓')); }, function () { done(t('Copy failed', 'Copie impossible')); });
+    else done(t('Copy failed', 'Copie impossible'));
   });
+  /* the language toggle re-renders the result in the other language */
+  $$('[data-lang-toggle]').forEach(function (b) { b.addEventListener('click', function () { setTimeout(function () { if (last) render(analyse(box.value), true); }, 0); }); });
 
   fetch('api/me.json').then(function (r) { return r.json(); }).then(function (me) {
     ME = me; IDX = build(me);
     $$('.lex-n').forEach(function (b) { b.textContent = me.skills.length; }); $$('.mkt-n').forEach(function (b) { b.textContent = me.market.length; });
-    $('#go').disabled = false;
+    $('#check').disabled = false;
     var q = new URLSearchParams(location.search).get('q');
-    if (q) { $('#jd').value = q; render(analyse(q)); }
-  }).catch(function () { toast(t('Could not load the data', 'Impossible de charger les données')); });
+    if (q) { box.value = q; render(analyse(q), true); }
+  }).catch(function () { $('#hint').textContent = t('Could not load the data.', 'Impossible de charger les données.'); });
 })();

@@ -50,67 +50,51 @@
 .term pre { margin: 0; padding: 16px 18px 20px; min-height: 9.5em; font: 14.5px/1.7 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; } .term pre b { color: #7fd0aa; font-weight: 700; } .term pre i { color: #ff8fa3; font-style: normal; } .term pre u { color: #a9a5b0; text-decoration: none; }
 .term .cursor { display: inline-block; width: .6em; height: 1.1em; margin-left: 2px; vertical-align: -.2em; background: #7fd0aa; } html.js .term .cursor { animation: blink 1s steps(2, jump-none) infinite; } @keyframes blink { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { html.js .term .cursor { animation: none; } }
+.group-head .h2 em { padding-right: .14em; margin-right: -.06em; }
+/* credits: who made what, with the licence; then what the 3D city draws rather than measures */
+.credits, .drawn { margin: 0; padding: 0; list-style: none; }
+.credits li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto; gap: 6px 24px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.credits li div { display: grid; gap: 3px; } .credits b { font-size: 17px; line-height: 1.3; } .credits small { font-size: 14px; color: var(--faint); } .credits p { font-size: 15px; color: var(--muted); }
+.credits .lic { justify-self: end; padding: 4px 10px; border-radius: 999px; border: 1.5px solid currentColor; font: 700 12px var(--mono); letter-spacing: .06em; color: var(--muted); white-space: nowrap; }
+.drawn-h { margin-top: 30px; } .drawn { display: grid; gap: 10px; margin-top: 12px; counter-reset: d; }
+.drawn li { position: relative; padding-left: 34px; font-size: 16px; line-height: 1.55; color: var(--muted); counter-increment: d; }
+.drawn li::before { content: counter(d); position: absolute; left: 0; top: 0; font: 700 13px var(--mono); color: var(--acc); }
+@media (max-width: 900px) { .credits li { grid-template-columns: 1fr; } .credits .lic { justify-self: start; } }
 </style>
 <main id="main">
   <header class="p-hero wrap" data-exit>
-    <p class="eyebrow rise" style="--d:0">Proof · every claim of this site</p>
-    <h1 class="display"><span class="l rise" style="--d:1">Don't trust me.</span><span class="l rise" style="--d:2"><span class="stripe-glow"><span class="stripe">Check.</span></span></span></h1>
-    <p class="lede rise" style="--d:4"><b>A portfolio is a list of claims.</b> Here is each of mine, with the way to check it. When you can't check one yet, the page says so.</p>
-    <ul class="tally rise" style="--d:5" aria-label="Ten claims: six you can check now, two on request, two not public yet">
-      <li><button type="button" data-f="all" aria-pressed="false"><b><span data-count="10">10</span></b><span>claims on this site</span></button></li>
-      <li><button type="button" data-f="now" aria-pressed="false"><b><span data-count="6">6</span></b><span>you can check right now</span></button></li>
-      <li><button type="button" data-f="ask" aria-pressed="false"><b><span data-count="2">2</span></b><span>sent on request</span></button></li>
-      <li><button type="button" data-f="later" aria-pressed="false"><b><span data-count="2">2</span></b><span>not public yet</span></button></li>
-    </ul>
-    <p class="tally-hint">Tap a number to keep only those claims. <span id="shown" aria-live="polite"></span></p>
+    <p class="eyebrow rise" style="--d:0">{{L('Proof · every claim of this site', 'Preuves · chaque affirmation du site')}}</p>
+    <h1 class="display"><span class="l rise" style="--d:1">{{L("Don't trust me.", 'Ne me croyez pas.')}}</span><span class="l rise" style="--d:2"><span class="stripe-glow"><span class="stripe">{{L('Check.', 'Vérifiez.')}}</span></span></span></h1>
+    <p class="lede rise" style="--d:4">{{L("<b>A portfolio is a list of claims.</b> Here is each of mine, with the way to check it. When you can't check one yet, the page says so.", "<b>Un portfolio est une liste d’affirmations.</b> Voici chacune des miennes, avec le moyen de la vérifier. Quand on ne peut pas encore, la page le dit.")}}</p>
+    <ul class="tally rise" style="--d:5" {{proof_tally()[0]}}>{{proof_tally()[1]}}</ul>
+    <p class="tally-hint">{{L('Tap a number to keep only those claims.', 'Touchez un nombre pour ne garder que ces affirmations.')}} <span id="shown" aria-live="polite"></span></p>
   </header>
   <div class="wrap">
-    <section class="group" aria-labelledby="g-now">
-      <div class="group-head"><h2 class="h2" id="g-now" data-reveal>Check it <em>now</em></h2><p data-reveal>One click each. Nothing to install, no account.</p></div>
-      <ol class="ledger">
-        <li class="claim" data-s="now" data-reveal="wipe"><div class="what"><span class="stamp now"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>replay it</span><b>My decoder gives the same output, byte for byte, on 5, 16 or 48 threads.</b><small>QEC decoder hackathon · team FRode</small></div><p class="how">Run it in your browser and compare the result with the one I publish.</p><a class="btn btn-go go" href="replay.html" data-curtain="Replay">Replay it <span class="arrow">→</span></a></li>
-        <li class="claim" data-s="now" data-reveal="wipe"><div class="what"><span class="stamp now"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>public</span><b>3rd of 92 at the quantum decoding hackathon.</b><small>Kaggle · Niels Bohr Institute · November 2026</small></div><p class="how">The team repository holds the decoder, written from scratch with NumPy and Numba.</p><a class="btn btn-line go" href="#" rel="noopener">Team repository <span class="arrow">↗</span></a></li>
-        <li class="claim" data-s="now" data-reveal="wipe"><div class="what"><span class="stamp now"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>public</span><b>3rd prize at the national hackathon of the Élysée DataLab and Epitech.</b><small>1 December 2025 · 850 students · 15 campuses</small></div><p class="how">The announcement is on the website of the French presidency.</p><a class="btn btn-line go" href="https://www.elysee.fr/emmanuel-macron/2025/12/02/hackathon-national-donnees-publiques-au-service-de-linteret-general" rel="noopener">Read it on elysee.fr <span class="arrow">↗</span></a></li>
-        <li class="claim" data-s="now" data-reveal="wipe"><div class="what"><span class="stamp now"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>public</span><b>This site is built by hand: no framework, no tracker.</b><small>The 3D city, the story, the match tool</small></div><p class="how">The whole source is one public repository. Search it for an analytics script: there is none.</p><a class="btn btn-line go" href="https://github.com/Aking221/Aking221.github.io" rel="noopener">Read the source <span class="arrow">↗</span></a></li>
-        <li class="claim" data-s="now" data-reveal="wipe"><div class="what"><span class="stamp now"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>public</span><b>Every fact on this site lives in one file.</b><small>The CV, the match tool and the vCard all read it</small></div><p class="how">Open the file. What the pages say and what it says are the same thing.</p><a class="btn btn-line go" href="https://aking221.github.io/api/me.json" rel="noopener">Open api/me.json <span class="arrow">↗</span></a></li>
-        <li class="claim" data-s="now" data-reveal="wipe"><div class="what"><span class="stamp now"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>public</span><b>Job Board, a school project.</b><small>Epitech</small></div><p class="how">The code is on GitHub, with its history.</p><a class="btn btn-line go" href="https://github.com/Aking221/Job_Board_Project" rel="noopener">Open the repository <span class="arrow">↗</span></a></li>
-      </ol>
-    </section>
-
-    <section class="group" aria-labelledby="g-ask">
-      <div class="group-head"><h2 class="h2" id="g-ask" data-reveal>Ask, <em>and I send it</em></h2><p data-reveal>Documents that carry personal data don't sit on a public page.</p></div>
-      <ol class="ledger" style="--from:6">
-        <li class="claim" data-s="ask" data-reveal="wipe"><div class="what"><span class="stamp ask"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11v7h-11zM2.5 4.5 8 9l5.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>on request</span><b>DST in Computer Science, ESP Dakar. MSc in progress, Epitech Rennes.</b><small>2022 to 2024 · 2024 to 2027</small></div><p class="how">Diploma and enrolment certificate, by email.</p><a class="btn btn-line go" href="#">Ask by email</a></li>
-        <li class="claim" data-s="ask" data-reveal="wipe"><div class="what"><span class="stamp ask"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11v7h-11zM2.5 4.5 8 9l5.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>on request</span><b>Two internships in Dakar, then work-study in Rennes since 2025.</b><small>The dates are on the CV</small></div><p class="how">Work certificates, by email.</p><a class="btn btn-line go" href="cv.html" data-curtain="CV">See the CV</a></li>
-      </ol>
-    </section>
-
-    <section class="group" aria-labelledby="g-later">
-      <div class="group-head"><h2 class="h2" id="g-later" data-reveal>Not public <em>yet</em></h2><p data-reveal>Said plainly: today you have my word for these two, and a way to question it.</p></div>
-      <ol class="ledger" style="--from:8">
-        <li class="claim" data-s="later" data-reveal="wipe"><div class="what"><span class="stamp later"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.8V8l2.2 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>code not public</span><b>Crash &amp; Learn: from 48 races finished in heavy rain to 540 out of 540.</b><small>Epitech · 2026</small></div><p class="how">The repository is not public. The case study tells the method, the rule and the bug.</p><a class="btn btn-line go" href="case.html" data-curtain="In the rain">Read the case study</a></li>
-        <li class="claim" data-s="later" data-reveal="wipe"><div class="what"><span class="stamp later"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.8V8l2.2 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>code not public</span><b>ImpactCV: the live voice interview, the CV studio and GDPR compliance are my part.</b><small>Team project</small></div><p class="how">The code is not public. Ask me how one of the three works: I answer with the design, not with adjectives.</p><a class="btn btn-line go" href="story.html" data-curtain="Read">Read the project</a></li>
-      </ol>
-    </section>
+{{proof_groups()}}
 
     <section class="group" aria-labelledby="g-how">
-      <div class="group-head"><h2 class="h2" id="g-how" data-reveal>Two minutes, <em>three checks</em></h2><p data-reveal>If you only have time for one page of this site, do this.</p></div>
+      <div class="group-head"><h2 class="h2" id="g-how" data-reveal>{{L('Two minutes, <em>three checks</em>', 'Deux minutes, <em>trois vérifications</em>')}}</h2><p data-reveal>{{L('If you only have time for one page of this site, do this.', 'Si vous n’avez le temps que pour une page de ce site, faites ceci.')}}</p></div>
       <div class="steps" data-stagger>
-        <article class="card" data-reveal><h3 class="h3">Press run</h3><p>Open the replay page. The decoder runs in your browser and prints its result.</p></article>
-        <article class="card" data-reveal><h3 class="h3">Compare</h3><p>The result on your machine and the one I publish are the same, byte for byte.</p></article>
-        <article class="card" data-reveal><h3 class="h3">Open the file</h3><p>Read api/me.json next to any page. Same facts, no extra.</p></article>
+        <article class="card" data-reveal><h3 class="h3">{{L('Press run', 'Lancez')}}</h3><p>{{L('Open the replay page. The decoder runs in your browser and prints its result.', 'Ouvrez la page du décodeur. Il tourne dans votre navigateur et affiche son résultat.')}}</p></article>
+        <article class="card" data-reveal><h3 class="h3">{{L('Compare', 'Comparez')}}</h3><p>{{L('The result on your machine and the one I publish are the same, byte for byte.', 'Le résultat sur votre machine et celui que je publie sont les mêmes, octet pour octet.')}}</p></article>
+        <article class="card" data-reveal><h3 class="h3">{{L('Open the file', 'Ouvrez le fichier')}}</h3><p>{{L('Read api/me.json next to any page. Same facts, no extra.', 'Lisez api/me.json à côté de n’importe quelle page. Mêmes faits, rien de plus.')}}</p></article>
       </div>
       <div class="term" data-reveal>
-        <div class="term-bar"><span>live check · your browser asks, the file answers</span><button class="btn btn-go" type="button" id="run">Run the check <span class="arrow">→</span></button></div>
-        <pre id="out" aria-live="polite"><u>$ check https://aking221.github.io/api/me.json</u>
-<u>Press the button. Your browser fetches the file and prints what it finds.</u><span class="cursor" aria-hidden="true"></span></pre>
+        <div class="term-bar"><span>{{L('live check · your browser asks, the file answers', 'vérification en direct · votre navigateur demande, le fichier répond')}}</span><button class="btn btn-go" type="button" id="run">{{L('Run the check', 'Lancer la vérification')}} <span class="arrow">→</span></button></div>
+        <pre id="out" aria-live="polite"><u>$ check {{me['meta']['canonical']}}</u>
+<u>{{L('Press the button. Your browser fetches the file and prints what it finds.', 'Appuyez sur le bouton. Votre navigateur télécharge le fichier et affiche ce qu’il trouve.')}}</u><span class="cursor" aria-hidden="true"></span></pre>
       </div>
+    </section>
+
+    <section class="group" id="credits" aria-labelledby="g-credits">
+      <div class="group-head"><h2 class="h2" id="g-credits" data-reveal>{{L('Credits, <em>and what is drawn</em>', 'Crédits, <em>et ce qui est dessiné</em>')}}</h2><p data-reveal>{{L('Every piece of the site that I did not make, with its licence. Then, in the 3D city, what comes from data and what does not.', 'Chaque morceau du site que je n’ai pas fait, avec sa licence. Puis, dans la ville 3D, ce qui vient des données et ce qui n’en vient pas.')}}</p></div>
+{{credits()}}
     </section>
 
     <section class="p-end">
-      <p class="eyebrow" data-reveal>a claim that doesn't hold?</p>
-      <h2 class="h2" data-reveal data-read>Tell me which one. <em>I fix the page or I remove the claim.</em></h2>
-      <div class="cta" data-reveal><a class="btn btn-go" href="#">Write to me <span class="arrow">→</span></a><a class="btn btn-line" href="case.html" data-curtain="In the rain">The case study</a><a class="btn btn-line" href="journey.html" data-curtain="The trip">The trip</a></div>
+      <p class="eyebrow" data-reveal>{{L("a claim that doesn't hold?", 'une affirmation qui ne tient pas ?')}}</p>
+      <h2 class="h2" data-reveal data-read>{{L('Tell me which one. <em>I fix the page or I remove the claim.</em>', 'Dites-moi laquelle. <em>Je corrige la page ou je retire l’affirmation.</em>')}}</h2>
+      <div class="cta" data-reveal><a class="btn btn-go" href="{{mail()}}">{{L('Write to me', 'M’écrire')}} <span class="arrow">→</span></a><a class="btn btn-line" href="case.html" {{A('data-curtain', 'In the rain', 'Sous la pluie')}}>{{L('The case study', 'L’étude de cas')}}</a><a class="btn btn-line" href="journey.html" {{A('data-curtain', 'The trip', 'Le trajet')}}>{{L('The trip', 'Le trajet')}}</a></div>
     </section>
   </div>
 </main>
@@ -124,13 +108,13 @@
     claims.forEach(function (c) { var on = f === 'all' || c.getAttribute('data-s') === f; c.hidden = !on; if (on) n++; });
     groups.forEach(function (g) { if (g.querySelector('.claim')) g.hidden = !g.querySelector('.claim:not([hidden])'); });
     keys.forEach(function (k) { k.setAttribute('aria-pressed', f !== 'all' && k.getAttribute('data-f') === f ? 'true' : 'false'); });
-    if (said) said.textContent = f === 'all' ? '' : n + ' of ' + claims.length + ' shown.';
+    var fr = document.documentElement.lang === 'fr'; if (said) said.textContent = f === 'all' ? '' : n + (fr ? ' sur ' : ' of ') + claims.length + (fr ? ' affichées.' : ' shown.');
   }
   keys.forEach(function (k) { k.addEventListener('click', function () { show(k.getAttribute('aria-pressed') === 'true' ? 'all' : k.getAttribute('data-f')); }); });
 })();
 (function () {
   /* the live check. Nothing is written in advance: every line comes from the answer of the server. */
-  var run = document.getElementById('run'), out = document.getElementById('out'), URL_ = 'https://aking221.github.io/api/me.json';
+  var run = document.getElementById('run'), out = document.getElementById('out'), URL_ = '{{me['meta']['canonical']}}';
   if (!run || !out || !window.fetch) return;
   function line(tag, text) { var n = document.createElement(tag); n.textContent = text + '\n'; out.appendChild(n); }
   function hex(buf) { return [].map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }

@@ -349,13 +349,11 @@ seg($('#sl-basis'), SL.basis, v => { SL.basis = v; slShow(); });
 addEventListener('resize', () => { if (SL.cur) slDraw(SL.cur, 70); });
 
 // ───────── Langue ─────────
-$('#lang-toggle').addEventListener('click', () => {
-  const v = lang() === 'en' ? 'fr' : 'en';
-  root.dataset.lang = v; root.lang = v; localStorage.setItem('lang', v);
+document.querySelectorAll('[data-lang-toggle]').forEach(b => b.addEventListener('click', () => setTimeout(() => {
   paintIdle(); paintVerdict(); paintLog();
   if (state.last) { $('#st-w').textContent = num(state.last.wrong); $('#st-ler').textContent = num(state.last.wrong / (8 * state.last.shots), 4); }
   if (SL.cur) { slTitle(SL.cur); slDraw(SL.cur, 70); slOut(SL.cur, true); }
-});
+}, 0)));
 
 // ───────── Démarrage ─────────
 paintIdle(); paintCasc(null);
