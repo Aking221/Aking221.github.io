@@ -5,7 +5,7 @@
     "label": "Software Engineer · AI",
     "email": "abdou-aziz-daback.ba@epitech.eu",
     "url": "https://aking221.github.io/",
-    "summary": "If I can't replay it, I don't trust it: a quantum decoder that gives the same answer byte for byte on 5 or 48 threads, self-driving agents judged by a rule written before the races, a CMDB chosen on a benchmark. I started coding in Dakar; today I build infrastructure at OVHcloud while finishing my MSc at Epitech Rennes. Graduating from Epitech's MSc in September 2027. Looking for a full-time (CDI) software engineering role in AI.",
+    "summary": "If I can't replay it, I don't trust it: a quantum decoder that gives the same answer byte for byte on 5 or 48 threads, and self-driving agents judged by a rule written before the races. I started coding in Dakar; today I build infrastructure at OVHcloud while finishing my MSc at Epitech Rennes. Graduating from Epitech's MSc in September 2027. Looking for a full-time (CDI) software engineering role in AI.",
     "location": {
       "city": "Rennes",
       "countryCode": "FR"
@@ -25,16 +25,14 @@
   },
   "work": [
     {
-      "name": "OVHcloud · Exchange",
+      "name": "OVHcloud",
       "position": "Software Engineer · apprenticeship",
       "startDate": "2026",
       "endDate": "2027",
-      "summary": "Building a CMDB for the Exchange infrastructure: one place that knows every asset and how it connects (servers, IPs, networks, VMs, load balancers, domains, services).",
+      "summary": "Internal infrastructure tools: services, workflows and data models.",
       "highlights": [
-        "Modelled asset types and relations so that “what breaks if this vRack goes down?” has an answer",
-        "Benchmarked open-source CMDB tools against a PostgreSQL + Temporal design, then built a proof of concept and a demo on real data",
-        "Temporal workflows sync the OVHcloud API, then vSphere, into Python services backed by PostgreSQL, deployed on Kubernetes through CI/CD on CDS",
-        "Architecture documented in ADRs so the SRE team can own and run it"
+        "Python services and workflows backed by PostgreSQL, deployed on Kubernetes",
+        "Design choices made on a benchmark, then written down as ADRs"
       ]
     },
     {

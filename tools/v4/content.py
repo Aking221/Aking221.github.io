@@ -76,22 +76,13 @@ def road():
     return '\n          '.join(out)
 
 
-def story_decisions():
-    # owner's rule: OVHcloud only in the most general terms, so its decision record stays off the page
-    return [a for a in me['decisions'] if 'CMDB' not in a['title']['en']]
-
-
 def adrs():
     out = []
-    for a in story_decisions():
+    for a in me['decisions']:
         out.append('<article class="card" data-reveal><p class="id">%s · %s<br /><b>%s</b></p><div><h3 class="h3">%s</h3><dl><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd></dl></div></article>'
                    % (a['id'], a['year'], L(a['status'], {'accepted': 'acceptée'}.get(a['status'], a['status'])), bi(a['title']),
                       L('context', 'contexte'), bi(a['context']), L('decision', 'décision'), bi(a['decision']), L('result', 'résultat'), bi(a['consequences'])))
     return '\n          '.join(out)
-
-
-def ovh_steps():
-    return ''.join('<li data-reveal>%s</li>' % bi(s) for s in find('experience', 'ovh')['steps'])
 
 
 SKILL = None

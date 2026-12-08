@@ -84,7 +84,7 @@
         </div>
       </section>
       <section class="sec" id="decisions">
-        <div class="sec-head"><p class="eyebrow" data-reveal>{{eyebrow('decisions')}}</p><h2 class="h2" data-reveal>{{L(nwords(len(story_decisions()),'en').capitalize() + ' forks in the road, <em>written down like ADRs</em>', nwords(len(story_decisions()),'fr').capitalize() + ' bifurcations, <em>écrites comme des ADR</em>')}}</h2></div>
+        <div class="sec-head"><p class="eyebrow" data-reveal>{{eyebrow('decisions')}}</p><h2 class="h2" data-reveal>{{L(nwords(len(me['decisions']),'en').capitalize() + ' forks in the road, <em>written down like ADRs</em>', nwords(len(me['decisions']),'fr').capitalize() + ' bifurcations, <em>écrites comme des ADR</em>')}}</h2></div>
         <div class="adr" data-stagger>
           {{adrs()}}
         </div>

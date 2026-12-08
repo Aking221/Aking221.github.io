@@ -179,7 +179,6 @@
     {
       "id": "ovh",
       "org": "OVHcloud",
-      "team": "Exchange",
       "role": {
         "en": "Software Engineer · apprenticeship",
         "fr": "Software Engineer · alternance"
@@ -188,25 +187,17 @@
       "end": "2027",
       "place": "France",
       "summary": {
-        "en": "Building a CMDB for the Exchange infrastructure: one place that knows every asset and how it connects (servers, IPs, networks, VMs, load balancers, domains, services).",
-        "fr": "Je construis une CMDB pour l'infrastructure Exchange : un seul endroit qui connaît chaque ressource et ses liens (serveurs, IP, réseaux, VM, load balancers, domaines, services)."
+        "en": "Internal infrastructure tools: services, workflows and data models.",
+        "fr": "Des outils internes d'infrastructure : services, workflows et modèles de données."
       },
       "highlights": [
         {
-          "en": "Modelled asset types and relations so that “what breaks if this vRack goes down?” has an answer",
-          "fr": "Modélisé les types de ressources et leurs relations pour que « qu'est-ce qui tombe si ce vRack tombe ? » ait une réponse"
+          "en": "Python services and workflows backed by PostgreSQL, deployed on Kubernetes",
+          "fr": "Des services et des workflows Python adossés à PostgreSQL, déployés sur Kubernetes"
         },
         {
-          "en": "Benchmarked open-source CMDB tools against a PostgreSQL + Temporal design, then built a proof of concept and a demo on real data",
-          "fr": "Benchmark d'outils CMDB open source face à une conception PostgreSQL + Temporal, puis POC et démo sur données réelles"
-        },
-        {
-          "en": "Temporal workflows sync the OVHcloud API, then vSphere, into Python services backed by PostgreSQL, deployed on Kubernetes through CI/CD on CDS",
-          "fr": "Des workflows Temporal synchronisent l'API OVHcloud, puis vSphere, vers des services Python adossés à PostgreSQL, déployés sur Kubernetes via la CI/CD CDS"
-        },
-        {
-          "en": "Architecture documented in ADRs so the SRE team can own and run it",
-          "fr": "Architecture documentée en ADR pour que l'équipe SRE puisse la reprendre et l'exploiter"
+          "en": "Design choices made on a benchmark, then written down as ADRs",
+          "fr": "Des choix de conception tranchés sur un benchmark, puis écrits en ADR"
         }
       ],
       "skills": [
@@ -215,8 +206,6 @@
         "temporal",
         "kubernetes",
         "docker",
-        "cds",
-        "vsphere",
         "ci",
         "datamodel",
         "adr",
@@ -226,29 +215,7 @@
         "cloud",
         "pipelines"
       ],
-      "link": "story.html#ovh",
-      "steps": [
-        {
-          "en": "Model the infrastructure",
-          "fr": "Modéliser l'infrastructure"
-        },
-        {
-          "en": "Choose with evidence",
-          "fr": "Choisir sur preuves"
-        },
-        {
-          "en": "Keep it in sync",
-          "fr": "Garder tout synchronisé"
-        },
-        {
-          "en": "Hand it over",
-          "fr": "Transmettre"
-        }
-      ],
-      "question": {
-        "en": "What breaks if this vRack goes down?",
-        "fr": "Qu'est-ce qui tombe si ce vRack tombe ?"
-      }
+      "link": "story.html#ovh"
     },
     {
       "id": "etayage",
@@ -618,8 +585,8 @@
         "python3"
       ],
       "proof": {
-        "en": "My main language: CMDB services at OVHcloud, the ImpactCV API, the QEC decoder (3rd of 92).",
-        "fr": "Mon langage principal : services de la CMDB chez OVHcloud, API d'ImpactCV, décodeur QEC (3e sur 92)."
+        "en": "My main language: services in my apprenticeship, the ImpactCV API, the QEC decoder (3rd of 92).",
+        "fr": "Mon langage principal : des services en alternance, l'API d'ImpactCV, le décodeur QEC (3e sur 92)."
       }
     },
     {
@@ -635,8 +602,8 @@
         "pgsql"
       ],
       "proof": {
-        "en": "The store behind the OVHcloud CMDB and ImpactCV.",
-        "fr": "La base derrière la CMDB d'OVHcloud et ImpactCV."
+        "en": "The database of my apprenticeship work and of ImpactCV.",
+        "fr": "La base de mon travail en alternance et d'ImpactCV."
       }
     },
     {
@@ -649,8 +616,8 @@
         "temporal.io"
       ],
       "proof": {
-        "en": "Workflows that sync the OVHcloud API, then vSphere, into the CMDB.",
-        "fr": "Les workflows qui synchronisent l'API OVHcloud, puis vSphere, vers la CMDB."
+        "en": "Workflow orchestration in my apprenticeship.",
+        "fr": "Orchestration de workflows en alternance."
       }
     },
     {
@@ -686,8 +653,8 @@
         "kube"
       ],
       "proof": {
-        "en": "CMDB services deployed on Kubernetes through CI/CD on CDS.",
-        "fr": "Les services de la CMDB sont déployés sur Kubernetes via la CI/CD CDS."
+        "en": "Services deployed on Kubernetes through CI/CD in my apprenticeship.",
+        "fr": "Des services déployés sur Kubernetes via la CI/CD, en alternance."
       }
     },
     {
@@ -731,8 +698,8 @@
         "gnu/linux"
       ],
       "proof": {
-        "en": "Servers at OVHcloud; the QEC decoder was verified bit-for-bit on Linux x86_64 and macOS arm64.",
-        "fr": "Les serveurs chez OVHcloud ; le décodeur QEC vérifié au bit près sur Linux x86_64 et macOS arm64."
+        "en": "Servers in my apprenticeship; the QEC decoder verified bit-for-bit on Linux x86_64 and macOS arm64.",
+        "fr": "Des serveurs en alternance ; le décodeur QEC vérifié au bit près sur Linux x86_64 et macOS arm64."
       }
     },
     {
@@ -770,8 +737,8 @@
         "cds"
       ],
       "proof": {
-        "en": "OVHcloud's CI/CD, used to ship the CMDB.",
-        "fr": "La CI/CD d'OVHcloud, utilisée pour livrer la CMDB."
+        "en": "A CI/CD I use in my apprenticeship.",
+        "fr": "Une CI/CD que j'utilise en alternance."
       }
     },
     {
@@ -798,8 +765,8 @@
         "virtualization"
       ],
       "proof": {
-        "en": "Synced into the CMDB as a second source of truth.",
-        "fr": "Synchronisé dans la CMDB comme seconde source."
+        "en": "Virtual infrastructure I work with in my apprenticeship.",
+        "fr": "De l'infrastructure virtuelle, côté alternance."
       }
     },
     {
@@ -1170,8 +1137,8 @@
         "webservices"
       ],
       "proof": {
-        "en": "The ImpactCV API, the OVHcloud API as a CMDB source, API integration at Etayage.",
-        "fr": "L'API d'ImpactCV, l'API OVHcloud comme source de la CMDB, l'intégration d'API chez Etayage."
+        "en": "The ImpactCV API, third-party APIs in my apprenticeship, API integration at Etayage.",
+        "fr": "L'API d'ImpactCV, des API tierces en alternance, l'intégration d'API chez Etayage."
       }
     },
     {
@@ -1191,8 +1158,8 @@
         "livraison continue"
       ],
       "proof": {
-        "en": "CDS at OVHcloud; contracts checked in CI on Crash & Learn.",
-        "fr": "CDS chez OVHcloud ; contrats vérifiés en CI sur Crash & Learn."
+        "en": "CI/CD in my apprenticeship; contracts checked in CI on Crash & Learn.",
+        "fr": "CI/CD en alternance ; contrats vérifiés en CI sur Crash & Learn."
       }
     },
     {
@@ -1212,8 +1179,8 @@
         "cmdb"
       ],
       "proof": {
-        "en": "The CMDB's asset model: types, relations, impact analysis.",
-        "fr": "Le modèle de la CMDB : types, relations, analyse d'impact."
+        "en": "Infrastructure data models in my apprenticeship: types and relations.",
+        "fr": "Des modèles de données d'infrastructure en alternance : types et relations."
       }
     },
     {
@@ -1235,8 +1202,8 @@
         "ingestion"
       ],
       "proof": {
-        "en": "CMDB sync workflows; the preprocessing pipeline of the Élysée hackathon.",
-        "fr": "Les workflows de synchro de la CMDB ; le pipeline de prétraitement du hackathon de l'Élysée."
+        "en": "Sync workflows in my apprenticeship; the preprocessing pipeline of the Élysée hackathon.",
+        "fr": "Des workflows de synchronisation en alternance ; le pipeline de prétraitement du hackathon de l'Élysée."
       }
     },
     {
@@ -1254,8 +1221,8 @@
         "architecture decision"
       ],
       "proof": {
-        "en": "The CMDB is documented in ADRs for the SRE team.",
-        "fr": "La CMDB est documentée en ADR pour l'équipe SRE."
+        "en": "Architecture decisions written as ADRs in my apprenticeship.",
+        "fr": "Des décisions d'architecture écrites en ADR en alternance."
       }
     },
     {
@@ -1872,27 +1839,6 @@
         "en": "Models I can defend with numbers: 3rd prize as a team at the Élysée hackathon, 540/540 races in the final test, decision rules written before the results.",
         "fr": "Des modèles que je défends avec des chiffres : 3e prix en équipe au hackathon de l'Élysée, 540 courses sur 540 à l'épreuve finale, des règles de décision écrites avant les résultats."
       }
-    },
-    {
-      "id": "ADR-003",
-      "year": "2026",
-      "status": "accepted",
-      "title": {
-        "en": "Choose the CMDB design on evidence",
-        "fr": "Choisir la conception de la CMDB sur des faits"
-      },
-      "context": {
-        "en": "The Exchange team needed one source of truth for its infrastructure: adopt an open-source CMDB, or build one?",
-        "fr": "L'équipe Exchange avait besoin d'une source de vérité pour son infrastructure : adopter une CMDB open source, ou la construire ?"
-      },
-      "decision": {
-        "en": "Benchmark open-source CMDB tools against a PostgreSQL + Temporal design, then prove it with a POC and a demo on real data.",
-        "fr": "Comparer des CMDB open source à une conception PostgreSQL + Temporal, puis la prouver avec un POC et une démo sur données réelles."
-      },
-      "consequences": {
-        "en": "An architecture documented in ADRs that the SRE team can own and run.",
-        "fr": "Une architecture documentée en ADR, que l'équipe SRE peut reprendre et exploiter."
-      }
     }
   ],
   "discipline": [
@@ -2060,12 +2006,12 @@
         "fr": "2026 — 2027 · OVHcloud"
       },
       "title": {
-        "en": "“What breaks if this vRack goes down?”",
-        "fr": "« Qu'est-ce qui tombe si ce vRack tombe ? »"
+        "en": "Today, OVHcloud",
+        "fr": "Aujourd'hui, OVHcloud"
       },
       "text": {
-        "en": "In the Exchange team, I build the CMDB that has to answer it: servers, IPs, vRacks, VMs, load balancers, domains and how they connect. Open-source tool or our own design? I decided on a benchmark, then a POC on real data. Temporal workflows keep it in sync; ADRs make it something the SRE team can own.",
-        "fr": "Dans l'équipe Exchange, je construis la CMDB qui doit y répondre : serveurs, IP, vRack, VM, load balancers, domaines et leurs liens. Outil open source ou conception maison ? J'ai tranché sur un benchmark, puis un POC sur données réelles. Des workflows Temporal la tiennent à jour ; des ADR la rendent transmissible à l'équipe SRE."
+        "en": "Software engineer in work-study, on internal infrastructure tools. What I build there belongs to the company: ask me about the method, not the system.",
+        "fr": "Ingénieur logiciel en alternance, sur des outils internes d'infrastructure. Ce que j'y construis appartient à l'entreprise : demandez-moi la méthode, pas le système."
       },
       "sound": "focus"
     },
