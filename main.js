@@ -237,7 +237,8 @@
   addEventListener('keydown', function (e) {
     if (typing() || e.ctrlKey || e.metaKey || e.altKey) return;
     var k = e.key;
-    if (!started && !isClassic() && k === 'Enter' && !startBtn.disabled) { e.preventDefault(); startBtn.click(); return; }
+    // Entrée lance l'exploration seulement si aucun autre bouton ou lien n'a le focus
+    if (!started && !isClassic() && k === 'Enter' && !startBtn.disabled && (document.activeElement === document.body || document.activeElement === startBtn)) { e.preventDefault(); startBtn.click(); return; }
     if (story.on) {
       if (k === 'Escape') { storyStop(); return; }
       if (k === 'ArrowRight') { $('#story-next').click(); return; }
