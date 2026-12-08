@@ -102,7 +102,8 @@
   function setClassic(on, keep) {
     root.classList.toggle('classic', on);
     if (keep !== false) localStorage.setItem('view', on ? 'classic' : 'world');
-    if (on) { root.classList.remove('panel-open'); active = null; scrollTo(0, 0); }
+    // vue classique : on ferme d'abord le récit et la fiche, sinon la caméra reste bloquée au retour
+    if (on) { storyStop(); close(); root.classList.remove('panel-open'); active = null; scrollTo(0, 0); }
     else { if (!started) startWorld(); }
   }
   $('#view-toggle').addEventListener('click', function () { setClassic(!isClassic()); });
