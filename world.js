@@ -793,7 +793,7 @@ function start() {
       x.fillStyle = '#1c1922'; x.font = '800 78px Inter, sans-serif'; x.fillText('Abdou Aziz', 470, 150);
       x.fillStyle = '#d9692a'; x.fillText('Daback Ba', 470, 230);
       x.fillStyle = '#3b3640'; x.font = '600 32px Inter, sans-serif';
-      x.fillText('Software Engineer', 474, 300); x.fillText('Backend & Infrastructure', 474, 342);
+      x.fillText('Software Engineer', 474, 300); x.fillText('AI specialty', 474, 342);
       x.fillStyle = '#1c1922'; x.beginPath(); if (x.roundRect) x.roundRect(472, 384, 420, 60, 30); else x.rect(472, 384, 420, 60); x.fill();
       x.fillStyle = '#ffd9ae'; x.font = '700 25px "JetBrains Mono", monospace'; x.fillText(fr ? 'dispo en CDI · 09/2027' : 'open to work · 09/2027', 500, 423);
     });
@@ -1719,7 +1719,7 @@ function start() {
       x.fillStyle = '#1c1922'; x.fillRect(0, 0, w, h);
       x.fillStyle = '#ffa95c'; x.font = '800 92px Inter, sans-serif'; x.textAlign = 'center';
       x.fillText(fr ? 'DISPO EN CDI · 09/2027' : 'OPEN TO WORK · 09/2027', w / 2, 120);
-      x.fillStyle = '#fff4e6'; x.font = '600 44px Inter, sans-serif'; x.fillText('Abdou Aziz Daback Ba · backend & infrastructure', w / 2, 196);
+      x.fillStyle = '#fff4e6'; x.font = '600 44px Inter, sans-serif'; x.fillText('Abdou Aziz Daback Ba · software engineer, AI', w / 2, 196);
     });
     const g = new THREE.Group();
     const envMat = new THREE.MeshPhysicalMaterial({ color: '#f3f1ec', roughness: 0.35, clearcoat: 0.6 });

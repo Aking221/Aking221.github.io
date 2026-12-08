@@ -100,20 +100,22 @@
     var out = [], A = ME.availability;
     // Poste
     var track = null;
+    var ai = has(txt, /\b(ml engineer|machine learning engineer|mlops|ai engineer|ingenieur ia|ingenieur ml|ingenieur en ia|ingenieur intelligence artificielle|llm engineer|applied scientist)\b/);
     if (has(txt, /\b(sre|site reliability|devops|platform engineer|ingenieur plateforme|infrastructure|infra|cloud engineer|ingenieur cloud|ingenieur systeme|system engineer|systems engineer)\b/)) track = 'infra';
     if (has(txt, /\b(back[- ]?end|backend)\b/)) track = track === 'infra' ? 'both' : 'backend';
     if (!track && has(txt, /\b(full[- ]?stack)\b/)) track = 'full';
     if (!track && has(txt, /\b(data engineer|ingenieur data|ingenieur de donnees|analytics engineer)\b/)) track = 'data';
-    if (!track && has(txt, /\b(ml engineer|machine learning engineer|mlops|ai engineer|ingenieur ia|ingenieur ml)\b/)) track = 'ml';
     if (!track && has(txt, /\b(front[- ]?end|frontend|ui engineer)\b/)) track = 'front';
+    // un poste d'IA l'emporte : c'est sa spécialité
+    if (ai) track = 'ml';
     var TR = {
-      infra: ['ok', t('Infrastructure: exactly what I\'m looking for.', 'Infrastructure : exactement ce que je cherche.')],
-      backend: ['ok', t('Backend: exactly what I\'m looking for.', 'Backend : exactement ce que je cherche.')],
-      both: ['ok', t('Backend and infrastructure: exactly what I\'m looking for.', 'Backend et infrastructure : exactement ce que je cherche.')],
-      full: ['ok', t('Full-stack: done it at Etayage; my focus today is the back end.', 'Fullstack : je l\'ai fait chez Etayage ; mon cœur de métier aujourd\'hui, c\'est le back.')],
+      infra: ['mid', t('Infrastructure: I work with it every day, but my specialty is AI.', 'Infrastructure : j\'y travaille tous les jours, mais ma spécialité, c\'est l\'IA.')],
+      backend: ['mid', t('Backend: solid experience (Nest.js, FastAPI, PostgreSQL), but my specialty is AI.', 'Backend : une vraie expérience (Nest.js, FastAPI, PostgreSQL), mais ma spécialité, c\'est l\'IA.')],
+      both: ['mid', t('Backend and infrastructure: solid experience, but my specialty is AI.', 'Backend et infrastructure : une vraie expérience, mais ma spécialité, c\'est l\'IA.')],
+      full: ['mid', t('Full-stack: done it at Etayage; my specialty today is AI.', 'Fullstack : je l\'ai fait chez Etayage ; ma spécialité aujourd\'hui, c\'est l\'IA.')],
       data: ['mid', t('Data engineering: close to my work (sync pipelines, PostgreSQL, a data hackathon podium), not my exact title.', 'Data engineering : proche de mon travail (pipelines de synchro, PostgreSQL, un podium en hackathon data), pas mon intitulé exact.')],
-      ml: ['mid', t('ML engineering: explored (hackathon 3rd prize, reinforcement learning, LLMs in ImpactCV), not my main track.', 'ML engineering : exploré (3e prix en hackathon, apprentissage par renforcement, LLM dans ImpactCV), pas ma voie principale.')],
-      front: ['mid', t('Front end: I\'ve shipped Next.js and React, but my target is backend and infrastructure.', 'Front-end : j\'ai livré du Next.js et du React, mais je vise le backend et l\'infrastructure.')]
+      ml: ['ok', t('AI / ML engineering: exactly my specialty (hackathon 3rd prize, reinforcement learning, LLMs in ImpactCV).', 'IA / ML : exactement ma spécialité (3e prix en hackathon, apprentissage par renforcement, LLM dans ImpactCV).')],
+      front: ['mid', t('Front end: I\'ve shipped Next.js and React, but my specialty is AI.', 'Front-end : j\'ai livré du Next.js et du React, mais ma spécialité, c\'est l\'IA.')]
     };
     if (track) out.push({ k: t('Role', 'Poste'), s: TR[track][0], v: TR[track][1] });
 

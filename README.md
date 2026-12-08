@@ -1,6 +1,6 @@
 # aking221.github.io
 
-Portfolio of **Abdou Aziz Daback Ba**, backend and infrastructure engineer
+Portfolio of **Abdou Aziz Daback Ba**, software engineer specialising in AI
 (OVHcloud apprentice, MSc at Epitech Rennes, open to a full-time role from September 2027).
 
 > If I can't replay it, I don't trust it.

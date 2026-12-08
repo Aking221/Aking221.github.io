@@ -13,8 +13,8 @@
     "given": "Abdou Aziz Daback",
     "family": "Ba",
     "title": {
-      "en": "Software Engineer · Backend & Infrastructure",
-      "fr": "Software Engineer · Backend & Infrastructure"
+      "en": "Software Engineer · AI",
+      "fr": "Ingénieur logiciel · spécialité IA"
     },
     "location": {
       "city": "Rennes",
@@ -91,8 +91,8 @@
     ],
     "based": "Rennes, France",
     "note": {
-      "en": "Graduating from Epitech's MSc in September 2027. Looking for a full-time (CDI) backend or infrastructure role.",
-      "fr": "Diplômé du MSc d'Epitech en septembre 2027. Je cherche un CDI en backend ou en infrastructure."
+      "en": "Graduating from Epitech's MSc in September 2027. Looking for a full-time (CDI) software engineering role in AI.",
+      "fr": "Diplômé du MSc d'Epitech en septembre 2027. Je cherche un CDI d'ingénieur logiciel en IA."
     }
   },
   "experience": [
@@ -1863,8 +1863,8 @@
         "fr": "Je ne crois que ce que je peux rejouer"
       },
       "text": {
-        "en": "That's how I work, and it's what this city is about. I'm Abdou Aziz Daback Ba, backend and infrastructure engineer, apprentice at OVHcloud. Let's rewind.",
-        "fr": "C'est ma façon de travailler, et c'est ce que raconte cette ville. Je suis Abdou Aziz Daback Ba, ingénieur backend et infrastructure, alternant chez OVHcloud. Rembobinons."
+        "en": "That's how I work, and it's what this city is about. I'm Abdou Aziz Daback Ba, software engineer specialising in AI, apprentice at OVHcloud. Let's rewind.",
+        "fr": "C'est ma façon de travailler, et c'est ce que raconte cette ville. Je suis Abdou Aziz Daback Ba, ingénieur logiciel spécialisé en IA, alternant chez OVHcloud. Rembobinons."
       },
       "sound": "afro"
     },
@@ -2004,8 +2004,8 @@
         "fr": "La suite, avec vous"
       },
       "text": {
-        "en": "MSc in hand in September 2027, I'm looking for a full-time backend or infrastructure role. If your team builds systems where “works on my machine” isn't enough, let's talk.",
-        "fr": "MSc en poche en septembre 2027, je cherche un CDI en backend ou en infrastructure. Si votre équipe construit des systèmes où « ça marche sur ma machine » ne suffit pas, parlons-en."
+        "en": "MSc in hand in September 2027, I'm looking for a full-time software engineering role in AI. If your team builds systems where “works on my machine” isn't enough, let's talk.",
+        "fr": "MSc en poche en septembre 2027, je cherche un CDI d'ingénieur logiciel en IA. Si votre équipe construit des systèmes où « ça marche sur ma machine » ne suffit pas, parlons-en."
       },
       "sound": "swing"
     }

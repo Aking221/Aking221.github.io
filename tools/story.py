@@ -114,7 +114,7 @@ page = head + """  <script>
   <div class="veil" aria-hidden="true"></div>
 
   <header class="top">
-    <a class="brand" href="#top" aria-label="Back to top"><b>Abdou Aziz Daback Ba</b><small class="mono"><span lang="en">backend &amp; infrastructure</span><span lang="fr">backend &amp; infrastructure</span></small></a>
+    <a class="brand" href="#top" aria-label="Back to top"><b>Abdou Aziz Daback Ba</b><small class="mono"><span lang="en">software engineer · AI</span><span lang="fr">ingénieur logiciel · IA</span></small></a>
     <div class="top-r" id="top-menu">
       <span class="avail mono"><i></i><span lang="en">open to work · 09/2027</span><span lang="fr">dispo en CDI · 09/2027</span></span>
       <div class="modes mono" role="group" aria-label="View">
@@ -135,7 +135,7 @@ page = head + """  <script>
 
   <main id="top">
     <section class="hero" data-shape="portrait">
-      <p class="eyebrow mono"><span lang="en">Software Engineer · Backend &amp; Infrastructure</span><span lang="fr">Software Engineer · Backend &amp; Infrastructure</span></p>
+      <p class="eyebrow mono"><span lang="en">Software Engineer · AI</span><span lang="fr">Ingénieur logiciel · spécialité IA</span></p>
       <h1>Abdou Aziz<br /><span class="acc">Daback Ba</span></h1>
       <p class="hero-line"><span lang="en"><b>If I can't replay it, I don't trust it.</b> From Dakar to OVHcloud, I build systems that give the same answer every time, and I prove it before I claim it.</span><span lang="fr"><b>Je ne crois que ce que je peux rejouer.</b> De Dakar à OVHcloud, je construis des systèmes qui donnent la même réponse à chaque fois, et je le prouve avant de le dire.</span></p>
       <div class="hero-meta mono">
