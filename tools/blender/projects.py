@@ -443,7 +443,7 @@ P.done('jobboard_fix', root)
 # parapets de pierre épais à bout arrondi surmontés de verre ; au rez-de-chaussée un portail de granit en arc, une porte ouvragée
 # et sa lanterne, le grand portail ouvragé du garage ; bougainvillier rose, liane jaune, un palmier.
 root = root_of('house'); P = Part()
-ROSE, ROSE2, BEIGE, STONE, GRAN, WHITE = '#b48c8a', '#a37b7a', '#d8c6ad', '#e3d5c0', '#77706a', '#f1ede6'
+ROSE, ROSE2, BEIGE, STONE, GRAN, WHITE = '#a6868d', '#977780', '#d8c6ad', '#e3d5c0', '#77706a', '#f1ede6'
 D, FL, F0 = 11.0, 3.2, 0.25           # profondeur, hauteur d'étage, socle
 FY = -D / 2                            # plan de façade
 P.box(17, D + 6, F0, 0.5, 1.5, 0, '#8f8a83')                                            # parvis / trottoir
@@ -470,7 +470,7 @@ BC = (-1.0, FY)                                                                 
 for f in (1, 2):
     z = F0 + f * FL
     P.ring(2.3, 0.001, 0.3, PI, 2 * PI, BC[0], BC[1], z - 0.3, STONE, seg=24)                        # nez de dalle
-    P.ring(2.05, 1.95, FL - 0.6, PI, 2 * PI, BC[0], BC[1], z, '#3b4f5a', 'glass', seg=24)           # vitrage
+    P.ring(2.05, 1.95, FL - 0.6, PI, 2 * PI, BC[0], BC[1], z, '#9fb4bd', 'glass', seg=24)           # vitrage
     P.ring(2.0, 0.001, 0.05, PI, 2 * PI, BC[0], BC[1], z + FL - 0.65, '#ffe3b5', 'lit', seg=24)     # lumière au plafond (visible de nuit)
     for k in range(9):                                                                               # montants blancs
         a = PI + PI * k / 8; P.box(0.1, 0.14, FL - 0.6, BC[0] + math.cos(a) * 2.06, BC[1] + math.sin(a) * 2.06, z, WHITE, 'paint', rz=a + PI / 2, bevel=0)

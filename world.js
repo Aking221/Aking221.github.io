@@ -95,7 +95,7 @@ else {
 
 /* Les deux cartes sont coupées autour des lieux de l'histoire, avec une marge : ce qui est loin ne sert qu'à charger la machine.
    Le sol hors de la découpe glisse sous la mer sur 160 m, et tout ce qui s'y trouvait (bâtiments, rues, arbres, parcs) est retiré. */
-const KEEP = [[-1350, 1500, -1250, 1400], [1500, 2500, -700, 50], [2500, 2700, -700, 50], [2700, 4500, -800, 350]];   // Dakar, la rue vers la couture, la couture, Rennes (x0, x1, z0, z1, en m)
+const KEEP = [[-1100, 1250, -950, 1450], [1250, 2500, -700, 50], [2500, 2700, -700, 50], [2700, 4500, -800, 350]];   // Dakar, la rue vers la couture, la couture, Rennes (x0, x1, z0, z1, en m)
 const HOUSE_AT = [300.1, 508.7, -1.603];   // la maison : un autre quartier de Dakar, pas la vraie adresse ; façade vers la rue
 const outside = (x, z) => { let d = Infinity; for (const [a, b, c, e] of KEEP) d = Math.min(d, Math.hypot(Math.max(a - x, 0, x - b), Math.max(c - z, 0, z - e))); return d; };
 function cropCity(city, h, land, W, H) {
@@ -399,12 +399,22 @@ function start(D) {
      caniveaux, bordures, quelques déchets. Les rues et leur revêtement viennent d'OSM ; l'usure est dessinée. */
   const NEAR = { S: 320, P: Q === 'low' ? 1024 : 2048 };
   const nearCv = document.createElement('canvas'); nearCv.width = nearCv.height = NEAR.P;
-  const nearTex = new THREE.CanvasTexture(nearCv); nearTex.colorSpace = THREE.SRGBColorSpace; nearTex.anisotropy = 8; nearTex.generateMipmaps = true;
+  // a canvas kept in main memory: handing a GPU canvas to WebGL forces the two contexts to sync, which froze weak GPUs (Intel UHD) for seconds
+  const nearCtx = nearCv.getContext('2d', { willReadFrequently: true });
+  // the pixels go to the GPU as a plain array: uploading the canvas itself took the Intel UHD 1 to 12 seconds per repaint (measured)
+  const nearPx = new Uint8Array(NEAR.P * NEAR.P * 4);
+  const nearTex = new THREE.DataTexture(nearPx, NEAR.P, NEAR.P, THREE.RGBAFormat); nearTex.colorSpace = THREE.SRGBColorSpace; nearTex.anisotropy = 8;
+  nearTex.generateMipmaps = false; nearTex.minFilter = nearTex.magFilter = THREE.LinearFilter; nearTex.needsUpdate = true;
   const nearU = { tNear: { value: nearTex }, uNearBox: { value: new THREE.Vector4(0, 0, NEAR.S, 0) }, tAsph: { value: photoTex('asphalt') } };
   const roadBB = CITY.roads.map(r => { const p = unpack(r, 3, 4); let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity; p.forEach(([x, z]) => { a = Math.min(a, x); b = Math.min(b, z); c = Math.max(c, x); d = Math.max(d, z); }); return [a, b, c, d, p]; });
   const bldP = CITY.buildings.map(b => { const p = unpack(b, 4, 4); let a = Infinity, bb = Infinity; p.forEach(([x, z]) => { a = Math.min(a, x); bb = Math.min(bb, z); }); return [a, bb, p]; });
+  const BLOT = {}; ['dark', 'light'].forEach(kd => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, kd === 'dark' ? 'rgb(120,98,72)' : 'rgb(238,222,190)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); BLOT[kd] = c; });
+  const GRAIN = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); let sd = 221; const r = () => ((sd = (sd * 1664525 + 1013904223) >>> 0) / 4294967296);
+    for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '70,58,46' : '235,225,205'},${0.35 + r() * 0.4})`; const s2 = (0.05 + r() * 0.12) * 8; g.fillRect(r() * 256, r() * 256, s2, s2); }
+    return { width: 256, pat: g.createPattern(c, 'repeat') }; })();
   function paintNear(cx, cz) {
-    const x = nearCv.getContext('2d'), S = NEAR.S, k = NEAR.P / S, x0 = cx - S / 2, z0 = cz - S / 2;
+    const x = nearCtx, S = NEAR.S, k = NEAR.P / S, x0 = cx - S / 2, z0 = cz - S / 2;
     let sd = (Math.floor(cx) * 73856093 ^ Math.floor(cz) * 19349663) >>> 0; const r = () => ((sd = (sd * 1664525 + 1013904223) >>> 0) / 4294967296);
     x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, NEAR.P, NEAR.P);
     x.setTransform(k, 0, 0, k, -x0 * k, -z0 * k); x.lineCap = 'round'; x.lineJoin = 'round';
@@ -412,19 +422,18 @@ function start(D) {
     const path = p => { x.beginPath(); p.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); };
     const RN = inRennes(cx);
     // 0. sable tassé ou piétiné, plaques claires et sombres, gravier (à Rennes : seulement des taches d'usure, pas de sable)
-    for (let i = 0; i < (RN ? 0 : 900); i++) {
+    for (let i = 0; i < (RN ? 0 : 900); i++) {   // stamps painted once (a gradient per blotch made each repaint cost seconds on weak machines)
       const px = x0 + r() * S, pz = z0 + r() * S, rr = 1.5 + r() * 7, dk = r() < 0.55;
-      const g = x.createRadialGradient(px, pz, 0, px, pz, rr);
-      g.addColorStop(0, dk ? `rgba(120,98,72,${0.16 + r() * 0.14})` : `rgba(238,222,190,${0.18 + r() * 0.15})`); g.addColorStop(1, 'rgba(0,0,0,0)');
-      x.fillStyle = g; x.fillRect(px - rr, pz - rr, rr * 2, rr * 2);
+      x.globalAlpha = dk ? 0.16 + r() * 0.14 : 0.18 + r() * 0.15; x.drawImage(dk ? BLOT.dark : BLOT.light, px - rr, pz - rr, rr * 2, rr * 2);
     }
-    for (let i = 0; i < 9000; i++) { x.fillStyle = `rgba(${r() < 0.5 ? '70,58,46' : '235,225,205'},${0.35 + r() * 0.4})`; const s2 = 0.05 + r() * 0.12; x.fillRect(x0 + r() * S, z0 + r() * S, s2, s2); }
+    x.globalAlpha = 1;
+    // grain: one fill with a noise tile instead of 9,000 rectangles
+    x.save(); x.translate(x0 - (x0 % 32), z0 - (z0 % 32)); x.scale(32 / GRAIN.width, 32 / GRAIN.width); x.globalAlpha = 0.7; x.fillStyle = GRAIN.pat; x.fillRect(-GRAIN.width, -GRAIN.width, (S + 64) / 32 * GRAIN.width, (S + 64) / 32 * GRAIN.width); x.restore(); x.globalAlpha = 1;
     // 1. sable soufflé contre les murs et ombre de contact (flou)
     const near = bldP.filter(([a, b]) => a > x0 - 40 && a < x0 + S + 20 && b > z0 - 40 && b < z0 + S + 20);
-    x.filter = `blur(${Math.round(1.2 * k)}px)`;
-    x.strokeStyle = 'rgba(226,204,164,0.75)'; x.lineWidth = 4.5; near.forEach(([, , p]) => { path(p); x.closePath(); x.stroke(); });
-    x.strokeStyle = 'rgba(40,30,22,0.7)'; x.lineWidth = 1.8; near.forEach(([, , p]) => { path(p); x.closePath(); x.stroke(); });
-    x.filter = 'none';
+    // soft edges from three widening, fading strokes (a canvas blur filter here froze weak machines)
+    [[4.6, 0.1], [3.4, 0.12], [2.2, 0.14]].forEach(([w, a]) => { x.strokeStyle = `rgba(226,204,164,${a})`; x.lineWidth = w; near.forEach(([, , p]) => { path(p); x.closePath(); x.stroke(); }); });
+    [[2.2, 0.14], [1.4, 0.18], [0.8, 0.22]].forEach(([w, a]) => { x.strokeStyle = `rgba(40,30,22,${a})`; x.lineWidth = w; near.forEach(([, , p]) => { path(p); x.closePath(); x.stroke(); }); });
     const roads = roadBB.map((bb, i) => [bb, CITY.roads[i]]).filter(([bb]) => inR(bb[0], bb[1], bb[2], bb[3]));
     // 2. bitume : bords grignotés par le sable, puis la chaussée, taches d'huile, marquage usé, caniveaux
     roads.forEach(([bb, rd]) => { if (rd[1] !== 1) return; const w = RW[rd[0]]; path(bb[4]); x.strokeStyle = 'rgba(206,186,148,0.8)'; x.lineWidth = w + 3.4; x.stroke(); });
@@ -472,7 +481,7 @@ function start(D) {
       }
     });
     x.setTransform(1, 0, 0, 1, 0, 0);
-    nearTex.needsUpdate = true; nearU.uNearBox.value.set(x0, z0, S, 1);
+    nearPx.set(x.getImageData(0, 0, NEAR.P, NEAR.P).data); nearTex.needsUpdate = true; nearU.uNearBox.value.set(x0, z0, S, 1);
   }
   let nearAt = null;
   const nearTick = () => {
@@ -480,7 +489,9 @@ function start(D) {
     const c = camera.position, t = cur.target, d = c.distanceTo(t);
     if (d > 700) { nearU.uNearBox.value.w = 0; return; }
     const w = Math.min(0.35, NEAR.S * 0.3 / Math.max(d, 1)), cx = t.x + (c.x - t.x) * w, cz = t.z + (c.z - t.z) * w;
-    if (!nearAt || Math.hypot(cx - nearAt[0], cz - nearAt[1]) > NEAR.S * 0.2) { nearAt = [cx, cz]; paintNear(cx, cz); }
+    // never during a flight: the ground is repainted once the camera has (almost) arrived, so transitions stay smooth
+    const flying = cur.target.distanceTo(goal.target) > 6 || Math.abs(cur.radius - goal.radius) > goal.radius * 0.04;
+    if (!flying && (!nearAt || Math.hypot(cx - nearAt[0], cz - nearAt[1]) > NEAR.S * 0.2)) { nearAt = [cx, cz]; paintNear(cx, cz); }
     nearU.uNearBox.value.w = 1;
   };
   const detail = photoTex('sand');
@@ -490,7 +501,7 @@ function start(D) {
     sh.vertexShader = 'varying vec3 vWp, vWn;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWp = (modelMatrix * vec4(transformed, 1.0)).xyz; vWn = normalize(mat3(modelMatrix) * objectNormal);');
     // falaises de la Corniche : latérite rouge, basalte noir au pied (photos de la Corniche Ouest)
     sh.fragmentShader = 'varying vec3 vWp, vWn; uniform sampler2D tDetail, tNear, tAsph; uniform vec4 uNearBox;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
-      if (uNearBox.w > 0.5) { vec2 nu = (vWp.xz - uNearBox.xy) / uNearBox.z; nu.y = 1.0 - nu.y;
+      if (uNearBox.w > 0.5) { vec2 nu = (vWp.xz - uNearBox.xy) / uNearBox.z;
         if (nu.x > 0.0 && nu.y > 0.0 && nu.x < 1.0 && nu.y < 1.0) { vec4 o = texture2D(tNear, nu); float fe = smoothstep(0.0, 0.12, min(min(nu.x, nu.y), min(1.0 - nu.x, 1.0 - nu.y)));
           float asph = smoothstep(0.3, 0.15, dot(o.rgb, vec3(0.333))) * o.a; vec3 at = texture2D(tAsph, vWp.xz / 6.0).rgb;
           diffuseColor.rgb = mix(diffuseColor.rgb, o.rgb, o.a * fe); diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * (0.55 + 0.9 * at), asph * fe); } }
@@ -1912,7 +1923,8 @@ function start(D) {
 
   /* Caméra : orbite amortie autour d'une cible ; on arrive de haut, depuis la mer */
   const HOME = { target: V(-60, 150, 260), theta: -0.82, phi: 1.47 };
-  const cur = { target: HOME.target.clone(), theta: -0.7, phi: 1.0, radius: 4200 };
+  // the first frame is the home view, a little further back (the loading poster is this very frame): no long dive from above at start
+  const cur = { target: HOME.target.clone(), theta: HOME.theta, phi: HOME.phi, radius: 2500 };
   const goal = { target: HOME.target.clone(), theta: -0.7, phi: 1.0, radius: 4200 };
   let focused = null, started = false, lastInput = performance.now();
   const offset = { x: 0, y: 0, gx: 0, gy: 0 };

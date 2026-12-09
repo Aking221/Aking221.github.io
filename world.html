@@ -28,7 +28,7 @@ html, body { height: 100%; overflow: hidden; }
 /* ── the view: it drifts, it follows the pointer by a few pixels, the light moves ── */
 .scene { position: fixed; inset: -3%; z-index: 0; overflow: hidden; translate: calc(var(--px, 0) * -14px) calc(var(--py, 0) * -9px); transition: translate .5s var(--ease-out), filter .6s, transform .9s var(--ease-out); }
 .backdrop { display: block; width: 100%; height: 100%; object-fit: cover; }
-html.js .backdrop { animation: drift 46s ease-in-out infinite alternate; }
+/* the poster is the city's very first frame: it stays still so the 3D fades in without a jump */
 @keyframes drift { from { transform: scale(1.02) translate(-.8%, .4%); } to { transform: scale(1.1) translate(1.2%, -.8%); } }
 .flare { position: absolute; left: 2%; top: -6%; width: 52vw; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 216 74 / .42), rgb(255 154 61 / .16) 45%, transparent 70%); mix-blend-mode: screen; }
 html.js .flare { animation: breathe 7s ease-in-out infinite alternate; } @keyframes breathe { to { opacity: .6; scale: 1.08; } }
@@ -260,7 +260,7 @@ html.js .zone b { animation: zone-in 1.1s var(--ease-out) calc(var(--t0) + .5s) 
   <button class="pill icon" type="button" data-theme-toggle aria-label="Switch between night and day theme" data-fr-aria-label="Passer du thème nuit au thème jour"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
   <button class="pill" type="button" data-lang-toggle aria-label="Passer en français" data-fr-aria-label="Switch to English"><span lang="en">FR</span><span lang="fr">EN</span></button>
 </header>
-<div class="scene" aria-hidden="true"><img class="backdrop" src="og.jpg" alt="" /><div class="flare"></div><div class="sweep"></div></div>
+<div class="scene" aria-hidden="true"><img class="backdrop" src="world-poster.webp" alt="" fetchpriority="high" /><div class="flare"></div><div class="sweep"></div></div>
 <canvas id="world" aria-label="The city in 3D: drag to turn around, click a place to open it" data-fr-aria-label="La ville en 3D : faites glisser pour tourner, cliquez un lieu pour l’ouvrir"></canvas>
 <div class="shade" aria-hidden="true"></div>
 <div id="labels"></div>
