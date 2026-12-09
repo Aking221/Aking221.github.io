@@ -93,6 +93,32 @@ else {
     .catch(e => { console.error(e); emit('world:unavailable'); });
 }
 
+/* Les deux cartes sont coupées autour des lieux de l'histoire, avec une marge : ce qui est loin ne sert qu'à charger la machine.
+   Le sol hors de la découpe glisse sous la mer sur 160 m, et tout ce qui s'y trouvait (bâtiments, rues, arbres, parcs) est retiré. */
+const KEEP = [[-1300, 2500, -1100, 1380], [2500, 2700, -900, 600], [2700, 4700, -900, 600]];   // Dakar, la couture, Rennes (x0, x1, z0, z1, en m)
+const outside = (x, z) => { let d = Infinity; for (const [a, b, c, e] of KEEP) d = Math.min(d, Math.hypot(Math.max(a - x, 0, x - b), Math.max(c - z, 0, z - e))); return d; };
+function cropCity(city, h, land, W, H) {
+  const hm = city.height;
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    const o = outside(hm.x0 + i * hm.res, hm.z0 + j * hm.res); if (o <= 0) continue;
+    const k = j * W + i, f = Math.min(1, o / 160), s = f * f * (3 - 2 * f);
+    h[k] = h[k] * (1 - s) + Math.min(h[k], -12) * s; if (h[k] < 0) land[k] = 0;
+  }
+  const inP = (x, z) => outside(x, z) <= 0;
+  city.buildings = city.buildings.filter(b => { const p = unpack(b, 4, 4); let x = 0, z = 0; p.forEach(q => { x += q[0]; z += q[1]; }); return inP(x / p.length, z / p.length); });
+  const t = city.trees, kt = []; for (let i = 0; i < t.length; i += 3) if (inP(t[i], t[i + 1])) kt.push(t[i], t[i + 1], t[i + 2]); city.trees = kt;
+  // a street that leaves the cut keeps only its pieces inside, each re-encoded as its own street (same header, absolute start, deltas)
+  const roads = [];
+  city.roads.forEach(r => {
+    let x = r[3], z = r[4], run = [];
+    const flush = () => { if (run.length >= 2) { const o = [r[0], r[1], r[2], run[0][0], run[0][1]]; for (let k = 1; k < run.length; k++) o.push(run[k][0] - run[k - 1][0], run[k][1] - run[k - 1][1]); roads.push(o); } run = []; };
+    for (let k = 3; k < r.length; k += 2) { if (k > 3) { x += r[k]; z += r[k + 1]; } if (inP(x / 4, z / 4)) run.push([x, z]); else flush(); }
+    flush();
+  });
+  city.roads = roads;
+  for (const k in city.areas) city.areas[k] = city.areas[k].filter(f => inP(f[0] / 2, f[1] / 2));
+}
+
 /* La ville réelle : plan (JSON) et relief (PNG 16 bits) */
 async function loadCity() {
   const [city, img] = await Promise.all([
@@ -104,6 +130,7 @@ async function loadCity() {
   const px = x.getImageData(0, 0, img.width, img.height).data, n = img.width * img.height;
   const h = new Float32Array(n), land = new Uint8Array(n);
   for (let i = 0; i < n; i++) { h[i] = (px[i * 4] * 256 + px[i * 4 + 1]) / 100 - 20; land[i] = px[i * 4 + 2] > 127 ? 1 : 0; }
+  cropCity(city, h, land, img.width, img.height);
   // passants (facultatif : sans eux la ville reste debout)
   let humans = null;
   try {
