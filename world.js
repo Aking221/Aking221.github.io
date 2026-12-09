@@ -95,7 +95,7 @@ else {
 
 /* Les deux cartes sont coupées autour des lieux de l'histoire, avec une marge : ce qui est loin ne sert qu'à charger la machine.
    Le sol hors de la découpe glisse sous la mer sur 160 m, et tout ce qui s'y trouvait (bâtiments, rues, arbres, parcs) est retiré. */
-const KEEP = [[-1300, 2500, -1100, 1380], [2500, 2700, -900, 600], [2700, 4700, -900, 600]];   // Dakar, la couture, Rennes (x0, x1, z0, z1, en m)
+const KEEP = [[-1350, 1500, -1250, 1400], [1500, 2500, -700, 50], [2500, 2700, -700, 50], [2700, 4500, -800, 350]];   // Dakar, la rue vers la couture, la couture, Rennes (x0, x1, z0, z1, en m)
 const outside = (x, z) => { let d = Infinity; for (const [a, b, c, e] of KEEP) d = Math.min(d, Math.hypot(Math.max(a - x, 0, x - b), Math.max(c - z, 0, z - e))); return d; };
 function cropCity(city, h, land, W, H) {
   const hm = city.height;
@@ -106,7 +106,15 @@ function cropCity(city, h, land, W, H) {
   }
   const inP = (x, z) => outside(x, z) <= 0;
   city.buildings = city.buildings.filter(b => { const p = unpack(b, 4, 4); let x = 0, z = 0; p.forEach(q => { x += q[0]; z += q[1]; }); return inP(x / p.length, z / p.length); });
-  const t = city.trees, kt = []; for (let i = 0; i < t.length; i += 3) if (inP(t[i], t[i + 1])) kt.push(t[i], t[i + 1], t[i + 2]); city.trees = kt;
+  // trees are stored as steps from one tree to the next: decode, keep, encode again
+  const t = city.trees, kt = []; let tx = 0, tz = 0, px = 0, pz = 0;
+  for (let i = 0; i < t.length; i += 3) {
+    tx = i ? tx + t[i] : t[0]; tz = i ? tz + t[i + 1] : t[1];
+    if (!inP(tx, tz)) continue;
+    if (kt.length) kt.push(tx - px, tz - pz, t[i + 2]); else kt.push(tx, tz, t[i + 2]);
+    px = tx; pz = tz;
+  }
+  city.trees = kt;
   // a street that leaves the cut keeps only its pieces inside, each re-encoded as its own street (same header, absolute start, deltas)
   const roads = [];
   city.roads.forEach(r => {
@@ -318,6 +326,9 @@ function start(D) {
   const add = (o, cast = true) => { o.traverse(m => { if (m.isMesh) { m.castShadow = cast; m.receiveShadow = true; } }); scene.add(o); return o; };
   const vmat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82, metalness: 0.02 });
   const GLB = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), glbCache = {};
+  // every model load is tracked: the city only shows once they have all arrived, so nothing pops in (and compiles) during the intro
+  const PENDING = [];
+  { const load = GLB.load.bind(GLB); GLB.load = (u, ok, pr, er) => { let done; PENDING.push(new Promise(r => { done = r; })); return load(u, g => { try { if (ok) ok(g); } finally { done(); } }, pr, e => { try { if (er) er(e); } finally { done(); } }); }; }
   const glb = url => glbCache[url] || (glbCache[url] = GLB.loadAsync(url));
   // Vrais modèles 3D répétés en instances ; list : { x, y, z, ry, h } (h = hauteur voulue en mètres)
   const instGLB = (url, list) => glb(url).then(g => {
@@ -949,7 +960,7 @@ function start(D) {
     });
     if (palms.length) instGLB('models/palm.glb', palms.slice(0, 700)).catch(() => {});
     const baobabs = [];
-    for (let t = 0; t < 6000 && baobabs.length < 60; t++) { const x = X0 + rnd() * BW, z = Z0 + rnd() * BH; if (green(x, z) && groundAt(x, z) > 2) baobabs.push({ x, y: groundAt(x, z) - 0.3, z, ry: rnd() * 6, h: 11 + rnd() * 6 }); }
+    for (let t = 0; t < 6000 && baobabs.length < (Q === 'low' ? 12 : Q === 'mid' ? 28 : 60); t++) { const x = X0 + rnd() * BW, z = Z0 + rnd() * BH; if (green(x, z) && groundAt(x, z) > 2) baobabs.push({ x, y: groundAt(x, z) - 0.3, z, ry: rnd() * 6, h: 11 + rnd() * 6 }); }
     if (baobabs.length) instGLB('models/baobab.glb', baobabs).catch(() => {});
   }
 
@@ -1577,6 +1588,9 @@ function start(D) {
       const g = new THREE.Group(), y = Math.max(groundAt(p.at[0], p.at[1]), WATER_Y);
       g.position.set(p.at[0], y, p.at[1]); g.rotation.y = face(p);
       g.scale.setScalar(p.k); p.h = build[p.id](g) * p.k; p.y = y; scene.add(g);
+      // at night the symbols glow softly in their own colours, or they would vanish in the dark square
+      const mats = new Set(); g.traverse(o => { if (o.isMesh && o.material.emissive) mats.add(o.material); });
+      mats.forEach(m => { if (m.emissiveIntensity && m.emissive.getHex()) return; m.emissive.copy(m.color); nightAnim.push(() => { m.emissiveIntensity = S.night * 0.32; }); });
       const el = document.createElement('a'); el.className = 'label proj off'; el.href = p.href; el.style.setProperty('--c', p.color);
       if (p.ext) { el.target = '_blank'; el.rel = 'noopener'; }
       labelsEl.appendChild(el); p.label = el;
@@ -2058,5 +2072,21 @@ function start(D) {
   new MutationObserver(loop).observe(root, { attributes: true, attributeFilter: ['class'] });
   loop();
   root.classList.add('webgl');
-  requestAnimationFrame(() => emit('world:ready'));
+  // The loading screen stays until the city is really ready: models arrived, every shader compiled, frames back to a steady pace.
+  // Otherwise the first seconds of the intro stutter on a laptop while the GPU compiles in the middle of the flight.
+  (async () => {
+    const wait = ms => new Promise(r => setTimeout(r, ms)), frameP = () => new Promise(r => requestAnimationFrame(r)), t0 = performance.now();
+    await wait(600);   // the monument starts loading a little later
+    for (let n = 0; n !== PENDING.length && performance.now() - t0 < 12000;) { n = PENDING.length; await Promise.race([Promise.all(PENDING), wait(12000)]); }
+    emit('world:progress', 85);
+    try { await (renderer.compileAsync ? renderer.compileAsync(scene, camera) : renderer.compile(scene, camera)); } catch (e) { console.warn('compile', e); }
+    emit('world:progress', 95);
+    // steady: eight frames in a row under 40 ms (or three seconds at most)
+    let ok = 0, last = performance.now();
+    const t1 = performance.now();
+    while (ok < 8 && performance.now() - t1 < 3000) { await frameP(); const n = performance.now(); ok = n - last < 40 ? ok + 1 : 0; last = n; }
+    perf.n = 0; perf.t = 0; perf.last = 0; perf.skip = 60;
+    emit('world:progress', 100);
+    requestAnimationFrame(() => emit('world:ready'));
+  })();
 }

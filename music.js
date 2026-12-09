@@ -111,10 +111,13 @@
       if (p && p.then) p.then(function () { if (!d.t) d.el.pause(); }, function () {});
     });
   }
+  var firstGo = false;
   ['pointerup', 'touchend', 'click', 'keydown'].forEach(function (ev) {
     document.addEventListener(ev, function () {
       unlock();
       if (retry && station !== 'off') { retry = false; choose(station, true); }
+      // the first touch anywhere starts the radio (browsers want a gesture), unless the visitor turned it off once
+      else if (!firstGo) { firstGo = true; var w = wanted(); if (w && !playing && station === 'off') choose(w); }
     }, { capture: true, passive: true });
   });
 
