@@ -3754,8 +3754,12 @@
         "fr": "Mise en scène, pas des données : couleurs des maisons, détails des fenêtres et boutiques, forme des toits, circulation, passants et leurs tenues, voitures garées, charrettes, moutons, étals et paraboles."
       },
       {
-        "en": "Projects: each one is a symbol modelled for this site (a track for Crash & Learn, a gate for Gateway, a notebook, a clock tower, a notice board, a test report), set on a real square of Rennes; the spot is staging, the label is a real link to the project.",
-        "fr": "Projets : chacun est un symbole modélisé pour ce site (une piste pour Crash & Learn, un portail pour Gateway, un carnet, une tour-horloge, un panneau d'offres, un rapport de tests), posé sur une vraie esplanade de Rennes ; l'emplacement est une mise en scène, l'étiquette est un vrai lien vers le projet."
+        "en": "Projects: each one became a place modelled in Blender for this site (a rainy test track, a scan tunnel and its data centre, the team's office, a bookshop kiosk, a clock tower, a job shelter), set on a real square of Rennes. The places, the rain, the parcels and the screens' animations are staging; the only figures shown are the projects' own (540 / 540, about 475 tests). Each label is a real link to the project.",
+        "fr": "Projets : chacun est devenu un lieu modélisé dans Blender pour ce site (un circuit d'essai sous la pluie, un tunnel de scan et son centre de données, le bureau de l'équipe, un kiosque-librairie, une tour-horloge, un abri d'offres d'emploi), posé sur une vraie esplanade de Rennes. Les lieux, la pluie, les colis et les animations des écrans sont une mise en scène ; les seuls chiffres affichés sont ceux des projets (540 / 540, environ 475 tests). Chaque étiquette est un vrai lien vers le projet."
+      },
+      {
+        "en": "The house in Dakar is modelled from a photo of the family house, deliberately set in another neighbourhood, in place of an OpenStreetMap building: the spot is staging and does not give the real address.",
+        "fr": "La maison à Dakar est modélisée d'après une photo de la maison familiale, posée volontairement dans un autre quartier, à la place d'un bâtiment d'OpenStreetMap : l'emplacement est une mise en scène et ne donne pas la vraie adresse."
       }
     ]
   }

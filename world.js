@@ -96,6 +96,7 @@ else {
 /* Les deux cartes sont coupées autour des lieux de l'histoire, avec une marge : ce qui est loin ne sert qu'à charger la machine.
    Le sol hors de la découpe glisse sous la mer sur 160 m, et tout ce qui s'y trouvait (bâtiments, rues, arbres, parcs) est retiré. */
 const KEEP = [[-1350, 1500, -1250, 1400], [1500, 2500, -700, 50], [2500, 2700, -700, 50], [2700, 4500, -800, 350]];   // Dakar, la rue vers la couture, la couture, Rennes (x0, x1, z0, z1, en m)
+const HOUSE_AT = [300.1, 508.7, -1.603];   // la maison : un autre quartier de Dakar, pas la vraie adresse ; façade vers la rue
 const outside = (x, z) => { let d = Infinity; for (const [a, b, c, e] of KEEP) d = Math.min(d, Math.hypot(Math.max(a - x, 0, x - b), Math.max(c - z, 0, z - e))); return d; };
 function cropCity(city, h, land, W, H) {
   const hm = city.height;
@@ -105,7 +106,7 @@ function cropCity(city, h, land, W, H) {
     h[k] = h[k] * (1 - s) + Math.min(h[k], -12) * s; if (h[k] < 0) land[k] = 0;
   }
   const inP = (x, z) => outside(x, z) <= 0;
-  city.buildings = city.buildings.filter(b => { const p = unpack(b, 4, 4); let x = 0, z = 0; p.forEach(q => { x += q[0]; z += q[1]; }); return inP(x / p.length, z / p.length); });
+  city.buildings = city.buildings.filter(b => { const p = unpack(b, 4, 4); let x = 0, z = 0; p.forEach(q => { x += q[0]; z += q[1]; }); x /= p.length; z /= p.length; return inP(x, z) && Math.hypot(x - HOUSE_AT[0], z - HOUSE_AT[1]) > 9; });
   // trees are stored as steps from one tree to the next: decode, keep, encode again
   const t = city.trees, kt = []; let tx = 0, tz = 0, px = 0, pz = 0;
   for (let i = 0; i < t.length; i += 3) {
@@ -1494,107 +1495,200 @@ function start(D) {
     fly(0); anim.push(fly);
   }
 
-  /* ───── Les projets, posés dans la ville autour de l'Atelier (Rennes). Chaque objet est un symbole dessiné pour ce site,
-     pas une donnée : piste pour Crash & Learn, portail pour Gateway, carnet, tour-horloge, panneau d'offres, feuille de tests.
-     Leur emplacement est une mise en scène ; l'étiquette est un vrai lien vers la page du projet. ───── */
+  /* ───── Les projets, posés sur une vraie esplanade de Rennes, près de l'Atelier. Chaque projet est devenu un lieu crédible,
+     modélisé dans Blender (tools/blender/projects.py) : un circuit d'essai, un tunnel de scan et son centre de données, le bureau
+     de l'équipe, un kiosque-librairie, une tour-horloge, un abri d'offres d'emploi. Ce sont des mises en scène, pas des données ;
+     les seuls chiffres affichés sont ceux des projets (540 / 540, ≈ 475 tests). L'étiquette est un vrai lien vers le projet. ───── */
   const PROJ = [
-    { id: 'crash', en: 'Crash & Learn', fr: 'Crash & Learn', ken: '2026 · Epitech · case study', kfr: '2026 · Epitech · étude de cas', href: 'case.html', color: '#5fb3ff' },
-    { id: 'gateway', en: 'Gateway', fr: 'Gateway', ken: '2026 · personal', kfr: '2026 · perso', href: 'story.html#projects', color: '#ff9f3c' },
-    { id: 'impactcv', en: 'ImpactCV · ~475 tests', fr: 'ImpactCV · ~475 tests', ken: '2026 · team project', kfr: '2026 · projet d’équipe', href: 'proof.html#g-later', color: '#4cc38a' },
-    { id: 'carnet', en: 'Carnet', fr: 'Carnet', ken: '2026 · personal', kfr: '2026 · perso', href: 'story.html#projects', color: '#b48cff' },
-    { id: 'timemanager', en: 'Time Manager', fr: 'Time Manager', ken: '2025 · Epitech', kfr: '2025 · Epitech', href: 'story.html#projects', color: '#e9c46a' },
-    { id: 'jobboard', en: 'Job Board', fr: 'Job Board', ken: '2024 · Epitech · GitHub ↗', kfr: '2024 · Epitech · GitHub ↗', href: 'https://github.com/Aking221/Job_Board_Project', color: '#ef6f6c', ext: true }
+    { id: 'crash', en: 'Crash & Learn', fr: 'Crash & Learn', ken: '2026 · Epitech · case study', kfr: '2026 · Epitech · étude de cas', href: 'case.html', color: '#5fb3ff', h: 15 },
+    { id: 'gateway', en: 'Gateway', fr: 'Gateway', ken: '2026 · personal', kfr: '2026 · perso', href: 'story.html#projects', color: '#ff9f3c', h: 11 },
+    { id: 'impactcv', en: 'ImpactCV · ~475 tests', fr: 'ImpactCV · ~475 tests', ken: '2026 · team project', kfr: '2026 · projet d’équipe', href: 'proof.html#g-later', color: '#4cc38a', h: 23 },
+    { id: 'carnet', en: 'Carnet', fr: 'Carnet', ken: '2026 · personal', kfr: '2026 · perso', href: 'story.html#projects', color: '#b48cff', h: 9 },
+    { id: 'timemanager', en: 'Time Manager', fr: 'Time Manager', ken: '2025 · Epitech', kfr: '2025 · Epitech', href: 'story.html#projects', color: '#e9c46a', h: 35 },
+    { id: 'jobboard', en: 'Job Board', fr: 'Job Board', ken: '2024 · Epitech · GitHub ↗', kfr: '2024 · Epitech · GitHub ↗', href: 'https://github.com/Aking221/Job_Board_Project', color: '#ef6f6c', ext: true, h: 7 }
   ];
+  let HOUSE = null;
   {
-    const C0 = [4250, 150];   // where the camera looks from: every object turns its face to it
-    // the open square north-west of the Workshop (an empty esplanade in OpenStreetMap): six slots, two rows
-    const SLOT = { gateway: [4205, 38, 1.4], impactcv: [4248, 30, 1.45], carnet: [4292, 40, 1.45], crash: [4248, 96, 0.62], timemanager: [4203, 104, 1.3], jobboard: [4294, 104, 1.4] };
-    PROJ.forEach(p => { const q = SLOT[p.id]; p.at = [q[0], q[1]]; p.k = q[2]; });
-    const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.7, metalness: 0, flatShading: true }, o));
-    const box = (w, h, d, m, x = 0, y = 0, z = 0) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; return b; };
-    const cyl = (r1, r2, h, m, seg = 16) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, seg), m); c.castShadow = c.receiveShadow = true; return c; };
-    const white = M('#f1ede4'), ink = M('#2b2d33'), steel = M('#5d6470', { metalness: 0.4, roughness: 0.45 }), green = M('#3fb27f'), orange = M('#ff8a3d'), grey = M('#b9b6ae');
-    const face = p => { const a = Math.atan2(C0[0] - p.at[0], C0[1] - p.at[1]); return a; };   // each object faces the Workshop, where the camera looks from
-    const build = {
-      crash(g) {   // a small oval track in the rain, one car learning its line
-        const tr = new THREE.Mesh(new THREE.RingGeometry(17, 24, 64), M('#3a3b40', { roughness: 0.35 })); tr.rotation.x = -Math.PI / 2; tr.scale.set(1.35, 1, 1); tr.position.y = 0.15; tr.receiveShadow = true; g.add(tr);
-        [17, 24].forEach(r => { const l = new THREE.Mesh(new THREE.RingGeometry(r - 0.35, r + 0.35, 64), white); l.rotation.x = -Math.PI / 2; l.scale.set(1.35, 1, 1); l.position.y = 0.2; g.add(l); });
-        const pud = M('#6f9fc4', { roughness: 0.05, metalness: 0.3, transparent: true, opacity: 0.85 });
-        [[8, 19, 3.2], [-26, 6, 2.4], [-6, -21, 2.8], [27, -5, 2]].forEach(([x, z, r]) => { const d = new THREE.Mesh(new THREE.CircleGeometry(r, 20), pud); d.rotation.x = -Math.PI / 2; d.scale.set(1.5, 1, 1); d.position.set(x, 0.25, z); g.add(d); });
-        const car = new THREE.Group(); car.add(box(4.6, 0.9, 2.2, M('#d2423b'), 0, 0.9, 0), box(1.6, 0.8, 1.4, ink, -0.3, 1.6, 0), box(0.6, 0.25, 2.6, ink, -2.2, 0.8, 0), box(0.5, 0.2, 2.4, ink, 2.3, 1.5, 0));
-        [[-1.6, 1.15], [1.6, 1.15], [-1.6, -1.15], [1.6, -1.15]].forEach(([x, z]) => { const w = cyl(0.55, 0.55, 0.5, ink, 12); w.rotation.x = Math.PI / 2; w.position.set(x, 0.55, z); car.add(w); });
-        car.scale.setScalar(1.15); g.add(car);
-        const gate = box(0.6, 5, 0.6, white, 0, 2.5, -20.5); g.add(gate, box(0.6, 5, 0.6, white, 0, 2.5, -24.5 + 0), box(0.4, 0.6, 5, white, 0, 5, -22.5));
-        let s = 0; anim.push((t, dt) => { s += dt * 0.55; const x = Math.cos(s) * 20.5 * 1.35, z = Math.sin(s) * 20.5; car.position.set(x, 0, z); car.rotation.y = -Math.atan2(Math.cos(s) * 20.5, -Math.sin(s) * 20.5 * 1.35); });
-        return 8;
-      },
-      gateway(g) {   // a gate with a guard booth: what leaves goes through it
-        g.add(box(2.6, 16, 2.6, steel, -8, 8, 0), box(2.6, 16, 2.6, steel, 8, 8, 0), box(21, 2.6, 3.4, steel, 0, 17, 0));
-        for (let k = -3; k <= 3; k++) g.add(box(1.4, 2.7, 3.5, k % 2 ? orange : ink, k * 2.8, 17, 0));
-        g.add(box(5, 5, 5, white, 12.5, 2.5, 5), box(5.6, 0.5, 5.6, ink, 12.5, 5.2, 5), box(3, 1.6, 0.2, M('#8fd0ff', { roughness: 0.1 }), 12.5, 3.4, 2.45));
-        const arm = new THREE.Group(); arm.position.set(-6.5, 3, 0); g.add(arm);
-        for (let k = 0; k < 6; k++) arm.add(box(2.2, 0.7, 0.7, k % 2 ? white : orange, 1.1 + k * 2.2, 0, 0));
-        anim.push(t => { arm.rotation.z = 0.05 + 1.25 * Math.max(0, Math.sin(t * 0.6)) ** 2; });
-        return 20;
-      },
-      impactcv(g) {   // a test report: rows of green ticks, the CI loop turning above
-        g.add(box(9, 1, 3, grey, 0, 0.5, 0));
-        const sheet = new THREE.Group(); sheet.position.y = 1; sheet.rotation.x = -0.12; g.add(sheet);
-        sheet.add(box(10, 14, 0.5, white, 0, 7, 0));
-        for (let k = 0; k < 6; k++) {
-          const y = 12 - k * 1.9; sheet.add(box(5.2, 0.45, 0.2, grey, -1.4, y, 0.32));
-          const tick = new THREE.Group(); tick.position.set(3.2, y, 0.35); sheet.add(tick);
-          const a = box(0.9, 0.35, 0.2, green); a.rotation.z = -0.8; a.position.set(-0.3, -0.1, 0); const b = box(1.6, 0.35, 0.2, green); b.rotation.z = 0.9; b.position.set(0.35, 0.2, 0); tick.add(a, b);
-        }
-        const loop = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.45, 8, 32, Math.PI * 1.6), green); loop.position.set(0, 18, 0); loop.castShadow = true; g.add(loop);
-        const tip = new THREE.Mesh(new THREE.ConeGeometry(0.9, 1.6, 10), green); tip.position.set(2.6, 0, 0); tip.rotation.z = Math.PI; loop.add(tip);
-        anim.push(t => { loop.rotation.z = -t * 1.4; });
-        return 22;
-      },
-      carnet(g) {   // an open notebook on a lectern, linked notes
-        g.add(box(1.2, 6, 1.2, ink, 0, 3, 0), box(6, 0.6, 3, ink, 0, 0.3, 0));
-        const book = new THREE.Group(); book.position.y = 6.4; book.rotation.x = -0.55; g.add(book);
-        [-1, 1].forEach(sd => {
-          const pg = new THREE.Group(); pg.rotation.z = sd * 0.12; book.add(pg);
-          pg.add(box(7, 0.5, 9.6, M('#6c4bb0'), sd * 3.6, -0.3, 0), box(6.6, 0.4, 9.2, white, sd * 3.5, 0.1, 0));
-          for (let k = 0; k < 6; k++) pg.add(box(4.6 - (k % 3) * 0.9, 0.05, 0.25, grey, sd * 3.3, 0.33, -3.6 + k * 1.4));
-        });
-        const rib = box(0.5, 0.1, 4, M('#ff8a3d'), 0.2, 0.35, 6); book.add(rib);
-        const link = M('#b48cff', { emissive: '#6c4bb0', emissiveIntensity: 0.4 });
-        const dots = []; for (let k = 0; k < 4; k++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.6, 10, 8), link); g.add(d); dots.push(d); }
-        anim.push(t => dots.forEach((d, k) => { const a = t * 0.7 + k * Math.PI / 2; d.position.set(Math.cos(a) * 6, 11 + Math.sin(t + k) * 0.8, Math.sin(a) * 6); }));
-        return 14;
-      },
-      timemanager(g) {   // a clock tower, its hands turning
-        g.add(box(7, 22, 7, M('#e8dcc4'), 0, 11, 0), box(8, 1, 8, ink, 0, 22.5, 0));
-        const roof = new THREE.Mesh(new THREE.ConeGeometry(5.8, 6, 4), M('#3c5a8a')); roof.position.y = 26; roof.rotation.y = Math.PI / 4; roof.castShadow = true; g.add(roof);
-        const hands = [];
-        [[0, 3.6, 0], [Math.PI / 2, 0, 3.6], [Math.PI, -3.6, 0], [-Math.PI / 2, 0, -3.6]].forEach(([ry]) => {
-          const f = new THREE.Group(); f.rotation.y = ry; f.position.y = 17; g.add(f);
-          const dial = cyl(2.6, 2.6, 0.4, white, 24); dial.rotation.x = Math.PI / 2; dial.position.z = 3.6; f.add(dial);
-          const h = box(0.35, 1.6, 0.2, ink); h.geometry.translate(0, 0.8, 0); h.position.z = 3.85; const m = box(0.25, 2.3, 0.2, ink); m.geometry.translate(0, 1.15, 0); m.position.z = 3.9; f.add(h, m); hands.push([h, m]);
-        });
-        anim.push(t => hands.forEach(([h, m]) => { m.rotation.z = -t * 1.2; h.rotation.z = -t * 0.1; }));
-        return 30;
-      },
-      jobboard(g) {   // a notice board with pinned offers
-        g.add(box(0.8, 11, 0.8, ink, -8, 5.5, 0), box(0.8, 11, 0.8, ink, 8, 5.5, 0), box(17, 8, 0.6, M('#b98a5a'), 0, 7, 0), box(18, 0.8, 1.2, ink, 0, 11.3, 0));
-        const cols = ['#fdf3c4', '#cfe8ff', '#ffd6d6', '#d9f5d0', '#ffffff', '#ffe2b8'];
-        for (let k = 0; k < 9; k++) { const c = box(3.4, 2.2, 0.15, M(cols[k % cols.length]), -5.4 + (k % 3) * 5.4 + Math.sin(k * 7) * 0.4, 9 - Math.floor(k / 3) * 2.5 + Math.cos(k * 5) * 0.2, 0.4); c.rotation.z = Math.sin(k * 3.7) * 0.08; g.add(c); }
-        return 14;
-      }
+    // the open square north-west of the Workshop (an empty esplanade in OpenStreetMap): two rows of three
+    const SLOT = { gateway: [4211, 34], impactcv: [4256, 28], carnet: [4294, 36], timemanager: [4204, 100], crash: [4250, 98], jobboard: [4297, 101] };
+    const C0 = [4250, 160];   // where the camera stands: every place turns its front to it
+    PROJ.forEach(p => { p.at = SLOT[p.id]; p.y = Math.max(groundAt(p.at[0], p.at[1]), WATER_Y); });
+    // materials by name, as Blender wrote them: the colour comes from the vertices
+    const vEmit = m => { m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('vec3 totalEmissiveRadiance = emissive;', 'vec3 totalEmissiveRadiance = emissive * vColor.rgb;'); }; m.customProgramCacheKey = () => 'vEmit'; return m; };
+    const MAT = {
+      matte: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }),
+      paint: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.32, metalness: 0.15 }),
+      metal: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.38, metalness: 0.55 }),
+      glass: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.06, metalness: 0.65 }),
+      clear: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.04, metalness: 0.3, transparent: true, opacity: 0.32, depthWrite: false }),
+      emit: vEmit(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, emissive: '#ffffff', emissiveIntensity: 0.9 })),
+      lit: vEmit(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.4, metalness: 0.2, emissive: '#ffffff', emissiveIntensity: 0 }))
     };
+    nightAnim.push(() => { MAT.lit.emissiveIntensity = S.night * 2.2; MAT.emit.emissiveIntensity = 0.8 + S.night * 1.4; });
+    // the screens: a canvas each, redrawn a few times a second
+    const SCR = [];
+    const scr = (name, w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 4; const o = { name, c, x: c.getContext('2d'), t, draw }; SCR.push(o); return o; };
+    const font = (x, s, w = 800, f = '"JetBrains Mono", monospace') => { x.font = w + ' ' + s + 'px ' + f; };
+    scr('crash_screen', 960, 300, (x, W, H, t) => {
+      x.fillStyle = '#05070b'; x.fillRect(0, 0, W, H);
+      font(x, 30, 700); x.fillStyle = '#7f8ea3'; x.fillText('CRASH & LEARN · RL · F1TENTH', 30, 50); x.fillStyle = '#ffcf5a'; x.fillText('☂ RAIN', W - 170, 50);
+      const rows = [['RUN 1', 48], ['RUN 2', 116], ['FINAL', 540]], k = Math.floor(t / 2.2) % 4;
+      rows.forEach(([n, v], i) => {
+        const y = 110 + i * 62, on = i < k || k === 3; x.fillStyle = on ? '#e9eef5' : '#3a4250'; font(x, 34, 800); x.fillText(n, 30, y + 12);
+        x.fillStyle = '#161b24'; x.fillRect(190, y - 18, 520, 34); x.fillStyle = i === 2 ? '#5fb3ff' : '#ff8a3d'; x.fillRect(190, y - 18, on ? 520 * v / 540 : 0, 34);
+        x.fillStyle = on ? (i === 2 ? '#5fb3ff' : '#e9eef5') : '#3a4250'; x.fillText(v + ' / 540', 730, y + 12);
+      });
+    });
+    scr('impactcv_screen', 1024, 490, (x, W, H, t) => {
+      x.fillStyle = '#07110c'; x.fillRect(0, 0, W, H);
+      font(x, 30, 700); x.fillStyle = '#7fb89a'; x.fillText('IMPACTCV · CI · TEAM PROJECT', 36, 56);
+      const st = ['BUILD', 'TEST', 'DEPLOY'], k = Math.floor(t / 1.3) % 4;
+      st.forEach((s, i) => { const on = i < k, run = i === k; x.fillStyle = on ? '#2fae72' : run ? '#1d4d36' : '#12241a'; x.fillRect(36 + i * 330, 86, 300, 70); x.fillStyle = on ? '#eafff3' : '#6c8f7d'; font(x, 32, 800); x.fillText((on ? '✓ ' : run ? '… ' : '') + s, 60 + i * 330, 133); if (i < 2) { x.fillStyle = '#2b4a3a'; x.fillRect(338 + i * 330, 118, 26, 6); } });
+      font(x, 150, 800); x.fillStyle = '#5dff9a'; x.fillText('≈ 475', 36, 340); font(x, 44, 700); x.fillStyle = '#b9e8cf'; x.fillText('tests, CI on every push', 40, 410);
+      for (let r = 0; r < 12; r++) { const y = 200 + r * 22, on = (r + Math.floor(t * 4)) % 12 < 10; x.fillStyle = '#123022'; x.fillRect(640, y, 300, 12); x.fillStyle = on ? '#2fae72' : '#1d4d36'; x.fillRect(950, y - 2, 16, 16); }
+    });
+    scr('carnet_screen', 512, 470, (x, W, H, t) => {
+      x.fillStyle = '#fbf4e6'; x.fillRect(0, 0, W, H);
+      const N = [[90, 90], [300, 70], [420, 200], [230, 210], [110, 330], [330, 360], [440, 400]], L = [[0, 1], [1, 3], [0, 3], [3, 2], [3, 4], [4, 5], [5, 2], [5, 6]];
+      const k = Math.floor(t * 1.2) % 12;
+      x.strokeStyle = '#b48cff'; x.lineWidth = 4; L.forEach(([a, b], i) => { if (i + 2 > k) return; x.beginPath(); x.moveTo(N[a][0], N[a][1]); x.lineTo(N[b][0], N[b][1]); x.stroke(); });
+      N.forEach(([px, py], i) => { if (i > k) return; x.fillStyle = ['#efe9ff', '#fff3c4', '#e3f3ff'][i % 3]; x.fillRect(px - 52, py - 30, 104, 60); x.strokeStyle = '#6c4bb0'; x.lineWidth = 2; x.strokeRect(px - 52, py - 30, 104, 60); x.fillStyle = '#8a7aa8'; x.fillRect(px - 40, py - 14, 80, 6); x.fillRect(px - 40, py + 2, 56, 6); });
+      font(x, 26, 800, '"Space Grotesk", sans-serif'); x.fillStyle = '#4b3a78'; x.fillText('CARNET · notes liées', 20, H - 18);
+    });
+    scr('timemanager_screen', 400, 620, (x, W, H, t) => {
+      x.fillStyle = '#0c0d10'; x.fillRect(0, 0, W, H);
+      font(x, 26, 800); x.fillStyle = '#e9c46a'; x.fillText('TIME MANAGER', 24, 50); font(x, 18, 600); x.fillStyle = '#8b8f98'; x.fillText('team week · illustration', 24, 80);
+      const d = ['M', 'T', 'W', 'T', 'F'];
+      d.forEach((s, i) => { const v = 0.45 + 0.4 * (0.5 + 0.5 * Math.sin(t * 0.7 + i * 1.7)); x.fillStyle = '#2a2c32'; x.fillRect(34 + i * 70, 150, 46, 330); x.fillStyle = i === 4 ? '#ffcf5a' : '#e9c46a'; x.fillRect(34 + i * 70, 150 + 330 * (1 - v), 46, 330 * v); x.fillStyle = '#b9bcc4'; font(x, 22, 700); x.fillText(s, 48 + i * 70, 515); });
+      font(x, 20, 600); x.fillStyle = '#8b8f98'; x.fillText('clock in · clock out', 24, 580);
+    });
+    scr('jobboard_screen', 256, 400, (x, W, H, t) => {
+      x.fillStyle = '#f6f3ee'; x.fillRect(0, 0, W, H); x.fillStyle = '#ef6f6c'; x.fillRect(0, 0, W, 54); font(x, 26, 800); x.fillStyle = '#fff'; x.fillText('JOB BOARD', 22, 37);
+      const k = Math.floor(t / 1.6) % 3;
+      for (let i = 0; i < 3; i++) { const y = 76 + i * 88; x.fillStyle = i === k ? '#ffe9e8' : '#ffffff'; x.fillRect(16, y, W - 32, 74); x.strokeStyle = '#e2ddd5'; x.strokeRect(16, y, W - 32, 74); x.fillStyle = '#3b3d44'; x.fillRect(30, y + 16, 140, 10); x.fillStyle = '#9a9a9a'; x.fillRect(30, y + 36, 110, 8); x.fillRect(30, y + 52, 80, 8); }
+      x.fillStyle = Math.sin(t * 4) > 0 ? '#ef6f6c' : '#d65552'; x.fillRect(40, 350, W - 80, 36); font(x, 20, 800); x.fillStyle = '#fff'; x.fillText('APPLY →', 80, 375);
+    });
+    // the house's carved doors and garage gate: cream metal with arabesques, painted once
+    const arabesque = (x, W, H, cell) => {
+      x.fillStyle = '#ddd2bf'; x.fillRect(0, 0, W, H); x.strokeStyle = '#9d8f78'; x.lineWidth = Math.max(2, cell / 14); x.lineCap = 'round';
+      for (let j = 0; j * cell < H + cell; j++) for (let i = 0; i * cell < W + cell; i++) {
+        const cx = i * cell + cell / 2, cy = j * cell + cell / 2, r = cell * 0.3;
+        x.beginPath(); x.arc(cx - r * 0.5, cy, r * 0.55, -Math.PI * 0.2, Math.PI * 1.3); x.stroke();
+        x.beginPath(); x.arc(cx + r * 0.5, cy, r * 0.55, Math.PI * 0.8, Math.PI * 2.3); x.stroke();
+        x.beginPath(); x.moveTo(cx, cy - r * 1.4); x.bezierCurveTo(cx + r, cy - r * 0.6, cx - r, cy + r * 0.6, cx, cy + r * 1.4); x.stroke();
+      }
+      x.strokeStyle = '#b6a88f'; x.lineWidth = cell / 6; x.strokeRect(cell * 0.1, cell * 0.1, W - cell * 0.2, H - cell * 0.2);
+    };
+    scr('house_door', 256, 300, (x, W, H) => { arabesque(x, W / 2, H, 42); x.drawImage(x.canvas, 0, 0, W / 2, H, W / 2, 0, W / 2, H); x.fillStyle = '#8a7c66'; x.fillRect(W / 2 - 2, 0, 4, H); }).isStatic = true;
+    scr('house_door_top', 256, 125, (x, W, H) => { x.fillStyle = '#2a2622'; x.fillRect(0, 0, W, H); x.strokeStyle = '#ddd2bf'; x.lineWidth = 5; for (let k = 0; k < 9; k++) { const a = Math.PI * (k / 8); x.beginPath(); x.moveTo(W / 2, 4); x.lineTo(W / 2 + Math.cos(a) * W / 2, 4 + Math.sin(a) * H); x.stroke(); } x.beginPath(); x.arc(W / 2, 4, 40, 0, Math.PI); x.stroke(); }).isStatic = true;
+    scr('house_gate', 640, 436, (x, W, H) => { arabesque(x, W, H, 64); x.fillStyle = '#8a7c66'; x.fillRect(W / 2 - 3, 0, 6, H); }).isStatic = true;
+    let scrT = 0;
+    anim.push((t, dt) => { if ((scrT += dt) < 0.2) return; scrT = 0; SCR.forEach(s => { if (!s.used || s.isStatic) return; s.draw(s.x, s.c.width, s.c.height, t); s.t.needsUpdate = true; }); });
+    const RIG = {};   // the moving parts, once the model is in
+    GLB.load('models/projects.glb', gl => {
+      const byName = {}; gl.scene.traverse(o => { byName[o.name] = o; });
+      gl.scene.traverse(o => {
+        if (!o.isMesh) return;
+        const n = (o.material && o.material.name) || '';
+        if (SCR.some(q => q.name === o.name || (o.parent && q.name === o.parent.name))) {
+          const key = SCR.some(q => q.name === o.name) ? o.name : o.parent.name, s = SCR.find(q => q.name === key);
+          if (s) { s.used = true; if (s.isStatic) { s.draw(s.x, s.c.width, s.c.height, 0); s.t.needsUpdate = true; o.material = new THREE.MeshStandardMaterial({ map: s.t, roughness: 0.55, metalness: 0.35 }); } else o.material = new THREE.MeshBasicMaterial({ map: s.t, toneMapped: false }); }
+          return;
+        }
+        o.material = MAT[n] || MAT.matte; o.castShadow = n !== 'clear' && n !== 'lit'; o.receiveShadow = true;
+      });
+      PROJ.forEach(p => {
+        const g = byName[p.id]; if (!g) return;
+        g.position.set(p.at[0], p.y, p.at[1]); g.rotation.set(0, Math.atan2(C0[0] - p.at[0], C0[1] - p.at[1]), 0); g.scale.setScalar(1);
+        scene.add(g);
+      });
+      if (byName.house && HOUSE) { const g = byName.house; g.position.set(HOUSE.at[0], HOUSE.y, HOUSE.at[1]); g.rotation.set(0, HOUSE.ry, 0); scene.add(g); }
+      // night: light from the floodlights and street lamps, faked with soft cones and pools on the ground (no real lights: the Intel GPU thanks us)
+      const pool = canvasTex(128, 128, (x, w, h) => { const g = x.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.4, 'rgba(255,255,255,0.45)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); });
+      const beam = canvasTex(8, 128, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(255,255,255,0.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); });
+      const glows = [];
+      const light = (g, x, y, z, r, c, cone = true, gy = 0.2) => {
+        const pm = new THREE.MeshBasicMaterial({ map: pool, color: c, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+        const d = new THREE.Mesh(new THREE.PlaneGeometry(r * 2, r * 2), pm); d.rotation.x = -Math.PI / 2; d.position.set(x, gy, z); d.renderOrder = 2; g.add(d); glows.push([pm, 0.6]);
+        if (!cone) return;
+        const cm = new THREE.MeshBasicMaterial({ map: beam, color: c, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+        const k = new THREE.Mesh(new THREE.CylinderGeometry(0.35, r * 0.8, y - gy, 20, 1, true), cm); k.position.set(x, (y + gy) / 2, z); g.add(k); glows.push([cm, 0.085]);
+      };
+      if (byName.crash) [[-21, -12], [21, -12], [-21, 10], [21, 10]].forEach(([x, z]) => light(byName.crash, x * 0.92, 13, z * 0.92, 10, '#fff1d0'));
+      if (byName.carnet) { light(byName.carnet, -6.05, 5, 1, 5, '#ffd9a0'); light(byName.carnet, 0, 0, -2, 7, '#ffe0b0', false, 0.15); }
+      if (byName.timemanager) { light(byName.timemanager, 15.95, 6, -5, 5.5, '#ffd9a0'); light(byName.timemanager, 11, 0, 2.5, 4, '#ffcf5a', false, 0.15); light(byName.timemanager, 0, 0, 5.5, 4, '#ffe0b0', false, 0.15); }
+      if (byName.jobboard) { light(byName.jobboard, -10.05, 5.5, 1.5, 5, '#ffd9a0'); light(byName.jobboard, 0, 3.2, -2.5, 7, '#e8f2ff'); }
+      if (byName.impactcv) { light(byName.impactcv, -4, 3.3, 4.6, 4, '#ffe6c0'); light(byName.impactcv, 0, 0, 2, 11, '#5dff9a', false, 0.15); }
+      if (byName.gateway) { light(byName.gateway, 13, 0, 6.5, 7, '#ff9f3c', false, 0.15); light(byName.gateway, -15, 2.6, -4, 3.5, '#e8f2ff'); light(byName.gateway, -6, 0, 3, 4, '#79c6ff', false, 0.15); }
+      if (byName.house && HOUSE) { light(byName.house, -0.6, 2.6, 6.6, 3.5, '#ffcf8a'); light(byName.house, 8.2, 6.6, 8.4, 6, '#fff3d6'); }
+      nightAnim.push(() => { const n = S.night; glows.forEach(([m, o]) => { m.opacity = n * o; m.visible = n > 0.02; }); });
+      // the car follows the track drawn in Blender (y there is -z here)
+      const TR = [[-15, 6], [-5, 8.5], [6, 8], [15, 6.5], [18, 0], [13, -5.5], [6, -3.5], [0, -7.5], [-8, -7], [-16, -4.5], [-19, 0.5]];
+      const car = byName.crash_car, cg = byName.crash;
+      if (car && cg) {
+        const curve = new THREE.CatmullRomCurve3(TR.map(([a, b]) => V(a, 0.16, -b)), true, 'catmullrom', 0.5);
+        const RN = 11, rp = new Float32Array(RN * 6), rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.BufferAttribute(rp, 3));
+        const rays = new THREE.LineSegments(rg, new THREE.LineBasicMaterial({ color: '#ff5a5a', transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false })); rays.frustumCulled = false; cg.add(rays);
+        const RD = Q === 'low' ? 160 : 360, dp = new Float32Array(RD * 6), dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dp, 3));
+        for (let i = 0; i < RD; i++) { const a = (rnd() - 0.5) * 46, b = (rnd() - 0.5) * 26, y = rnd() * 18; dp.set([a, y, b, a - 0.1, y - 0.9, b], i * 6); }
+        const rain = new THREE.LineSegments(dg, new THREE.LineBasicMaterial({ color: '#cfe3ff', transparent: true, opacity: 0.22, depthWrite: false })); rain.frustumCulled = false; cg.add(rain);
+        nightAnim.push(() => { rain.material.opacity = 0.22 - S.night * 0.17; });
+        let u = 0; const P0 = V(0, 0, 0), T0 = V(0, 0, 0), C = new THREE.Vector3();
+        RIG.crash = (t, dt) => {
+          u = (u + dt * 0.045) % 1; curve.getPointAt(u, P0); curve.getTangentAt(u, T0);
+          car.position.copy(P0); car.rotation.set(0, Math.atan2(T0.x, T0.z) + Math.PI, 0); car.updateMatrix();
+          C.set(0, 0.6, -1.75).applyMatrix4(car.matrix);
+          const lie = Math.sin(t * 1.7) > 0.88;
+          for (let i = 0; i < RN; i++) { const a = car.rotation.y + Math.PI + (i - 5) * 0.16, L = (i === 4 && lie) ? 1.2 : 6.5 + Math.sin(t * 9 + i * 2) * 0.7; rp.set([C.x, C.y, C.z, C.x + Math.sin(a) * L, 0.4, C.z + Math.cos(a) * L], i * 6); }
+          rg.attributes.position.needsUpdate = true;
+          for (let i = 0; i < RD; i++) { let y = dp[i * 6 + 1] - dt * 22; if (y < 0) y += 18; dp[i * 6 + 1] = y; dp[i * 6 + 4] = y - 0.9; }
+          dg.attributes.position.needsUpdate = true;
+        };
+      }
+      // parcels on the belt: the scanner reads each one, a flagged one slides down the chute into the cage, the rest go in
+      const pc = byName.gateway_parcel, gg = byName.gateway;
+      if (pc && gg) {
+        const pm = pc.isMesh ? pc : pc.children.find(o => o.isMesh); pc.updateMatrix();
+        const geo = pm.geometry.clone().applyMatrix4(pc.matrix); pc.parent.remove(pc);
+        const NP = 12, inst = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8 }), NP); inst.castShadow = true; gg.add(inst);
+        const card = col('#c89c66'), flag = col('#e0614f'); for (let i = 0; i < NP; i++) inst.setColorAt(i, i % 4 === 2 ? flag : card);
+        const M4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = V(1, 1, 1), ps = V(0, 0, 0), up = V(0, 1, 0);
+        const arm = byName.gateway_arm; if (arm) { arm.position.set(-12.5, 1.1, -4); }
+        RIG.gateway = t => {
+          for (let i = 0; i < NP; i++) {
+            const s = (t * 1.6 + i * 2.3) % 27.6 - 15, f = i % 4 === 2; let x = s, y = 1.29, z = 0, k = 1, r = 0;
+            if (f && s > -1.6) { const v = Math.min(1, (s + 1.6) / 2.2); x = -1.6 + v * 0.4; z = v * 4.6; y = 1.29 - v * 1.15; r = v * 0.6; k = s > 3 ? 0 : 1; }
+            if (!f && s > 7.2) k = 0;
+            q.setFromAxisAngle(up, r + i); sc.setScalar(k); ps.set(x, y, z); M4.compose(ps, q, sc); inst.setMatrixAt(i, M4);
+          }
+          inst.instanceMatrix.needsUpdate = true;
+          if (arm) arm.rotation.z = THREE.MathUtils.smoothstep(Math.sin(t * 0.5), 0.2, 0.7) * 1.35;
+        };
+      }
+      // clock hands on the four dials
+      const tg = byName.timemanager;
+      if (tg) {
+        const ink = new THREE.MeshStandardMaterial({ color: '#1d1d1f', metalness: 0.6, roughness: 0.4 }), hands = [];
+        for (let a = 0; a < 4; a++) {
+          const f = new THREE.Group(); f.position.set(0, 21.1, -2); f.rotation.y = a * Math.PI / 2; tg.add(f);
+          const h = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.3, 0.08).translate(0, 0.55, 0), ink), m = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.9, 0.08).translate(0, 0.85, 0), ink);
+          h.position.z = 4.28; m.position.z = 4.34; f.add(h, m); hands.push([h, m]);
+        }
+        RIG.time = () => { const [H_, M_] = TOD[Math.round(todGoal) % 3].clock.split(':').map(Number), hh = H_ % 12 + M_ / 60, mm = M_; hands.forEach(([h, m]) => { h.rotation.z = -hh / 12 * Math.PI * 2; m.rotation.z = -mm / 60 * Math.PI * 2; }); };
+      }
+    });
+    anim.push((t, dt) => { if (camera.position.distanceTo(PROJ[0].v || (PROJ[0].v = V(4250, 0, 70))) > 1400) return; for (const k in RIG) RIG[k](t, dt); });
     PROJ.forEach(p => {
-      const g = new THREE.Group(), y = Math.max(groundAt(p.at[0], p.at[1]), WATER_Y);
-      g.position.set(p.at[0], y, p.at[1]); g.rotation.y = face(p);
-      g.scale.setScalar(p.k); p.h = build[p.id](g) * p.k; p.y = y; scene.add(g);
-      // at night the symbols glow softly in their own colours, or they would vanish in the dark square
-      const mats = new Set(); g.traverse(o => { if (o.isMesh && o.material.emissive) mats.add(o.material); });
-      mats.forEach(m => { if (m.emissiveIntensity && m.emissive.getHex()) return; m.emissive.copy(m.color); nightAnim.push(() => { m.emissiveIntensity = S.night * 0.32; }); });
       const el = document.createElement('a'); el.className = 'label proj off'; el.href = p.href; el.style.setProperty('--c', p.color);
       if (p.ext) { el.target = '_blank'; el.rel = 'noopener'; }
       labelsEl.appendChild(el); p.label = el;
     });
+  }
+  /* La maison : inspirée d'une photo de la maison familiale, posée volontairement ailleurs dans Dakar, à la place d'un bâtiment d'OpenStreetMap. */
+  if (HOUSE_AT) {
+    const el = document.createElement('div'); el.className = 'label proj house off'; el.style.setProperty('--c', '#d94f86'); labelsEl.appendChild(el);
+    HOUSE = { at: [HOUSE_AT[0], HOUSE_AT[1]], ry: HOUSE_AT[2], y: Math.max(groundAt(HOUSE_AT[0], HOUSE_AT[1]), WATER_Y), h: 18, label: el,
+      en: 'Home', fr: 'La maison', ken: 'Dakar · inspired by the family house', kfr: 'Dakar · inspirée de la maison familiale' };
   }
 
   /* Étiquettes HTML */
@@ -1640,6 +1734,7 @@ function start(D) {
   function paintLabels() {
     PLACES.forEach(n => { byId[n.id].label.innerHTML = '<small>' + (lang() === 'fr' ? n.kfr : n.ken) + '</small><b>' + (lang() === 'fr' ? n.fr : n.en) + '</b>'; });
     PROJ.forEach(p => { const fr = lang() === 'fr'; p.label.innerHTML = '<small>' + (fr ? p.kfr : p.ken) + '</small><b>' + (fr ? p.fr : p.en) + '</b>'; p.label.setAttribute('aria-label', (fr ? 'Projet ' : 'Project ') + p.en); });
+    if (HOUSE) { const fr = lang() === 'fr'; HOUSE.label.innerHTML = '<small>' + (fr ? HOUSE.kfr : HOUSE.ken) + '</small><b>' + (fr ? HOUSE.fr : HOUSE.en) + '</b>'; }
     paintTod();
   }
   paintLabels();
@@ -2003,7 +2098,7 @@ function start(D) {
       if (vis) tags.push({ o, x: (proj.x + 1) / 2 * innerWidth, y: (1 - proj.y) / 2 * innerHeight });
     });
     // project labels show once the camera is close to them, so the overview keeps its seven places
-    PROJ.forEach(p => {
+    (HOUSE ? PROJ.concat([HOUSE]) : PROJ).forEach(p => {
       proj.set(p.at[0], p.y + p.h, p.at[1]);
       const near = camera.position.distanceTo(proj) < 900;
       proj.project(camera);
