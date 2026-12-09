@@ -211,6 +211,12 @@ function paintVerdict() {
     v.className = 'verdict mono ok';
     v.innerHTML = t(`✓ Same fingerprint as run #${r.twin}` + (r.twinW !== r.workers ? `, with ${r.workers} worker${r.workers > 1 ? 's' : ''} instead of ${r.twinW}.` : '.'),
       `✓ Même empreinte que la série n° ${r.twin}` + (r.twinW !== r.workers ? `, avec ${r.workers} worker${r.workers > 1 ? 's' : ''} au lieu de ${r.twinW}.` : '.'));
+  } else if (REF.runs.some(x => x.seed === r.seed)) {
+    // the seed has a reference, only for other shot counts: say which, instead of claiming there is none
+    const ns = REF.runs.filter(x => x.seed === r.seed).map(x => x.shots), en = ns.map(n => num(n)).join(' or '), fr = ns.map(n => num(n)).join(' ou ');
+    v.className = 'verdict mono';
+    v.innerHTML = t(`The Python reference for seed ${r.seed} was computed at ${en} shots per basis, not this count: pick ${en} to compare. Change the number of workers and run again: the fingerprint will not move.`,
+      `La référence Python de la graine ${r.seed} a été calculée à ${fr} tirages par base, pas à ce nombre : choisissez ${fr} pour comparer. Changez le nombre de workers et relancez : l’empreinte ne bougera pas.`);
   } else {
     v.className = 'verdict mono';
     v.innerHTML = t('No Python reference for this seed (only 13, 92 and 2026 have one). Change the number of workers and run again: the fingerprint will not move.',
