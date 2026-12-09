@@ -48,9 +48,9 @@ const PLACES = [
     en: 'OVHcloud', fr: 'OVHcloud', ken: 'now · 2026 — 27', kfr: "aujourd'hui · 2026 — 27",
     card: { en: 'OVHcloud', fr: 'OVHcloud', sen: 'apprenticeship · 2026 — 27', sfr: 'alternance · 2026 — 27' },
     view: { y: 30, r: 260, theta: -0.9, phi: 1.22 } },
-  { id: 'quests', color: '#8a6cc0', pos: [4379, 173], lh: 30, hr: 40,
+  { id: 'quests', color: '#8a6cc0', pos: [4250, 70], lh: 30, hr: 40,
     en: 'Projects', fr: 'Projets', ken: 'what I build', kfr: 'ce que je construis',
-    card: { en: 'The Workshop', fr: "L'Atelier", sen: 'Rennes · ImpactCV · Gateway · Crash & Learn', sfr: 'Rennes · ImpactCV · Gateway · Crash & Learn' },
+    card: { en: 'The Workshop', fr: "L'Atelier", sen: 'Rennes · six projects, each one a link', sfr: 'Rennes · six projets, chacun un lien' },
     view: { y: 8, r: 210, theta: -0.5, phi: 1.12 } },
   { id: 'arena', color: '#d6a23e', pos: [444, -735], lh: 24, hr: 50,
     en: 'Hackathons', fr: 'Hackathons', ken: 'two podiums', kfr: 'deux podiums',
@@ -1456,6 +1456,106 @@ function start(D) {
     fly(0); anim.push(fly);
   }
 
+  /* ───── Les projets, posés dans la ville autour de l'Atelier (Rennes). Chaque objet est un symbole dessiné pour ce site,
+     pas une donnée : piste pour Crash & Learn, portail pour Gateway, carnet, tour-horloge, panneau d'offres, feuille de tests.
+     Leur emplacement est une mise en scène ; l'étiquette est un vrai lien vers la page du projet. ───── */
+  const PROJ = [
+    { id: 'crash', en: 'Crash & Learn', fr: 'Crash & Learn', ken: '2026 · Epitech · case study', kfr: '2026 · Epitech · étude de cas', href: 'case.html', color: '#5fb3ff' },
+    { id: 'gateway', en: 'Gateway', fr: 'Gateway', ken: '2026 · personal', kfr: '2026 · perso', href: 'story.html#projects', color: '#ff9f3c' },
+    { id: 'impactcv', en: 'ImpactCV · ~475 tests', fr: 'ImpactCV · ~475 tests', ken: '2026 · team project', kfr: '2026 · projet d’équipe', href: 'proof.html#g-later', color: '#4cc38a' },
+    { id: 'carnet', en: 'Carnet', fr: 'Carnet', ken: '2026 · personal', kfr: '2026 · perso', href: 'story.html#projects', color: '#b48cff' },
+    { id: 'timemanager', en: 'Time Manager', fr: 'Time Manager', ken: '2025 · Epitech', kfr: '2025 · Epitech', href: 'story.html#projects', color: '#e9c46a' },
+    { id: 'jobboard', en: 'Job Board', fr: 'Job Board', ken: '2024 · Epitech · GitHub ↗', kfr: '2024 · Epitech · GitHub ↗', href: 'https://github.com/Aking221/Job_Board_Project', color: '#ef6f6c', ext: true }
+  ];
+  {
+    const C0 = [4250, 150];   // where the camera looks from: every object turns its face to it
+    // the open square north-west of the Workshop (an empty esplanade in OpenStreetMap): six slots, two rows
+    const SLOT = { gateway: [4205, 38, 1.4], impactcv: [4248, 30, 1.45], carnet: [4292, 40, 1.45], crash: [4248, 96, 0.62], timemanager: [4203, 104, 1.3], jobboard: [4294, 104, 1.4] };
+    PROJ.forEach(p => { const q = SLOT[p.id]; p.at = [q[0], q[1]]; p.k = q[2]; });
+    const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.7, metalness: 0, flatShading: true }, o));
+    const box = (w, h, d, m, x = 0, y = 0, z = 0) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; return b; };
+    const cyl = (r1, r2, h, m, seg = 16) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, seg), m); c.castShadow = c.receiveShadow = true; return c; };
+    const white = M('#f1ede4'), ink = M('#2b2d33'), steel = M('#5d6470', { metalness: 0.4, roughness: 0.45 }), green = M('#3fb27f'), orange = M('#ff8a3d'), grey = M('#b9b6ae');
+    const face = p => { const a = Math.atan2(C0[0] - p.at[0], C0[1] - p.at[1]); return a; };   // each object faces the Workshop, where the camera looks from
+    const build = {
+      crash(g) {   // a small oval track in the rain, one car learning its line
+        const tr = new THREE.Mesh(new THREE.RingGeometry(17, 24, 64), M('#3a3b40', { roughness: 0.35 })); tr.rotation.x = -Math.PI / 2; tr.scale.set(1.35, 1, 1); tr.position.y = 0.15; tr.receiveShadow = true; g.add(tr);
+        [17, 24].forEach(r => { const l = new THREE.Mesh(new THREE.RingGeometry(r - 0.35, r + 0.35, 64), white); l.rotation.x = -Math.PI / 2; l.scale.set(1.35, 1, 1); l.position.y = 0.2; g.add(l); });
+        const pud = M('#6f9fc4', { roughness: 0.05, metalness: 0.3, transparent: true, opacity: 0.85 });
+        [[8, 19, 3.2], [-26, 6, 2.4], [-6, -21, 2.8], [27, -5, 2]].forEach(([x, z, r]) => { const d = new THREE.Mesh(new THREE.CircleGeometry(r, 20), pud); d.rotation.x = -Math.PI / 2; d.scale.set(1.5, 1, 1); d.position.set(x, 0.25, z); g.add(d); });
+        const car = new THREE.Group(); car.add(box(4.6, 0.9, 2.2, M('#d2423b'), 0, 0.9, 0), box(1.6, 0.8, 1.4, ink, -0.3, 1.6, 0), box(0.6, 0.25, 2.6, ink, -2.2, 0.8, 0), box(0.5, 0.2, 2.4, ink, 2.3, 1.5, 0));
+        [[-1.6, 1.15], [1.6, 1.15], [-1.6, -1.15], [1.6, -1.15]].forEach(([x, z]) => { const w = cyl(0.55, 0.55, 0.5, ink, 12); w.rotation.x = Math.PI / 2; w.position.set(x, 0.55, z); car.add(w); });
+        car.scale.setScalar(1.15); g.add(car);
+        const gate = box(0.6, 5, 0.6, white, 0, 2.5, -20.5); g.add(gate, box(0.6, 5, 0.6, white, 0, 2.5, -24.5 + 0), box(0.4, 0.6, 5, white, 0, 5, -22.5));
+        let s = 0; anim.push((t, dt) => { s += dt * 0.55; const x = Math.cos(s) * 20.5 * 1.35, z = Math.sin(s) * 20.5; car.position.set(x, 0, z); car.rotation.y = -Math.atan2(Math.cos(s) * 20.5, -Math.sin(s) * 20.5 * 1.35); });
+        return 8;
+      },
+      gateway(g) {   // a gate with a guard booth: what leaves goes through it
+        g.add(box(2.6, 16, 2.6, steel, -8, 8, 0), box(2.6, 16, 2.6, steel, 8, 8, 0), box(21, 2.6, 3.4, steel, 0, 17, 0));
+        for (let k = -3; k <= 3; k++) g.add(box(1.4, 2.7, 3.5, k % 2 ? orange : ink, k * 2.8, 17, 0));
+        g.add(box(5, 5, 5, white, 12.5, 2.5, 5), box(5.6, 0.5, 5.6, ink, 12.5, 5.2, 5), box(3, 1.6, 0.2, M('#8fd0ff', { roughness: 0.1 }), 12.5, 3.4, 2.45));
+        const arm = new THREE.Group(); arm.position.set(-6.5, 3, 0); g.add(arm);
+        for (let k = 0; k < 6; k++) arm.add(box(2.2, 0.7, 0.7, k % 2 ? white : orange, 1.1 + k * 2.2, 0, 0));
+        anim.push(t => { arm.rotation.z = 0.05 + 1.25 * Math.max(0, Math.sin(t * 0.6)) ** 2; });
+        return 20;
+      },
+      impactcv(g) {   // a test report: rows of green ticks, the CI loop turning above
+        g.add(box(9, 1, 3, grey, 0, 0.5, 0));
+        const sheet = new THREE.Group(); sheet.position.y = 1; sheet.rotation.x = -0.12; g.add(sheet);
+        sheet.add(box(10, 14, 0.5, white, 0, 7, 0));
+        for (let k = 0; k < 6; k++) {
+          const y = 12 - k * 1.9; sheet.add(box(5.2, 0.45, 0.2, grey, -1.4, y, 0.32));
+          const tick = new THREE.Group(); tick.position.set(3.2, y, 0.35); sheet.add(tick);
+          const a = box(0.9, 0.35, 0.2, green); a.rotation.z = -0.8; a.position.set(-0.3, -0.1, 0); const b = box(1.6, 0.35, 0.2, green); b.rotation.z = 0.9; b.position.set(0.35, 0.2, 0); tick.add(a, b);
+        }
+        const loop = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.45, 8, 32, Math.PI * 1.6), green); loop.position.set(0, 18, 0); loop.castShadow = true; g.add(loop);
+        const tip = new THREE.Mesh(new THREE.ConeGeometry(0.9, 1.6, 10), green); tip.position.set(2.6, 0, 0); tip.rotation.z = Math.PI; loop.add(tip);
+        anim.push(t => { loop.rotation.z = -t * 1.4; });
+        return 22;
+      },
+      carnet(g) {   // an open notebook on a lectern, linked notes
+        g.add(box(1.2, 6, 1.2, ink, 0, 3, 0), box(6, 0.6, 3, ink, 0, 0.3, 0));
+        const book = new THREE.Group(); book.position.y = 6.4; book.rotation.x = -0.55; g.add(book);
+        [-1, 1].forEach(sd => {
+          const pg = new THREE.Group(); pg.rotation.z = sd * 0.12; book.add(pg);
+          pg.add(box(7, 0.5, 9.6, M('#6c4bb0'), sd * 3.6, -0.3, 0), box(6.6, 0.4, 9.2, white, sd * 3.5, 0.1, 0));
+          for (let k = 0; k < 6; k++) pg.add(box(4.6 - (k % 3) * 0.9, 0.05, 0.25, grey, sd * 3.3, 0.33, -3.6 + k * 1.4));
+        });
+        const rib = box(0.5, 0.1, 4, M('#ff8a3d'), 0.2, 0.35, 6); book.add(rib);
+        const link = M('#b48cff', { emissive: '#6c4bb0', emissiveIntensity: 0.4 });
+        const dots = []; for (let k = 0; k < 4; k++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.6, 10, 8), link); g.add(d); dots.push(d); }
+        anim.push(t => dots.forEach((d, k) => { const a = t * 0.7 + k * Math.PI / 2; d.position.set(Math.cos(a) * 6, 11 + Math.sin(t + k) * 0.8, Math.sin(a) * 6); }));
+        return 14;
+      },
+      timemanager(g) {   // a clock tower, its hands turning
+        g.add(box(7, 22, 7, M('#e8dcc4'), 0, 11, 0), box(8, 1, 8, ink, 0, 22.5, 0));
+        const roof = new THREE.Mesh(new THREE.ConeGeometry(5.8, 6, 4), M('#3c5a8a')); roof.position.y = 26; roof.rotation.y = Math.PI / 4; roof.castShadow = true; g.add(roof);
+        const hands = [];
+        [[0, 3.6, 0], [Math.PI / 2, 0, 3.6], [Math.PI, -3.6, 0], [-Math.PI / 2, 0, -3.6]].forEach(([ry]) => {
+          const f = new THREE.Group(); f.rotation.y = ry; f.position.y = 17; g.add(f);
+          const dial = cyl(2.6, 2.6, 0.4, white, 24); dial.rotation.x = Math.PI / 2; dial.position.z = 3.6; f.add(dial);
+          const h = box(0.35, 1.6, 0.2, ink); h.geometry.translate(0, 0.8, 0); h.position.z = 3.85; const m = box(0.25, 2.3, 0.2, ink); m.geometry.translate(0, 1.15, 0); m.position.z = 3.9; f.add(h, m); hands.push([h, m]);
+        });
+        anim.push(t => hands.forEach(([h, m]) => { m.rotation.z = -t * 1.2; h.rotation.z = -t * 0.1; }));
+        return 30;
+      },
+      jobboard(g) {   // a notice board with pinned offers
+        g.add(box(0.8, 11, 0.8, ink, -8, 5.5, 0), box(0.8, 11, 0.8, ink, 8, 5.5, 0), box(17, 8, 0.6, M('#b98a5a'), 0, 7, 0), box(18, 0.8, 1.2, ink, 0, 11.3, 0));
+        const cols = ['#fdf3c4', '#cfe8ff', '#ffd6d6', '#d9f5d0', '#ffffff', '#ffe2b8'];
+        for (let k = 0; k < 9; k++) { const c = box(3.4, 2.2, 0.15, M(cols[k % cols.length]), -5.4 + (k % 3) * 5.4 + Math.sin(k * 7) * 0.4, 9 - Math.floor(k / 3) * 2.5 + Math.cos(k * 5) * 0.2, 0.4); c.rotation.z = Math.sin(k * 3.7) * 0.08; g.add(c); }
+        return 14;
+      }
+    };
+    PROJ.forEach(p => {
+      const g = new THREE.Group(), y = Math.max(groundAt(p.at[0], p.at[1]), WATER_Y);
+      g.position.set(p.at[0], y, p.at[1]); g.rotation.y = face(p);
+      g.scale.setScalar(p.k); p.h = build[p.id](g) * p.k; p.y = y; scene.add(g);
+      const el = document.createElement('a'); el.className = 'label proj off'; el.href = p.href; el.style.setProperty('--c', p.color);
+      if (p.ext) { el.target = '_blank'; el.rel = 'noopener'; }
+      labelsEl.appendChild(el); p.label = el;
+    });
+  }
+
   /* Étiquettes HTML */
   PLACES.forEach(n => {
     const el = document.createElement('div');
@@ -1498,6 +1598,7 @@ function start(D) {
   });
   function paintLabels() {
     PLACES.forEach(n => { byId[n.id].label.innerHTML = '<small>' + (lang() === 'fr' ? n.kfr : n.ken) + '</small><b>' + (lang() === 'fr' ? n.fr : n.en) + '</b>'; });
+    PROJ.forEach(p => { const fr = lang() === 'fr'; p.label.innerHTML = '<small>' + (fr ? p.kfr : p.ken) + '</small><b>' + (fr ? p.fr : p.en) + '</b>'; p.label.setAttribute('aria-label', (fr ? 'Projet ' : 'Project ') + p.en); });
     paintTod();
   }
   paintLabels();
@@ -1859,6 +1960,15 @@ function start(D) {
       o.label.classList.toggle('off', !vis || !started);
       o.label.classList.toggle('hot', o.hover > 0.5 || focused === n.id);
       if (vis) tags.push({ o, x: (proj.x + 1) / 2 * innerWidth, y: (1 - proj.y) / 2 * innerHeight });
+    });
+    // project labels show once the camera is close to them, so the overview keeps its seven places
+    PROJ.forEach(p => {
+      proj.set(p.at[0], p.y + p.h, p.at[1]);
+      const near = camera.position.distanceTo(proj) < 900;
+      proj.project(camera);
+      const vis = near && proj.z < 1 && Math.abs(proj.x) < 1.1 && Math.abs(proj.y) < 1.1;
+      p.label.classList.toggle('off', !vis || !started);
+      if (vis) tags.push({ o: p, x: (proj.x + 1) / 2 * innerWidth, y: (1 - proj.y) / 2 * innerHeight });
     });
     // Labels never cover each other: the lowest on screen keeps its place, any label that would overlap one already placed climbs above it
     if (frameN % 30 === 0 || !tags.every(g => g.o.lw)) tags.forEach(g => { g.o.lw = g.o.label.offsetWidth; g.o.lh = g.o.label.offsetHeight; });
